@@ -5,6 +5,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const RAW=window.VICTYC_DATA;
 const ORIG=Object.keys(RAW.o);
 const REQ={};for(const o of ORIG){REQ[o]={};for(const p of RAW.o[o].split(',')){const [k,v]=p.split(':');REQ[o][k]=v}}
+/* Correcciones verificadas en fuente oficial: Nicaragua pasó a necesitar visado para el Reino Unido (gov.uk, lista de visa nationals, 10/12/2026) */
+const OVR={'NI-GB':'v'};for(const k in OVR){const [o,d]=k.split('-');if(REQ[o])REQ[o][d]=OVR[k]}
 let dn;try{dn=new Intl.DisplayNames(['es'],{type:'region'})}catch(e){dn=null}
 const NM={XK:'Kosovo',PS:'Palestina',TW:'Taiwán',MO:'Macao',HK:'Hong Kong'};
 const nm=c=>NM[c]||(dn?(dn.of(c)||c):c);
@@ -36,7 +38,7 @@ const PROG={
  GB:{when:'a',name:'ETA',full:'ETA (Autorización Electrónica de Viaje del Reino Unido)',
   facts:[['20 £','Tasa oficial'],['Hasta 6 meses','Estancia permitida por visita']],
   url:'https://www.gov.uk/eta',urlName:'gov.uk/eta',
-  src:[['GOV.UK, Get an electronic travel authorisation (ETA)','https://www.gov.uk/eta']],
+  src:[['GOV.UK, Get an electronic travel authorisation (ETA)','https://www.gov.uk/eta'],['GOV.UK, Immigration Rules, lista de nacionalidades con ETA (actualizada el 10/12/2026)','https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-eta-national-list']],
   extra:'La ETA también sirve para Jersey, Guernsey y la Isla de Man.',
   guide:'reino-unido-eta'}
 };
@@ -109,7 +111,10 @@ const PROGV={
   src:[['Departamento de Estado de EE. UU., tasas de visado','https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html']],guide:null},
  CA:{name:'Visado de visitante',full:'Visado de visitante de Canadá (TRV)',facts:[['100 CAD','Tasa por persona'],['85 CAD','Datos biométricos por persona'],['500 CAD','Tasa por familia de 5 o más']],
   url:'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/visitor-visa.html',urlName:'canada.ca',
-  src:[['IRCC, tabla de tasas del visado de visitante','https://ircc.canada.ca/english/information/fees/result.asp?lob=trv']],guide:null}
+  src:[['IRCC, tabla de tasas del visado de visitante','https://ircc.canada.ca/english/information/fees/result.asp?lob=trv']],guide:null},
+ GB:{name:'Visado de visitante',full:'Visado de visitante estándar del Reino Unido (Standard Visitor)',facts:[['135 £','Tasa para una estancia de hasta 6 meses'],['6 meses','Estancia máxima habitual']],
+  url:'https://www.gov.uk/standard-visitor',urlName:'gov.uk',
+  src:[['GOV.UK, Standard Visitor visa','https://www.gov.uk/standard-visitor'],['GOV.UK, Immigration Rules, lista de nacionalidades que necesitan visado (actualizada el 10/12/2026)','https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list']],guide:null}
 };
 const SCHX={name:'Exención de visado Schengen',full:'Sin visado: hasta 90 días en 180 (espacio Schengen)',facts:[['90 días','Máximo en cualquier periodo de 180 días'],['0 €','Sin trámite previo hoy']],
  url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en',urlName:'Comisión Europea · calculadora oficial',

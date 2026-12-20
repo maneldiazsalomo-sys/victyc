@@ -45,11 +45,15 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           OUT: p/g948xbp83bnr/data.enc.json
           IG_NEW_TOKEN_FILE: ${{ secrets.SECRETS_ADMIN_TOKEN != '' && format('{0}/ig_token', runner.temp) || '' }}
+          TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+          TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+          TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
+          TT_NEW_REFRESH_FILE: ${{ secrets.SECRETS_ADMIN_TOKEN != '' && format('{0}/tt_refresh', runner.temp) || '' }}
         run: node .github/dashboard/collect.mjs
 
       # Opcional: si existeix SECRETS_ADMIN_TOKEN, desa el token d'Instagram renovat
       # perquè no caduqui mai (els tokens d'Instagram duren 60 dies).
-      - name: Desa el token d'Instagram renovat
+      - name: Desa els tokens renovats
         env:
           GH_TOKEN: ${{ secrets.SECRETS_ADMIN_TOKEN }}
           TOKEN_FILE: ${{ runner.temp }}/ig_token
@@ -58,6 +62,11 @@ jobs:
             gh secret set IG_TOKEN --repo "$GITHUB_REPOSITORY" < "$TOKEN_FILE"
             rm -f "$TOKEN_FILE"
             echo "Token d'Instagram renovat."
+          fi
+          if [ -n "$GH_TOKEN" ] && [ -s "$RUNNER_TEMP/tt_refresh" ]; then
+            gh secret set TT_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$RUNNER_TEMP/tt_refresh"
+            rm -f "$RUNNER_TEMP/tt_refresh"
+            echo "Token de TikTok renovat."
           fi
 
       - name: Publica l'arxiu xifrat

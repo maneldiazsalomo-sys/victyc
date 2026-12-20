@@ -130,6 +130,8 @@ td .barc i{position:absolute;inset:0 auto 0 0;background:var(--lime)}
 .tag{font:11px var(--mono);color:var(--mu);border:1px solid var(--line2);padding:1px 6px;border-radius:2px;margin-right:8px}
 .alert{border:1px solid rgba(214,56,43,.5);background:rgba(214,56,43,.08);color:#f2c9c4;padding:12px 16px;border-radius:var(--r);font-size:13.5px;margin-bottom:18px}
 .alert b{color:#ff6b5e}
+.alert.info{border-color:var(--line2);background:var(--s1);color:var(--mu)}
+.alert.info b{color:var(--tx)}
 .foot{margin-top:56px;color:var(--mu2);font:12px var(--mono);display:flex;gap:18px;flex-wrap:wrap}
 
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -147,7 +149,7 @@ td .barc i{position:absolute;inset:0 auto 0 0;background:var(--lime)}
   <form class="lockbox" id="lockform" autocomplete="off">
     <div class="brand"><i class="mark"></i>Victyc<small>Privat</small></div>
     <h1>Panell de dades</h1>
-    <p>Search Console i Instagram. Les dades estan xifrades: només s'obren amb la contrasenya, aquí, al teu navegador.</p>
+    <p>Search Console, Instagram i TikTok. Les dades estan xifrades: només s'obren amb la contrasenya, aquí, al teu navegador.</p>
     <div class="field">
       <input id="pw" type="password" placeholder="Contrasenya" aria-label="Contrasenya" autocomplete="current-password" required>
       <button id="go" type="submit">Obrir</button>
@@ -165,6 +167,7 @@ td .barc i{position:absolute;inset:0 auto 0 0;background:var(--lime)}
         <button role="tab" data-v="resum" aria-selected="true">Resum</button>
         <button role="tab" data-v="google" aria-selected="false">Google</button>
         <button role="tab" data-v="instagram" aria-selected="false">Instagram</button>
+        <button role="tab" data-v="tiktok" aria-selected="false">TikTok</button>
       </nav>
       <div class="meta">
         <span id="upd"></span>
@@ -178,7 +181,8 @@ td .barc i{position:absolute;inset:0 auto 0 0;background:var(--lime)}
     <div class="view on" id="v-resum"></div>
     <div class="view" id="v-google"></div>
     <div class="view" id="v-instagram"></div>
-    <div class="foot"><span>Dades: Google Search Console · Instagram Graph API</span><span>Es recullen cada 3 hores</span><span>Xifrat AES-256-GCM</span></div>
+    <div class="view" id="v-tiktok"></div>
+    <div class="foot"><span>Dades: Google Search Console · Instagram Graph API · TikTok API</span><span>Es recullen cada 3 hores</span><span>Xifrat AES-256-GCM</span></div>
   </main>
 </div>
 
@@ -328,6 +332,12 @@ function chartBox(title, aside, rows, opts) {
 }
 function drawCharts() { for (const [id, rows, opts] of charts) { const el = document.getElementById(id); if (el && el.offsetParent) lineChart(el, rows, opts); } }
 
+function friendly(k, e) {
+  if (/40[13]|permission|token|OAuth|expired|caducat/i.test(e)) return k === 'google'
+    ? 'Google ha retirat el permís de lectura del panell.'
+    : 'La connexió ha caducat i cal tornar-la a fer.';
+  return 'No s\'han pogut recollir les dades noves (' + esc(e.slice(0, 120)) + ').';
+}
 function gWindow(g, days) {
   const daily = (g.daily || []).slice(-days);
   return daily;
@@ -343,7 +353,7 @@ function viewResum() {
   const fh = ig.followersHistory || [];
   const f30 = fh.length > 1 ? fh[Math.max(0, fh.length - 31)].count : null;
   let h = `<section class="sec"><div class="hero">
-    <div><div class="lbl">Clics des de Google · 28 dies</div><div class="big">${g.error && !g.totals28 ? '—' : n(t.clicks)}</div><div class="sub">${g.totals28 ? delta(t.clicks, p.clicks) + ' · ' + n(t.impressions) + ' impressions' : 'Search Console encara no està connectat.'}</div></div>
+    <div><div class="lbl">Clics des de Google · 28 dies</div><div class="big">${g.error && !g.totals28 ? '—' : n(t.clicks)}</div><div class="sub">${g.totals28 ? delta(t.clicks, p.clicks) + ' · ' + n(t.impressions) + ' impressions' : 'Pendent: Google encara ha de donar accés de lectura al panell.'}</div></div>
     <div><div class="lbl">Seguidors a Instagram${ig.username ? ' · @' + esc(ig.username) : ''}</div><div class="big">${n(ig.followers)}</div><div class="sub">${f30 != null && ig.followers != null ? `<span class="${ig.followers - f30 >= 0 ? 'up' : 'down'}">${ig.followers - f30 >= 0 ? '+' : ''}${n(ig.followers - f30)}</span> des de ${dshort(fh[Math.max(0, fh.length - 31)].date)}` : ig.error ? 'Instagram encara no està connectat.' : 'Primer registre de seguidors.'}</div></div>
   </div></section>`;
   h += `<section class="sec"><div class="sh"><h2><b>Google</b> · últims 28 dies</h2></div><div class="cards">
@@ -360,6 +370,16 @@ function viewResum() {
     ${card('Compartits', n(igd.length ? sum(igd, 'shares') : null), delta(sum(igd, 'shares'), igPrev.length >= 28 ? sum(igPrev, 'shares') : null), '', 4)}
     ${card('Clics a l\'enllaç', n(igd.length ? sum(igd, 'profile_links_taps') : null), delta(sum(igd, 'profile_links_taps'), igPrev.length >= 28 ? sum(igPrev, 'profile_links_taps') : null), '', 5)}
   </div></section>`;
+  const tt = DATA.tiktok || {};
+  const tv = tt.videos || [];
+  h += `<section class="sec"><div class="sh"><h2><b>TikTok</b>${tt.username ? ' · @' + esc(tt.username) : ''}</h2></div>${tt.followers == null
+    ? `<div class="panel"><div class="empty" style="height:120px">${ttPending(tt)}</div></div>`
+    : `<div class="cards">
+    ${card('Seguidors', n(tt.followers), '<span class="d">' + n(tt.videoCount) + ' vídeos</span>', spark((tt.history || []).slice(-30).map(r => r.followers)), 0)}
+    ${card('M\'agrada totals', compact(tt.likes), '<span class="d">tot el compte</span>', '', 1)}
+    ${card('Visualitzacions', compact(sum(tv, 'views')), '<span class="d">últims ' + tv.length + ' vídeos</span>', '', 2)}
+    ${card('Compartits', n(sum(tv, 'shares')), '<span class="d">últims ' + tv.length + ' vídeos</span>', '', 3)}
+  </div>`}</section>`;
   h += `<section class="sec grid2">
     ${chartBox('Clics diaris a Google', '28 dies', gd.map(r => ({ date: r.date, value: r.clicks })))}
     ${chartBox('Abast diari a Instagram', '28 dies', igd.map(r => ({ date: r.date, value: r.reach })))}
@@ -369,7 +389,7 @@ function viewResum() {
 
 function viewGoogle() {
   const g = DATA.google || {};
-  if (!g.totals28 && g.error) return `<div class="panel"><div class="empty" style="height:180px">Search Console encara no està connectat.</div></div>`;
+  if (!g.totals28 && g.error) return `<div class="panel"><div class="empty" style="height:180px">Pendent: Google encara ha de donar accés de lectura al panell. Quan ho faci, les dades sortiran aquí soles.</div></div>`;
   const days = STATE.gRange, gd = gWindow(g, days);
   const t = days === 28 ? g.totals28 : { clicks: sum(gd, 'clicks'), impressions: sum(gd, 'impressions') };
   if (days !== 28) { t.ctr = t.impressions ? t.clicks / t.impressions : null; t.position = t.impressions ? gd.reduce((s, r) => s + r.position * r.impressions, 0) / t.impressions : null; }
@@ -430,7 +450,36 @@ function viewInstagram() {
     <section class="sec"><div class="sh"><h2><b>Publicacions</b></h2><span class="note">últimes ${(ig.posts || []).length} · clica una columna per ordenar</span></div>${table(pcols, ig.posts || [], { sort: 0 })}</section>`;
 }
 
-const VIEWS = { resum: viewResum, google: viewGoogle, instagram: viewInstagram };
+function ttPending(tt) {
+  return tt.error ? 'No s\'ha pogut connectar amb TikTok. Cal tornar a fer la connexió.'
+    : 'Pendent: quan Victyc tingui compte de TikTok, el connectarem i les dades sortiran aquí.';
+}
+function viewTikTok() {
+  const tt = DATA.tiktok || {};
+  if (tt.followers == null) return `<div class="panel"><div class="empty" style="height:180px">${ttPending(tt)}</div></div>`;
+  const v = tt.videos || [];
+  const vcols = [
+    { h: 'Vídeo', get: r => r.date, html: r => `<a href="${esc(r.permalink)}" target="_blank" rel="noopener noreferrer">${esc(r.caption.split('\n')[0] || 'Sense text')}</a><div style="font:11.5px var(--mono);color:var(--mu2);margin-top:3px">${new Date(r.date).toLocaleDateString('ca-ES', { day: 'numeric', month: 'short', year: 'numeric' })}${r.duration ? ' · ' + r.duration + ' s' : ''}</div>` },
+    { h: 'Visualitz.', get: r => r.views, fmt: n, bar: true },
+    { h: 'M\'agrada', get: r => r.likes, fmt: n },
+    { h: 'Coment.', get: r => r.comments, fmt: n },
+    { h: 'Compartits', get: r => r.shares, fmt: n },
+  ];
+  const hist = (tt.history || []).slice(-90);
+  return `<section class="sec"><div class="sh"><h2><b>@${esc(tt.username || '')}</b> · ${esc(tt.name || '')}</h2></div><div class="cards">
+      ${card('Seguidors', n(tt.followers), `<span class="d">segueix ${n(tt.follows)}</span>`, '', 0)}
+      ${card('M\'agrada totals', n(tt.likes), '<span class="d">tot el compte</span>', '', 1)}
+      ${card('Vídeos', n(tt.videoCount), '', '', 2)}
+      ${card('Visualitzacions', n(sum(v, 'views')), '<span class="d">últims ' + v.length + ' vídeos</span>', '', 3)}
+    </div></section>
+    <section class="sec grid2">
+      ${chartBox('Seguidors', 'un registre per dia', hist.map(r => ({ date: r.date, value: r.followers })), { zero: false })}
+      ${chartBox('M\'agrada totals', 'un registre per dia', hist.map(r => ({ date: r.date, value: r.likes })), { zero: false })}
+    </section>
+    <section class="sec"><div class="sh"><h2><b>Vídeos</b></h2><span class="note">últims ${v.length} · clica una columna per ordenar</span></div>${table(vcols, v, { sort: 0 })}</section>`;
+}
+
+const VIEWS = { resum: viewResum, google: viewGoogle, instagram: viewInstagram, tiktok: viewTikTok };
 let current = 'resum';
 function render() {
   charts.length = 0;
@@ -438,10 +487,14 @@ function render() {
   el.innerHTML = VIEWS[current]();
   el.querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; STATE[s.dataset.k] = +b.dataset.d; render(); }));
   requestAnimationFrame(drawCharts);
+  // Avisos només quan una font que funcionava deixa de funcionar; si encara no
+  // s'ha connectat mai, ja ho diuen les seves targetes.
   const al = [];
-  if (DATA.google?.error) al.push(`<b>Google:</b> ${esc(DATA.google.error)}${DATA.google.stale ? ' (es mostren les últimes dades bones)' : ''}`);
-  if (DATA.instagram?.error) al.push(`<b>Instagram:</b> ${esc(DATA.instagram.error)}${DATA.instagram.stale ? ' (es mostren les últimes dades bones)' : ''}`);
-  $('#alerts').innerHTML = al.map(a => `<div class="alert">${a}</div>`).join('');
+  for (const [k, name] of [['google', 'Google'], ['instagram', 'Instagram'], ['tiktok', 'TikTok']]) {
+    const src = DATA[k];
+    if (src?.error && src.stale) al.push(`<div class="alert"><b>${name}:</b> ${friendly(k, src.error)} Es mostren les últimes dades bones.</div>`);
+  }
+  $('#alerts').innerHTML = al.join('');
   const old = Date.now() - new Date(DATA.generated) > 7 * 3600e3;
   $('#upd').innerHTML = `<span class="dot${old ? ' old' : ''}"></span><span class="hide">Actualitzat </span>${ago(DATA.generated)}`;
   $('#upd').title = new Date(DATA.generated).toLocaleString('ca-ES');

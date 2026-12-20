@@ -8,6 +8,8 @@
 //   GSC_SITE             propietat de Search Console (per defecte, la web de GitHub Pages)
 //   IG_TOKEN             token de la API d'Instagram amb permís d'estadístiques (IG… o EAA…)
 //   IG_USER_ID           id del compte d'Instagram (només per a tokens EAA; per defecte @somosvictyc)
+//   TT_CLIENT_KEY, TT_CLIENT_SECRET, TT_REFRESH_TOKEN   app de TikTok (Login Kit) i el refresh token del compte
+//   TT_NEW_REFRESH_FILE  on deixar el refresh token de TikTok nou, si canvia (opcional)
 //   OUT                  fitxer de sortida xifrat
 //   IG_NEW_TOKEN_FILE    on deixar el token d'Instagram renovat (opcional)
 import fs from 'node:fs';
@@ -197,11 +199,43 @@ async function collectIG() {
   };
 }
 
+// ---------- TikTok ----------
+const TT = 'https://open.tiktokapis.com/v2';
+async function collectTT() {
+  const { TT_CLIENT_KEY: key, TT_CLIENT_SECRET: secret, TT_REFRESH_TOKEN: refresh } = process.env;
+  if (!key || !secret || !refresh) return { pending: true };
+  const tok = await getJSON(`${TT}/oauth/token/`, {
+    method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_key: key, client_secret: secret, grant_type: 'refresh_token', refresh_token: refresh }),
+  });
+  if (!tok.access_token) throw new Error(tok.error_description || tok.error || 'No s\'ha pogut connectar amb TikTok.');
+  if (tok.refresh_token && tok.refresh_token !== refresh && process.env.TT_NEW_REFRESH_FILE) {
+    fs.writeFileSync(process.env.TT_NEW_REFRESH_FILE, tok.refresh_token, { mode: 0o600 });
+  }
+  const auth = { Authorization: `Bearer ${tok.access_token}` };
+  const u = (await getJSON(`${TT}/user/info/?fields=open_id,username,display_name,follower_count,following_count,likes_count,video_count`, { headers: auth })).data?.user || {};
+  const vl = await getJSON(`${TT}/video/list/?fields=id,title,video_description,create_time,share_url,duration,view_count,like_count,comment_count,share_count`, {
+    method: 'POST', headers: { ...auth, 'Content-Type': 'application/json' }, body: JSON.stringify({ max_count: 20 }),
+  });
+  const old = prev?.tiktok || {};
+  const hist = Object.fromEntries((old.history || []).map(f => [f.date, f]));
+  hist[day(new Date())] = { date: day(new Date()), followers: u.follower_count, likes: u.likes_count };
+  const videos = (vl.data?.videos || []).map(v => ({
+    id: v.id, date: new Date(v.create_time * 1000).toISOString(), caption: (v.title || v.video_description || '').slice(0, 140),
+    permalink: v.share_url, duration: v.duration, views: v.view_count, likes: v.like_count, comments: v.comment_count, shares: v.share_count,
+  }));
+  return {
+    username: u.username, name: u.display_name, followers: u.follower_count, follows: u.following_count,
+    likes: u.likes_count, videoCount: u.video_count, videos,
+    history: Object.values(hist).sort((a, b) => a.date.localeCompare(b.date)).slice(-400),
+  };
+}
+
 // ---------- execució ----------
 const safe = async (name, fn) => {
   try { return await fn(); } catch (e) { console.error(`${name}:`, e.message); return { error: e.message }; }
 };
-const [google, instagram] = await Promise.all([safe('Search Console', collectGSC), safe('Instagram', collectIG)]);
+const [google, instagram, tiktok] = await Promise.all([safe('Search Console', collectGSC), safe('Instagram', collectIG), safe('TikTok', collectTT)]);
 
 // Si una font falla, es mantenen les dades anteriors i es marca l'error.
 const keep = (now, old) => now.error && old && !old.error ? { ...old, error: now.error, stale: true } : now;
@@ -209,8 +243,9 @@ const data = {
   generated: new Date().toISOString(),
   google: keep(google, prev?.google),
   instagram: keep(instagram, prev?.instagram),
+  tiktok: keep(tiktok, prev?.tiktok),
 };
 
 fs.mkdirSync(OUT.split('/').slice(0, -1).join('/') || '.', { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(encrypt(data, salt)) + '\n');
-console.log(`Desat ${OUT}. Google: ${data.google.error ? 'error' : 'ok'} · Instagram: ${data.instagram.error ? 'error' : 'ok'}`);
+console.log(`Desat ${OUT}. Google: ${data.google.error ? 'error' : 'ok'} · Instagram: ${data.instagram.error ? 'error' : 'ok'} · TikTok: ${data.tiktok.pending ? 'pendent' : data.tiktok.error ? 'error' : 'ok'}`);

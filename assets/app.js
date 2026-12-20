@@ -122,9 +122,24 @@ const SCHX={name:'Exención de visado Schengen',full:'Sin visado: hasta 90 días
 const SCHV={name:'Visado Schengen',full:'Visado Schengen de corta duración (tipo C)',facts:[['90 €','Tasa para adultos desde el 11/06/2024'],['45 €','Niños de 6 a 11 años'],['90 días','Estancia máxima en 180 días']],
  url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas_en',urlName:'Comisión Europea · visados Schengen',
  src:[REG_SRC,['Comisión Europea, subida de la tasa del visado Schengen (13/06/2024)','https://home-affairs.ec.europa.eu/news/schengen-visa-fee-increased-11-june-2024-2024-06-13_en']],guide:null};
+/* Australia (immi.homeaffairs.gov.au, consultado el 20/12/2026) */
+const AUSRC=[['Departamento del Interior de Australia, eVisitor (subclase 651)','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651'],['Departamento del Interior de Australia, Visitor visa (subclase 600), turismo','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas']];
+PROG.AU={when:'a',name:'eVisitor',full:'eVisitor (subclase 651), autorización electrónica gratuita',facts:[['Gratis','Sin tasa de solicitud'],['3 meses','Estancia máxima por entrada'],['12 meses','Puedes entrar las veces que quieras en ese periodo']],
+ url:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651',urlName:'immi.homeaffairs.gov.au',src:AUSRC,guide:null};
+const PROGE={AU:{name:'Visitor visa (subclase 600)',full:'Visado de visitante de Australia (subclase 600), turismo, se pide en línea',facts:[['Desde 250 AUD','Tasa de solicitud'],['3, 6 o 12 meses','Estancia que pueden concederte']],
+ url:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas',urlName:'immi.homeaffairs.gov.au',src:AUSRC,guide:null}};
+/* Japón: exención de visado (Ministerio de Asuntos Exteriores de Japón, lista del 01/09/2025) */
+const JPSRC=[['Ministerio de Asuntos Exteriores de Japón, exención de visado','https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html']];
+const JPX_SET=new Set('AR CL CR DO SV GT HN MX UY ES PY PE PA'.split(' '));
+const JPNOTE={PY:'Necesitas un pasaporte electrónico (con chip, norma OACI). Con pasaporte sin chip, hace falta visado.',PE:'Necesitas un pasaporte electrónico (con chip, norma OACI). Con pasaporte sin chip, hace falta visado.',PA:'Necesitas un pasaporte electrónico (con chip, norma OACI). Con pasaporte sin chip, hace falta visado.',
+ UY:'Japón no acepta los pasaportes uruguayos emitidos desde el 16/04/2025 sin el campo «lugar de nacimiento»; con ellos hace falta visado.',MX:'Si quieres quedarte más de 90 días, debes pedir una prórroga al Ministerio de Justicia de Japón antes de que termine la estancia.'};
+const jpx=o=>({name:'Exención de visado',full:'Sin visado: hasta 90 días en Japón',facts:[['90 días','Estancia máxima por turismo o negocios'],['0 ¥','Sin trámite previo']],
+ url:'https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html',urlName:'mofa.go.jp',src:JPSRC,guide:null,extra:JPNOTE[o]||null});
 function getProg(o,d,s,code){
  if(PROG[d]&&PROG[d].when===s[1]&&!/^\d+$/.test(code))return PROG[d];
  if(PROGV[d]&&s[1]==='v')return PROGV[d];
+ if(PROGE[d]&&s[1]==='e')return PROGE[d];
+ if(d==='JP'&&JPX_SET.has(o)&&s[1]==='f'&&s[2]===90)return jpx(o);
  if(SCH.has(d)&&EXEMPT_SCH.has(o)&&s[1]==='f')return SCHX;
  if(SCH.has(d)&&VISA_SCH.has(o)&&s[1]==='v')return SCHV;
  return null}

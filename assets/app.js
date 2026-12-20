@@ -290,7 +290,7 @@ function route(o,d){
  const more=Object.keys(IMG).filter(x=>x!==o&&x!==d).slice(0,10);
  const rel=GUIDES.filter(g=>g.r.includes(k)||(ver&&ver.guide===g.id)||(etias&&g.id==='etias'));
  const im=img(d);
- return `<section class="phead${im?'':' plain'}">${im?`<img class="par" data-k=".2" src="${im}" alt="">`:''}<div class="wrap">
+ return `<section class="phead${im?'':' plain'}">${im?`<img class="par" data-k=".2" src="${im}" alt="${esc(nm(d))}">`:''}<div class="wrap">
    <div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#destinos-${o.toLowerCase()}">Desde ${esc(nm(o))}</a>/<span>${esc(nm(d))}</span></div>
    <p class="eyebrow" style="color:#ffb3a8">De ${esc(nm(o))} a</p><h1>${esc(nm(d))}</h1>
    <div class="verdict"><i class="sq s-${s[1]}"></i>${esc(title)}</div>
@@ -355,7 +355,7 @@ function guidesView(){return `<section class="phead"><img src="img/avion.jpg" al
  <section class="wrap band" style="padding-top:56px"><div class="gcards">${GUIDES.map(g=>`<a class="gcard rv" href="#guia-${g.id}"><div class="im"><img src="img/${GIMG[g.id]}.jpg" alt="" loading="lazy"></div><span class="meta">Guía · revisada el ${REV}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></a>`).join('')}</div></section>`}
 function guideView(g){
  const others=GUIDES.filter(x=>x!==g).slice(0,4);const dc=g.r[0].split('-')[1];
- return `<section class="phead"><img src="img/${GIMG[g.id]}.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#guias">Guías</a></div><p class="eyebrow" style="color:#ffb3a8">Guía · revisada el ${REV}</p><h1 style="font-size:clamp(36px,5vw,68px);max-width:20ch">${esc(g.t)}</h1></div></section>
+ return `<section class="phead"><img src="img/${GIMG[g.id]}.jpg" alt="${esc(g.t)}"><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#guias">Guías</a></div><p class="eyebrow" style="color:#ffb3a8">Guía · revisada el ${REV}</p><h1 style="font-size:clamp(36px,5vw,68px);max-width:20ch">${esc(g.t)}</h1></div></section>
  <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post"><p class="lead">${esc(g.d)}</p>${g.b}${srcList(g.s)}<p class="src">Información orientativa. Verifica siempre en la web oficial.</p></article>
  <aside class="side"><div class="box"><h3>Fichas relacionadas</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${g.r.map(k=>{const [o,d]=k.split('-');const t=st(REQ[o][d]);return `<a href="${pairLink(o,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(o))} → ${esc(nm(d))}</a>`}).join('')}</div></div><div class="box mini"><h3>Consultar una ruta</h3>${miniSearch(origin,dc)}</div><div class="ad">Espacio publicitario</div></aside></div></section>
  <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Sigue leyendo.</h2><a class="arrow" href="#guias">Todas las guías ${arrow}</a></div><div class="ed"><div>${others.slice(0,2).map(sideStory).join('')}</div><div>${others.slice(2).map(sideStory).join('')}</div></div></div></section>`}
@@ -390,7 +390,7 @@ function viewFor(h){
 }
 function meta(h){let m;const T=' | Victyc';
  if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c),p=getProg(o,d,s,c),pr=PAIR[o+'-'+d],v=pr&&pr.facts?pr:p;
-  return [`De ${nm(o)} a ${nm(d)}: ${v?v.name:s[0]}${T}`,`Requisitos para viajar de ${nm(o)} a ${nm(d)}: ${v?v.full:s[0]}.${v?' Precio oficial: '+v.facts[0][0]+'.':''} Pasos, documentos y enlace a la web oficial.`]}}
+  return [`De ${nm(o)} a ${nm(d)}: ${v?v.name:s[0]}${T}`,`Requisitos para viajar de ${nm(o)} a ${nm(d)}: ${v?v.full:s[0]}.${(()=>{const f=v&&v.facts.find(x=>/tasa|precio|coste|gratu/i.test(x[1]));return f?' Precio oficial: '+f[0]+'.':''})()} Pasos, documentos y enlace a la web oficial.`]}}
  if(m=h.match(/^destinos-([a-z]{2})$/)){const o=m[1].toUpperCase();if(REQ[o])return [`Adónde viajar con pasaporte de ${nm(o)}: requisitos por país${T}`,`Requisito de entrada para turismo en ${DESTS.length-1} países con pasaporte de ${nm(o)}: sin visado, autorización electrónica, e-Visa o visado.`]}
  if(m=h.match(/^guia-(.+)$/)){const g=G[m[1]];if(g)return [g.t+T,g.d]}
  const F={destinos:['Directorio de destinos por pasaporte','Requisitos de entrada en cada país del mundo para viajeros hispanohablantes.'],guias:['Guías de visados y autorizaciones de viaje','Novedades sobre ESTA, ETA, eTA, ETIAS y visados, con fuentes oficiales.'],herramientas:['Herramientas gratuitas para viajeros','Calculadora Schengen 90/180, comparador de pasaportes y directorio de destinos.'],'calculadora-schengen':['Calculadora Schengen 90/180 días','Calcula cuántos días te quedan en el espacio Schengen según la regla de 90 días en 180.'],comparar:['Comparar pasaportes','Compara dos nacionalidades hispanohablantes y mira adónde entra cada una sin visado.'],metodo:['Cómo trabajamos','Fuentes oficiales, datos verificados y datos orientativos en Victyc.'],legal:['Aviso legal y privacidad','Aviso legal y política de privacidad de Victyc.'],afiliados:['Publicidad y afiliados','Cómo se financia Victyc y cómo marcamos los enlaces de afiliado.']};

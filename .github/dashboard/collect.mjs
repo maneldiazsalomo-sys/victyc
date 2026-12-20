@@ -6,7 +6,8 @@
 //   GSC_ACCESS_TOKEN     token d'accés de Google (el dona GitHub Actions via federació d'identitat, sense claus)
 //   GSC_SERVICE_ACCOUNT  alternativa: JSON del compte de servei de Google Cloud
 //   GSC_SITE             propietat de Search Console (per defecte, la web de GitHub Pages)
-//   IG_TOKEN             token de la API d'Instagram amb permís d'estadístiques (opcional)
+//   IG_TOKEN             token de la API d'Instagram amb permís d'estadístiques (IG… o EAA…)
+//   IG_USER_ID           id del compte d'Instagram (només per a tokens EAA; per defecte @somosvictyc)
 //   OUT                  fitxer de sortida xifrat
 //   IG_NEW_TOKEN_FILE    on deixar el token d'Instagram renovat (opcional)
 import fs from 'node:fs';
@@ -15,7 +16,12 @@ import crypto from 'node:crypto';
 const PASSWORD = process.env.DASH_PASSWORD;
 const OUT = process.env.OUT || 'p/g948xbp83bnr/data.enc.json';
 const GSC_SITE = process.env.GSC_SITE || 'https://maneldiazsalomo-sys.github.io/victyc/';
-const IG = 'https://graph.instagram.com/v25.0';
+// Instagram accepta dos tipus de token: «IG…» (Instagram Login, graph.instagram.com)
+// o «EAA…» (Business Login de Meta, graph.facebook.com amb l'id del compte).
+const IG_TOKEN = process.env.IG_TOKEN || '';
+const IG_IS_FB = IG_TOKEN.startsWith('EAA');
+const IG = IG_IS_FB ? 'https://graph.facebook.com/v25.0' : 'https://graph.instagram.com/v25.0';
+const ME = IG_IS_FB ? (process.env.IG_USER_ID || '17841454863942326') : 'me';
 const ITER = 600000;
 
 if (!PASSWORD || PASSWORD.length < 12) {
@@ -116,7 +122,7 @@ const ACCOUNT_METRICS = ['reach', 'views', 'saves', 'shares', 'profile_links_tap
 const MEDIA_METRICS = ['reach', 'views', 'saved', 'shares', 'likes', 'comments', 'total_interactions'];
 
 async function igTotals(token, since, until) {
-  const url = m => `${IG}/me/insights?metric=${m}&period=day&metric_type=total_value&since=${since}&until=${until}&access_token=${token}`;
+  const url = m => `${IG}/${ME}/insights?metric=${m}&period=day&metric_type=total_value&since=${since}&until=${until}&access_token=${token}`;
   const out = Object.fromEntries(ACCOUNT_METRICS.map(m => [m, null]));
   try {
     const j = await getJSON(url(ACCOUNT_METRICS.join(',')));
@@ -149,7 +155,7 @@ async function mediaInsights(token, id) {
 async function collectIG() {
   const token = process.env.IG_TOKEN;
   if (!token) return { error: 'Falta el secret IG_TOKEN.' };
-  const me = await getJSON(`${IG}/me?fields=user_id,username,name,followers_count,follows_count,media_count,profile_picture_url&access_token=${token}`);
+  const me = await getJSON(`${IG}/${ME}?fields=${IG_IS_FB ? '' : 'user_id,'}username,name,followers_count,follows_count,media_count,profile_picture_url&access_token=${token}`);
   const old = prev?.instagram || {};
 
   // Historial diari: els dies ja tancats es conserven; es refan els 3 últims
@@ -165,7 +171,7 @@ async function collectIG() {
   const followers = Object.fromEntries((old.followersHistory || []).map(f => [f.date, f]));
   followers[day(new Date())] = { date: day(new Date()), count: me.followers_count };
 
-  const media = await getJSON(`${IG}/me/media?fields=id,caption,media_type,media_product_type,timestamp,permalink,thumbnail_url,media_url,like_count,comments_count&limit=30&access_token=${token}`);
+  const media = await getJSON(`${IG}/${ME}/media?fields=id,caption,media_type,media_product_type,timestamp,permalink,thumbnail_url,media_url,like_count,comments_count&limit=30&access_token=${token}`);
   const posts = [];
   for (const m of media.data || []) {
     posts.push({
@@ -177,7 +183,7 @@ async function collectIG() {
 
   // Renovació del token (dura 60 dies). El workflow el desa com a secret nou.
   let tokenRefreshed = false;
-  if (process.env.IG_NEW_TOKEN_FILE) {
+  if (process.env.IG_NEW_TOKEN_FILE && !IG_IS_FB) {
     try {
       const r = await getJSON(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${token}`);
       if (r.access_token) { fs.writeFileSync(process.env.IG_NEW_TOKEN_FILE, r.access_token, { mode: 0o600 }); tokenRefreshed = true; }

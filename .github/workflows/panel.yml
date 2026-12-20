@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write   # per connectar amb Google sense claus (federació d'identitat)
 
 concurrency:
   group: panel
@@ -25,10 +26,22 @@ jobs:
         with:
           node-version: 22
 
+      # Google: GitHub demostra qui és i Google li dona un token de només lectura
+      # per al compte de servei panell-lectura. No hi ha cap clau guardada.
+      - name: Connecta amb Google
+        id: google
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/490897264337/locations/global/workloadIdentityPools/github/providers/victyc
+          service_account: panell-lectura@victyc-panell.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+          create_credentials_file: false
+
       - name: Recull i xifra les dades
         env:
           DASH_PASSWORD: ${{ secrets.DASH_PASSWORD }}
-          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+          GSC_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           OUT: p/g948xbp83bnr/data.enc.json
           IG_NEW_TOKEN_FILE: ${{ secrets.SECRETS_ADMIN_TOKEN != '' && format('{0}/ig_token', runner.temp) || '' }}

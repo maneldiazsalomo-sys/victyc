@@ -3,7 +3,8 @@
 //
 // Variables d'entorn (totes venen dels secrets de GitHub, mai del repositori):
 //   DASH_PASSWORD        contrasenya del panell (obligatòria)
-//   GSC_SERVICE_ACCOUNT  JSON del compte de servei de Google Cloud (opcional)
+//   GSC_ACCESS_TOKEN     token d'accés de Google (el dona GitHub Actions via federació d'identitat, sense claus)
+//   GSC_SERVICE_ACCOUNT  alternativa: JSON del compte de servei de Google Cloud
 //   GSC_SITE             propietat de Search Console (per defecte, la web de GitHub Pages)
 //   IG_TOKEN             token de la API d'Instagram amb permís d'estadístiques (opcional)
 //   OUT                  fitxer de sortida xifrat
@@ -81,9 +82,9 @@ async function googleToken(sa) {
 }
 
 async function collectGSC() {
-  if (!process.env.GSC_SERVICE_ACCOUNT) return { error: 'Falta el secret GSC_SERVICE_ACCOUNT.' };
-  const sa = JSON.parse(process.env.GSC_SERVICE_ACCOUNT);
-  const token = await googleToken(sa);
+  let token = process.env.GSC_ACCESS_TOKEN;
+  if (!token && process.env.GSC_SERVICE_ACCOUNT) token = await googleToken(JSON.parse(process.env.GSC_SERVICE_ACCOUNT));
+  if (!token) return { error: 'No hi ha accés a Search Console (falta la connexió amb Google).' };
   const url = `https://searchconsole.googleapis.com/webmasters/v3/sites/${encodeURIComponent(GSC_SITE)}/searchAnalytics/query`;
   const q = body => getJSON(url, {
     method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },

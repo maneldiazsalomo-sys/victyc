@@ -42,7 +42,7 @@ function page(tpl, { title, desc, url, main }) {
   // Página auxiliar que carga la app sin pintarla, para generar cada vista.
   const shell = tpl.replace('{{MAIN}}', '')
     .replace(/<script>window\.VICTYC_BASE[^<]*<\/script>/, `<script>window.VICTYC_BASE=${JSON.stringify(BASE)};window.VICTYC_BUILD=true</script>`)
-    .replace(/<script src="[^"]*app\.js" defer><\/script>/, `<script src="file://${appFile}"></script>`);
+    .replace(/<script src="[^"]*app\.js[^"]*" defer><\/script>/, `<script src="file://${appFile}"></script>`);
   const tmp = path.join(ROOT, '.build.html');
   fs.writeFileSync(tmp, shell);
 

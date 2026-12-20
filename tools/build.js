@@ -35,7 +35,9 @@ function page(tpl, { title, desc, url, main }) {
 
 (async () => {
   const appFile = writeAssets();
-  const tpl = read('page.html');
+  const crypto = require('crypto');
+  const ver = f => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets', f))).digest('hex').slice(0, 8);
+  const tpl = read('page.html').replace('assets/style.css', 'assets/style.css?v=' + ver('style.css')).replace('assets/app.js', 'assets/app.js?v=' + ver('app.js'));
 
   // Página auxiliar que carga la app sin pintarla, para generar cada vista.
   const shell = tpl.replace('{{MAIN}}', '')

@@ -23,8 +23,40 @@ function writeAssets() {
   return path.join(dir, 'app.js');
 }
 
-function page(tpl, { title, desc, url, main }) {
+const REV = (read('logic.js').match(/const REV='(\d\d)\/(\d\d)\/(\d{4})'/) || []).slice(1);
+const REV_ISO = REV.length ? `${REV[2]}-${REV[1]}-${REV[0]}` : null;
+const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').trim();
+const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+
+// Datos estructurados: migas en todas las páginas con migas, Organization y WebSite en el inicio, Article en las guías.
+function jsonld(h, title, url, main) {
+  const out = [];
+  const org = { '@type': 'Organization', name: 'Victyc', url: ORIGIN + BASE, logo: ORIGIN + BASE + 'img/favicon-192.png', email: 'hola.victyc@outlook.com' };
+  if (h === 'inicio') {
+    out.push({ '@context': 'https://schema.org', ...org });
+    out.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Victyc', url: ORIGIN + BASE, inLanguage: 'es' });
+  }
+  const cr = main.match(/<div class="crumbs">([\s\S]*?)<\/div>/);
+  if (cr) {
+    const items = [...cr[1].matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>|<span>([\s\S]*?)<\/span>/g)].map(m => m[1] ? { name: strip(m[2]), item: ORIGIN + m[1] } : { name: strip(m[3]), item: url });
+    const h1 = main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+    if (items.length && items[items.length - 1].item !== url && h1) items.push({ name: strip(h1[1]), item: url });
+    if (items.length > 1) out.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: x.item })) });
+  }
+  if (h.startsWith('guia-')) {
+    const im = main.match(/<section class="phead"><img src="([^"]+)"/);
+    out.push({ '@context': 'https://schema.org', '@type': 'Article', headline: title.replace(/ \| Victyc$/, ''), inLanguage: 'es', mainEntityOfPage: url, ...(im ? { image: ORIGIN + im[1] } : {}), ...(REV_ISO ? { datePublished: REV_ISO, dateModified: REV_ISO } : {}), author: org, publisher: org });
+  }
+  return out.map(ld).join('\n');
+}
+
+// Fichas sin verificar: visibles para el usuario, pero fuera del índice de Google y del sitemap hasta verificarlas.
+const indexable = (h, main) => !/^ruta-/.test(h) || main.includes('class="badge ok"');
+
+function page(tpl, { h, title, desc, url, main, noindex }) {
   return tpl
+    .replace('{{ROBOTS}}', noindex ? '\n<meta name="robots" content="noindex, follow">' : '')
+    .replace('{{JSONLD}}', () => jsonld(h, title, url, main))
     .replaceAll('{{TITLE}}', attr(title))
     .replaceAll('{{DESC}}', attr(desc))
     .replaceAll('{{URL}}', url)
@@ -62,6 +94,7 @@ function page(tpl, { title, desc, url, main }) {
   });
 
   const urls = [];
+  let hidden = 0;
   for (let i = 0; i < hashes.length; i += 200) {
     const batch = await p.evaluate(hs => hs.map(h => {
       const [title, desc] = window.__V.meta(h);
@@ -72,21 +105,23 @@ function page(tpl, { title, desc, url, main }) {
       const dir = path.join(ROOT, rel);
       fs.mkdirSync(dir, { recursive: true });
       const url = ORIGIN + r.path;
-      fs.writeFileSync(path.join(dir, 'index.html'), page(tpl, { ...r, url }));
-      if (r.h === 'inicio') fs.writeFileSync(path.join(ROOT, '404.html'), page(tpl, { ...r, url }));
-      urls.push(url);
+      const noindex = !indexable(r.h, r.main);
+      fs.writeFileSync(path.join(dir, 'index.html'), page(tpl, { ...r, url, noindex }));
+      if (r.h === 'inicio') fs.writeFileSync(path.join(ROOT, '404.html'), page(tpl, { ...r, url, noindex: true }));
+      if (noindex) hidden++; else urls.push(url);
     }
   }
   await browser.close();
   fs.unlinkSync(tmp);
 
+  // lastmod = fecha de la última revisión de datos (REV en logic.js), no la fecha de compilación.
   const today = new Date();
-  const lastmod = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const lastmod = REV_ISO || `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     urls.map(u => `<url><loc>${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n') + '\n</urlset>\n');
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: ${BASE}p/\nSitemap: ${ORIGIN}${BASE}sitemap.xml\n`);
 
   if (errors.length) { console.error('Errores en la app:', errors); process.exit(1); }
-  console.log(`${urls.length} páginas generadas`);
+  console.log(`${urls.length} páginas indexables en el sitemap, ${hidden} con noindex`);
 })();

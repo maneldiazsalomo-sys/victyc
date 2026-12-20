@@ -1,0 +1,130 @@
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RAW=window.VICTYC_DATA;
+const ORIG=Object.keys(RAW.o);
+const REQ={};for(const o of ORIG){REQ[o]={};for(const p of RAW.o[o].split(',')){const [k,v]=p.split(':');REQ[o][k]=v}}
+let dn;try{dn=new Intl.DisplayNames(['es'],{type:'region'})}catch(e){dn=null}
+const NM={XK:'Kosovo',PS:'Palestina',TW:'Taiwán',MO:'Macao',HK:'Hong Kong'};
+const nm=c=>NM[c]||(dn?(dn.of(c)||c):c);
+const coll=new Intl.Collator('es');
+const DESTS=RAW.dests.filter(c=>c.length===2).sort((a,b)=>coll.compare(nm(a),nm(b)));
+const SCH=new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH'.split(' '));
+const EU=new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' '));
+const REV='20/12/2026';
+const DATASET='Passport Index (conjunto de datos público, actualizado el 17/02/2026)';
+const DATASET_URL='https://github.com/imorte/passport-index-data';
+
+const ST={f:['Sin visado','f'],a:['Autorización electrónica de viaje','a'],e:['Visado electrónico (e-Visa)','e'],o:['Visado a la llegada','o'],v:['Visado obligatorio','v'],n:['Entrada no admitida','n'],x:['Es tu propio país','x']};
+const st=code=>{if(!code)return['Sin datos','x',null];if(/^\d+$/.test(code))return['Sin visado hasta '+code+' días','f',+code];const s=ST[code]||['Sin datos','x'];return[s[0],s[1],null]};
+const short={f:'Sin visado',a:'Autorización',e:'e-Visa',o:'A la llegada',v:'Visado',n:'No admitida',x:'—'};
+
+/* Datos verificados en fuentes oficiales (revisión 20/12/2026) */
+const PROG={
+ US:{when:'a',name:'ESTA',full:'ESTA (Sistema Electrónico de Autorización de Viaje)',
+  facts:[['40,62 $','Tasa oficial desde el 16/10/2026'],['90 días','Estancia máxima por viaje'],['2 años','Validez, o hasta que caduque el pasaporte']],
+  url:'https://esta.cbp.dhs.gov/',urlName:'esta.cbp.dhs.gov',
+  src:[['Federal Register, aviso 2026-20185 (tasas año fiscal 2027)','https://www.federalregister.gov/documents/2026/10/01/2026-20185/certain-dhs-immigration-related-fees-required-by-hr-1-fiscal-year-2027-adjustments-for-inflation'],['Ministerio de Asuntos Exteriores de España, recomendaciones de viaje a EE. UU.','https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Estados-Unidos']],
+  guide:'esta-precio'},
+ CA:{when:'a',name:'eTA',full:'eTA (Autorización Electrónica de Viaje de Canadá)',
+  facts:[['7 CAD','Tasa oficial por persona'],['Hasta 5 años','Validez, o hasta que caduque el pasaporte'],['Hasta 6 meses','Estancia habitual por visita']],
+  url:'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/apply.html',urlName:'canada.ca',
+  src:[['Gobierno de Canadá, datos sobre la eTA','https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/facts.html']],
+  extra:'Para pedirla necesitas el pasaporte, una tarjeta de crédito y un correo electrónico. La mayoría de solicitudes se aprueban en minutos, aunque algunas tardan varios días si piden documentos.',
+  guide:'canada-eta'},
+ GB:{when:'a',name:'ETA',full:'ETA (Autorización Electrónica de Viaje del Reino Unido)',
+  facts:[['20 £','Tasa oficial'],['Hasta 6 meses','Estancia permitida por visita']],
+  url:'https://www.gov.uk/eta',urlName:'gov.uk/eta',
+  src:[['GOV.UK, Get an electronic travel authorisation (ETA)','https://www.gov.uk/eta']],
+  extra:'La ETA también sirve para Jersey, Guernsey y la Isla de Man.',
+  guide:'reino-unido-eta'}
+};
+const PAIR={
+ 'ES-US':{notes:['El pasaporte debe tener chip biométrico. Los pasaportes provisionales no sirven para viajar sin visado.','Se recomienda pedir el ESTA al menos 72 horas antes del viaje.','Necesitas visado (no ESTA) para estudiar, trabajar, hacer de au pair o entrar en barco o avión privado, entre otros casos, y si has viajado a Irán, Irak, Corea del Norte, Sudán, Siria, Libia, Somalia, Yemen o Cuba en las fechas que indica el Ministerio.']},
+ 'ES-GB':{notes:['El DNI ya no sirve para entrar en el Reino Unido: necesitas pasaporte válido. Hay una excepción para quien tiene estatus del EU Settlement Scheme vinculado a su DNI.','Desde el 25/02/2026 no se permite embarcar sin una ETA aprobada, también para menores.'],src:[['Ministerio de Asuntos Exteriores de España, recomendaciones de viaje al Reino Unido','https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Reino-Unido']]},
+ 'ES-CN':{name:'Exención de visado',full:'Entrada sin visado hasta 30 días',
+  facts:[['30 días','Estancia máxima sin visado'],['31/12/2028','Fecha hasta la que se amplía la medida'],['0 €','No hay trámite previo']],
+  notes:['Vale para negocios, turismo, visitas a familiares o amigos, intercambios y tránsito. Para trabajar o estudiar hace falta visado.','Necesitas un pasaporte ordinario español válido.'],
+  url:'https://www.exteriores.gob.es/Consulados/pekin/es/Comunicacion/Noticias/Paginas/Articulos/China-prorroga-hasta-el-31-de-diciembre-de-2028-la-pol%C3%ADtica-de-exenci%C3%B3n-unilateral-de-visados-para-ciudadanos-espa%C3%B1oles.aspx',urlName:'Consulado General de España en Pekín',
+  src:[['Consulado General de España en Pekín, aviso del 03/12/2026','https://www.exteriores.gob.es/Consulados/pekin/es/Comunicacion/Noticias/Paginas/Articulos/China-prorroga-hasta-el-31-de-diciembre-de-2028-la-pol%C3%ADtica-de-exenci%C3%B3n-unilateral-de-visados-para-ciudadanos-espa%C3%B1oles.aspx']],
+  guide:'china-sin-visado'}
+};
+const ETIAS_SRC=['Comisión Europea, Asuntos de Interior: ETIAS','https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en'];
+
+const STEPS={
+ a:['Comprueba que tu pasaporte está en vigor durante todo el viaje.','Haz la solicitud solo en la web oficial del gobierno de destino. Las webs intermediarias cobran más por lo mismo.','Paga la tasa oficial con tarjeta y guarda el justificante.','Espera la aprobación antes de viajar. Si te la deniegan, tendrás que pedir un visado.','Viaja con el mismo pasaporte con el que hiciste la solicitud.'],
+ e:['Busca el portal oficial de visados electrónicos del país de destino. Desconfía de webs que no sean del gobierno.','Prepara pasaporte en vigor, foto y los datos de tu viaje que pida el formulario.','Paga la tasa oficial y guarda el justificante.','Espera la resolución por correo y lleva el visado impreso o en el móvil, según indique el país.'],
+ o:['Confirma en la web oficial del país o de su embajada en qué aeropuertos o pasos fronterizos se da el visado a la llegada.','Lleva pasaporte en vigor y el dinero para la tasa, en la forma de pago que acepten.','En frontera pueden pedirte billete de salida, reserva de alojamiento o medios económicos.'],
+ v:['Identifica qué tipo de visado corresponde a tu viaje: turismo, negocios, estudios o trabajo.','Busca la embajada o el consulado del país de destino en tu país y su lista oficial de documentos.','Pide cita, presenta la solicitud y paga la tasa consular.','No compres billetes no reembolsables hasta tener el visado concedido.'],
+ f:['Lleva tu pasaporte en vigor. Algunos países exigen validez mínima de varios meses.','Respeta el número de días permitidos.','En frontera pueden pedirte billete de vuelta, alojamiento o medios económicos.','Comprueba si hace falta algún registro previo o formulario de llegada.'],
+ n:['Ahora mismo los datos indican que la entrada no está permitida para tu nacionalidad.','Consulta la embajada del país y el Ministerio de Exteriores de tu país antes de planificar nada.']
+};
+
+const GUIDES=[
+ {id:'esta-precio',t:'El ESTA cuesta ahora 40,62 dólares: qué cambia y dónde pedirlo',d:'EE. UU. ajustó la tasa el 16 de octubre de 2026. Te contamos cuánto cuesta, cuánto dura y cómo evitar pagar de más.',r:['ES-US','CL-US'],
+  b:`<p>Desde el <strong>16 de octubre de 2026</strong>, la autorización ESTA para viajar a Estados Unidos sin visado cuesta <strong>40,62 dólares</strong>. Antes costaba 40,27. El cambio es un ajuste anual por inflación que publicó el Departamento de Seguridad Nacional en el Federal Register.</p>
+<h2>Quién necesita el ESTA</h2><p>Los ciudadanos de países del Programa de Exención de Visados que viajan por turismo o negocios. Entre los países hispanohablantes, según los datos que usamos, es el caso de España y Chile. El resto necesita visado.</p>
+<h2>Cuánto dura y cuánto puedes quedarte</h2><p>El ESTA vale <strong>dos años</strong>, o hasta que caduque el pasaporte si es antes. Cada estancia puede durar hasta <strong>90 días</strong>. Se recomienda pedirlo al menos 72 horas antes del viaje.</p>
+<h2>Dónde pedirlo sin pagar de más</h2><p>La única web oficial es <a href="https://esta.cbp.dhs.gov/">esta.cbp.dhs.gov</a>. Muchas webs con nombres parecidos cobran el ESTA a varias veces su precio. Si te piden más de 40,62 dólares, no estás en la web oficial.</p>`,
+  s:[PROG.US.src[0],PROG.US.src[1]]},
+ {id:'etias',t:'ETIAS: todavía no se puede pedir y costará 20 euros',d:'La autorización para entrar en Europa sin visado aún no funciona. Esto es lo que sí es oficial.',r:['MX-ES','AR-ES','CO-FR'],
+  b:`<p>El ETIAS es la autorización de viaje que tendrán que pedir quienes entran sin visado en 30 países europeos. A día de hoy <strong>no está en funcionamiento</strong> y no se aceptan solicitudes.</p>
+<h2>Cuánto costará</h2><p>La Comisión Europea ha fijado la tasa en <strong>20 euros</strong>, en lugar de los 7 previstos al principio. Se aplicará cuando el sistema empiece a funcionar.</p>
+<h2>Cuándo empieza</h2><p>No hay fecha oficial. La Unión Europea ha dicho que la anunciará varios meses antes del lanzamiento. Desconfía de cualquier web que hoy te cobre por un ETIAS.</p>
+<h2>A quién afecta</h2><p>A los viajeros de países exentos de visado, como México, Argentina, Colombia, Chile o Perú, entre otros. Los ciudadanos de la UE, como los españoles, no lo necesitan para moverse por Europa.</p>`,
+  s:[ETIAS_SRC]},
+ {id:'china-sin-visado',t:'China amplía hasta 2028 la entrada sin visado para españoles',d:'Hasta 30 días sin visado para turismo, negocios y visitas. Qué cubre y qué no.',r:['ES-CN'],
+  b:`<p>China ha prorrogado hasta el <strong>31 de diciembre de 2028</strong> la exención unilateral de visado para los ciudadanos españoles. Lo anunció el 1 de diciembre de 2026 y lo recoge el Consulado General de España en Pekín.</p>
+<h2>Qué permite</h2><p>Entrar y quedarte hasta <strong>30 días</strong> por negocios, turismo, visitas a familiares o amigos, intercambios o tránsito. Necesitas un pasaporte ordinario español válido.</p>
+<h2>Qué no cubre</h2><p>Trabajar, estudiar a largo plazo u otras actividades fuera de esos motivos. Para eso hay que pedir visado en el consulado o centro de visados.</p>`,
+  s:PAIR['ES-CN'].src},
+ {id:'reino-unido-eta',t:'Reino Unido: sin ETA no se embarca y el DNI ya no sirve',d:'Desde febrero de 2026 la ETA es obligatoria para embarcar. Cuesta 20 libras.',r:['ES-GB','MX-GB','AR-GB'],
+  b:`<p>Para viajar al Reino Unido por turismo, negocios o visitas de menos de seis meses, los españoles y muchos latinoamericanos necesitan una <strong>ETA</strong>. Cuesta <strong>20 libras</strong> y se pide en <a href="https://www.gov.uk/eta">gov.uk/eta</a>.</p>
+<h2>Sin ETA no se embarca</h2><p>Desde el <strong>25 de febrero de 2026</strong> las compañías no dejan embarcar sin una ETA aprobada. También la necesitan los menores.</p>
+<h2>Pasaporte, no DNI</h2><p>Los españoles ya no pueden entrar con DNI. Hace falta pasaporte válido, salvo quien tiene estatus del EU Settlement Scheme vinculado al DNI.</p>`,
+  s:[PROG.GB.src[0],PAIR['ES-GB'].src[0]]},
+ {id:'canada-eta',t:'eTA de Canadá: 7 dólares canadienses y hasta cinco años',d:'Cómo funciona la autorización para volar a Canadá sin visado.',r:['ES-CA','CL-CA'],
+  b:`<p>Si viajas en avión a Canadá y eres de un país exento de visado, necesitas una <strong>eTA</strong>. Cuesta <strong>7 dólares canadienses</strong> por persona y vale <strong>hasta cinco años</strong>, o hasta que caduque el pasaporte.</p>
+<h2>Qué necesitas</h2><p>Pasaporte, tarjeta de crédito y correo electrónico. Cada solicitud es para una sola persona.</p>
+<h2>Cuánto tarda</h2><p>La mayoría se aprueban en minutos. Algunas tardan varios días si piden documentos, así que mejor pedirla antes de comprar el vuelo.</p>`,
+  s:PROG.CA.src},
+ {id:'webs-oficiales',t:'Cómo distinguir la web oficial de un intermediario',d:'Cinco comprobaciones rápidas antes de pagar cualquier autorización de viaje.',r:['ES-US','ES-GB','ES-CA'],
+  b:`<p>Los gobiernos de Estados Unidos y la Comisión Europea avisan de webs que cobran de más por trámites que se piden directamente. Estas comprobaciones te ayudan a no caer.</p>
+<h2>1. Mira el dominio</h2><p>Las webs oficiales usan dominios del gobierno: <strong>.gov</strong> en EE. UU., <strong>canada.ca</strong>, <strong>gov.uk</strong>, <strong>europa.eu</strong>. Un nombre con «esta», «visa» o «etias» no la hace oficial.</p>
+<h2>2. Compara el precio</h2><p>En cada ficha de Victyc tienes la tasa oficial verificada. Si te piden más, estás pagando un servicio extra.</p>
+<h2>3. Busca quién está detrás</h2><p>Un intermediario legal debe decir que no es oficial y quién es la empresa. Si no lo dice, no sigas.</p>
+<h2>4. Desconfía de las prisas</h2><p>Mensajes como «últimas plazas» o «tramitación urgente» no tienen sentido en un trámite oficial online.</p>
+<h2>5. Usar un gestor puede tener sentido</h2><p>Para visados consulares complejos, un servicio de tramitación puede ahorrarte tiempo. Que sea una elección, no un engaño.</p>`,
+  s:[]}
+];
+
+/* Ampliación de datos verificados (20/12/2026) */
+const EXEMPT_SCH=new Set('AR CL CO CR SV GT HN MX NI PA PY PE UY VE'.split(' '));
+const VISA_SCH=new Set('BO CU DO EC GQ'.split(' '));
+const REG_SRC=['Reglamento (UE) 2018/1806, anexos I y II (Ministerio de Asuntos Exteriores de España)','https://www.exteriores.gob.es/Consulados/londres/en/Information-consular-services/Documents/Reglamento%202018-1806%20_%20anexos.pdf'];
+const PROGV={
+ US:{name:'Visado B1/B2',full:'Visado de visitante B1/B2 (turismo y negocios)',facts:[['185 $','Tasa de solicitud, no reembolsable']],
+  url:'https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html',urlName:'travel.state.gov',
+  src:[['Departamento de Estado de EE. UU., tasas de visado','https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html']],guide:null},
+ CA:{name:'Visado de visitante',full:'Visado de visitante de Canadá (TRV)',facts:[['100 CAD','Tasa por persona'],['85 CAD','Datos biométricos por persona'],['500 CAD','Tasa por familia de 5 o más']],
+  url:'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/visitor-visa.html',urlName:'canada.ca',
+  src:[['IRCC, tabla de tasas del visado de visitante','https://ircc.canada.ca/english/information/fees/result.asp?lob=trv']],guide:null}
+};
+const SCHX={name:'Exención de visado Schengen',full:'Sin visado: hasta 90 días en 180 (espacio Schengen)',facts:[['90 días','Máximo en cualquier periodo de 180 días'],['0 €','Sin trámite previo hoy']],
+ url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en',urlName:'Comisión Europea · calculadora oficial',
+ src:[REG_SRC,['Comisión Europea, calculadora de estancias cortas','https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en']],guide:'etias'};
+const SCHV={name:'Visado Schengen',full:'Visado Schengen de corta duración (tipo C)',facts:[['90 €','Tasa para adultos desde el 11/06/2024'],['45 €','Niños de 6 a 11 años'],['90 días','Estancia máxima en 180 días']],
+ url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas_en',urlName:'Comisión Europea · visados Schengen',
+ src:[REG_SRC,['Comisión Europea, subida de la tasa del visado Schengen (13/06/2024)','https://home-affairs.ec.europa.eu/news/schengen-visa-fee-increased-11-june-2024-2024-06-13_en']],guide:null};
+function getProg(o,d,s,code){
+ if(PROG[d]&&PROG[d].when===s[1]&&!/^\d+$/.test(code))return PROG[d];
+ if(PROGV[d]&&s[1]==='v')return PROGV[d];
+ if(SCH.has(d)&&EXEMPT_SCH.has(o)&&s[1]==='f')return SCHX;
+ if(SCH.has(d)&&VISA_SCH.has(o)&&s[1]==='v')return SCHV;
+ return null}
+const isVer=(o,d)=>{const c=REQ[o][d];return !!(getProg(o,d,st(c),c)||(PAIR[o+'-'+d]&&PAIR[o+'-'+d].facts))};
+
+const G=Object.fromEntries(GUIDES.map(g=>[g.id,g]));
+
+let origin='ES';try{const o=localStorage.getItem('vc-origin');if(o&&REQ[o])origin=o}catch(e){}
+const setOrigin=o=>{origin=o;try{localStorage.setItem('vc-origin',o)}catch(e){}};
+

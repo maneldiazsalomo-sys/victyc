@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Victyc">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="{{ORIGIN}}{{BASE}}img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,100,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{BASE}}assets/style.css">
+</head>
+<body>
+<header id="top">
+  <div class="wrap bar">
+    <a class="logo" href="#inicio" aria-label="Victyc, inicio"><i></i>Victyc</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="main" id="nav">
+      <div class="dd"><a href="#destinos" data-v="destinos">Destinos <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></a><button type="button" class="ddt" aria-label="Ver menú de destinos" aria-expanded="false"><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
+        <div class="menu"><div><h4>Destinos populares</h4><div class="thumbs" id="mDest"></div></div><div class="list"><h4>Viajar desde</h4><div id="mOrig" style="max-height:300px;overflow:auto"></div></div></div></div>
+      <div class="dd"><a href="#guias" data-v="guias">Guías <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></a><button type="button" class="ddt" aria-label="Ver menú de guías" aria-expanded="false"><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
+        <div class="menu g"><div class="list"><h4>Últimas guías</h4><div id="mGuides"></div><p style="margin:14px 0 0"><a class="arrow" href="#guias" style="border:0">Ver todas</a></p></div></div></div>
+      <div class="dd"><a href="#herramientas" data-v="herramientas">Herramientas <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></a><button type="button" class="ddt" aria-label="Ver menú de herramientas" aria-expanded="false"><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button><div class="menu g"><div class="list"><h4>Herramientas gratuitas</h4><a href="#calculadora-schengen">Calculadora Schengen 90/180</a><a href="#comparar">Comparar pasaportes</a><a href="#destinos">Directorio de destinos</a></div></div></div>
+      <a href="#metodo" data-v="metodo">Cómo trabajamos</a>
+      <a href="#inicio" class="cta">Consultar requisitos</a>
+    </nav>
+  </div>
+</header>
+<main id="app" class="view">{{MAIN}}</main>
+<footer>
+  <div class="wrap top">
+    <div><div class="logo" style="margin-bottom:16px"><i></i>Victyc</div>
+      <p style="color:#bdbab3;font-size:15px;max-width:38ch">Información sobre requisitos de entrada para viajeros de países hispanohablantes. No tramitamos visados ni pedimos documentos. Verifica siempre en la web oficial antes de viajar.</p></div>
+    <div><h4>Viajar desde</h4><div id="fOrig"></div></div>
+    <div><h4>&nbsp;</h4><div id="fOrig2"></div></div>
+    <div><h4>Guías</h4><div id="fGuides"></div><h4 style="margin-top:26px">Herramientas</h4><a href="#calculadora-schengen">Calculadora Schengen</a><a href="#comparar">Comparar pasaportes</a><h4 style="margin-top:26px">Victyc</h4><a href="#metodo">Cómo trabajamos</a><a href="#legal">Aviso legal y privacidad</a><a href="#afiliados">Publicidad y afiliados</a></div>
+  </div>
+  <div class="wrap"><div class="big" aria-hidden="true">Victyc</div></div>
+  <div class="wrap legal"><span>Victyc no es un organismo oficial ni está vinculado a ningún gobierno.</span><span>Fotografías: Unsplash</span></div>
+</footer>
+<script>window.VICTYC_BASE="{{BASE}}"</script>
+<script src="{{BASE}}assets/app.js" defer></script>
+</body>
+</html>

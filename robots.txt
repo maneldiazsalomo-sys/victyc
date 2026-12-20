@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://maneldiazsalomo-sys.github.io/victyc/sitemap.xml

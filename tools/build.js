@@ -112,7 +112,7 @@ function page(tpl, { h, title, desc, url, main, noindex }) {
     }
   }
   await browser.close();
-  fs.unlinkSync(tmp);
+  const tmp2 = tmp.replace('.build.html', '.build2.html'); fs.renameSync(tmp, tmp2);
 
   // lastmod = fecha de la última revisión de datos (REV en logic.js), no la fecha de compilación.
   const today = new Date();
@@ -120,6 +120,15 @@ function page(tpl, { h, title, desc, url, main, noindex }) {
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     urls.map(u => `<url><loc>${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+  // Avisos: canal RSS con las guías (novedades y cambios de normativa).
+  const guides = await (async () => { const b = await chromium.launch({ executablePath: process.env.CHROME || undefined }); const pg = await b.newPage(); await pg.goto('file://' + tmp2); await pg.waitForFunction(() => window.__V); const g = await pg.evaluate(() => window.__V.GUIDES.map(x => ({ id: x.id, t: x.t, d: x.d, f: x.f || null, path: window.__V.H2P('guia-' + x.id) }))); await b.close(); return g; })();
+  const xml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const rfc = iso => new Date(iso + 'T09:00:00Z').toUTCString();
+  fs.writeFileSync(path.join(ROOT, 'feed.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n<title>Victyc: novedades sobre visados y requisitos de entrada</title>\n<link>${ORIGIN}${BASE}</link>\n<atom:link href="${ORIGIN}${BASE}feed.xml" rel="self" type="application/rss+xml"/>\n<description>Cambios de normativa, tasas oficiales y guías para viajeros hispanohablantes.</description>\n<language>es</language>\n` +
+    guides.map(g => `<item><title>${xml(g.t)}</title><link>${ORIGIN}${g.path}</link><guid>${ORIGIN}${g.path}</guid><description>${xml(g.d)}</description>${(g.f || REV_ISO) ? `<pubDate>${rfc(g.f || REV_ISO)}</pubDate>` : ''}</item>`).join('\n') + '\n</channel></rss>\n');
+  fs.unlinkSync(tmp2);
+
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: ${BASE}p/\nSitemap: ${ORIGIN}${BASE}sitemap.xml\n`);
 
   if (errors.length) { console.error('Errores en la app:', errors); process.exit(1); }

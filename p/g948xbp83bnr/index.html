@@ -7,7 +7,7 @@
 <meta name="googlebot" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Victyc · Panell</title>
-<meta name="theme-color" content="#0b0b0a">
+<meta name="theme-color" content="#0f0f10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Victyc Panell">
@@ -20,10 +20,10 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b0b0a;--s1:#121211;--s2:#191917;--line:#262624;--line2:#34342f;
-  --tx:#e8e8e1;--mu:#8d8d85;--mu2:#5f5f59;
-  --lime:#c6f23a;--lime2:#a5cc22;--limebg:rgba(198,242,58,.09);
-  --up:#c6f23a;--down:#ff8a5c;--red:#e5372c;
+  --bg:#0f0f10;--s1:#151516;--s2:#1c1c1e;--line:#2a2927;--line2:#3a3936;
+  --tx:#f2f1ee;--mu:#a9a6a0;--mu2:#6f6c67;
+  --lime:#d6382b;--lime2:#b82c21;--limebg:rgba(214,56,43,.14);
+  --up:#f2f1ee;--down:#a9a6a0;--red:#d6382b;
   --sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
   --r:3px;
 }
@@ -32,13 +32,13 @@ html{background:var(--bg);color:var(--tx);font:15px/1.5 var(--sans);-webkit-font
 body{min-height:100vh}
 button,input{font:inherit;color:inherit}
 a{color:inherit}
-::selection{background:var(--lime);color:#0b0b0a}
+::selection{background:var(--red);color:#fff}
 .mono{font-family:var(--mono)}
 .mark{width:11px;height:11px;background:var(--red);transform:rotate(45deg);display:inline-block;flex:none}
 
 /* ---------- pantalla de bloqueig ---------- */
 #lock{min-height:100vh;display:grid;place-items:center;padding:24px;
-  background:radial-gradient(1200px 500px at 50% -10%,rgba(198,242,58,.06),transparent 60%),var(--bg)}
+  background:radial-gradient(1200px 500px at 50% -10%,rgba(214,56,43,.09),transparent 60%),var(--bg)}
 .lockbox{width:100%;max-width:380px;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:22px;letter-spacing:-.02em}
 .brand small{font:500 11px var(--mono);color:var(--mu);letter-spacing:.14em;text-transform:uppercase;margin-left:auto}
@@ -47,13 +47,14 @@ a{color:inherit}
 .field{display:flex;border:1px solid var(--line2);background:var(--s1);border-radius:var(--r);transition:border-color .2s}
 .field:focus-within{border-color:var(--lime)}
 .field input{flex:1;background:none;border:0;outline:0;padding:14px 14px;font-family:var(--mono);letter-spacing:.06em;min-width:0}
-.field button{background:var(--lime);color:#0b0b0a;border:0;padding:0 18px;font-weight:600;cursor:pointer;border-radius:0 2px 2px 0}
+.field button:hover{background:var(--lime2)}
+.field button{background:var(--red);color:#fff;border:0;padding:0 18px;font-weight:600;cursor:pointer;border-radius:0 2px 2px 0}
 .field button:disabled{opacity:.6;cursor:wait}
 .chk{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13px;color:var(--mu);cursor:pointer;user-select:none}
 .chk input{appearance:none;width:15px;height:15px;border:1px solid var(--line2);border-radius:2px;display:grid;place-items:center;background:var(--s1)}
 .chk input:checked{background:var(--lime);border-color:var(--lime)}
-.chk input:checked::after{content:'';width:7px;height:4px;border:2px solid #0b0b0a;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
-.err{color:var(--down);font-size:13px;margin-top:14px;min-height:20px}
+.chk input:checked::after{content:'';width:7px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.err{color:#ff6b5e;font-size:13px;margin-top:14px;min-height:20px}
 .shake{animation:shake .4s}
 
 /* ---------- panell ---------- */
@@ -68,7 +69,7 @@ nav.tabs button:hover{color:var(--tx)}
 nav.tabs button[aria-selected=true]{color:var(--tx);background:var(--s2)}
 .meta{margin-left:auto;display:flex;align-items:center;gap:14px;font:12px var(--mono);color:var(--mu)}
 .dot{width:6px;height:6px;background:var(--lime);display:inline-block;margin-right:7px;animation:pulse 2.4s infinite}
-.dot.old{background:var(--down);animation:none}
+.dot.old{background:var(--mu2);animation:none}
 .ib{background:none;border:1px solid var(--line2);color:var(--mu);padding:6px 10px;border-radius:var(--r);cursor:pointer;font:12px var(--mono);transition:color .2s,border-color .2s}
 .ib:hover{color:var(--tx);border-color:var(--mu2)}
 
@@ -99,7 +100,7 @@ main{max-width:1320px;margin:0 auto;padding:28px 28px 80px}
 .card .k{font:11.5px var(--mono);color:var(--mu);text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .v{font-size:32px;font-weight:600;letter-spacing:-.03em;margin:10px 0 6px;font-variant-numeric:tabular-nums;line-height:1.05}
 .card .d{font:12px var(--mono);color:var(--mu)}
-.up{color:var(--up)}.down{color:var(--down)}
+.up{color:var(--up);font-weight:500}.down{color:var(--down)}
 .card svg.spark{position:absolute;right:18px;bottom:44px;width:72px;height:24px;overflow:visible}
 
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -127,8 +128,8 @@ tr:hover td{background:rgba(255,255,255,.018)}
 td .barc{display:inline-block;width:54px;height:4px;background:var(--line);vertical-align:middle;margin-left:8px;position:relative}
 td .barc i{position:absolute;inset:0 auto 0 0;background:var(--lime)}
 .tag{font:11px var(--mono);color:var(--mu);border:1px solid var(--line2);padding:1px 6px;border-radius:2px;margin-right:8px}
-.alert{border:1px solid rgba(255,138,92,.4);background:rgba(255,138,92,.06);color:#ffc2a8;padding:12px 16px;border-radius:var(--r);font-size:13.5px;margin-bottom:18px}
-.alert b{color:var(--down)}
+.alert{border:1px solid rgba(214,56,43,.5);background:rgba(214,56,43,.08);color:#f2c9c4;padding:12px 16px;border-radius:var(--r);font-size:13.5px;margin-bottom:18px}
+.alert b{color:#ff6b5e}
 .foot{margin-top:56px;color:var(--mu2);font:12px var(--mono);display:flex;gap:18px;flex-wrap:wrap}
 
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -240,7 +241,7 @@ function delta(cur, prev, invert) {
   if (cur == null || prev == null || prev === 0) return '<span class="d">sense comparació</span>';
   const r = (cur - prev) / Math.abs(prev), good = invert ? r < 0 : r > 0;
   if (Math.abs(r) < 0.005) return '<span class="d">= que el període anterior</span>';
-  return `<span class="d ${good ? 'up' : 'down'}">${r > 0 ? '▲' : '▼'} ${Math.abs(r * 100).toLocaleString('ca-ES', { maximumFractionDigits: 1 })} %</span> <span class="d">vs. anterior</span>`;
+  return `<span class="d ${good ? 'up' : 'down'}"><i style="font-style:normal;color:var(--red)">${r > 0 ? '▲' : '▼'}</i> ${Math.abs(r * 100).toLocaleString('ca-ES', { maximumFractionDigits: 1 })} %</span> <span class="d">vs. anterior</span>`;
 }
 const sum = (a, k) => a.reduce((s, x) => s + (x[k] || 0), 0);
 
@@ -280,7 +281,7 @@ function lineChart(el, rows, { fmt = n, invert = false, kind = 'line', zero = tr
   } else {
     const d = rows.map((r, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(r.value).toFixed(1)}`).join('');
     const gid = 'g' + Math.random().toString(36).slice(2, 8);
-    marks = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6f23a" stop-opacity=".22"/><stop offset="1" stop-color="#c6f23a" stop-opacity="0"/></linearGradient></defs>` +
+    marks = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6382b" stop-opacity=".22"/><stop offset="1" stop-color="#d6382b" stop-opacity="0"/></linearGradient></defs>` +
       (invert || !zero ? '' : `<path d="${d}L${x(rows.length - 1)},${H - B}L${L},${H - B}Z" fill="url(#${gid})"/>`) +
       `<path class="ln" d="${d}" fill="none" stroke="var(--lime)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
   }

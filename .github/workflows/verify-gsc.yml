@@ -5,6 +5,10 @@ name: Verifica el compte del panell a Search Console
 # El panell només li demana permís de lectura (webmasters.readonly).
 on:
   workflow_dispatch:
+    inputs:
+      site:
+        description: Propietat (prefix d'URL)
+        default: https://victyc.com/
 
 permissions:
   contents: write
@@ -31,7 +35,7 @@ jobs:
       - name: Demana l'arxiu de verificació, el publica i verifica
         env:
           TOKEN: ${{ steps.google.outputs.access_token }}
-          SITE: https://maneldiazsalomo-sys.github.io/victyc/
+          SITE: ${{ inputs.site || 'https://victyc.com/' }}
         run: |
           set -euo pipefail
           BODY="{\"site\":{\"type\":\"SITE\",\"identifier\":\"$SITE\"},\"verificationMethod\":\"FILE\"}"

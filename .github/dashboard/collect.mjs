@@ -5,7 +5,7 @@
 //   DASH_PASSWORD        contrasenya del panell (obligatòria)
 //   GSC_ACCESS_TOKEN     token d'accés de Google (el dona GitHub Actions via federació d'identitat, sense claus)
 //   GSC_SERVICE_ACCOUNT  alternativa: JSON del compte de servei de Google Cloud
-//   GSC_SITE             propietat de Search Console (per defecte, la web de GitHub Pages)
+//   GSC_SITE             propietat de Search Console (per defecte, https://victyc.com/)
 //   IG_TOKEN             token de la API d'Instagram amb permís d'estadístiques (IG… o EAA…)
 //   IG_USER_ID           id del compte d'Instagram (només per a tokens EAA; per defecte @somosvictyc)
 //   TT_CLIENT_KEY, TT_CLIENT_SECRET, TT_REFRESH_TOKEN   app de TikTok (Login Kit) i el refresh token del compte
@@ -17,7 +17,7 @@ import crypto from 'node:crypto';
 
 const PASSWORD = process.env.DASH_PASSWORD;
 const OUT = process.env.OUT || 'p/g948xbp83bnr/data.enc.json';
-const GSC_SITE = process.env.GSC_SITE || 'sc-domain:victyc.com';
+const GSC_SITE = process.env.GSC_SITE || 'https://victyc.com/';
 // Instagram accepta dos tipus de token: «IG…» (Instagram Login, graph.instagram.com)
 // o «EAA…» (Business Login de Meta, graph.facebook.com amb l'id del compte).
 const IG_TOKEN = process.env.IG_TOKEN || '';

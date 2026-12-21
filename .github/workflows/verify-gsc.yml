@@ -1,0 +1,58 @@
+name: Verifica el compte del panell a Search Console
+
+# Només s'executa a mà. Fa que el compte de servei del panell (panell-lectura)
+# es verifiqui ell mateix a Search Console amb un arxiu HTML a la web.
+# El panell només li demana permís de lectura (webmasters.readonly).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Connecta amb Google
+        id: google
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/490897264337/locations/global/workloadIdentityPools/github/providers/victyc
+          service_account: panell-lectura@victyc-panell.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/siteverification
+          create_credentials_file: false
+
+      - name: Demana l'arxiu de verificació, el publica i verifica
+        env:
+          TOKEN: ${{ steps.google.outputs.access_token }}
+          SITE: https://maneldiazsalomo-sys.github.io/victyc/
+        run: |
+          set -euo pipefail
+          BODY="{\"site\":{\"type\":\"SITE\",\"identifier\":\"$SITE\"},\"verificationMethod\":\"FILE\"}"
+          FILE=$(curl -sf -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+            -d "$BODY" https://www.googleapis.com/siteVerification/v1/token | jq -r .token)
+          echo "Arxiu: $FILE"
+          case "$FILE" in google*.html) ;; *) echo "Resposta inesperada"; exit 1;; esac
+          if [ ! -f "$FILE" ]; then
+            echo "google-site-verification: $FILE" > "$FILE"
+            git config user.name "victyc-panel"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$FILE"
+            git commit -m "Search Console: arxiu de verificació del panell"
+            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
+          fi
+          for i in $(seq 1 40); do
+            if curl -sf "$SITE$FILE" | grep -q "$FILE"; then break; fi
+            sleep 15
+          done
+          curl -sf -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+            -d "{\"site\":{\"type\":\"SITE\",\"identifier\":\"$SITE\"}}" \
+            "https://www.googleapis.com/siteVerification/v1/webResource?verificationMethod=FILE"
+          echo
+          echo "Verificat."

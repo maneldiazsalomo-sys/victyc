@@ -25,7 +25,7 @@ jobs:
           workload_identity_provider: projects/490897264337/locations/global/workloadIdentityPools/github/providers/victyc
           service_account: panell-lectura@victyc-panell.iam.gserviceaccount.com
           token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/siteverification
+          access_token_scopes: https://www.googleapis.com/auth/siteverification,https://www.googleapis.com/auth/webmasters
           create_credentials_file: false
 
       - name: Demana l'arxiu de verificació, el publica i verifica
@@ -58,3 +58,8 @@ jobs:
             "https://www.googleapis.com/siteVerification/v1/webResource?verificationMethod=FILE"
           echo
           echo "Verificat."
+          # Afegeix la propietat al Search Console del compte del panell (sense això, Search Console respon 403).
+          ENC=$(jq -rn --arg s "$SITE" '$s|@uri')
+          curl -s --fail-with-body -X PUT -H "Authorization: Bearer $TOKEN" -H "Content-Length: 0" "https://www.googleapis.com/webmasters/v3/sites/$ENC"
+          curl -s -H "Authorization: Bearer $TOKEN" https://www.googleapis.com/webmasters/v3/sites
+          echo "Afegida a Search Console."

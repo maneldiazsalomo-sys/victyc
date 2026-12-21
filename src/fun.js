@@ -1,0 +1,102 @@
+/* Victyc · capa interactiva: pasaje animado y lista de viaje en las fichas,
+   calculadora de datos en la página de eSIM, cinta de rutas en el inicio
+   y pequeños detalles de movimiento. Todo se añade después de pintar la vista. */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hl=h=>BASE?H2P(h):'#'+h;
+const curHash=()=>BASE?P2H(location.pathname):(location.hash.slice(1)||'inicio');
+const fxPlane='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 15.5v-2l-8-5V3.3a1.5 1.5 0 0 0-3 0v5.2l-8 5v2l8-2.5v5.3l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5v-5.3z"/></svg>';
+
+/* Pasaje de embarque en la cabecera de cada ficha */
+function boardingPass(o,d,s){
+ const ph=document.querySelector('#app .phead .wrap');if(!ph||ph.querySelector('.bpass'))return;
+ const tag={f:'Sin visado',a:'Autorización online',e:'e-Visa',o:'Visado a la llegada',v:'Visado',n:'No admitida',x:'—'}[s[1]]||'';
+ const el=document.createElement('div');el.className='bpass';el.setAttribute('aria-hidden','true');
+ el.innerHTML=`<div class="bp-c"><small>Desde</small><b>${esc(o)}</b><span>${esc(nm(o))}</span></div>
+ <div class="bp-line"><i class="bp-plane">${fxPlane}</i></div>
+ <div class="bp-c"><small>Hacia</small><b>${esc(d)}</b><span>${esc(nm(d))}</span></div>
+ <div class="bp-stub"><small>Requisito</small><b>${esc(tag)}</b></div>`;
+ ph.appendChild(el);
+}
+
+/* Lista de viaje que se guarda en el navegador */
+function tripList(o,d,s,prog){
+ const anchor=document.querySelector('#app .rgrid > div');if(!anchor||anchor.querySelector('.trip'))return;
+ const key='victyc-lista-'+o+'-'+d;
+ let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+ const req={a:`${prog?prog.name:'La autorización electrónica'} aprobada antes de salir`,e:'La e-Visa aprobada, en el móvil o impresa',v:'El visado aprobado en el pasaporte',o:'Lo que te piden para el visado a la llegada'}[s[1]];
+ const items=[
+  ['pas',`Pasaporte en vigor${o==='ES'&&(EU.has(d)||SCH.has(d))?' (o DNI)':''}, válido durante todo el viaje`,null],
+  ...(req?[['req',req,null]]:[]),
+  ['vue','Billete de vuelta o de salida del país',null],
+  ['alo','Dirección del primer alojamiento a mano',null],
+  ['net',`Internet para cuando aterrices en ${nm(d)}`,['esim','Cómo tener datos al llegar']],
+  ['cop','Foto de tus documentos guardada en el móvil',null]];
+ const box=document.createElement('div');box.className='trip rv';
+ box.innerHTML=`<div class="trip-h"><div><p class="eyebrow">Tu lista para el viaje</p><h2 class="h2s" style="margin:0">¿Lo tienes todo?</h2></div><div class="trip-n"><b>0</b>/${items.length}</div></div>
+ <div class="trip-bar"><i></i></div>
+ <ul>${items.map(([id,t,l])=>`<li><label><input type="checkbox" data-id="${id}"${saved[id]?' checked':''}><span class="tick">${check}</span><span class="tt">${esc(t)}</span></label>${l?`<a class="trip-l" href="${hl(l[0])}">${esc(l[1])} ${arrow}</a>`:''}</li>`).join('')}</ul>
+ <p class="trip-ok">Listo para volar. Buen viaje a ${esc(nm(d))}.</p>
+ <p class="src" style="margin:10px 0 0">La lista se guarda solo en este navegador.</p>`;
+ const steps=anchor.querySelector('ol.tl');
+ if(steps)steps.after(box);else anchor.appendChild(box);
+ const upd=(pop)=>{const cb=[...box.querySelectorAll('input')];const n=cb.filter(c=>c.checked).length;
+  box.querySelector('.trip-n b').textContent=n;box.querySelector('.trip-bar i').style.transform=`scaleX(${n/cb.length})`;
+  const done=n===cb.length;box.classList.toggle('done',done);if(done&&pop&&!RM)box.classList.add('cheer');};
+ box.addEventListener('change',e=>{const c=e.target;if(!c.dataset.id)return;saved[c.dataset.id]=c.checked;try{localStorage.setItem(key,JSON.stringify(saved))}catch(err){}box.classList.remove('cheer');upd(true)});
+ upd(false);
+}
+
+/* Calculadora de datos en la página de eSIM */
+const USE=[['ligero','Mapas y mensajes',0.3,'WhatsApp, mapas y alguna consulta'],['medio','Redes y fotos',1,'Instagram, TikTok y subir fotos'],['intenso','Vídeos y llamadas',2.5,'Vídeo, videollamadas y compartir internet']];
+function esimCalc(){
+ const post=document.querySelector('#app article.post');if(!post||post.querySelector('.dcalc'))return;
+ const el=document.createElement('div');el.className='dcalc rv';
+ el.innerHTML=`<p class="eyebrow">Calculadora rápida</p><h2 style="margin-top:4px">¿Cuántos datos vas a gastar?</h2>
+ <div class="dc-row"><label for="dcDays">Días de viaje</label><div class="dc-days"><input id="dcDays" type="range" min="1" max="30" value="10"><output id="dcDaysO">10</output></div></div>
+ <div class="dc-row"><span class="lbl2">Cómo usas el móvil</span><div class="chips" role="radiogroup">${USE.map(([k,t,,sub],i)=>`<button type="button" role="radio" aria-checked="${i===1}" data-k="${k}"><b>${t}</b><small>${sub}</small></button>`).join('')}</div></div>
+ <div class="dc-res" aria-live="polite"><div class="dc-gb"><b id="dcGb">10</b><span>GB aprox.</span></div><p id="dcTxt"></p></div>
+ <div class="dc-pick" id="dcPick"></div>
+ <p class="src" style="margin:12px 0 0">Estimación orientativa de Victyc a partir de un consumo medio por día; tu gasto real depende de la calidad de vídeo y de las apps.</p>`;
+ const lead=post.querySelector('p.lead');(lead||post.firstChild).after(el);
+ let use=USE[1];
+ const calc=()=>{const days=+el.querySelector('#dcDays').value;el.querySelector('#dcDaysO').textContent=days;
+  const gb=Math.max(1,Math.ceil(days*use[2]));const big=gb>15||use[0]==='intenso';
+  const g=el.querySelector('#dcGb');const from=+g.textContent||0;
+  if(RM)g.textContent=gb;else{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/450);g.textContent=Math.round(from+(gb-from)*(1-(1-k)**3));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+  el.querySelector('#dcTxt').innerHTML=big?`Con ese uso, lo cómodo es un <b>plan ilimitado</b>: no tendrás que mirar cuánto te queda.`:`Te basta un <b>paquete de unos ${gb<=3?3:gb<=5?5:gb<=10?10:15} GB</b>. Si vas justo, casi todas las eSIM permiten recargar desde la app.`;
+  const pick=ESIM_P.filter(p=>big?/ilimit/i.test(p.k+p.pts.join(' ')):p.id!=='holafly');
+  el.querySelector('#dcPick').innerHTML=`<span class="lbl">${pick.some(p=>p.aff)?'Enlaces de afiliado · no oficiales':'Servicios no oficiales'}</span><p>Opciones que encajan con lo que buscas:</p><div class="dc-btns">${pick.map(p=>esimA(p,'arrow')).join('')}</div>`;
+ };
+ el.addEventListener('input',e=>{if(e.target.id==='dcDays')calc()});
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;use=USE.find(u=>u[0]===b.dataset.k);el.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-checked',x===b));calc()});
+ calc();
+}
+
+/* Cinta de rutas verificadas en el inicio */
+function routeTicker(){
+ const hero=document.querySelector('#app .hero:not(.lvhero) .wrap');if(!hero||document.querySelector('.ticker'))return;
+ const pairs=[['MX','ES'],['CO','US'],['AR','JP'],['ES','US'],['PE','GB'],['CL','AU'],['ES','CN'],['VE','ES'],['UY','JP'],['ES','GB'],['CO','CA'],['MX','GB'],['EC','FR'],['ES','AU']]
+  .filter(([o,d])=>REQ[o]&&REQ[o][d]&&isVer(o,d));
+ const lab=(o,d)=>{const c=REQ[o][d],s=st(c),p=getProg(o,d,s,c),pr=PAIR[o+'-'+d],v=pr&&pr.facts?pr:p;return v?v.name:s[0]};
+ const one=pairs.map(([o,d])=>`<a href="${hl('ruta-'+o.toLowerCase()+'-'+d.toLowerCase())}"><b>${esc(nm(o))}</b><i>${fxPlane}</i><b>${esc(nm(d))}</b><span>${esc(lab(o,d))}</span></a>`).join('');
+ const t=document.createElement('section');t.className='ticker';t.setAttribute('aria-label','Rutas verificadas');
+ t.innerHTML=`<div class="tk-in">${one}${one}</div>`;
+ hero.closest('.hero').after(t);
+}
+
+/* Detalles: inclinación suave de tarjetas al pasar el ratón */
+function tilt(){
+ if(RM||!matchMedia('(hover:hover)').matches)return;
+ document.querySelectorAll('#app .tool, #app .lead-story, #app .side-story').forEach(c=>{if(c.dataset.tl)return;c.dataset.tl=1;
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${(-y*3).toFixed(2)}deg) rotateY(${(x*4).toFixed(2)}deg) translateY(-3px)`});
+  c.addEventListener('pointerleave',()=>{c.style.transform=''})});
+}
+
+function enhance(){
+ const h=curHash();let m;
+ if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c);boardingPass(o,d,s);tripList(o,d,s,getProg(o,d,s,c))}}
+ if(h==='esim')esimCalc();
+ if(h==='inicio')routeTicker();
+ tilt();
+}
+if(!window.VICTYC_BUILD){const app=$('#app');if(app){new MutationObserver(()=>enhance()).observe(app,{childList:true});enhance()}}

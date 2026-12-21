@@ -35,8 +35,10 @@ jobs:
         run: |
           set -euo pipefail
           BODY="{\"site\":{\"type\":\"SITE\",\"identifier\":\"$SITE\"},\"verificationMethod\":\"FILE\"}"
-          FILE=$(curl -sf -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-            -d "$BODY" https://www.googleapis.com/siteVerification/v1/token | jq -r .token)
+          RESP=$(curl -s -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+            -d "$BODY" https://www.googleapis.com/siteVerification/v1/token)
+          echo "$RESP" | jq -c 'del(.token?)' || true
+          FILE=$(echo "$RESP" | jq -r '.token // empty')
           echo "Arxiu: $FILE"
           case "$FILE" in google*.html) ;; *) echo "Resposta inesperada"; exit 1;; esac
           if [ ! -f "$FILE" ]; then
@@ -51,7 +53,7 @@ jobs:
             if curl -sf "$SITE$FILE" | grep -q "$FILE"; then break; fi
             sleep 15
           done
-          curl -sf -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+          curl -s --fail-with-body -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
             -d "{\"site\":{\"type\":\"SITE\",\"identifier\":\"$SITE\"}}" \
             "https://www.googleapis.com/siteVerification/v1/webResource?verificationMethod=FILE"
           echo

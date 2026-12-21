@@ -55,13 +55,32 @@ const PAIR={
 };
 const ETIAS_SRC=['Comisión Europea, Asuntos de Interior: ETIAS','https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en'];
 
+const ICO={
+ pas:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>',
+ web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
+ pay:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18M7 15h4"/>',
+ ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5.5-6.5"/>',
+ go:'<path d="M3 13l18-8-6 16-3.5-6.5z"/><path d="M11.5 14.5L21 5"/>',
+ doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h6M10 16h6"/>',
+ cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ no:'<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7-.8"/>',
+ wifi:'<path d="M3 9.5c5-5 13-5 18 0M6.5 13c3-3 8-3 11 0M10 16.5c1.2-1.2 2.8-1.2 4 0"/><circle cx="12" cy="19.5" r=".6"/>',
+ sim:'<path d="M7 3h7l4 4v14H7z"/><rect x="10" y="12" width="5" height="6" rx="1"/>',
+ calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h1.5M14 12h1.5M8.5 16.5h1.5M14 16.5h1.5"/>',
+ cmp:'<path d="M12 4v16M4 8h6M14 8h6M5 8l-2 6h6zM17 8l-2 6h6z" transform="translate(1 0)"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'
+};
+const ico=k=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]||''}</svg>`;
+const stepCards=list=>`<ol class="stepc">${list.map(x=>{const [k,t,d]=x.split('|');return `<li class="rv"><i>${ico(k)}</i><b>${esc(t)}</b><span>${esc(d)}</span></li>`}).join('')}</ol>`;
 const STEPS={
- a:['Comprueba que tu pasaporte está en vigor durante todo el viaje.','Haz la solicitud solo en la web oficial del gobierno de destino. Las webs intermediarias cobran más por lo mismo.','Paga la tasa oficial con tarjeta y guarda el justificante.','Espera la aprobación antes de viajar. Si te la deniegan, tendrás que pedir un visado.','Viaja con el mismo pasaporte con el que hiciste la solicitud.'],
- e:['Busca el portal oficial de visados electrónicos del país de destino. Desconfía de webs que no sean del gobierno.','Prepara pasaporte en vigor, foto y los datos de tu viaje que pida el formulario.','Paga la tasa oficial y guarda el justificante.','Espera la resolución por correo y lleva el visado impreso o en el móvil, según indique el país.'],
- o:['Confirma en la web oficial del país o de su embajada en qué aeropuertos o pasos fronterizos se da el visado a la llegada.','Lleva pasaporte en vigor y el dinero para la tasa, en la forma de pago que acepten.','En frontera pueden pedirte billete de salida, reserva de alojamiento o medios económicos.'],
- v:['Identifica qué tipo de visado corresponde a tu viaje: turismo, negocios, estudios o trabajo.','Busca la embajada o el consulado del país de destino en tu país y su lista oficial de documentos.','Pide cita, presenta la solicitud y paga la tasa consular.','No compres billetes no reembolsables hasta tener el visado concedido.'],
- f:['Lleva tu pasaporte en vigor. Algunos países exigen validez mínima de varios meses.','Respeta el número de días permitidos.','En frontera pueden pedirte billete de vuelta, alojamiento o medios económicos.','Comprueba si hace falta algún registro previo o formulario de llegada.'],
- n:['Ahora mismo los datos indican que la entrada no está permitida para tu nacionalidad.','Consulta la embajada del país y el Ministerio de Exteriores de tu país antes de planificar nada.']
+ a:['pas|Pasaporte en vigor|Válido todo el viaje','web|Solo en la web oficial|Las intermediarias cobran más','pay|Paga la tasa|Guarda el justificante','ok|Espera el sí|Antes de comprar nada','go|Viaja con ese pasaporte|El mismo de la solicitud'],
+ e:['web|Portal oficial|Desconfía de otras webs','doc|Pasaporte, foto y datos|Lo que pida el formulario','pay|Paga la tasa|Guarda el justificante','ok|Llévalo contigo|Impreso o en el móvil'],
+ o:['web|Confirma dónde|Aeropuertos y fronteras','pay|Lleva la tasa|En la forma de pago que acepten','doc|Ten a mano|Vuelta, alojamiento y dinero'],
+ v:['doc|Elige tu visado|Turismo, negocios, estudios…','web|Embajada o consulado|Y su lista de documentos','pay|Cita y tasa|Presenta la solicitud','ok|Espera el visado|Billetes, después'],
+ f:['pas|Pasaporte en vigor|Algunos piden meses extra','cal|Cuenta los días|No te pases del máximo','doc|Ten a mano|Vuelta, alojamiento y dinero','web|Registro previo|Mira si hace falta'],
+ n:['no|Entrada no permitida|Según los datos actuales','web|Consulta antes|Embajada y tu Ministerio de Exteriores']
 };
 
 const GUIDES=[
@@ -429,7 +448,7 @@ function home(){
   <div class="wrap">
    <p class="eyebrow" style="color:#ffb3a8">Requisitos de entrada para viajeros hispanohablantes</p>
    <h1>Todo lo que te piden para entrar en otro país.</h1>
-   <p class="lead">Visados, autorizaciones electrónicas y tasas oficiales para 20 nacionalidades y ${DESTS.length} destinos. Con el enlace a la web del gobierno, sin intermediarios.</p>
+   <p class="lead">Visados y tasas oficiales para 20 nacionalidades. Sin intermediarios.</p>
    ${heroSearch(origin,d0)}
    <div class="quick"><span>Más consultado:</span><a href="#ruta-es-us">ESTA Estados Unidos</a><a href="#ruta-mx-es">México a España</a><a href="#ruta-es-gb">ETA Reino Unido</a><a href="#guia-etias">ETIAS</a><a href="#ruta-es-cn">China sin visado</a></div>
    <div class="hstats"><div><b class="num">20</b>nacionalidades</div><div><b class="num">${DESTS.length}</b>destinos</div><div><b class="num">${ORIG.length*(DESTS.length-1)}</b>combinaciones</div><div><b>0 €</b>por consultar</div></div>
@@ -443,31 +462,31 @@ function home(){
  </div></section>
 
  <section class="dark band"><div class="wrap">
-  <div class="sh rv"><div><p class="eyebrow">Tasas oficiales verificadas</p><h2>Paga lo que cuesta. Ni un euro más.</h2></div><p class="lead" style="max-width:44ch">Muchas webs con nombres parecidos a los oficiales cobran varias veces la tasa. Estas son las tarifas de los gobiernos, comprobadas el ${REV}.</p></div>
+  <div class="sh rv"><div><p class="eyebrow">Tasas oficiales verificadas</p><h2>Paga lo que cuesta. Ni un euro más.</h2></div><p class="lead" style="max-width:30ch">Tarifas de los gobiernos, comprobadas el ${REV}.</p></div>
   <div class="prices">
-   ${[['Estados Unidos','ESTA','40,62 $','Desde el 16/10/2026. Válido 2 años, estancias de hasta 90 días.','#ruta-es-us'],
-     ['Reino Unido','ETA','20 £','Obligatoria para embarcar desde el 25/02/2026. Estancias de hasta 6 meses.','#ruta-es-gb'],
-     ['Canadá','eTA','7 CAD','Válida hasta 5 años. La mayoría se aprueban en minutos.','#ruta-es-ca'],
-     ['Unión Europea','ETIAS','20 €','Tasa fijada. Aún no se puede pedir: la fecha la anunciará la UE.','#guia-etias'],
-     ['China','Exención para españoles','0 €','Hasta 30 días sin visado, prorrogado hasta el 31/12/2028.','#ruta-es-cn']]
+   ${[['Estados Unidos','ESTA','40,62 $','2 años · hasta 90 días','#ruta-es-us'],
+     ['Reino Unido','ETA','20 £','Obligatoria para embarcar · hasta 6 meses','#ruta-es-gb'],
+     ['Canadá','eTA','7 CAD','Hasta 5 años','#ruta-es-ca'],
+     ['Unión Europea','ETIAS','20 €','Aún no se puede pedir','#guia-etias'],
+     ['China','Exención para españoles','0 €','30 días sin visado · hasta el 31/12/2028','#ruta-es-cn']]
      .map(([c,p,pr,d,h])=>`<a class="prow rv" href="${h}"><div class="c">${c}<small>${p}</small></div><div class="d">${d}</div><div class="p num">${pr}</div><span class="go" aria-hidden="true">${arrow}</span></a>`).join('')}
   </div>
  </div></section>
 
  <section class="band"><div class="wrap split">
   <div class="photo rv"><img class="par2" src="img/avion.jpg" alt="Avión despegando"><div class="over"><b class="num">0</b><span>datos personales que te pedimos. Solo información.</span></div></div>
-  <div><p class="eyebrow">Cómo funciona</p><h2>Tres pasos y sabes qué hacer.</h2><p class="lead">Sin registros ni formularios. Información clara para que hagas el trámite tú mismo en la web oficial.</p>
-   <div class="steps" style="margin-top:30px">
-    <div class="step"><div><h3>Dinos tu nacionalidad y tu destino</h3><p>Tu pasaporte decide casi todo. Cubrimos los 20 países hispanohablantes.</p></div></div>
-    <div class="step"><div><h3>Lee la ficha de tu ruta</h3><p>Requisito, precio oficial, validez y pasos en orden. Te decimos qué está verificado y qué no.</p></div></div>
-    <div class="step"><div><h3>Hazlo en la web del gobierno</h3><p>Enlace directo a la fuente oficial. Sin recargos y sin dar tus datos aquí.</p></div></div>
+  <div><p class="eyebrow">Cómo funciona</p><h2>Tres pasos y sabes qué hacer.</h2><p class="lead">Sin registros. Sin recargos.</p>
+   <div class="how">
+    <div class="howc rv"><i>${ico('pas')}</i><b>1</b><h3>Elige pasaporte y destino</h3></div>
+    <div class="howc rv"><i>${ico('doc')}</i><b>2</b><h3>Lee tu ficha</h3></div>
+    <div class="howc rv"><i>${ico('web')}</i><b>3</b><h3>Hazlo en la web oficial</h3></div>
    </div></div>
  </div></section>
 
  <section class="band" style="background:var(--soft)"><div class="wrap">
   <div class="sh rv"><div><p class="eyebrow">La fuerza de tu pasaporte</p><h2 id="pwT"></h2></div><label class="inline-sel" for="pwO">Pasaporte de<select id="pwO">${opt(origSorted,origin)}</select></label></div>
   <div class="power" id="pw"></div>
-  <p class="src" style="margin-top:20px">Datos orientativos de ${esc(DATASET)}. <a href="#destinos" id="pwL">Ver la lista completa</a></p>
+  <p class="src" style="margin-top:20px">Datos orientativos. <a href="#destinos" id="pwL">Ver la lista completa</a></p>
  </div></section>
 
  <section class="band"><div class="wrap">
@@ -488,7 +507,7 @@ function home(){
  </div></section>
 
  <section class="band" style="padding-top:0"><div class="wrap faq">
-  <div><p class="eyebrow">Preguntas frecuentes</p><h2>Sin letra pequeña.</h2><p class="lead">Lo que más nos preguntan sobre cómo funciona Victyc.</p></div>
+  <div><p class="eyebrow">Preguntas frecuentes</p><h2>Sin letra pequeña.</h2></div>
   <div>${faq([['¿Victyc tramita visados?','No. Somos una web informativa. No pedimos pasaportes, DNI ni datos de viaje, y no hacemos trámites por nadie. Te enlazamos a la web oficial para que lo hagas tú.'],
   ['¿De dónde salen los datos?','Los precios y condiciones marcados como verificados salen de webs oficiales de gobiernos, con fecha de revisión. El requisito general para cada combinación de países sale de un conjunto de datos público y lo marcamos como orientativo hasta verificarlo.'],
   ['¿Qué significa «pendiente de verificar»?','Que todavía no hemos comprobado ese dato en una fuente oficial. Úsalo como orientación y confírmalo en la web del gobierno de destino o en tu Ministerio de Exteriores.'],
@@ -533,17 +552,17 @@ function route(o,d){
   <section class="band" style="padding-top:56px"><div class="wrap rgrid">
    <div>
     ${ver?`<p class="badge ok">${check}Verificado en fuente oficial el ${REV}</p><div class="fstrip">${ver.facts.map(([a,b])=>`<div><b class="num">${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`
-     :`<p class="badge pend">Pendiente de verificar</p><div class="note w"><b>Dato orientativo</b>Según ${esc(DATASET)}. Todavía no lo hemos comprobado en una fuente oficial. Confírmalo con la embajada de ${esc(nm(d))} o con el Ministerio de Exteriores de ${esc(nm(o))} antes de viajar.</div>`}
+     :`<p class="badge pend">Pendiente de verificar</p><div class="note w"><b>Dato orientativo</b>Aún sin comprobar en fuente oficial. Confírmalo con la embajada de ${esc(nm(d))} antes de viajar.</div>`}
     ${euMove?`<div class="note"><b>Libre circulación</b>Como ciudadano de la Unión Europea, viajas a este país con tu documento de identidad o pasaporte en vigor.</div>`:''}
-    ${etias?`<div class="note"><b>ETIAS, cuando llegue</b>Cuando entre en funcionamiento, necesitarás esta autorización para entrar en ${esc(nm(d))} sin visado. Hoy no se puede pedir. La tasa fijada es de 20 € y la UE anunciará la fecha con varios meses de antelación. <a href="#guia-etias">Leer la guía</a></div>`:''}
+    ${etias?`<div class="note"><b>ETIAS, cuando llegue</b>Hoy no se puede pedir. Costará 20 € y la UE avisará de la fecha con meses de antelación. <a href="#guia-etias">Leer la guía</a></div>`:''}
     ${notes.length?`<h2 class="h2s">Lo que tienes que saber</h2><ul style="padding-left:1.2em">${notes.map(n=>`<li style="margin-bottom:10px">${esc(n)}</li>`).join('')}</ul>`:''}
-    ${steps.length?`<h2 class="h2s">Paso a paso</h2><ol class="tl">${steps.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol>`:''}
+    ${steps.length?`<h2 class="h2s">Paso a paso</h2>${stepCards(steps)}`:''}
     <div style="margin-top:36px">
     <details class="acc"><summary>Documentos que conviene llevar<i aria-hidden="true"></i></summary><div class="body"><ul><li>Pasaporte en vigor${o==='ES'&&(EU.has(d)||SCH.has(d))?' o DNI':''}.</li>${s[1]!=='f'&&s[1]!=='x'?`<li>La autorización o el visado aprobado, impreso o en el móvil.</li>`:''}<li>Billete de vuelta o de salida del país.</li><li>Reserva de alojamiento o carta de invitación.</li><li>Seguro de viaje: no siempre es obligatorio, pero es muy recomendable.</li></ul><p class="src">Lista general orientativa. Los documentos exactos los fija el país de destino.</p></div></details>
     <details class="acc"${LV[d]?' open':''}><summary>¿Y si viajo por estudios o trabajo?<i aria-hidden="true"></i></summary><div class="body"><p>Esta ficha cubre viajes cortos de turismo o negocios. ${euMove?`Como ciudadano de la UE puedes estudiar, trabajar y vivir en ${esc(nm(d))} sin visado.`:`Para estudiar, trabajar o vivir en ${esc(nm(d))} hace falta un visado específico, que se pide en la embajada o el consulado.`}</p>${LV[d]&&!euMove?`${(()=>{const t=LV[d].types.find(t=>t.id==='vacaciones_trabajo');return t&&(t.eligible||[]).includes(o)?`<p><b>Buena noticia:</b> con pasaporte de ${esc(nm(o))} puedes pedir el visado de vacaciones y trabajo. <a href="${whLink(o,d)}">Ver tu Working Holiday</a></p>`:''})()}<p><a class="arrow" href="#visados-${d.toLowerCase()}">Ver visados de estudios, trabajo y residencia en ${esc(nm(d))} ${arrow}</a></p>`:''}</div></details>
     <details class="acc"><summary>Fuentes y fecha de revisión<i aria-hidden="true"></i></summary><div class="body">${srcList(srcs)}<p class="src">Requisito general: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. Ficha revisada el ${REV}.</p></div></details>
     </div>
-    <p class="src" style="margin-top:22px">Información orientativa. Verifica siempre en la web oficial antes de viajar. Victyc no se hace responsable de cambios de normativa posteriores a la fecha de revisión.</p>
+    <p class="src" style="margin-top:22px">Información orientativa. Confírmala en la web oficial antes de viajar.</p>
    </div>
    <aside class="side">
     ${ver?`<a class="official" href="${esc(ver.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(ver.urlName)}</small></span>${arrow}</a>`:`<div class="box"><h3>Dónde confirmarlo</h3><p style="font-size:15px;margin:0;color:var(--mute)">En la embajada o el consulado de ${esc(nm(d))} en ${esc(nm(o))}, y en las recomendaciones de viaje del Ministerio de Exteriores de ${esc(nm(o))}.</p></div>`}
@@ -847,26 +866,26 @@ function esimBox(o,d){
  const home=o==='ES'&&RLAH.has(d);
  return `<div class="aff"><span class="lbl">${ESIM_P.some(p=>p.aff)?'Enlaces de afiliado · no oficiales':'Servicios no oficiales'}</span><h3 style="font-size:19px">Internet en ${esc(nm(d))}</h3><p style="font-size:15px;margin:0 0 12px;color:var(--mute)">${home?`Con una línea española, en ${esc(nm(d))} navegas como en casa (roaming UE). Solo necesitas eSIM si gastas muchos datos.`:`${o==='ES'&&d==='GB'?'La regla de roaming de la UE no cubre el Reino Unido. ':''}Una eSIM de datos suele salir más barata que el roaming de tu operador.`}</p><p style="margin:0"><a class="arrow" href="#esim">Cómo elegir una eSIM ${arrow}</a></p></div>`}
 function esimView(){
- const rows=ESIM_P.map(p=>`<tr><td><b>${esc(p.n)}</b></td><td>${esc(p.k)}</td><td>${p.pts.map(esc).join('<br>')}</td><td>${esimA(p,'arrow')}</td></tr>`).join('');
- return `<section class="phead"><img src="img/avion.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#herramientas">Herramientas</a>/<span>eSIM</span></div><p class="eyebrow" style="color:#ffb3a8">Antes de viajar</p><h1>eSIM para viajar: internet desde que aterrizas.</h1><p class="lead" style="color:#ffffffd0">Qué es, cuándo te ahorra dinero frente al roaming y cómo instalarla sin perder tu número.</p></div></section>
- <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post">
- <p class="lead">Una eSIM es una tarjeta SIM digital: la compras en línea, escaneas un código QR y tienes datos en el país de destino sin cambiar de tarjeta ni de número.</p>
+ const lbl=ESIM_P.some(p=>p.aff)?'Enlaces de afiliado · no oficiales':'Servicios no oficiales';
+ const cards=ESIM_P.map(p=>`<div class="pcard rv"><h3>${esc(p.n)}</h3><p class="k">${esc(p.k)}</p><ul>${p.pts.map(x=>`<li>${check}<span>${esc(x)}</span></li>`).join('')}</ul>${esimA(p,'arrow')}</div>`).join('');
+ const yn=(k,t,d,c='')=>`<div class="ync ${c} rv"><i>${ico(k)}</i><b>${t}</b><span>${d}</span></div>`;
+ return `<section class="phead"><img src="img/avion.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#herramientas">Herramientas</a>/<span>eSIM</span></div><p class="eyebrow" style="color:#ffb3a8">Antes de viajar</p><h1>eSIM: internet desde que aterrizas.</h1><p class="lead" style="color:#ffffffd0">Sin cambiar de tarjeta ni de número.</p></div></section>
+ <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post vis">
+ <p class="lead">Una SIM digital: la compras en línea, escaneas un QR y tienes datos al llegar.</p>
  <h2>¿Te hace falta?</h2>
- <p><b>Si tu línea es española y viajas por la UE</b>, no. Con la regla «roaming como en casa» usas tus datos en los 27 países de la UE, Islandia, Liechtenstein y Noruega, y desde el 1 de enero de 2026 también en Ucrania y Moldavia, hasta 2032. Tu operador puede fijar un límite de uso razonable y avisarte antes.</p>
- <p><b>Si viajas fuera de esa zona</b>, sí suele compensar. Eso incluye el <b>Reino Unido</b>, donde la regla europea no se aplica, y cualquier viaje con una línea de Latinoamérica.</p>
+ <div class="yn">${yn('no','Línea española en la UE','No. Navegas como en casa en la UE, Islandia, Liechtenstein, Noruega, Ucrania y Moldavia.','n')}${yn('ok','Fuera de esa zona','Sí suele compensar. Incluye el Reino Unido y cualquier línea de Latinoamérica.','y')}</div>
  <h2>¿Tu móvil es compatible?</h2>
- <p>La mayoría de iPhone desde el XS y XR, y los Android de gama media y alta de los últimos años, admiten eSIM. Para comprobarlo:</p>
- <ul><li><b>iPhone:</b> Ajustes › General › Información. Si aparece «EID» o «eSIM digital», es compatible.</li><li><b>Android:</b> marca <b>*#06#</b>. Si aparece un número «EID», es compatible.</li></ul>
- <p>El móvil también debe estar <b>libre</b>: si está bloqueado a un operador, no aceptará la eSIM de otro.</p>
- <h2>Cómo instalarla sin problemas</h2>
- <ol><li>Cómprala e instálala <b>antes de salir</b>, con wifi. Se activa al conectarse en el destino.</li><li>Déjala como línea de <b>datos</b> y tu SIM habitual como línea de llamadas, para seguir recibiendo los SMS del banco.</li><li>En la eSIM, activa la <b>itinerancia de datos</b>; en tu SIM habitual, desactívala para no pagar roaming.</li><li>No borres la eSIM hasta volver: muchas no se pueden reinstalar.</li></ol>
- <h2>Comparativa</h2>
- <div class="whwrap"><table class="dt et"><thead><tr><th>Proveedor</th><th>Tipo de plan</th><th>Lo más útil</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
- <p class="src">Datos de las webs de cada proveedor, consultadas el 21/12/2026. Los precios cambian a menudo: compruébalos en su web.</p>
+ <div class="yn t3">${yn('phone','iPhone','Ajustes › General › Información. ¿Ves «EID»? Vale.')}${yn('phone','Android','Marca <b>*#06#</b>. ¿Sale un «EID»? Vale.')}${yn('lock','Móvil libre','Si está bloqueado a un operador, no sirve.')}</div>
+ <h2>Instálala en 4 pasos</h2>
+ ${stepCards(['wifi|Antes de salir|Instálala con wifi','sim|Solo para datos|Tu SIM sigue para llamadas y SMS','go|Itinerancia|Actívala en la eSIM, apágala en tu SIM','ok|No la borres|Hasta volver a casa'])}
+ <h2>Compara</h2>
+ <p class="afl">${lbl}</p>
+ <div class="pcards">${cards}</div>
+ <p class="src">Datos de las webs de cada proveedor, consultadas el 21/12/2026. Los precios cambian: compruébalos en su web.</p>
  ${srcList([['Comisión Europea: roaming, preguntas y respuestas',RLAH_URL],...ESIM_P.map(p=>[p.n,p.src])])}
  <p class="src">${ESIM_P.some(p=>p.aff)?'Algunos enlaces son de afiliado: si compras, Victyc recibe una comisión sin coste para ti. ':''}<a href="#afiliados">Cómo se financia Victyc</a>.</p>
  </article>
- <aside class="side"><div class="aff"><span class="lbl">${ESIM_P.some(p=>p.aff)?'Enlaces de afiliado · no oficiales':'Servicios no oficiales'}</span><h3 style="font-size:19px">Ver planes</h3><div style="display:grid;gap:10px">${ESIM_P.map(p=>esimA(p,'arrow')).join('')}</div></div><div class="box mini"><h3>Requisitos de entrada</h3>${miniSearch(origin,'US')}</div><div class="ad">Espacio publicitario</div></aside></div></section>`}
+ <aside class="side"><div class="aff"><span class="lbl">${lbl}</span><h3 style="font-size:19px">Ver planes</h3><div style="display:grid;gap:10px">${ESIM_P.map(p=>esimA(p,'arrow')).join('')}</div></div><div class="box mini"><h3>Requisitos de entrada</h3>${miniSearch(origin,'US')}</div><div class="ad">Espacio publicitario</div></aside></div></section>`}
 
 /* movimiento */
 let pars=[];
@@ -960,10 +979,10 @@ $('#fGuides').innerHTML=GUIDES.map(g=>`<a href="#guia-${g.id}">${esc(g.t.split('
 
 /* herramientas */
 const toolCards=()=>`<div class="tools2">
- <a class="tool rv" href="#calculadora-schengen"><div><p class="eyebrow">Europa</p><h3>Calculadora Schengen 90/180</h3><p>Añade tus viajes y mira cuántos días te quedan en el espacio Schengen.</p></div><span class="arrow">Calcular ${arrow}</span></a>
- <a class="tool rv" href="#comparar"><div><p class="eyebrow">Pasaportes</p><h3>Comparar pasaportes</h3><p>Dos nacionalidades frente a frente: adónde entra cada una sin visado.</p></div><span class="arrow">Comparar ${arrow}</span></a>
- <a class="tool rv" href="#esim"><div><p class="eyebrow">Conectividad</p><h3>eSIM para viajar</h3><p>Cuándo compensa frente al roaming y cómo elegir e instalar una.</p></div><span class="arrow">Ver guía ${arrow}</span></a>
- <a class="tool rv" href="#destinos"><div><p class="eyebrow">Directorio</p><h3>${DESTS.length} destinos por pasaporte</h3><p>Filtra por tipo de trámite y busca cualquier país.</p></div><span class="arrow">Ver destinos ${arrow}</span></a>
+ <a class="tool rv" href="#calculadora-schengen"><div><i class="tico">${ico('calc')}</i><p class="eyebrow">Europa</p><h3>Calculadora Schengen 90/180</h3><p>¿Cuántos días te quedan en Europa?</p></div><span class="arrow">Calcular ${arrow}</span></a>
+ <a class="tool rv" href="#comparar"><div><i class="tico">${ico('cmp')}</i><p class="eyebrow">Pasaportes</p><h3>Comparar pasaportes</h3><p>Dos pasaportes, frente a frente.</p></div><span class="arrow">Comparar ${arrow}</span></a>
+ <a class="tool rv" href="#esim"><div><i class="tico">${ico('sim')}</i><p class="eyebrow">Conectividad</p><h3>eSIM para viajar</h3><p>Internet desde que aterrizas.</p></div><span class="arrow">Ver guía ${arrow}</span></a>
+ <a class="tool rv" href="#destinos"><div><i class="tico">${ico('list')}</i><p class="eyebrow">Directorio</p><h3>${DESTS.length} destinos por pasaporte</h3><p>Busca cualquier país.</p></div><span class="arrow">Ver destinos ${arrow}</span></a>
 </div>`;
 function toolsView(){return `<section class="phead"><img src="img/es.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Herramientas</span></div><p class="eyebrow" style="color:#ffb3a8">Herramientas gratuitas</p><h1>Planifica tu viaje sin sorpresas.</h1></div></section>
  <section class="wrap band" style="padding-top:56px">${toolCards()}</section>`}
@@ -1051,21 +1070,21 @@ function tripList(o,d,s,prog){
  const anchor=document.querySelector('#app .rgrid > div');if(!anchor||anchor.querySelector('.trip'))return;
  const key='victyc-lista-'+o+'-'+d;
  let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
- const req={a:`${prog?prog.name:'La autorización electrónica'} aprobada antes de salir`,e:'La e-Visa aprobada, en el móvil o impresa',v:'El visado aprobado en el pasaporte',o:'Lo que te piden para el visado a la llegada'}[s[1]];
+ const req={a:`${prog?prog.name:'Autorización'} aprobada`,e:'e-Visa aprobada',v:'Visado aprobado',o:'Tasa del visado a la llegada'}[s[1]];
  const items=[
-  ['pas',`Pasaporte en vigor${o==='ES'&&(EU.has(d)||SCH.has(d))?' (o DNI)':''}, válido durante todo el viaje`,null],
+  ['pas',`Pasaporte en vigor${o==='ES'&&(EU.has(d)||SCH.has(d))?' (o DNI)':''}`,null],
   ...(req?[['req',req,null]]:[]),
-  ['vue','Billete de vuelta o de salida del país',null],
-  ['alo','Dirección del primer alojamiento a mano',null],
-  ['net',`Internet para cuando aterrices en ${nm(d)}`,['esim','Cómo tener datos al llegar']],
-  ['cop','Foto de tus documentos guardada en el móvil',null]];
+  ['vue','Billete de vuelta',null],
+  ['alo','Dirección del alojamiento',null],
+  ['net',`Internet al aterrizar`,['esim','Ver eSIM']],
+  ['cop','Foto de tus documentos',null]];
  const box=document.createElement('div');box.className='trip rv';
  box.innerHTML=`<div class="trip-h"><div><p class="eyebrow">Tu lista para el viaje</p><h2 class="h2s" style="margin:0">¿Lo tienes todo?</h2></div><div class="trip-n"><b>0</b>/${items.length}</div></div>
  <div class="trip-bar"><i></i></div>
  <ul>${items.map(([id,t,l])=>`<li><label><input type="checkbox" data-id="${id}"${saved[id]?' checked':''}><span class="tick">${check}</span><span class="tt">${esc(t)}</span></label>${l?`<a class="trip-l" href="${hl(l[0])}">${esc(l[1])} ${arrow}</a>`:''}</li>`).join('')}</ul>
  <p class="trip-ok">Listo para volar. Buen viaje a ${esc(nm(d))}.</p>
  <p class="src" style="margin:10px 0 0">La lista se guarda solo en este navegador.</p>`;
- const steps=anchor.querySelector('ol.tl');
+ const steps=anchor.querySelector('ol.stepc');
  if(steps)steps.after(box);else anchor.appendChild(box);
  const upd=(pop)=>{const cb=[...box.querySelectorAll('input')];const n=cb.filter(c=>c.checked).length;
   box.querySelector('.trip-n b').textContent=n;box.querySelector('.trip-bar i').style.transform=`scaleX(${n/cb.length})`;
@@ -1084,16 +1103,16 @@ function esimCalc(){
  <div class="dc-row"><span class="lbl2">Cómo usas el móvil</span><div class="chips" role="radiogroup">${USE.map(([k,t,,sub],i)=>`<button type="button" role="radio" aria-checked="${i===1}" data-k="${k}"><b>${t}</b><small>${sub}</small></button>`).join('')}</div></div>
  <div class="dc-res" aria-live="polite"><div class="dc-gb"><b id="dcGb">10</b><span>GB aprox.</span></div><p id="dcTxt"></p></div>
  <div class="dc-pick" id="dcPick"></div>
- <p class="src" style="margin:12px 0 0">Estimación orientativa de Victyc a partir de un consumo medio por día; tu gasto real depende de la calidad de vídeo y de las apps.</p>`;
+ <p class="src" style="margin:12px 0 0">Estimación orientativa de Victyc. Tu gasto real depende de tus apps.</p>`;
  const lead=post.querySelector('p.lead');(lead||post.firstChild).after(el);
  let use=USE[1];
  const calc=()=>{const days=+el.querySelector('#dcDays').value;el.querySelector('#dcDaysO').textContent=days;
   const gb=Math.max(1,Math.ceil(days*use[2]));const big=gb>15||use[0]==='intenso';
   const g=el.querySelector('#dcGb');const from=+g.textContent||0;
   if(RM)g.textContent=gb;else{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/450);g.textContent=Math.round(from+(gb-from)*(1-(1-k)**3));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
-  el.querySelector('#dcTxt').innerHTML=big?`Con ese uso, lo cómodo es un <b>plan ilimitado</b>: no tendrás que mirar cuánto te queda.`:`Te basta un <b>paquete de unos ${gb<=3?3:gb<=5?5:gb<=10?10:15} GB</b>. Si vas justo, casi todas las eSIM permiten recargar desde la app.`;
+  el.querySelector('#dcTxt').innerHTML=big?`Mejor un <b>plan ilimitado</b>.`:`Te basta un <b>paquete de ${gb<=3?3:gb<=5?5:gb<=10?10:15} GB</b>.`;
   const pick=ESIM_P.filter(p=>big?/ilimit/i.test(p.k+p.pts.join(' ')):p.id!=='holafly');
-  el.querySelector('#dcPick').innerHTML=`<span class="lbl">${pick.some(p=>p.aff)?'Enlaces de afiliado · no oficiales':'Servicios no oficiales'}</span><p>Opciones que encajan con lo que buscas:</p><div class="dc-btns">${pick.map(p=>esimA(p,'arrow')).join('')}</div>`;
+  el.querySelector('#dcPick').innerHTML=`<span class="lbl">${pick.some(p=>p.aff)?'Enlaces de afiliado · no oficiales':'Servicios no oficiales'}</span><p>Opciones que encajan:</p><div class="dc-btns">${pick.map(p=>esimA(p,'arrow')).join('')}</div>`;
  };
  el.addEventListener('input',e=>{if(e.target.id==='dcDays')calc()});
  el.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;use=USE.find(u=>u[0]===b.dataset.k);el.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-checked',x===b));calc()});
@@ -1134,12 +1153,26 @@ function stagger(){
   kids.forEach((k,i)=>{const o=(i%4)*5;k.style.animationRange=`entry ${o}% cover ${25+o}%`})});
 }
 
+/* Cifras que cuentan al entrar en pantalla */
+function countUp(){
+ if(RM||!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,m=el.dataset.cu.match(/^(\D*)(\d+)(?:,(\d+))?(.*)$/);if(!m)return;
+  const dec=m[3]?m[3].length:0,end=parseFloat(m[2]+(m[3]?'.'+m[3]:'')),t0=performance.now();
+  const st=t=>{const k=Math.min(1,(t-t0)/900),v=end*(1-(1-k)**3);el.textContent=m[1]+(dec?v.toFixed(dec).replace('.',','):Math.round(v))+m[4];if(k<1)requestAnimationFrame(st);else el.textContent=el.dataset.cu};requestAnimationFrame(st)}),{threshold:.6});
+ document.querySelectorAll('#app .hstats b, #app .prow .p, #app .fstrip b').forEach(el=>{if(el.dataset.cu||el.children.length)return;const t=el.textContent.trim();if(!/\d/.test(t))return;el.dataset.cu=t;io.observe(el)});
+}
+/* Avión que cruza la portada */
+function heroPlane(){
+ const hero=document.querySelector('#app .hero');if(!hero||hero.querySelector('.hfly')||RM)return;
+ const d=document.createElement('div');d.className='hfly';d.setAttribute('aria-hidden','true');d.innerHTML=`<span>${fxPlane}</span>`;hero.appendChild(d);
+}
+
 function enhance(){
  const h=curHash();let m;
  if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c);boardingPass(o,d,s);tripList(o,d,s,getProg(o,d,s,c))}}
  if(h==='esim')esimCalc();
  if(h==='inicio')routeTicker();
- tilt();wordsIn();stagger();
+ tilt();wordsIn();stagger();countUp();heroPlane();
 }
 if(!window.VICTYC_BUILD){const app=$('#app');if(app){new MutationObserver(()=>enhance()).observe(app,{childList:true});enhance()}}
 

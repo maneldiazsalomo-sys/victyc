@@ -52,13 +52,32 @@ const PAIR={
 };
 const ETIAS_SRC=['Comisión Europea, Asuntos de Interior: ETIAS','https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en'];
 
+const ICO={
+ pas:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>',
+ web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
+ pay:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18M7 15h4"/>',
+ ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5.5-6.5"/>',
+ go:'<path d="M3 13l18-8-6 16-3.5-6.5z"/><path d="M11.5 14.5L21 5"/>',
+ doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h6M10 16h6"/>',
+ cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ no:'<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7-.8"/>',
+ wifi:'<path d="M3 9.5c5-5 13-5 18 0M6.5 13c3-3 8-3 11 0M10 16.5c1.2-1.2 2.8-1.2 4 0"/><circle cx="12" cy="19.5" r=".6"/>',
+ sim:'<path d="M7 3h7l4 4v14H7z"/><rect x="10" y="12" width="5" height="6" rx="1"/>',
+ calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h1.5M14 12h1.5M8.5 16.5h1.5M14 16.5h1.5"/>',
+ cmp:'<path d="M12 4v16M4 8h6M14 8h6M5 8l-2 6h6zM17 8l-2 6h6z" transform="translate(1 0)"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'
+};
+const ico=k=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]||''}</svg>`;
+const stepCards=list=>`<ol class="stepc">${list.map(x=>{const [k,t,d]=x.split('|');return `<li class="rv"><i>${ico(k)}</i><b>${esc(t)}</b><span>${esc(d)}</span></li>`}).join('')}</ol>`;
 const STEPS={
- a:['Comprueba que tu pasaporte está en vigor durante todo el viaje.','Haz la solicitud solo en la web oficial del gobierno de destino. Las webs intermediarias cobran más por lo mismo.','Paga la tasa oficial con tarjeta y guarda el justificante.','Espera la aprobación antes de viajar. Si te la deniegan, tendrás que pedir un visado.','Viaja con el mismo pasaporte con el que hiciste la solicitud.'],
- e:['Busca el portal oficial de visados electrónicos del país de destino. Desconfía de webs que no sean del gobierno.','Prepara pasaporte en vigor, foto y los datos de tu viaje que pida el formulario.','Paga la tasa oficial y guarda el justificante.','Espera la resolución por correo y lleva el visado impreso o en el móvil, según indique el país.'],
- o:['Confirma en la web oficial del país o de su embajada en qué aeropuertos o pasos fronterizos se da el visado a la llegada.','Lleva pasaporte en vigor y el dinero para la tasa, en la forma de pago que acepten.','En frontera pueden pedirte billete de salida, reserva de alojamiento o medios económicos.'],
- v:['Identifica qué tipo de visado corresponde a tu viaje: turismo, negocios, estudios o trabajo.','Busca la embajada o el consulado del país de destino en tu país y su lista oficial de documentos.','Pide cita, presenta la solicitud y paga la tasa consular.','No compres billetes no reembolsables hasta tener el visado concedido.'],
- f:['Lleva tu pasaporte en vigor. Algunos países exigen validez mínima de varios meses.','Respeta el número de días permitidos.','En frontera pueden pedirte billete de vuelta, alojamiento o medios económicos.','Comprueba si hace falta algún registro previo o formulario de llegada.'],
- n:['Ahora mismo los datos indican que la entrada no está permitida para tu nacionalidad.','Consulta la embajada del país y el Ministerio de Exteriores de tu país antes de planificar nada.']
+ a:['pas|Pasaporte en vigor|Válido todo el viaje','web|Solo en la web oficial|Las intermediarias cobran más','pay|Paga la tasa|Guarda el justificante','ok|Espera el sí|Antes de comprar nada','go|Viaja con ese pasaporte|El mismo de la solicitud'],
+ e:['web|Portal oficial|Desconfía de otras webs','doc|Pasaporte, foto y datos|Lo que pida el formulario','pay|Paga la tasa|Guarda el justificante','ok|Llévalo contigo|Impreso o en el móvil'],
+ o:['web|Confirma dónde|Aeropuertos y fronteras','pay|Lleva la tasa|En la forma de pago que acepten','doc|Ten a mano|Vuelta, alojamiento y dinero'],
+ v:['doc|Elige tu visado|Turismo, negocios, estudios…','web|Embajada o consulado|Y su lista de documentos','pay|Cita y tasa|Presenta la solicitud','ok|Espera el visado|Billetes, después'],
+ f:['pas|Pasaporte en vigor|Algunos piden meses extra','cal|Cuenta los días|No te pases del máximo','doc|Ten a mano|Vuelta, alojamiento y dinero','web|Registro previo|Mira si hace falta'],
+ n:['no|Entrada no permitida|Según los datos actuales','web|Consulta antes|Embajada y tu Ministerio de Exteriores']
 };
 
 const GUIDES=[

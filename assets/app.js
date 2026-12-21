@@ -549,7 +549,7 @@ function route(o,d){
     ${ver?`<a class="official" href="${esc(ver.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(ver.urlName)}</small></span>${arrow}</a>`:`<div class="box"><h3>Dónde confirmarlo</h3><p style="font-size:15px;margin:0;color:var(--mute)">En la embajada o el consulado de ${esc(nm(d))} en ${esc(nm(o))}, y en las recomendaciones de viaje del Ministerio de Exteriores de ${esc(nm(o))}.</p></div>`}
     <div class="box mini"><h3>Consultar otra ruta</h3>${miniSearch(o,d)}</div>
     ${rel.length?`<div class="box"><h3>Guías relacionadas</h3>${rel.map(g=>`<p style="margin:0 0 12px"><a class="arrow" style="border:0" href="#guia-${g.id}">${esc(g.t)}</a></p>`).join('')}</div>`:''}
-    <div class="aff"><span class="lbl">Enlaces de afiliado · no oficiales</span><h3 style="font-size:19px">Seguro de viaje y eSIM para ${esc(nm(d))}</h3><p style="font-size:15px;margin:0;color:var(--mute)">Espacio reservado para partners. Sin acuerdo activo todavía.</p></div>
+    ${esimBox(o,d)}
     <div class="ad">Espacio publicitario</div>
    </aside>
   </div></section>
@@ -777,7 +777,7 @@ function whPage(o,c){
  </div><aside class="side">
   <div class="box"><h3>Más puertas para ${esc(nm(o))}</h3>${others.length?others.map(x=>`<p style="margin:0 0 10px"><a class="arrow" style="border:0" href="${whLink(o,x)}">Working Holiday en ${esc(nm(x))}</a></p>`).join(''):'<p style="font-size:15px;color:var(--mute);margin:0">Este es tu único acuerdo en los países que cubrimos.</p>'}<p style="margin:14px 0 0"><a class="arrow" href="#working-holiday">Ver todas</a></p></div>
   <div class="aff"><span class="lbl">Enlaces de afiliado · no oficiales</span><h3 style="font-size:19px">Seguro para Working Holiday</h3><p style="font-size:15px;margin:0;color:var(--mute)">Espacio reservado para partners. Sin acuerdo activo todavía.</p></div>
-  <div class="aff"><span class="lbl">Enlaces de afiliado · no oficiales</span><h3 style="font-size:19px">eSIM y cuenta en varias monedas</h3><p style="font-size:15px;margin:0;color:var(--mute)">Espacio reservado para partners. Sin acuerdo activo todavía.</p></div>
+  <div class="aff"><span class="lbl">Enlaces de afiliado · no oficiales</span><h3 style="font-size:19px">eSIM para tus primeras semanas</h3><p style="font-size:15px;margin:0 0 12px;color:var(--mute)">Datos desde que aterrizas, mientras consigues una línea local.</p><p style="margin:0"><a class="arrow" href="#esim">Cómo elegir una eSIM ${arrow}</a></p></div>
   <div class="box"><h3>También en ${esc(nm(c))}</h3><p style="margin:0 0 10px"><a class="arrow" style="border:0" href="#visados-${c.toLowerCase()}">Estudiar, trabajar o vivir en ${esc(nm(c))}</a></p><p style="margin:0"><a class="arrow" style="border:0" href="${pairLink(o,c)}">Viaje corto de turismo</a></p></div>
  </aside></div></section>
  ${mates.length?`<section class="band" style="padding-top:0"><div class="wrap"><h3 style="font-size:28px">Otros pasaportes con Working Holiday en ${esc(nm(c))}</h3><div class="chips" style="margin-top:16px">${mates.map(x=>`<a class="chip" href="${whLink(x,c)}">${esc(nm(x))}</a>`).join('')}</div></div></section>`:''}`}
@@ -834,6 +834,40 @@ function textView(kind){
  const [t,im,b]=T[kind];
  return `<section class="phead${im?'':' plain'}">${im?`<img src="${im}" alt="">`:''}<div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>${t}</span></div><h1>${t}</h1></div></section><section class="wrap band" style="padding-top:56px"><article class="post">${b}</article></section>`}
 
+/* eSIM */
+const RLAH=new Set([...EU,'IS','LI','NO','UA','MD']);
+const RLAH_URL='https://digital-strategy.ec.europa.eu/en/faqs/roaming-questions-answers';
+// aff: enlace de afiliado cuando el programa esté aprobado; mientras sea null se enlaza la web normal, sin comisión.
+const ESIM_P=[
+ {id:'airalo',n:'Airalo',url:'https://www.airalo.com/es',aff:null,src:'https://www.airalo.com/es',k:'Paquetes por país, región o todo el mundo',pts:['Más de 200 destinos','Paquetes locales, regionales y globales, también ilimitados','App para iOS y Android para comprar y recargar']},
+ {id:'holafly',n:'Holafly',url:'https://esim.holafly.com/es/',aff:null,src:'https://esim.holafly.com/es/',k:'Datos ilimitados por días',pts:['Más de 200 destinos','Plan ilimitado con opción de compartir internet (límite según días)','Soporte por chat las 24 horas']},
+ {id:'saily',n:'Saily',url:'https://saily.com/',aff:null,src:'https://saily.com/',k:'De 1 GB a ilimitado, de Nord Security',pts:['Más de 200 destinos','Planes de 1 GB a ilimitado','Bloqueo de webs maliciosas y anuncios; número de EE. UU. opcional']}];
+const esimA=(p,cls='btn')=>`<a class="${cls}" href="${esc(p.aff||p.url)}" rel="${p.aff?'sponsored ':''}noopener" target="_blank">${esc(p.n)}${p.aff?' <small>· enlace de afiliado</small>':''}</a>`;
+function esimBox(o,d){
+ const home=o==='ES'&&RLAH.has(d);
+ return `<div class="aff"><span class="lbl">${ESIM_P.some(p=>p.aff)?'Enlaces de afiliado · no oficiales':'Servicios no oficiales'}</span><h3 style="font-size:19px">Internet en ${esc(nm(d))}</h3><p style="font-size:15px;margin:0 0 12px;color:var(--mute)">${home?`Con una línea española, en ${esc(nm(d))} navegas como en casa (roaming UE). Solo necesitas eSIM si gastas muchos datos.`:`${o==='ES'&&d==='GB'?'La regla de roaming de la UE no cubre el Reino Unido. ':''}Una eSIM de datos suele salir más barata que el roaming de tu operador.`}</p><p style="margin:0"><a class="arrow" href="#esim">Cómo elegir una eSIM ${arrow}</a></p></div>`}
+function esimView(){
+ const rows=ESIM_P.map(p=>`<tr><td><b>${esc(p.n)}</b></td><td>${esc(p.k)}</td><td>${p.pts.map(esc).join('<br>')}</td><td>${esimA(p,'arrow')}</td></tr>`).join('');
+ return `<section class="phead"><img src="img/avion.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#herramientas">Herramientas</a>/<span>eSIM</span></div><p class="eyebrow" style="color:#ffb3a8">Antes de viajar</p><h1>eSIM para viajar: internet desde que aterrizas.</h1><p class="lead" style="color:#ffffffd0">Qué es, cuándo te ahorra dinero frente al roaming y cómo instalarla sin perder tu número.</p></div></section>
+ <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post">
+ <p class="lead">Una eSIM es una tarjeta SIM digital: la compras en línea, escaneas un código QR y tienes datos en el país de destino sin cambiar de tarjeta ni de número.</p>
+ <h2>¿Te hace falta?</h2>
+ <p><b>Si tu línea es española y viajas por la UE</b>, no. Con la regla «roaming como en casa» usas tus datos en los 27 países de la UE, Islandia, Liechtenstein y Noruega, y desde el 1 de enero de 2026 también en Ucrania y Moldavia, hasta 2032. Tu operador puede fijar un límite de uso razonable y avisarte antes.</p>
+ <p><b>Si viajas fuera de esa zona</b>, sí suele compensar. Eso incluye el <b>Reino Unido</b>, donde la regla europea no se aplica, y cualquier viaje con una línea de Latinoamérica.</p>
+ <h2>¿Tu móvil es compatible?</h2>
+ <p>La mayoría de iPhone desde el XS y XR, y los Android de gama media y alta de los últimos años, admiten eSIM. Para comprobarlo:</p>
+ <ul><li><b>iPhone:</b> Ajustes › General › Información. Si aparece «EID» o «eSIM digital», es compatible.</li><li><b>Android:</b> marca <b>*#06#</b>. Si aparece un número «EID», es compatible.</li></ul>
+ <p>El móvil también debe estar <b>libre</b>: si está bloqueado a un operador, no aceptará la eSIM de otro.</p>
+ <h2>Cómo instalarla sin problemas</h2>
+ <ol><li>Cómprala e instálala <b>antes de salir</b>, con wifi. Se activa al conectarse en el destino.</li><li>Déjala como línea de <b>datos</b> y tu SIM habitual como línea de llamadas, para seguir recibiendo los SMS del banco.</li><li>En la eSIM, activa la <b>itinerancia de datos</b>; en tu SIM habitual, desactívala para no pagar roaming.</li><li>No borres la eSIM hasta volver: muchas no se pueden reinstalar.</li></ol>
+ <h2>Comparativa</h2>
+ <div class="whwrap"><table class="dt et"><thead><tr><th>Proveedor</th><th>Tipo de plan</th><th>Lo más útil</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+ <p class="src">Datos de las webs de cada proveedor, consultadas el 21/12/2026. Los precios cambian a menudo: compruébalos en su web.</p>
+ ${srcList([['Comisión Europea: roaming, preguntas y respuestas',RLAH_URL],...ESIM_P.map(p=>[p.n,p.src])])}
+ <p class="src">${ESIM_P.some(p=>p.aff)?'Algunos enlaces son de afiliado: si compras, Victyc recibe una comisión sin coste para ti. ':''}<a href="#afiliados">Cómo se financia Victyc</a>.</p>
+ </article>
+ <aside class="side"><div class="aff"><span class="lbl">${ESIM_P.some(p=>p.aff)?'Enlaces de afiliado · no oficiales':'Servicios no oficiales'}</span><h3 style="font-size:19px">Ver planes</h3><div style="display:grid;gap:10px">${ESIM_P.map(p=>esimA(p,'arrow')).join('')}</div></div><div class="box mini"><h3>Requisitos de entrada</h3>${miniSearch(origin,'US')}</div><div class="ad">Espacio publicitario</div></aside></div></section>`}
+
 /* movimiento */
 let pars=[];
 const hdr=$('#top');
@@ -855,6 +889,7 @@ function viewFor(h){
  else if(m=h.match(/^blog-tema-([a-z]+)$/)){if(BCATS[m[1]]){html=blogView(m[1]);view='blog'}}
  else if(m=h.match(/^blog-([a-z0-9-]+)$/)){if(BP[m[1]]){html=postView(BP[m[1]]);view='blog';after=()=>bindProg()}}
  else if(['metodo','legal','afiliados'].includes(h)){html=textView(h);view=h==='metodo'?'metodo':''}
+ else if(h==='esim'){html=esimView();view='herramientas'}
  else if(h==='herramientas'){html=toolsView();view='herramientas'}
  else if(h==='calculadora-schengen'){html=calcView();view='herramientas';after=()=>{addStay(-40,-30);addStay(-10,-3);calc()}}
  else if(h==='comparar'){html=cmpView();view='herramientas';after=()=>drawCmp()}
@@ -872,7 +907,7 @@ function meta(h){let m;const T=' | Victyc';
  if(h==='working-holiday')return [`Working Holiday para hispanohablantes: qué países tienen acuerdo con el tuyo${T}`,`Programas de vacaciones y trabajo en ${WH_D.length} países para pasaportes de ${WH_O.map(nm).join(', ')}: edad, cupo y tasa oficial.`];
  if(m=h.match(/^wh-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),c=m[2].toUpperCase();if(LV[c]&&lvEl(c,o)){const p=(WH_P[c]||{})[o]||[];return [`Working Holiday en ${nm(c)} con pasaporte de ${nm(o)}: requisitos y cupo${T}`,`Visado de vacaciones y trabajo en ${nm(c)} para ${nm(o)}${p[0]?': '+p[0]:''}${p[1]?', cupo '+p[1]:''}. Requisitos, tasa oficial, calculadora y enlace a la web oficial.`]}}
  if(h==='visados')return [`Visados para estudiar, trabajar o vivir en el extranjero${T}`,`Visados de estudios, trabajo, nómada digital, Working Holiday y residencia en ${LV_C.length} países, con fuentes oficiales.`];
- const F={blog:['Blog de viajes y visados','Consejos, documentos, datos y novedades para viajeros hispanohablantes, siempre con su fuente oficial.'],destinos:['Directorio de destinos por pasaporte','Requisitos de entrada en cada país del mundo para viajeros hispanohablantes.'],guias:['Guías de visados y autorizaciones de viaje','Novedades sobre ESTA, ETA, eTA, ETIAS y visados, con fuentes oficiales.'],herramientas:['Herramientas gratuitas para viajeros','Calculadora Schengen 90/180, comparador de pasaportes y directorio de destinos.'],'calculadora-schengen':['Calculadora Schengen 90/180 días','Calcula cuántos días te quedan en el espacio Schengen según la regla de 90 días en 180.'],comparar:['Comparar pasaportes','Compara dos nacionalidades hispanohablantes y mira adónde entra cada una sin visado.'],metodo:['Cómo trabajamos','Fuentes oficiales, datos verificados y datos orientativos en Victyc.'],legal:['Aviso legal y privacidad','Aviso legal y política de privacidad de Victyc.'],afiliados:['Publicidad y afiliados','Cómo se financia Victyc y cómo marcamos los enlaces de afiliado.']};
+ const F={esim:['eSIM para viajar: cuándo compensa y cómo elegirla','Qué es una eSIM, cuándo te ahorra dinero frente al roaming, cómo comprobar si tu móvil es compatible y comparativa de Airalo, Holafly y Saily.'],blog:['Blog de viajes y visados','Consejos, documentos, datos y novedades para viajeros hispanohablantes, siempre con su fuente oficial.'],destinos:['Directorio de destinos por pasaporte','Requisitos de entrada en cada país del mundo para viajeros hispanohablantes.'],guias:['Guías de visados y autorizaciones de viaje','Novedades sobre ESTA, ETA, eTA, ETIAS y visados, con fuentes oficiales.'],herramientas:['Herramientas gratuitas para viajeros','Calculadora Schengen 90/180, comparador de pasaportes y directorio de destinos.'],'calculadora-schengen':['Calculadora Schengen 90/180 días','Calcula cuántos días te quedan en el espacio Schengen según la regla de 90 días en 180.'],comparar:['Comparar pasaportes','Compara dos nacionalidades hispanohablantes y mira adónde entra cada una sin visado.'],metodo:['Cómo trabajamos','Fuentes oficiales, datos verificados y datos orientativos en Victyc.'],legal:['Aviso legal y privacidad','Aviso legal y política de privacidad de Victyc.'],afiliados:['Publicidad y afiliados','Cómo se financia Victyc y cómo marcamos los enlaces de afiliado.']};
  if(F[h])return [F[h][0]+T,F[h][1]];
  return ['Victyc · Requisitos de entrada y visados para viajeros hispanohablantes','Qué visado o autorización necesitas para viajar desde cualquier país hispanohablante: precios oficiales verificados, pasos y enlace a la web del gobierno.']}
 function render(){
@@ -927,6 +962,7 @@ $('#fGuides').innerHTML=GUIDES.map(g=>`<a href="#guia-${g.id}">${esc(g.t.split('
 const toolCards=()=>`<div class="tools2">
  <a class="tool rv" href="#calculadora-schengen"><div><p class="eyebrow">Europa</p><h3>Calculadora Schengen 90/180</h3><p>Añade tus viajes y mira cuántos días te quedan en el espacio Schengen.</p></div><span class="arrow">Calcular ${arrow}</span></a>
  <a class="tool rv" href="#comparar"><div><p class="eyebrow">Pasaportes</p><h3>Comparar pasaportes</h3><p>Dos nacionalidades frente a frente: adónde entra cada una sin visado.</p></div><span class="arrow">Comparar ${arrow}</span></a>
+ <a class="tool rv" href="#esim"><div><p class="eyebrow">Conectividad</p><h3>eSIM para viajar</h3><p>Cuándo compensa frente al roaming y cómo elegir e instalar una.</p></div><span class="arrow">Ver guía ${arrow}</span></a>
  <a class="tool rv" href="#destinos"><div><p class="eyebrow">Directorio</p><h3>${DESTS.length} destinos por pasaporte</h3><p>Filtra por tipo de trámite y busca cualquier país.</p></div><span class="arrow">Ver destinos ${arrow}</span></a>
 </div>`;
 function toolsView(){return `<section class="phead"><img src="img/es.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Herramientas</span></div><p class="eyebrow" style="color:#ffb3a8">Herramientas gratuitas</p><h1>Planifica tu viaje sin sorpresas.</h1></div></section>

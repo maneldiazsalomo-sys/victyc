@@ -655,3 +655,7 @@ details.lv .body p,details.lv .body li{color:var(--mute)}
 .tq .kbtn{background:var(--ink);color:var(--bg)}
 .tq .kbtn:hover{background:#d6382b}
 @media(max-width:720px){.tq{grid-template-columns:1fr}}
+
+/* Nota discreta de comisión bajo los bloques de recomendación */
+.kn{font-size:11px;line-height:1.4;color:var(--mute);margin:12px 0 0;opacity:.85}.kit .kn{color:#8f8b85}.aff .kn{margin-top:10px}
+#dcPick p.kn,.dcalc p.kn{font-size:11px;color:var(--mute);margin-top:12px}

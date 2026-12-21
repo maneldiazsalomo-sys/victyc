@@ -133,3 +133,5 @@
 .ix-stats span::first-letter{text-transform:uppercase}
 .ix-key .ix-eu{margin:0;font-size:16px;font-weight:600}
 .ix-tq{margin-top:8px}
+
+.ix-rec{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600;margin:0 0 10px}

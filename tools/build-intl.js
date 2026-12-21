@@ -122,7 +122,7 @@ const TQ = {
   ru: { mid: 12426, site: 'ru', lbl: 'Билеты и развлечения' },
   tr: { mid: 12426, site: 'en', lbl: 'Biletler ve aktiviteler' },
 };
-const tqTpl = (l, t) => { const q = TQ[l]; if (!q) return ''; const base = `https://www.awin1.com/cread.php?awinmid=${q.mid}&awinaffid=3195661&ued=`; return `<p class="ix-esr ix-tq"><span>${esc(q.lbl)}</span><a data-tq="${esc(base)}"${q.site !== l ? ' data-tqen="1"' : ''} data-tqs="https://www.tiqets.com/${q.site}/search?q=" href="${esc(base + encodeURIComponent('https://www.tiqets.com/' + q.site + '/'))}" target="_blank" rel="sponsored noopener">Tiqets →</a><small>${esc(t.aff)}</small></p>`; };
+const tqTpl = (l, t) => { const q = TQ[l]; if (!q) return ''; const base = `https://www.awin1.com/cread.php?awinmid=${q.mid}&awinaffid=3195661&ued=`; return `<p class="ix-esr ix-tq"><span>${esc(q.lbl)}</span><a data-tq="${esc(base)}"${q.site !== l ? ' data-tqen="1"' : ''} data-tqs="https://www.tiqets.com/${q.site}/search?q=" href="${esc(base + encodeURIComponent('https://www.tiqets.com/' + q.site + '/'))}" target="_blank" rel="sponsored noopener">Tiqets →</a></p>`; };
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] ?? '');
@@ -220,7 +220,7 @@ ${alts.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${ORIGIN}${u
 </form>${datalist}`;
     const esim = `<section class="band ix-esim" id="esim"><div class="wrap">
   <div class="ix-esim-in reveal"><div><div class="eyebrow">eSIM</div><h2>${esc(t.esim_h)}</h2><p class="lead">${esc(t.esim_p)}</p></div>
-  <div class="ix-aff">${AFF.map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener"><strong>${n}</strong><span>${esc(t.esim_b)} →</span><small>${esc(t.aff)}</small></a>`).join('')}</div></div>
+  <div><p class="ix-rec">${esc(t.rec)}</p><div class="ix-aff">${AFF.map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener"><strong>${n}</strong><span>${esc(t.esim_b)} →</span></a>`).join('')}</div></div></div>
   <p class="ix-small">${esc(t.aff_n)}</p>
 </div></section>`;
 
@@ -289,7 +289,7 @@ ${esim}`;
   <p class="ix-small">${esc(fill(t.data_n, { d: REVISION }))}</p>
 </div></section>
 ${esim}
-<template id="esimT"><p class="ix-esr"><span>eSIM</span>${AFF.map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener">${n} →</a>`).join('')}<small>${esc(t.aff)}</small></p>${tqTpl(l, t)}</template>`;
+<template id="esimT"><p class="ix-esr"><span>eSIM · ${esc(t.rec)}</span>${AFF.map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener">${n} →</a>`).join('')}</p>${tqTpl(l, t)}<p class="ix-esr"><small>${esc(t.aff_n)}</small></p></template>`;
       const dir = path.join(ROOT, l, o.toLowerCase());
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, 'index.html'), head({ title: fill(t.ti_or, { c: nm }), desc: fill(t.d_or, { c: nm }), url, alts, noindex, img: im }) + header(o) + `\n<main id="app">${main}</main>\n` + footer(o) + scripts);

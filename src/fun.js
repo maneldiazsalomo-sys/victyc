@@ -65,7 +65,7 @@ function esimCalc(){
   if(RM)g.textContent=gb;else{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/450);g.textContent=Math.round(from+(gb-from)*(1-(1-k)**3));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
   el.querySelector('#dcTxt').innerHTML=big?`Mejor un <b>plan ilimitado</b>.`:`Te basta un <b>paquete de ${gb<=3?3:gb<=5?5:gb<=10?10:15} GB</b>.`;
   const pick=ESIM_P.filter(p=>big?/ilimit/i.test(p.k+p.pts.join(' ')):p.id!=='holafly');
-  el.querySelector('#dcPick').innerHTML=`<span class="lbl">${pick.some(p=>p.aff)?'Enlaces de afiliado · no oficiales':'Servicios no oficiales'}</span><p>Opciones que encajan:</p><div class="dc-btns">${pick.map(p=>esimA(p,'arrow')).join('')}</div>`;
+  el.querySelector('#dcPick').innerHTML=`<span class="lbl">${pick.some(p=>p.aff)?'Empresas que recomendamos':'Servicios no oficiales'}</span><p>Opciones que encajan:</p><div class="dc-btns">${pick.map(p=>esimA(p,'arrow')).join('')}</div>${pick.some(p=>p.aff)?'<p class="kn">Podemos recibir una comisión si contratas, sin coste para ti.</p>':''}`;
  };
  el.addEventListener('input',e=>{if(e.target.id==='dcDays')calc()});
  el.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;use=USE.find(u=>u[0]===b.dataset.k);el.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-checked',x===b));calc()});

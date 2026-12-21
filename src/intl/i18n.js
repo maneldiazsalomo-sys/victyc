@@ -2,6 +2,7 @@
 // {c} = nombre del país en nominativo, {n} = número, {d} = fecha. Nunca declinar {c}: va siempre tras dos puntos o solo.
 module.exports = {
 en: {
+  rec: 'Companies we recommend',
   t_home: 'Where can I travel with my passport? Visa requirements | Victyc',
   d_home: 'Entry requirements for every European passport to 198 destinations: visas, eTA, ETA and ESTA, with official fees verified.',
   h1: 'Where can you travel with your passport?', lead: 'Entry requirements for 198 destinations, in your language. Facts checked against official sources are marked.',
@@ -19,6 +20,7 @@ en: {
   ti_or: '{c}: visa requirements for 198 countries | Victyc', d_or: '{c}: where you need a visa, an online authorisation or nothing at all. Official fees for the UK, USA and Canada.', home: 'Home'
 },
 fr: {
+  rec: 'Entreprises que nous recommandons',
   t_home: 'Où voyager avec mon passeport ? Visas et formalités | Victyc',
   d_home: 'Formalités d’entrée pour chaque passeport européen dans 198 destinations : visas, AVE, ETA et ESTA, avec les tarifs officiels vérifiés.',
   h1: 'Où pouvez-vous voyager avec votre passeport ?', lead: 'Les formalités d’entrée de 198 destinations, dans votre langue. Les informations vérifiées auprès de sources officielles sont signalées.',
@@ -36,6 +38,7 @@ fr: {
   ti_or: '{c} : formalités d’entrée pour 198 pays | Victyc', d_or: '{c} : où faut-il un visa, une autorisation en ligne ou rien du tout. Tarifs officiels pour le Royaume-Uni, les États-Unis et le Canada.', home: 'Accueil'
 },
 de: {
+  rec: 'Anbieter, die wir empfehlen',
   t_home: 'Wohin kann ich mit meinem Pass reisen? Einreisebestimmungen | Victyc',
   d_home: 'Einreisebestimmungen für jeden europäischen Pass in 198 Länder: Visum, eTA, ETA und ESTA, mit geprüften amtlichen Gebühren.',
   h1: 'Wohin können Sie mit Ihrem Pass reisen?', lead: 'Einreisebestimmungen für 198 Reiseziele, in Ihrer Sprache. Angaben, die wir bei amtlichen Quellen geprüft haben, sind markiert.',
@@ -53,6 +56,7 @@ de: {
   ti_or: '{c}: Einreisebestimmungen für 198 Länder | Victyc', d_or: '{c}: wo Sie ein Visum, eine Online-Genehmigung oder gar nichts brauchen. Amtliche Gebühren für Großbritannien, die USA und Kanada.', home: 'Start'
 },
 it: {
+  rec: 'Aziende che consigliamo',
   t_home: 'Dove posso viaggiare con il mio passaporto? Visti e requisiti | Victyc',
   d_home: 'Requisiti d’ingresso per ogni passaporto europeo in 198 destinazioni: visti, eTA, ETA ed ESTA, con tariffe ufficiali verificate.',
   h1: 'Dove puoi viaggiare con il tuo passaporto?', lead: 'Requisiti d’ingresso per 198 destinazioni, nella tua lingua. I dati verificati su fonti ufficiali sono segnalati.',
@@ -70,6 +74,7 @@ it: {
   ti_or: '{c}: requisiti d’ingresso per 198 paesi | Victyc', d_or: '{c}: dove serve un visto, un’autorizzazione online o niente. Tariffe ufficiali per Regno Unito, Stati Uniti e Canada.', home: 'Home'
 },
 pt: {
+  rec: 'Empresas que recomendamos',
   t_home: 'Para onde posso viajar com o meu passaporte? Vistos e requisitos | Victyc',
   d_home: 'Requisitos de entrada para cada passaporte europeu em 198 destinos: vistos, eTA, ETA e ESTA, com taxas oficiais verificadas.',
   h1: 'Para onde pode viajar com o seu passaporte?', lead: 'Requisitos de entrada para 198 destinos, na sua língua. Os dados verificados em fontes oficiais estão assinalados.',
@@ -87,6 +92,7 @@ pt: {
   ti_or: '{c}: requisitos de entrada para 198 países | Victyc', d_or: '{c}: onde precisa de visto, de autorização online ou de nada. Taxas oficiais para o Reino Unido, os EUA e o Canadá.', home: 'Início'
 },
 nl: {
+  rec: 'Bedrijven die we aanraden',
   t_home: 'Waar kan ik naartoe met mijn paspoort? Visa en inreisregels | Victyc',
   d_home: 'Inreisregels voor elk Europees paspoort naar 198 bestemmingen: visa, eTA, ETA en ESTA, met gecontroleerde officiële tarieven.',
   h1: 'Waar kun je naartoe met je paspoort?', lead: 'Inreisregels voor 198 bestemmingen, in je eigen taal. Gegevens die we bij officiële bronnen hebben gecontroleerd, zijn gemarkeerd.',
@@ -104,6 +110,7 @@ nl: {
   ti_or: '{c}: inreisregels voor 198 landen | Victyc', d_or: '{c}: waar je een visum, online toestemming of niets nodig hebt. Officiële tarieven voor het VK, de VS en Canada.', home: 'Home'
 },
 ca: {
+  rec: 'Empreses que recomanem',
   t_home: 'On puc viatjar amb el meu passaport? Visats i requisits | Victyc',
   d_home: 'Requisits d’entrada per a cada passaport europeu a 198 destinacions: visats, eTA, ETA i ESTA, amb les taxes oficials verificades.',
   h1: 'On pots viatjar amb el teu passaport?', lead: 'Requisits d’entrada de 198 destinacions, en el teu idioma. Les dades verificades amb fonts oficials hi són marcades.',
@@ -121,6 +128,7 @@ ca: {
   ti_or: '{c}: requisits d’entrada per a 198 països | Victyc', d_or: '{c}: on cal visat, una autorització en línia o res. Taxes oficials del Regne Unit, els EUA i el Canadà.', home: 'Inici'
 },
 pl: {
+  rec: 'Firmy, które polecamy',
   t_home: 'Dokąd mogę polecieć z moim paszportem? Wizy i wymogi wjazdowe | Victyc',
   d_home: 'Wymogi wjazdowe dla każdego europejskiego paszportu w 198 krajach: wizy, eTA, ETA i ESTA, ze sprawdzonymi opłatami urzędowymi.',
   h1: 'Dokąd możesz podróżować ze swoim paszportem?', lead: 'Wymogi wjazdowe 198 krajów w Twoim języku. Dane sprawdzone w oficjalnych źródłach są oznaczone.',
@@ -138,6 +146,7 @@ pl: {
   ti_or: '{c}: wymogi wjazdowe do 198 krajów | Victyc', d_or: '{c}: gdzie potrzebujesz wizy, zezwolenia online, a gdzie niczego. Oficjalne opłaty: Wielka Brytania, USA i Kanada.', home: 'Start'
 },
 cs: {
+  rec: 'Firmy, které doporučujeme',
   t_home: 'Kam mohu cestovat se svým pasem? Víza a podmínky vstupu | Victyc',
   d_home: 'Podmínky vstupu pro každý evropský pas do 198 zemí: víza, eTA, ETA a ESTA, s ověřenými úředními poplatky.',
   h1: 'Kam můžete cestovat se svým pasem?', lead: 'Podmínky vstupu do 198 zemí ve vašem jazyce. Údaje ověřené v oficiálních zdrojích jsou označené.',
@@ -155,6 +164,7 @@ cs: {
   ti_or: '{c}: podmínky vstupu do 198 zemí | Victyc', d_or: '{c}: kde potřebujete vízum, online povolení nebo nic. Úřední poplatky pro Spojené království, USA a Kanadu.', home: 'Úvod'
 },
 sk: {
+  rec: 'Firmy, ktoré odporúčame',
   t_home: 'Kam môžem cestovať so svojím pasom? Víza a podmienky vstupu | Victyc',
   d_home: 'Podmienky vstupu pre každý európsky pas do 198 krajín: víza, eTA, ETA a ESTA, s overenými úradnými poplatkami.',
   h1: 'Kam môžete cestovať so svojím pasom?', lead: 'Podmienky vstupu do 198 krajín vo vašom jazyku. Údaje overené v oficiálnych zdrojoch sú označené.',
@@ -172,6 +182,7 @@ sk: {
   ti_or: '{c}: podmienky vstupu do 198 krajín | Victyc', d_or: '{c}: kde potrebujete vízum, online povolenie alebo nič. Úradné poplatky pre Spojené kráľovstvo, USA a Kanadu.', home: 'Úvod'
 },
 hu: {
+  rec: 'Cégek, amelyeket ajánlunk',
   t_home: 'Hová utazhatok az útlevelemmel? Vízum és beutazási feltételek | Victyc',
   d_home: 'Beutazási feltételek minden európai útlevélhez 198 országba: vízum, eTA, ETA és ESTA, ellenőrzött hivatalos díjakkal.',
   h1: 'Hová utazhat az útlevelével?', lead: '198 ország beutazási feltételei az Ön nyelvén. A hivatalos forrásból ellenőrzött adatokat jelöljük.',
@@ -189,6 +200,7 @@ hu: {
   ti_or: '{c}: beutazási feltételek 198 országba | Victyc', d_or: '{c}: hová kell vízum, online engedély, és hová semmi. Hivatalos díjak: Egyesült Királyság, USA, Kanada.', home: 'Főoldal'
 },
 ro: {
+  rec: 'Companii pe care le recomandăm',
   t_home: 'Unde pot călători cu pașaportul meu? Vize și condiții de intrare | Victyc',
   d_home: 'Condiții de intrare pentru fiecare pașaport european în 198 de destinații: vize, eTA, ETA și ESTA, cu taxele oficiale verificate.',
   h1: 'Unde poți călători cu pașaportul tău?', lead: 'Condițiile de intrare pentru 198 de destinații, în limba ta. Datele verificate în surse oficiale sunt marcate.',
@@ -206,6 +218,7 @@ ro: {
   ti_or: '{c}: condiții de intrare în 198 de țări | Victyc', d_or: '{c}: unde ai nevoie de viză, de autorizație online sau de nimic. Taxe oficiale pentru Regatul Unit, SUA și Canada.', home: 'Acasă'
 },
 bg: {
+  rec: 'Компании, които препоръчваме',
   t_home: 'Къде мога да пътувам с паспорта си? Визи и изисквания | Victyc',
   d_home: 'Изисквания за влизане за всеки европейски паспорт в 198 държави: визи, eTA, ETA и ESTA, с проверени официални такси.',
   h1: 'Къде можете да пътувате с паспорта си?', lead: 'Изискванията за влизане в 198 държави на вашия език. Данните, проверени в официални източници, са отбелязани.',
@@ -223,6 +236,7 @@ bg: {
   ti_or: '{c}: изисквания за влизане в 198 държави | Victyc', d_or: '{c}: къде ви трябва виза, онлайн разрешение или нищо. Официални такси за Обединеното кралство, САЩ и Канада.', home: 'Начало'
 },
 el: {
+  rec: 'Εταιρείες που προτείνουμε',
   t_home: 'Πού μπορώ να ταξιδέψω με το διαβατήριό μου; Βίζες και προϋποθέσεις | Victyc',
   d_home: 'Προϋποθέσεις εισόδου για κάθε ευρωπαϊκό διαβατήριο σε 198 χώρες: βίζες, eTA, ETA και ESTA, με επαληθευμένα επίσημα τέλη.',
   h1: 'Πού μπορείτε να ταξιδέψετε με το διαβατήριό σας;', lead: 'Οι προϋποθέσεις εισόδου για 198 προορισμούς, στη γλώσσα σας. Τα στοιχεία που ελέγξαμε σε επίσημες πηγές επισημαίνονται.',
@@ -240,6 +254,7 @@ el: {
   ti_or: '{c}: προϋποθέσεις εισόδου σε 198 χώρες | Victyc', d_or: '{c}: πού χρειάζεστε βίζα, ηλεκτρονική άδεια ή τίποτα. Επίσημα τέλη για Ηνωμένο Βασίλειο, ΗΠΑ και Καναδά.', home: 'Αρχική'
 },
 hr: {
+  rec: 'Tvrtke koje preporučujemo',
   t_home: 'Kamo mogu putovati sa svojom putovnicom? Vize i uvjeti ulaska | Victyc',
   d_home: 'Uvjeti ulaska za svaku europsku putovnicu u 198 zemalja: vize, eTA, ETA i ESTA, s provjerenim službenim pristojbama.',
   h1: 'Kamo možete putovati sa svojom putovnicom?', lead: 'Uvjeti ulaska u 198 zemalja na vašem jeziku. Podaci provjereni u službenim izvorima su označeni.',
@@ -257,6 +272,7 @@ hr: {
   ti_or: '{c}: uvjeti ulaska u 198 zemalja | Victyc', d_or: '{c}: gdje trebate vizu, online odobrenje ili ništa. Službene pristojbe za Ujedinjeno Kraljevstvo, SAD i Kanadu.', home: 'Početna'
 },
 sl: {
+  rec: 'Podjetja, ki jih priporočamo',
   t_home: 'Kam lahko potujem s svojim potnim listom? Vizumi in pogoji vstopa | Victyc',
   d_home: 'Pogoji vstopa za vsak evropski potni list v 198 držav: vizumi, eTA, ETA in ESTA, s preverjenimi uradnimi taksami.',
   h1: 'Kam lahko potujete s svojim potnim listom?', lead: 'Pogoji vstopa v 198 držav v vašem jeziku. Podatki, preverjeni v uradnih virih, so označeni.',
@@ -274,6 +290,7 @@ sl: {
   ti_or: '{c}: pogoji vstopa v 198 držav | Victyc', d_or: '{c}: kje potrebujete vizum, spletno dovoljenje ali nič. Uradne takse za Združeno kraljestvo, ZDA in Kanado.', home: 'Domov'
 },
 sr: {
+  rec: 'Kompanije koje preporučujemo',
   t_home: 'Gde mogu da putujem sa svojim pasošem? Vize i uslovi ulaska | Victyc',
   d_home: 'Uslovi ulaska za svaki evropski pasoš u 198 zemalja: vize, eTA, ETA i ESTA, sa proverenim zvaničnim taksama.',
   h1: 'Gde možete da putujete sa svojim pasošem?', lead: 'Uslovi ulaska u 198 zemalja na vašem jeziku. Podaci provereni u zvaničnim izvorima su označeni.',
@@ -291,6 +308,7 @@ sr: {
   ti_or: '{c}: uslovi ulaska u 198 zemalja | Victyc', d_or: '{c}: gde vam treba viza, onlajn odobrenje ili ništa. Zvanične takse za Ujedinjeno Kraljevstvo, SAD i Kanadu.', home: 'Početna'
 },
 bs: {
+  rec: 'Firme koje preporučujemo',
   t_home: 'Gdje mogu putovati sa svojim pasošem? Vize i uslovi ulaska | Victyc',
   d_home: 'Uslovi ulaska za svaki evropski pasoš u 198 zemalja: vize, eTA, ETA i ESTA, sa provjerenim zvaničnim taksama.',
   h1: 'Gdje možete putovati sa svojim pasošem?', lead: 'Uslovi ulaska u 198 zemalja na vašem jeziku. Podaci provjereni u zvaničnim izvorima su označeni.',
@@ -308,6 +326,7 @@ bs: {
   ti_or: '{c}: uslovi ulaska u 198 zemalja | Victyc', d_or: '{c}: gdje vam treba viza, online odobrenje ili ništa. Zvanične takse za Ujedinjeno Kraljevstvo, SAD i Kanadu.', home: 'Početna'
 },
 mk: {
+  rec: 'Компании што ги препорачуваме',
   t_home: 'Каде можам да патувам со мојот пасош? Визи и услови за влез | Victyc',
   d_home: 'Услови за влез за секој европски пасош во 198 земји: визи, eTA, ETA и ESTA, со проверени официјални такси.',
   h1: 'Каде можете да патувате со вашиот пасош?', lead: 'Условите за влез во 198 земји на вашиот јазик. Податоците проверени во официјални извори се означени.',
@@ -325,6 +344,7 @@ mk: {
   ti_or: '{c}: услови за влез во 198 земји | Victyc', d_or: '{c}: каде ви треба виза, онлајн одобрение или ништо. Официјални такси за Обединетото Кралство, САД и Канада.', home: 'Почетна'
 },
 sq: {
+  rec: 'Kompani që rekomandojmë',
   t_home: 'Ku mund të udhëtoj me pasaportën time? Viza dhe kushtet e hyrjes | Victyc',
   d_home: 'Kushtet e hyrjes për çdo pasaportë evropiane në 198 vende: viza, eTA, ETA dhe ESTA, me tarifa zyrtare të verifikuara.',
   h1: 'Ku mund të udhëtoni me pasaportën tuaj?', lead: 'Kushtet e hyrjes për 198 destinacione, në gjuhën tuaj. Të dhënat e verifikuara në burime zyrtare janë të shënuara.',
@@ -342,6 +362,7 @@ sq: {
   ti_or: '{c}: kushtet e hyrjes në 198 vende | Victyc', d_or: '{c}: ku ju duhet vizë, autorizim online ose asgjë. Tarifat zyrtare për Mbretërinë e Bashkuar, SHBA-në dhe Kanadanë.', home: 'Kreu'
 },
 et: {
+  rec: 'Ettevõtted, mida soovitame',
   t_home: 'Kuhu saan oma passiga reisida? Viisad ja sisenemisnõuded | Victyc',
   d_home: 'Sisenemisnõuded iga Euroopa passi jaoks 198 riiki: viisad, eTA, ETA ja ESTA, kontrollitud ametlike tasudega.',
   h1: 'Kuhu saate oma passiga reisida?', lead: '198 sihtkoha sisenemisnõuded teie keeles. Ametlikest allikatest kontrollitud andmed on märgitud.',
@@ -359,6 +380,7 @@ et: {
   ti_or: '{c}: sisenemisnõuded 198 riiki | Victyc', d_or: '{c}: kuhu on vaja viisat, veebiluba või mitte midagi. Ametlikud tasud: Ühendkuningriik, USA ja Kanada.', home: 'Avaleht'
 },
 lv: {
+  rec: 'Uzņēmumi, kurus iesakām',
   t_home: 'Kur varu ceļot ar savu pasi? Vīzas un ieceļošanas prasības | Victyc',
   d_home: 'Ieceļošanas prasības katrai Eiropas pasei 198 valstīs: vīzas, eTA, ETA un ESTA, ar pārbaudītām oficiālajām nodevām.',
   h1: 'Kur jūs varat ceļot ar savu pasi?', lead: 'Ieceļošanas prasības 198 galamērķos jūsu valodā. Oficiālos avotos pārbaudītie dati ir atzīmēti.',
@@ -376,6 +398,7 @@ lv: {
   ti_or: '{c}: ieceļošanas prasības 198 valstīs | Victyc', d_or: '{c}: kur vajadzīga vīza, tiešsaistes atļauja vai nekas. Oficiālās nodevas: Apvienotā Karaliste, ASV un Kanāda.', home: 'Sākums'
 },
 lt: {
+  rec: 'Įmonės, kurias rekomenduojame',
   t_home: 'Kur galiu keliauti su savo pasu? Vizos ir atvykimo reikalavimai | Victyc',
   d_home: 'Atvykimo reikalavimai kiekvienam Europos pasui į 198 šalis: vizos, eTA, ETA ir ESTA, su patikrintais oficialiais mokesčiais.',
   h1: 'Kur galite keliauti su savo pasu?', lead: '198 kelionės krypčių atvykimo reikalavimai jūsų kalba. Oficialiuose šaltiniuose patikrinti duomenys pažymėti.',
@@ -393,6 +416,7 @@ lt: {
   ti_or: '{c}: atvykimo reikalavimai 198 šalims | Victyc', d_or: '{c}: kur reikia vizos, leidimo internetu ar nieko. Oficialūs mokesčiai: Jungtinė Karalystė, JAV ir Kanada.', home: 'Pradžia'
 },
 fi: {
+  rec: 'Suosittelemamme yritykset',
   t_home: 'Minne voin matkustaa passillani? Viisumit ja maahantulo | Victyc',
   d_home: 'Maahantulovaatimukset jokaiselle eurooppalaiselle passille 198 maahan: viisumit, eTA, ETA ja ESTA, tarkistetut viralliset maksut.',
   h1: 'Minne voit matkustaa passillasi?', lead: '198 kohteen maahantulovaatimukset omalla kielelläsi. Virallisista lähteistä tarkistetut tiedot on merkitty.',
@@ -410,6 +434,7 @@ fi: {
   ti_or: '{c}: maahantulovaatimukset 198 maahan | Victyc', d_or: '{c}: missä tarvitset viisumin, verkkoluvan tai et mitään. Viralliset maksut: Iso-Britannia, Yhdysvallat ja Kanada.', home: 'Etusivu'
 },
 sv: {
+  rec: 'Företag vi rekommenderar',
   t_home: 'Vart kan jag resa med mitt pass? Visum och inresekrav | Victyc',
   d_home: 'Inresekrav för varje europeiskt pass till 198 länder: visum, eTA, ETA och ESTA, med kontrollerade officiella avgifter.',
   h1: 'Vart kan du resa med ditt pass?', lead: 'Inresekrav för 198 resmål, på ditt språk. Uppgifter som vi kontrollerat mot officiella källor är markerade.',
@@ -427,6 +452,7 @@ sv: {
   ti_or: '{c}: inresekrav för 198 länder | Victyc', d_or: '{c}: var du behöver visum, onlinetillstånd eller ingenting. Officiella avgifter för Storbritannien, USA och Kanada.', home: 'Start'
 },
 da: {
+  rec: 'Virksomheder vi anbefaler',
   t_home: 'Hvor kan jeg rejse hen med mit pas? Visum og indrejseregler | Victyc',
   d_home: 'Indrejseregler for hvert europæisk pas til 198 lande: visum, eTA, ETA og ESTA, med kontrollerede officielle gebyrer.',
   h1: 'Hvor kan du rejse hen med dit pas?', lead: 'Indrejseregler for 198 rejsemål på dit eget sprog. Oplysninger, vi har kontrolleret hos officielle kilder, er markeret.',
@@ -444,6 +470,7 @@ da: {
   ti_or: '{c}: indrejseregler for 198 lande | Victyc', d_or: '{c}: hvor du skal have visum, onlinetilladelse eller intet. Officielle gebyrer for Storbritannien, USA og Canada.', home: 'Forside'
 },
 no: {
+  rec: 'Selskaper vi anbefaler',
   t_home: 'Hvor kan jeg reise med passet mitt? Visum og innreiseregler | Victyc',
   d_home: 'Innreiseregler for hvert europeisk pass til 198 land: visum, eTA, ETA og ESTA, med kontrollerte offisielle gebyrer.',
   h1: 'Hvor kan du reise med passet ditt?', lead: 'Innreiseregler for 198 reisemål på ditt eget språk. Opplysninger vi har kontrollert hos offisielle kilder, er merket.',
@@ -461,6 +488,7 @@ no: {
   ti_or: '{c}: innreiseregler for 198 land | Victyc', d_or: '{c}: hvor du trenger visum, nettillatelse eller ingenting. Offisielle gebyrer for Storbritannia, USA og Canada.', home: 'Forside'
 },
 is: {
+  rec: 'Fyrirtæki sem við mælum með',
   t_home: 'Hvert get ég ferðast með vegabréfinu mínu? Vegabréfsáritanir | Victyc',
   d_home: 'Kröfur við komu fyrir hvert evrópskt vegabréf til 198 landa: áritanir, eTA, ETA og ESTA, með staðfestum opinberum gjöldum.',
   h1: 'Hvert getur þú ferðast með vegabréfinu þínu?', lead: 'Kröfur við komu til 198 áfangastaða á þínu tungumáli. Upplýsingar sem við höfum staðfest hjá opinberum aðilum eru merktar.',
@@ -478,6 +506,7 @@ is: {
   ti_or: '{c}: kröfur við komu til 198 landa | Victyc', d_or: '{c}: hvar þú þarft áritun, rafræna heimild eða ekkert. Opinber gjöld fyrir Bretland, Bandaríkin og Kanada.', home: 'Forsíða'
 },
 uk: {
+  rec: 'Компанії, які ми рекомендуємо',
   t_home: 'Куди я можу поїхати зі своїм паспортом? Візи та умови в’їзду | Victyc',
   d_home: 'Умови в’їзду для кожного європейського паспорта до 198 країн: візи, eTA, ETA та ESTA, з перевіреними офіційними зборами.',
   h1: 'Куди ви можете поїхати зі своїм паспортом?', lead: 'Умови в’їзду до 198 країн вашою мовою. Дані, перевірені за офіційними джерелами, позначено.',
@@ -495,6 +524,7 @@ uk: {
   ti_or: '{c}: умови в’їзду до 198 країн | Victyc', d_or: '{c}: куди потрібна віза, онлайн-дозвіл, а куди нічого. Офіційні збори: Велика Британія, США і Канада.', home: 'Головна'
 },
 ru: {
+  rec: 'Компании, которые мы рекомендуем',
   t_home: 'Куда я могу поехать со своим паспортом? Визы и правила въезда | Victyc',
   d_home: 'Правила въезда для каждого европейского паспорта в 198 стран: визы, eTA, ETA и ESTA, с проверенными официальными сборами.',
   h1: 'Куда можно поехать с вашим паспортом?', lead: 'Правила въезда в 198 стран на вашем языке. Данные, проверенные по официальным источникам, отмечены.',
@@ -512,6 +542,7 @@ ru: {
   ti_or: '{c}: правила въезда в 198 стран | Victyc', d_or: '{c}: куда нужна виза, онлайн-разрешение, а куда ничего. Официальные сборы: Великобритания, США и Канада.', home: 'Главная'
 },
 tr: {
+  rec: 'Önerdiğimiz şirketler',
   t_home: 'Pasaportumla nereye seyahat edebilirim? Vize ve giriş koşulları | Victyc',
   d_home: 'Her Avrupa pasaportu için 198 ülkeye giriş koşulları: vize, eTA, ETA ve ESTA, doğrulanmış resmî ücretlerle.',
   h1: 'Pasaportunuzla nereye seyahat edebilirsiniz?', lead: '198 destinasyonun giriş koşulları, kendi dilinizde. Resmî kaynaklardan doğrulanan bilgiler işaretlidir.',

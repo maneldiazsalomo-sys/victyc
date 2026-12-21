@@ -521,7 +521,7 @@ function home(){
   <div>${faq([['¿Victyc tramita visados?','No. Somos una web informativa. No pedimos pasaportes, DNI ni datos de viaje, y no hacemos trámites por nadie. Te enlazamos a la web oficial para que lo hagas tú.'],
   ['¿De dónde salen los datos?','Los precios y condiciones marcados como verificados salen de webs oficiales de gobiernos, con fecha de revisión. El requisito general para cada combinación de países sale de un conjunto de datos público y lo marcamos como orientativo hasta verificarlo.'],
   ['¿Qué significa «pendiente de verificar»?','Que todavía no hemos comprobado ese dato en una fuente oficial. Úsalo como orientación y confírmalo en la web del gobierno de destino o en tu Ministerio de Exteriores.'],
-  ['¿Cobráis algo?','No. La información es gratuita. La web se mantiene con publicidad y, cuando los haya, con enlaces de afiliado marcados como tales.'],
+  ['¿Cobráis algo?','No. La información es gratuita. La web se mantiene con publicidad y, cuando los haya, con enlaces de afiliado, siempre con un aviso de que podemos recibir una comisión.'],
   ['¿Los enlaces de afiliado cambian lo que contáis?','No. Una comisión nunca cambia el contenido de una ficha ni el orden de la información oficial, que siempre va primero.']])}</div>
  </div></section>`}
 const leadStory=g=>`<a class="lead-story rv" href="#guia-${g.id}"><div class="im"><img src="img/${GIMG[g.id]}.jpg" alt="" loading="lazy"></div><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></a>`;
@@ -661,7 +661,6 @@ function lvView(c){
   <p class="src" style="margin-top:22px">Cuando un dato aparece como «pendiente de verificar» es porque no lo hemos encontrado en una fuente oficial. Las tasas y los importes cambian a menudo: confírmalos en la web oficial o en el consulado antes de presentar la solicitud. Victyc no tramita visados.</p>
  </div><aside class="side">
   <div class="box lvtoc"><h3>En esta página</h3>${L.types.map(t=>`<a href="${lvHref(c,t.id)}" data-a="${t.id}">${sqc(lvCol(t.id))}${esc(LV_T[t.id]||t.id)}</a>`).join('')}</div>
-  <div class="aff"><span class="lbl">Empresas que recomendamos</span><h3 style="font-size:19px">Seguro médico para estudiantes y expatriados</h3><p style="font-size:15px;margin:0;color:var(--mute)">Espacio reservado para partners. Sin acuerdo activo todavía.</p></div>
   <div class="ad">Espacio publicitario</div>
  </aside></div></section>
  <section class="band" style="padding-top:0"><div class="wrap">
@@ -805,8 +804,7 @@ function whPage(o,c){
   <p class="src" style="margin-top:18px">Información orientativa. Los cupos y las condiciones pueden cambiar cada año: confírmalos en la web oficial antes de presentar la solicitud.</p>
  </div><aside class="side">
   <div class="box"><h3>Más puertas para ${esc(nm(o))}</h3>${others.length?others.map(x=>`<p style="margin:0 0 10px"><a class="arrow" style="border:0" href="${whLink(o,x)}">Working Holiday en ${esc(nm(x))}</a></p>`).join(''):'<p style="font-size:15px;color:var(--mute);margin:0">Este es tu único acuerdo en los países que cubrimos.</p>'}<p style="margin:14px 0 0"><a class="arrow" href="#working-holiday">Ver todas</a></p></div>
-  <div class="aff"><span class="lbl">Empresas que recomendamos</span><h3 style="font-size:19px">Seguro para Working Holiday</h3><p style="font-size:15px;margin:0;color:var(--mute)">Espacio reservado para partners. Sin acuerdo activo todavía.</p></div>
-  <div class="aff"><span class="lbl">Empresas que recomendamos</span><h3 style="font-size:19px">eSIM para tus primeras semanas</h3><p style="font-size:15px;margin:0 0 12px;color:var(--mute)">Datos desde que aterrizas, mientras consigues una línea local.</p><p style="margin:0"><a class="arrow" href="#esim">Cómo elegir una eSIM ${arrow}</a></p></div>
+  <div class="aff"><span class="lbl">Para tu viaje</span><h3 style="font-size:19px">eSIM para tus primeras semanas</h3><p style="font-size:15px;margin:0 0 12px;color:var(--mute)">Datos desde que aterrizas, mientras consigues una línea local.</p><p style="margin:0"><a class="arrow" href="#esim">Cómo elegir una eSIM ${arrow}</a></p></div>
   <div class="box"><h3>También en ${esc(nm(c))}</h3><p style="margin:0 0 10px"><a class="arrow" style="border:0" href="#visados-${c.toLowerCase()}">Estudiar, trabajar o vivir en ${esc(nm(c))}</a></p><p style="margin:0"><a class="arrow" style="border:0" href="${pairLink(o,c)}">Viaje corto de turismo</a></p></div>
  </aside></div></section>
  ${mates.length?`<section class="band" style="padding-top:0"><div class="wrap"><h3 style="font-size:28px">Otros pasaportes con Working Holiday en ${esc(nm(c))}</h3><div class="chips" style="margin-top:16px">${mates.map(x=>`<a class="chip" href="${whLink(x,c)}">${esc(nm(x))}</a>`).join('')}</div></div></section>`:''}`}

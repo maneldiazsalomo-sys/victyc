@@ -17,7 +17,7 @@ import crypto from 'node:crypto';
 
 const PASSWORD = process.env.DASH_PASSWORD;
 const OUT = process.env.OUT || 'p/g948xbp83bnr/data.enc.json';
-const GSC_SITE = process.env.GSC_SITE || 'https://victyc.com/';
+const GSC_SITE = process.env.GSC_SITE || 'sc-domain:victyc.com';
 // Instagram accepta dos tipus de token: «IG…» (Instagram Login, graph.instagram.com)
 // o «EAA…» (Business Login de Meta, graph.facebook.com amb l'id del compte).
 const IG_TOKEN = process.env.IG_TOKEN || '';

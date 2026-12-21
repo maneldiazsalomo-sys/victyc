@@ -4,7 +4,8 @@ const RAW=window.VICTYC_DATA;
 const ORIG=Object.keys(RAW.o);
 const REQ={};for(const o of ORIG){REQ[o]={};for(const p of RAW.o[o].split(',')){const [k,v]=p.split(':');REQ[o][k]=v}}
 /* Correcciones verificadas en fuente oficial: Nicaragua pasó a necesitar visado para el Reino Unido (gov.uk, lista de visa nationals, 10/12/2026) */
-const OVR={'NI-GB':'v'};for(const k in OVR){const [o,d]=k.split('-');if(REQ[o])REQ[o][d]=OVR[k]}
+/* Tailandia (15/09/2026): fin de la exención de 60 días; 30 días solo para 60 países (España sí; ningún país latinoamericano). Sin acuerdo bilateral, hace falta visado, que se pide en thaievisa.go.th (TAT News y lista del Ministerio de Asuntos Exteriores de Tailandia) */
+const OVR={'NI-GB':'v','ES-TH':'30'};for(const o of 'MX CO EC GT CU DO PA UY VE BO PY SV CR'.split(' '))OVR[o+'-TH']='e';for(const k in OVR){const [o,d]=k.split('-');if(REQ[o])REQ[o][d]=OVR[k]}
 let dn;try{dn=new Intl.DisplayNames(['es'],{type:'region'})}catch(e){dn=null}
 const NM={XK:'Kosovo',PS:'Palestina',TW:'Taiwán',MO:'Macao',HK:'Hong Kong'};
 const nm=c=>NM[c]||(dn?(dn.of(c)||c):c);
@@ -43,6 +44,12 @@ const PROG={
 const PAIR={
  'ES-US':{notes:['El pasaporte debe tener chip biométrico. Los pasaportes provisionales no sirven para viajar sin visado.','Se recomienda pedir el ESTA al menos 72 horas antes del viaje.','Necesitas visado (no ESTA) para estudiar, trabajar, hacer de au pair o entrar en barco o avión privado, entre otros casos, y si has viajado a Irán, Irak, Corea del Norte, Sudán, Siria, Libia, Somalia, Yemen o Cuba en las fechas que indica el Ministerio.']},
  'ES-GB':{notes:['El DNI ya no sirve para entrar en el Reino Unido: necesitas pasaporte válido. Hay una excepción para quien tiene estatus del EU Settlement Scheme vinculado a su DNI.','Desde el 25/02/2026 no se permite embarcar sin una ETA aprobada, también para menores.'],src:[['Ministerio de Asuntos Exteriores de España, recomendaciones de viaje al Reino Unido','https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Reino-Unido']]},
+ 'ES-TH':{name:'Exención de visado',full:'Entrada sin visado hasta 30 días (turismo)',
+  facts:[['30 días','Estancia máxima sin visado desde el 15/09/2026'],['2 al año','Entradas por frontera terrestre con la exención'],['0 €','No hay trámite previo']],
+  notes:['Hasta el 14/09/2026 la estancia sin visado era de 60 días. Quien entró antes de esa fecha conserva los 60 días.','Para estudiar, trabajar o quedarte más tiempo necesitas visado, que se pide en thaievisa.go.th.'],
+  url:'https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/',urlName:'Autoridad de Turismo de Tailandia',
+  src:[['Autoridad de Turismo de Tailandia (TAT News), nuevas exenciones de 30 y 15 días desde el 15/09/2026','https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/'],['Ministerio de Asuntos Exteriores de Tailandia, lista de países con exención de 30 días (15/09/2026)','https://image.mfa.go.th/mfa/0/zE6021nSnu/0303/%E0%B8%9C.30.pdf']],
+  guide:null},
  'ES-CN':{name:'Exención de visado',full:'Entrada sin visado hasta 30 días',
   facts:[['30 días','Estancia máxima sin visado'],['31/12/2028','Fecha hasta la que se amplía la medida'],['0 €','No hay trámite previo']],
   notes:['Vale para negocios, turismo, visitas a familiares o amigos, intercambios y tránsito. Para trabajar o estudiar hace falta visado.','Necesitas un pasaporte ordinario español válido.'],

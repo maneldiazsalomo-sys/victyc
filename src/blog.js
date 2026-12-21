@@ -1,11 +1,36 @@
 /* Blog de Victyc: artículos de todo tipo (consejos, documentos, Europa, datos, familia, imprevistos).
    Regla: solo datos comprobados en fuentes oficiales; lo orientativo se marca como tal. */
-const BCATS={consejos:'Antes de viajar',documentos:'Documentos',europa:'Europa',datos:'Datos',familia:'Familia',imprevistos:'Imprevistos'};
+const BCATS={novedades:'Novedades',consejos:'Antes de viajar',documentos:'Documentos',europa:'Europa',datos:'Datos',familia:'Familia',imprevistos:'Imprevistos'};
 const UK_ETA=['AR','CL','CR','GT','MX','PA','PY','PE','UY'];
 const latamSet=s=>[...s].filter(c=>c!=='ES').sort((a,b)=>coll.compare(nm(a),nm(b)));
 const chips=l=>`<div class="chipl">${l.map(c=>`<span>${esc(nm(c))}</span>`).join('')}</div>`;
 
 const POSTS=[
+ {id:'tailandia-30-dias-visado',cat:'novedades',img:'th',f:'2026-12-21',t:'Tailandia recorta a 30 días la entrada sin visado y México y Colombia ya necesitan visado',
+  d:'Desde el 15 de septiembre de 2026 se acabaron los 60 días sin visado. Quién sigue entrando libre y quién tiene que pedir el visado electrónico.',
+  r:['ES-TH','MX-TH','CO-TH','AR-TH'],
+  b:`<p>Tailandia cambió sus reglas de entrada el <strong>15 de septiembre de 2026</strong>. La exención de <strong>60 días</strong> que tenían 93 países desapareció y se sustituyó por una nueva lista mucho más corta. Si viajas este invierno, conviene revisarlo antes de comprar el vuelo.</p>
+<h2>Qué ha cambiado</h2><ul><li>La estancia sin visado para turismo baja a <strong>30 días</strong>.</li><li>Solo la tienen <strong>60 países y territorios</strong>. Las nuevas reglas se publicaron en la Gaceta Real el 31 de agosto de 2026.</li><li>Por frontera terrestre, la exención se puede usar <strong>dos veces por año natural</strong>, con algunas excepciones para países vecinos.</li><li>Quien entró hasta el 14 de septiembre conserva los 60 días de entonces.</li></ul>
+<h2>España: sí, 30 días</h2><p>España está en la nueva lista. Con pasaporte español puedes entrar en Tailandia <strong>sin visado hasta 30 días</strong> por turismo. Para más tiempo, estudiar o trabajar necesitas visado.</p>
+<h2>América Latina: ningún país en la lista de 30 días</h2><p>En la lista oficial de 60 países <strong>no aparece ningún país latinoamericano</strong>. Hay dos situaciones:</p>
+<details class="acc2" open><summary>Argentina, Brasil, Chile y Perú</summary><p>Tienen <strong>acuerdos bilaterales</strong> de exención de visado con Tailandia, que siguen vigentes según el resumen del Ministerio de Asuntos Exteriores tailandés. Confirma con la embajada cuántos días te corresponden antes de viajar.</p></details>
+<details class="acc2"><summary>México, Colombia y el resto</summary><p>Si tu país no está en la lista de 30 días ni tiene acuerdo bilateral, como México, Colombia, Cuba, República Dominicana, Ecuador, Guatemala, Panamá o Uruguay, <strong>necesitas visado</strong>. Se pide por internet en el portal oficial <a href="https://www.thaievisa.go.th/">thaievisa.go.th</a>.</p></details>
+<h2>Cuidado con las webs que cobran de más</h2><p>El visado tailandés se tramita en <strong>thaievisa.go.th</strong>. Desconfía de páginas con nombres parecidos que cobran «gestión» por el mismo formulario.</p>
+<h2>Revisa tu ruta</h2><p>Ya hemos actualizado las fichas de Victyc. Mira la ficha desde <a href="#ruta-es-th">España</a>, <a href="#ruta-mx-th">México</a>, <a href="#ruta-co-th">Colombia</a> o <a href="#ruta-ar-th">Argentina</a>.</p>`,
+  s:[['Autoridad de Turismo de Tailandia (TAT News), nuevas exenciones de 30 y 15 días desde el 15/09/2026','https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/'],['Ministerio de Asuntos Exteriores de Tailandia, lista de países con exención de 30 días (15/09/2026)','https://image.mfa.go.th/mfa/0/zE6021nSnu/0303/%E0%B8%9C.30.pdf'],['Ministerio de Asuntos Exteriores de Tailandia, resumen de la revisión de exenciones de visado de 2026','https://image.mfa.go.th/mfa/0/wdW3FTtVMc/2026-05-22/%E0%B8%95%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B8%9A%E0%B8%97%E0%B8%A7%E0%B8%99%E0%B8%A1%E0%B8%B2%E0%B8%95%E0%B8%A3%E0%B8%81%E0%B8%B2%E0%B8%A3_ver._eng.pdf'],['Gobierno de Tailandia, portal oficial de visados electrónicos','https://www.thaievisa.go.th/']]},
+
+ {id:'vuelos-eeuu-declaracion-congo',cat:'novedades',img:'us',f:'2026-12-21',t:'Vuelos a Estados Unidos: la declaración que te pedirá la aerolínea antes de embarcar',
+  d:'Todos los pasajeros deben declarar que no han estado en la República Democrática del Congo en los últimos 21 días. Quién la firma y qué pasa si no lo haces.',
+  r:['MX-US','ES-US','CO-US','AR-US'],
+  b:`<p>Si vuelas a Estados Unidos, o haces escala allí, la aerolínea te pedirá una <strong>declaración de salud</strong> antes de embarcar. La exige el CDC, la agencia de salud pública de EE. UU., por el brote de ébola en la República Democrática del Congo.</p>
+<h2>Qué declaras</h2><p>Que <strong>no has estado en la República Democrática del Congo en los 21 días anteriores</strong> a tu vuelo. Cuenta también una escala en un aeropuerto del Congo, aunque no salgas del avión.</p>
+<h2>A quién afecta</h2><ul><li>A <strong>todos</strong> los pasajeros de vuelos internacionales a EE. UU., también en conexión.</li><li>Da igual si viajas con visa, con ESTA, con pasaporte estadounidense o con green card.</li><li>Por los menores de 18 años firma uno de los padres, el tutor u otro adulto autorizado.</li></ul>
+<h2>Cómo se hace</h2><p>No hay que pedir nada por internet ni pagar. Lo gestiona <strong>la aerolínea</strong>: con una firma en papel o digital, una casilla en la web al facturar o de palabra en el mostrador. El formulario oficial existe en español.</p>
+<h2>Desde cuándo y hasta cuándo</h2><p>Se aplica desde el <strong>3 de noviembre de 2026</strong> y el CDC la renovó en diciembre de 2026. Revisa la página oficial del CDC antes de volar, porque puede prorrogarse o terminar.</p>
+<h2>Qué pasa si no la firmas</h2><p>La aerolínea <strong>no te dejará embarcar</strong>. Declarar algo falso a sabiendas puede ser un delito federal en EE. UU. Si te equivocas al responder, avisa a tu aerolínea: el CDC no puede corregir declaraciones.</p>
+<h2>Lo demás no cambia</h2><p>Sigues necesitando tu <a href="#guia-visa-americana-mexico">visa americana</a> o tu <a href="#guia-esta-precio">ESTA</a>, como siempre.</p>`,
+  s:[['CDC, orden de declaración para todos los viajeros aéreos a EE. UU.','https://www.cdc.gov/port-health/legal-authorities/attestation-order.html'],['CDC, situación del brote de ébola','https://www.cdc.gov/ebola/situation-summary/']]},
+
  {id:'regla-90-180',cat:'europa',img:'fr',f:'2026-12-21',t:'La regla de los 90 días en 180, explicada con ejemplos',
   d:'Cómo se cuentan de verdad los días en el espacio Schengen, por qué no se «reinicia» al salir y cómo evitar pasarte.',
   r:['MX-ES','AR-FR','CO-IT'],

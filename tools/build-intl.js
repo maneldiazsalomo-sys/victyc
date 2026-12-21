@@ -87,10 +87,42 @@ const AFF = [
 ];
 
 // Tiqets (Awin) por idioma: solo programas aprobados que pagan en EUR
+// Tiqets (Awin, EUR): programa DE para alemán, programa ES para el resto (Tiqets acepta un solo programa por publisher).
+// site = idioma de tiqets.com; si Tiqets no tiene ese idioma, inglés con el nombre del país en inglés.
 const TQ = {
+  en: { mid: 12426, site: 'en', lbl: 'Tickets & activities' },
+  fr: { mid: 12426, site: 'fr', lbl: 'Billets et activités' },
   de: { mid: 8616, site: 'de', lbl: 'Tickets & Aktivitäten' },
+  it: { mid: 12426, site: 'it', lbl: 'Biglietti e attività' },
+  pt: { mid: 12426, site: 'pt', lbl: 'Bilhetes e atividades' },
+  nl: { mid: 12426, site: 'nl', lbl: 'Tickets en activiteiten' },
+  ca: { mid: 12426, site: 'ca', lbl: 'Entrades i activitats' },
+  pl: { mid: 12426, site: 'pl', lbl: 'Bilety i atrakcje' },
+  cs: { mid: 12426, site: 'cs', lbl: 'Vstupenky a aktivity' },
+  sk: { mid: 12426, site: 'en', lbl: 'Vstupenky a aktivity' },
+  hu: { mid: 12426, site: 'en', lbl: 'Jegyek és programok' },
+  ro: { mid: 12426, site: 'en', lbl: 'Bilete și activități' },
+  bg: { mid: 12426, site: 'en', lbl: 'Билети и забавления' },
+  el: { mid: 12426, site: 'el', lbl: 'Εισιτήρια και δραστηριότητες' },
+  hr: { mid: 12426, site: 'en', lbl: 'Ulaznice i aktivnosti' },
+  sl: { mid: 12426, site: 'en', lbl: 'Vstopnice in dejavnosti' },
+  sr: { mid: 12426, site: 'en', lbl: 'Ulaznice i aktivnosti' },
+  bs: { mid: 12426, site: 'en', lbl: 'Ulaznice i aktivnosti' },
+  mk: { mid: 12426, site: 'en', lbl: 'Билети и активности' },
+  sq: { mid: 12426, site: 'en', lbl: 'Bileta dhe aktivitete' },
+  et: { mid: 12426, site: 'en', lbl: 'Piletid ja tegevused' },
+  lv: { mid: 12426, site: 'en', lbl: 'Biļetes un aktivitātes' },
+  lt: { mid: 12426, site: 'en', lbl: 'Bilietai ir veiklos' },
+  fi: { mid: 12426, site: 'en', lbl: 'Liput ja aktiviteetit' },
+  sv: { mid: 12426, site: 'sv', lbl: 'Biljetter och aktiviteter' },
+  da: { mid: 12426, site: 'da', lbl: 'Billetter og aktiviteter' },
+  no: { mid: 12426, site: 'en', lbl: 'Billetter og aktiviteter' },
+  is: { mid: 12426, site: 'en', lbl: 'Miðar og afþreying' },
+  uk: { mid: 12426, site: 'en', lbl: 'Квитки та розваги' },
+  ru: { mid: 12426, site: 'ru', lbl: 'Билеты и развлечения' },
+  tr: { mid: 12426, site: 'en', lbl: 'Biletler ve aktiviteler' },
 };
-const tqTpl = (l, t) => { const q = TQ[l]; if (!q) return ''; const base = `https://www.awin1.com/cread.php?awinmid=${q.mid}&awinaffid=3195661&ued=`; return `<p class="ix-esr ix-tq"><span>${esc(q.lbl)}</span><a data-tq="${esc(base)}" data-tqs="https://www.tiqets.com/${q.site}/search?q=" href="${esc(base + encodeURIComponent('https://www.tiqets.com/' + q.site + '/'))}" target="_blank" rel="sponsored noopener">Tiqets →</a><small>${esc(t.aff)}</small></p>`; };
+const tqTpl = (l, t) => { const q = TQ[l]; if (!q) return ''; const base = `https://www.awin1.com/cread.php?awinmid=${q.mid}&awinaffid=3195661&ued=`; return `<p class="ix-esr ix-tq"><span>${esc(q.lbl)}</span><a data-tq="${esc(base)}"${q.site !== l ? ' data-tqen="1"' : ''} data-tqs="https://www.tiqets.com/${q.site}/search?q=" href="${esc(base + encodeURIComponent('https://www.tiqets.com/' + q.site + '/'))}" target="_blank" rel="sponsored noopener">Tiqets →</a><small>${esc(t.aff)}</small></p>`; };
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] ?? '');

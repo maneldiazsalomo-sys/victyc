@@ -132,7 +132,7 @@ const GUIDES=[
 <h2>Sin ETA no se embarca</h2><p>Desde el <strong>25 de febrero de 2026</strong> las compañías no dejan embarcar sin una ETA aprobada. También la necesitan los menores.</p>
 <h2>Pasaporte, no DNI</h2><p>Los españoles ya no pueden entrar con DNI. Hace falta pasaporte válido, salvo quien tiene estatus del EU Settlement Scheme vinculado al DNI.</p>`,
   s:[PROG.GB.src[0],PAIR['ES-GB'].src[0]]},
- {id:'canada-eta',t:'eTA de Canadá: 7 dólares canadienses y hasta cinco años',d:'Cómo funciona la autorización para volar a Canadá sin visado.',r:['ES-CA','CL-CA'],
+ {id:'canada-eta',t:'eTA de Canadá: 7 dólares canadienses y hasta cinco años',d:'Cómo funciona la autorización para volar a Canadá sin visado.',r:['ES-CA','CL-CA','MX-CA','AR-CA','CR-CA','PA-CA','UY-CA'],
   b:`<p>Si viajas en avión a Canadá y eres de un país exento de visado, necesitas una <strong>eTA</strong>. Cuesta <strong>7 dólares canadienses</strong> por persona y vale <strong>hasta cinco años</strong>, o hasta que caduque el pasaporte.</p>
 <h2>Qué necesitas</h2><p>Pasaporte, tarjeta de crédito y correo electrónico. Cada solicitud es para una sola persona.</p>
 <h2>Cuánto tarda</h2><p>La mayoría se aprueban en minutos. Algunas tardan varios días si piden documentos, así que mejor pedirla antes de comprar el vuelo.</p>`,
@@ -181,8 +181,16 @@ const JPNOTE={PY:'Necesitas un pasaporte electrónico (con chip, norma OACI). Co
  UY:'Japón no acepta los pasaportes uruguayos emitidos desde el 16/04/2025 sin el campo «lugar de nacimiento»; con ellos hace falta visado.',MX:'Si quieres quedarte más de 90 días, debes pedir una prórroga al Ministerio de Justicia de Japón antes de que termine la estancia.'};
 const jpx=o=>({name:'Exención de visado',full:'Sin visado: hasta 90 días en Japón',facts:[['90 días','Estancia máxima por turismo o negocios'],['0 ¥','Sin trámite previo']],
  url:'https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html',urlName:'mofa.go.jp',src:JPSRC,guide:null,extra:JPNOTE[o]||null});
+/* Canadá: eTA para algunos países que necesitan visado, solo en avión (canada.ca, eta-x, actualizado el 02/12/2026) */
+const CAX_SET=new Set('AR CR MX PA UY'.split(' '));
+const CAX={name:'Visado o eTA',full:'Visado de visitante, o eTA si vuelas y cumples los requisitos',
+ facts:[['7 CAD','eTA, si tienes visado de EE. UU. vigente o tuviste visado de Canadá en los últimos 10 años'],['100 CAD','Visado de visitante, si no cumples esos requisitos'],['85 CAD','Datos biométricos, solo con el visado']],
+ url:'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility/eta-x.html',urlName:'canada.ca',
+ src:[['IRCC, eTA para ciudadanos de algunos países que necesitan visado (actualizado el 02/12/2026)','https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility/eta-x.html'],['IRCC, tabla de tasas del visado de visitante','https://ircc.canada.ca/english/information/fees/result.asp?lob=trv']],guide:'canada-eta',
+ extra:'Puedes pedir la eTA (7 CAD, online) en vez del visado si llegas en avión, la estancia es corta (normalmente hasta 6 meses) y tienes un visado de no inmigrante de EE. UU. vigente el día que la pides o has tenido un visado de visitante de Canadá en los últimos 10 años. Si llegas por tierra o en barco, incluido un crucero, necesitas el visado. Si ya tienes un visado de Canadá vigente, viaja con él hasta que caduque.'};
 function getProg(o,d,s,code){
  if(PROG[d]&&PROG[d].when===s[1]&&!/^\d+$/.test(code))return PROG[d];
+ if(d==='CA'&&CAX_SET.has(o)&&s[1]==='v')return CAX;
  if(PROGV[d]&&s[1]==='v')return PROGV[d];
  if(PROGE[d]&&s[1]==='e')return PROGE[d];
  if(d==='JP'&&JPX_SET.has(o)&&s[1]==='f'&&s[2]===90)return jpx(o);
@@ -1068,12 +1076,12 @@ const fxPlane='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentCo
 /* Pasaje de embarque en la cabecera de cada ficha */
 function boardingPass(o,d,s){
  const ph=document.querySelector('#app .phead .wrap');if(!ph||ph.querySelector('.bpass'))return;
- const tag={f:'Sin visado',a:'Autorización online',e:'e-Visa',o:'Visado a la llegada',v:'Visado',n:'No admitida',x:'—'}[s[1]]||'';
+ const tag={f:'Sin visado',a:'Autorización online',e:'e-Visa',o:'Visado a la llegada',v:'Visado',n:'No admitida',x:'—'}[s[1]]||'';const tg=d==='CA'&&s[1]==='v'&&CAX_SET.has(o)?'Visado o eTA':tag;
  const el=document.createElement('div');el.className='bpass';el.setAttribute('aria-hidden','true');
  el.innerHTML=`<div class="bp-c"><small>Desde</small><b>${esc(o)}</b><span>${esc(nm(o))}</span></div>
  <div class="bp-line"><i class="bp-plane">${fxPlane}</i></div>
  <div class="bp-c"><small>Hacia</small><b>${esc(d)}</b><span>${esc(nm(d))}</span></div>
- <div class="bp-stub"><small>Requisito</small><b>${esc(tag)}</b></div>`;
+ <div class="bp-stub"><small>Requisito</small><b>${esc(tg)}</b></div>`;
  ph.appendChild(el);
 }
 

@@ -9,12 +9,12 @@ const fxPlane='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentCo
 /* Pasaje de embarque en la cabecera de cada ficha */
 function boardingPass(o,d,s){
  const ph=document.querySelector('#app .phead .wrap');if(!ph||ph.querySelector('.bpass'))return;
- const tag={f:'Sin visado',a:'Autorización online',e:'e-Visa',o:'Visado a la llegada',v:'Visado',n:'No admitida',x:'—'}[s[1]]||'';
+ const tag={f:'Sin visado',a:'Autorización online',e:'e-Visa',o:'Visado a la llegada',v:'Visado',n:'No admitida',x:'—'}[s[1]]||'';const tg=d==='CA'&&s[1]==='v'&&CAX_SET.has(o)?'Visado o eTA':tag;
  const el=document.createElement('div');el.className='bpass';el.setAttribute('aria-hidden','true');
  el.innerHTML=`<div class="bp-c"><small>Desde</small><b>${esc(o)}</b><span>${esc(nm(o))}</span></div>
  <div class="bp-line"><i class="bp-plane">${fxPlane}</i></div>
  <div class="bp-c"><small>Hacia</small><b>${esc(d)}</b><span>${esc(nm(d))}</span></div>
- <div class="bp-stub"><small>Requisito</small><b>${esc(tag)}</b></div>`;
+ <div class="bp-stub"><small>Requisito</small><b>${esc(tg)}</b></div>`;
  ph.appendChild(el);
 }
 

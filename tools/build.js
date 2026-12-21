@@ -8,8 +8,8 @@ const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'src');
-const BASE = process.argv[2] || '/victyc/';
-const ORIGIN = process.argv[3] || 'https://maneldiazsalomo-sys.github.io';
+const BASE = process.argv[2] || '/';
+const ORIGIN = process.argv[3] || 'https://victyc.com';
 
 const read = f => fs.readFileSync(path.join(SRC, f), 'utf8');
 const attr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -134,6 +134,7 @@ function page(tpl, { h, title, desc, url, main, noindex }) {
   fs.unlinkSync(tmp2);
 
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: ${BASE}p/\nSitemap: ${ORIGIN}${BASE}sitemap.xml\n`);
+  if (ORIGIN === 'https://victyc.com') fs.writeFileSync(path.join(ROOT, 'CNAME'), 'victyc.com\n');
 
   if (errors.length) { console.error('Errores en la app:', errors); process.exit(1); }
   console.log(`${urls.length} páginas indexables en el sitemap, ${hidden} con noindex`);

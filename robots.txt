@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /victyc/p/
-Sitemap: https://maneldiazsalomo-sys.github.io/victyc/sitemap.xml
+Disallow: /p/
+Sitemap: https://victyc.com/sitemap.xml

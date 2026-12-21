@@ -559,7 +559,7 @@ function route(o,d){
     ${etias?`<div class="note"><b>ETIAS, cuando llegue</b>Hoy no se puede pedir. Costará 20 € y la UE avisará de la fecha con meses de antelación. <a href="#guia-etias">Leer la guía</a></div>`:''}
     ${notes.length?`<h2 class="h2s">Lo que tienes que saber</h2><ul style="padding-left:1.2em">${notes.map(n=>`<li style="margin-bottom:10px">${esc(n)}</li>`).join('')}</ul>`:''}
     ${steps.length?`<h2 class="h2s">Paso a paso</h2>${stepCards(steps)}`:''}
-    ${s[1]!=='n'&&s[1]!=='x'?kit(o,d):''}
+    ${s[1]!=='n'&&s[1]!=='x'?kit(o,d)+tiq(d):''}
     <div style="margin-top:36px">
     <details class="acc"><summary>Documentos que conviene llevar<i aria-hidden="true"></i></summary><div class="body"><ul><li>Pasaporte en vigor${o==='ES'&&(EU.has(d)||SCH.has(d))?' o DNI':''}.</li>${s[1]!=='f'&&s[1]!=='x'?`<li>La autorización o el visado aprobado, impreso o en el móvil.</li>`:''}<li>Billete de vuelta o de salida del país.</li><li>Reserva de alojamiento o carta de invitación.</li><li>Seguro de viaje: no siempre es obligatorio, pero es muy recomendable.</li></ul><p class="src">Lista general orientativa. Los documentos exactos los fija el país de destino.</p></div></details>
     <details class="acc"${LV[d]?' open':''}><summary>¿Y si viajo por estudios o trabajo?<i aria-hidden="true"></i></summary><div class="body"><p>Esta ficha cubre viajes cortos de turismo o negocios. ${euMove?`Como ciudadano de la UE puedes estudiar, trabajar y vivir en ${esc(nm(d))} sin visado.`:`Para estudiar, trabajar o vivir en ${esc(nm(d))} hace falta un visado específico, que se pide en la embajada o el consulado.`}</p>${LV[d]&&!euMove?`${(()=>{const t=LV[d].types.find(t=>t.id==='vacaciones_trabajo');return t&&(t.eligible||[]).includes(o)?`<p><b>Buena noticia:</b> con pasaporte de ${esc(nm(o))} puedes pedir el visado de vacaciones y trabajo. <a href="${whLink(o,d)}">Ver tu Working Holiday</a></p>`:''})()}<p><a class="arrow" href="#visados-${d.toLowerCase()}">Ver visados de estudios, trabajo y residencia en ${esc(nm(d))} ${arrow}</a></p>`:''}</div></details>
@@ -867,6 +867,8 @@ const esimA=(p,cls='btn')=>`<a class="${cls}" href="${esc(p.aff||p.url)}" rel="$
 const AFL=()=>ESIM_P.some(p=>p.aff)?'Enlaces de afiliado · no oficiales':'Servicios no oficiales';
 const kitBtn=p=>`<a class="kbtn" href="${esc(p.aff||p.url)}" rel="${p.aff?'sponsored ':''}noopener" target="_blank"><b>${esc(p.n)}</b><small>${p.aff?'enlace de afiliado':'web del proveedor'}</small>${arrow}</a>`;
 const bars='<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+const TQ_ES='https://www.awin1.com/cread.php?awinmid=12426&awinaffid=3195661&ued=';
+const tiq=d=>`<div class="tq rv"><div><p class="eyebrow">Al llegar</p><h3>Qué hacer en ${esc(nm(d))}</h3><p>Entradas y actividades con reserva en línea.</p></div><div><span class="afl">Enlace de afiliado · no oficial</span><a class="kbtn" href="${TQ_ES+encodeURIComponent('https://www.tiqets.com/es/search?q='+nm(d))}" rel="sponsored noopener" target="_blank"><b>Tiqets</b><small>enlace de afiliado</small>${arrow}</a></div></div>`;
 function kit(o,d,cls=''){
  if(o==='ES'&&d&&RLAH.has(d))return `<div class="kit soft ${cls} rv">${bars}<div class="kt"><p class="eyebrow">Para tu viaje</p><h3>En ${esc(nm(d))} navegas como en casa</h3><p>Con línea española no pagas roaming. ¿Sales de la UE después?</p><a class="arrow" href="#esim">Ver eSIM para otros destinos ${arrow}</a></div></div>`;
  const pick=ESIM_P.filter(p=>p.aff);

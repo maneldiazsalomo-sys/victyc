@@ -86,6 +86,12 @@ const AFF = [
   ['Saily', 'https://saily.tpx.lu/HxCxPGOo'],
 ];
 
+// Tiqets (Awin) por idioma: solo programas aprobados que pagan en EUR
+const TQ = {
+  de: { mid: 8616, site: 'de', lbl: 'Tickets & Aktivitäten' },
+};
+const tqTpl = (l, t) => { const q = TQ[l]; if (!q) return ''; const base = `https://www.awin1.com/cread.php?awinmid=${q.mid}&awinaffid=3195661&ued=`; return `<p class="ix-esr ix-tq"><span>${esc(q.lbl)}</span><a data-tq="${esc(base)}" data-tqs="https://www.tiqets.com/${q.site}/search?q=" href="${esc(base + encodeURIComponent('https://www.tiqets.com/' + q.site + '/'))}" target="_blank" rel="sponsored noopener">Tiqets →</a><small>${esc(t.aff)}</small></p>`; };
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] ?? '');
 
@@ -251,7 +257,7 @@ ${esim}`;
   <p class="ix-small">${esc(fill(t.data_n, { d: REVISION }))}</p>
 </div></section>
 ${esim}
-<template id="esimT"><p class="ix-esr"><span>eSIM</span>${AFF.map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener">${n} →</a>`).join('')}<small>${esc(t.aff)}</small></p></template>`;
+<template id="esimT"><p class="ix-esr"><span>eSIM</span>${AFF.map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener">${n} →</a>`).join('')}<small>${esc(t.aff)}</small></p>${tqTpl(l, t)}</template>`;
       const dir = path.join(ROOT, l, o.toLowerCase());
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, 'index.html'), head({ title: fill(t.ti_or, { c: nm }), desc: fill(t.d_or, { c: nm }), url, alts, noindex, img: im }) + header(o) + `\n<main id="app">${main}</main>\n` + footer(o) + scripts);

@@ -1,0 +1,196 @@
+/* Blog de Victyc: artículos de todo tipo (consejos, documentos, Europa, datos, familia, imprevistos).
+   Regla: solo datos comprobados en fuentes oficiales; lo orientativo se marca como tal. */
+const BCATS={consejos:'Antes de viajar',documentos:'Documentos',europa:'Europa',datos:'Datos',familia:'Familia',imprevistos:'Imprevistos'};
+const UK_ETA=['AR','CL','CR','GT','MX','PA','PY','PE','UY'];
+const latamSet=s=>[...s].filter(c=>c!=='ES').sort((a,b)=>coll.compare(nm(a),nm(b)));
+const chips=l=>`<div class="chipl">${l.map(c=>`<span>${esc(nm(c))}</span>`).join('')}</div>`;
+
+const POSTS=[
+ {id:'regla-90-180',cat:'europa',img:'fr',f:'2026-12-21',t:'La regla de los 90 días en 180, explicada con ejemplos',
+  d:'Cómo se cuentan de verdad los días en el espacio Schengen, por qué no se «reinicia» al salir y cómo evitar pasarte.',
+  r:['MX-ES','AR-FR','CO-IT'],
+  b:`<p>Si viajas a Europa sin visado desde México, Argentina, Colombia, Chile, Perú o la mayoría de países de América Latina, puedes quedarte en el espacio Schengen <strong>hasta 90 días dentro de cualquier periodo de 180 días</strong>. Parece sencillo, pero es la regla que más confusión provoca.</p>
+<h2>No son 90 días por viaje</h2><p>Los 90 días se cuentan sumando <strong>todas</strong> tus estancias en los 29 países que aplican la regla. Salir de Europa unos días no pone el contador a cero.</p>
+<h2>La ventana se mueve contigo</h2><p>Cada día que pasas en Schengen, mira hacia atrás 180 días y suma cuántos estuviste dentro. Si la suma, contando el día de hoy, pasa de 90, te has excedido. El día de entrada y el de salida cuentan como días completos.</p>
+<h2>Tres ejemplos</h2>
+<details class="acc2" open><summary>Un viaje largo de una vez</summary><p>Entras el 1 de marzo y te quedas 90 días seguidos. Has agotado el cupo: no podrás volver hasta que los días de ese viaje vayan quedando fuera de la ventana de 180 días.</p></details>
+<details class="acc2"><summary>Varios viajes cortos</summary><p>Haces tres viajes de 30 días en cinco meses. Al empezar el tercero ya llevas 60 días dentro de la ventana, así que solo te quedan 30. Un cuarto viaje en esas fechas ya te haría superar el límite.</p></details>
+<details class="acc2"><summary>Salir unos días y volver</summary><p>Pasas 80 días en España, vas una semana a Marruecos y vuelves. Los 80 días siguen contando: solo te quedan 10 días hasta que los primeros días del viaje salgan de la ventana.</p></details>
+<h2>Por qué ahora importa más</h2><p>Desde el <strong>10 de abril de 2026</strong> funciona en todas las fronteras el Sistema de Entradas y Salidas (EES), que sustituye los sellos del pasaporte y registra cada entrada y salida. Así se detectan automáticamente las estancias que superan el límite.</p>
+<h2>Calcúlalo antes de comprar el vuelo</h2><p>En nuestra <a href="#calculadora-schengen">calculadora Schengen 90/180</a> puedes añadir tus viajes y ver cuántos días te quedan. La Comisión Europea tiene también su propia calculadora oficial.</p>`,
+  s:[['Comisión Europea, calculadora de estancias cortas','https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en'],['Comisión Europea, Sistema de Entradas y Salidas (EES)','https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/smart-borders/entry-exit-system_en'],['Tu Europa, documentos de viaje para ciudadanos de fuera de la UE','https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm']]},
+
+ {id:'ees-sistema-entradas-salidas',cat:'europa',img:'de',f:'2026-12-21',t:'Adiós a los sellos: así funciona el EES en las fronteras de Europa',
+  d:'El nuevo registro biométrico de entradas y salidas ya funciona en toda Europa. Qué datos toma y a quién afecta.',
+  r:['MX-ES','AR-IT','CL-FR'],
+  b:`<p>El <strong>Sistema de Entradas y Salidas (EES)</strong> es el registro automático de las personas de fuera de la UE que viajan a Europa para estancias cortas. Empezó a funcionar de forma progresiva el <strong>12 de octubre de 2025</strong> y está plenamente operativo desde el <strong>10 de abril de 2026</strong>.</p>
+<h2>Qué cambia para ti</h2><ul><li>Ya no te sellan el pasaporte: el EES <strong>sustituye los sellos</strong>.</li><li>La primera vez que cruzas, te toman las <strong>huellas dactilares</strong> y una <strong>foto de la cara</strong>.</li><li>Cada entrada y salida queda registrada con fecha y lugar.</li></ul>
+<h2>Qué datos guarda</h2><p>Tu nombre, los datos del pasaporte, las huellas y la imagen facial, y la fecha y el lugar de cada entrada y salida. También registra las denegaciones de entrada.</p>
+<h2>A quién afecta</h2><p>A los ciudadanos de fuera de la UE que viajan para estancias cortas, tanto si necesitan visado como si no. Se aplica en las fronteras exteriores de 29 países europeos.</p>
+<h2>EES no es ETIAS</h2><p>Son dos sistemas distintos. El EES ya funciona y no hay que pedir nada: se hace en la frontera. El <a href="#guia-etias">ETIAS</a> será una autorización previa que se pedirá por internet, pero todavía no está en marcha.</p>
+<h2>Consejo práctico</h2><p>Como el sistema calcula solo tus días de estancia, conviene llevar la cuenta de la <a href="#blog-regla-90-180">regla de 90 días en 180</a> antes de cada viaje.</p>`,
+  s:[['Comisión Europea, Sistema de Entradas y Salidas (EES)','https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/smart-borders/entry-exit-system_en'],['Comisión Europea, el EES empezó a funcionar el 12 de octubre de 2025','https://home-affairs.ec.europa.eu/news/new-entryexit-system-went-live-12-october-2025-10-13_en']]},
+
+ {id:'pasaporte-validez-europa',cat:'documentos',img:'avion',f:'2026-12-21',t:'¿Te caduca el pasaporte? La regla de los 3 meses y los 10 años en Europa',
+  d:'Para entrar en el espacio Schengen, tu pasaporte tiene que cumplir dos fechas. Muchos viajeros solo miran una.',
+  r:['MX-ES','PE-ES','CO-ES'],
+  b:`<p>Si no eres ciudadano de la UE, tu pasaporte tiene que cumplir <strong>dos condiciones</strong> el día que entras en el espacio Schengen.</p>
+<h2>1. Validez de 3 meses tras la salida</h2><p>Debe seguir siendo válido al menos <strong>3 meses después del día en que piensas salir</strong> de la UE. Si viajas del 1 al 20 de julio, el pasaporte tiene que valer como mínimo hasta el 20 de octubre.</p>
+<h2>2. Expedido hace menos de 10 años</h2><p>Además, tiene que haberse expedido <strong>en los últimos 10 años</strong> contando desde el día de entrada. Es la condición que más se olvida, sobre todo con pasaportes que tienen la fecha de caducidad prorrogada.</p>
+<h2>Qué más pueden pedirte en la frontera</h2><ul><li>Justificar el motivo del viaje.</li><li>Pruebas de que tienes medios económicos suficientes.</li><li>Una carta de invitación o la reserva del alojamiento.</li><li>El billete de vuelta o de salida.</li></ul>
+<h2>Fuera de Europa, cada país pone su regla</h2><p>Muchos países piden <strong>seis meses</strong> de validez, como Estados Unidos para la entrevista de visado. Antes de cada viaje, revisa la ficha de tu ruta en Victyc.</p>`,
+  s:[['Tu Europa, documentos de viaje para ciudadanos de fuera de la UE','https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm']]},
+
+ {id:'seguro-viaje-schengen',cat:'documentos',img:'it',f:'2026-12-21',t:'Seguro médico para el visado Schengen: 30.000 euros y qué debe cubrir',
+  d:'Si necesitas visado para Europa, el seguro de viaje es obligatorio. Esto es lo que tiene que incluir.',
+  r:['BO-ES','EC-ES','DO-ES','CU-ES'],
+  b:`<p>Para pedir un <strong>visado Schengen</strong> de corta duración tienes que presentar un seguro médico de viaje. Es un requisito común a todos los países de Schengen.</p>
+<h2>Quién lo necesita</h2><p>Entre los países hispanohablantes, necesitan visado Schengen los ciudadanos de ${latamSet(VISA_SCH).map(c=>esc(nm(c))).join(', ')}. El resto de América Latina entra sin visado, aunque llevar seguro sigue siendo muy recomendable.</p>
+<h2>Las condiciones del seguro</h2><ul><li>Cobertura mínima de <strong>30.000 euros</strong>.</li><li>Debe cubrir la <strong>repatriación por motivos médicos</strong>, la atención médica urgente, la hospitalización de urgencia y el fallecimiento.</li><li>Tiene que ser válido en <strong>todos los países de Schengen</strong> y durante <strong>toda la estancia</strong>.</li><li>Se recomienda contratarlo en tu país de residencia, pero las reclamaciones deben poder cobrarse en Europa.</li></ul>
+<h2>Si pides un visado de varias entradas</h2><p>El seguro tiene que cubrir el primer viaje. Al pedirlo firmas una declaración de que contratarás seguro para los siguientes.</p>
+<h2>Lo que cuesta el visado</h2><p>La tasa del visado Schengen es de <strong>90 euros</strong> para adultos y <strong>45 euros</strong> para niños de 6 a 11 años, desde el 11 de junio de 2024. El seguro se paga aparte.</p>`,
+  s:[['Ministerio de Asuntos Exteriores de Croacia, seguro médico de viaje para el visado Schengen','https://mvep.gov.hr/consular-information-130483/visas-180450/travel-medical-insurance-257755/257755'],['Comisión Europea, subida de la tasa del visado Schengen (13/06/2024)','https://home-affairs.ec.europa.eu/news/schengen-visa-fee-increased-11-june-2024-2024-06-13_en'],REG_SRC]},
+
+ {id:'foto-visa-americana',cat:'documentos',img:'us',f:'2026-12-21',t:'La foto para la visa americana: sin gafas y con fondo blanco',
+  d:'Los requisitos oficiales de la foto que subes al DS-160 y los errores que hacen que la rechacen.',
+  r:['MX-US','CO-US','PE-US','AR-US'],
+  b:`<p>La foto es uno de los motivos más habituales de retraso en la <a href="#guia-ds-160">solicitud del DS-160</a>. El Departamento de Estado de EE. UU. publica estos requisitos.</p>
+<h2>Lo básico</h2><ul><li><strong>En color</strong> y tomada en los <strong>últimos 6 meses</strong>.</li><li>Fondo <strong>blanco o blanco roto</strong>, liso.</li><li>Expresión neutra y los dos ojos abiertos.</li><li>La cabeza, de la barbilla a la parte de arriba, debe ocupar entre el <strong>50 % y el 69 %</strong> de la altura de la imagen.</li></ul>
+<h2>Gafas: no</h2><p>Las gafas <strong>ya no se permiten</strong> en las fotos de visado. Solo hay excepciones médicas muy raras, con un certificado firmado.</p>
+<h2>Gorros y velos</h2><p>No se permiten, salvo que los uses a diario por motivos religiosos. Aun así, la cara tiene que verse completa y sin sombras.</p>
+<h2>Foto impresa</h2><p>Si te la piden en papel, mide <strong>5 x 5 cm</strong> (2 x 2 pulgadas) y va en papel fotográfico.</p>
+<p>La decisión final sobre si una foto es válida la toma la embajada o el consulado.</p>`,
+  s:[['Departamento de Estado de EE. UU., requisitos de la foto','https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html']]},
+
+ {id:'menores-viajar-solos-espana',cat:'familia',img:'es-barcelona',f:'2026-12-21',t:'Menores que viajan al extranjero sin sus padres: el permiso de la Policía',
+  d:'Si un menor español viaja sin sus padres, necesita una declaración de permiso de viaje. Dónde se hace y qué llevar.',
+  r:['ES-GB','ES-US','ES-FR'],
+  b:`<p>Un menor español que viaja al extranjero <strong>sin ninguno de sus padres o tutores</strong> necesita, además de su documento de viaje, una <strong>declaración de permiso de viaje</strong> firmada por quien tiene la patria potestad.</p>
+<h2>Dónde se hace</h2><p>En persona, en una <strong>comisaría de la Policía Nacional</strong>, en un <strong>puesto de la Guardia Civil</strong> o ante las policías autonómicas con esa competencia. Los formularios se descargan en la sede electrónica de la Policía y en la web de la Guardia Civil.</p>
+<h2>Quién tiene que ir</h2><p>Basta con uno de los progenitores o tutores, siempre que cuente con el consentimiento del otro.</p>
+<h2>Qué llevar</h2><ul><li>El DNI o pasaporte en vigor del adulto que firma.</li><li>Un documento que acredite la filiación y la patria potestad, como el libro de familia.</li></ul>
+<h2>Y el menor, ¿con qué documento viaja?</h2><ul><li>Con <strong>DNI</strong> en vigor dentro de la UE, el Espacio Económico Europeo y Suiza.</li><li>Con <strong>pasaporte</strong> en vigor para el resto de países, incluido el <a href="#blog-autorizaciones-electronicas">Reino Unido, que ya no acepta el DNI</a>.</li></ul>
+<h2>Menores extranjeros que viven en España</h2><p>Sus padres deben acudir al consulado de su país para preparar la documentación.</p>`,
+  s:[['Ministerio del Interior, autorización para viaje de menores al extranjero','https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/pasaporte/autorizacion-para-viaje-de-menores-al-extranjero/']]},
+
+ {id:'perder-pasaporte-extranjero',cat:'imprevistos',img:'th',f:'2026-12-21',t:'He perdido el pasaporte de viaje: qué hacer paso a paso',
+  d:'Denuncia, consulado y documento para volver a casa. Lo que dice la Administración española y qué aplica a todos.',
+  r:['ES-TH','ES-JP','ES-US'],
+  b:`<p>Perder el pasaporte lejos de casa tiene solución. Estos son los pasos, con lo que indica la Administración española para sus ciudadanos.</p>
+<h2>1. Denuncia en la policía local</h2><p>Ve a la comisaría más cercana y pon una denuncia. Te protege si alguien usa tu documento de forma fraudulenta.</p>
+<h2>2. Avisa al consulado</h2><p>Comunica la pérdida o el robo en el consulado de tu país. En el caso de España, la declaración en el consulado <strong>no sustituye a la denuncia</strong>. En cuanto lo comunicas, el pasaporte queda <strong>anulado</strong>: si lo encuentras después, no lo uses para viajar.</p>
+<h2>3. Elige el documento para volver</h2>
+<details class="acc2" open><summary>Salvoconducto</summary><p>Sirve para un solo viaje de vuelta a España. Es <strong>gratuito</strong> y puede expedirse el mismo día si la documentación está en regla. Al llegar, se entrega a la policía en el aeropuerto o en una comisaría en los tres días hábiles siguientes.</p></details>
+<details class="acc2"><summary>Pasaporte provisional</summary><p>Para cuando necesitas seguir viajando o vas a quedarte fuera. Vale como máximo <strong>12 meses</strong> y no lleva chip. Algunos países no lo aceptan o piden visado con él, así que compruébalo antes.</p></details>
+<h2>Si viajas con autorización electrónica</h2><p>El ESTA, la eTA de Canadá y la ETA del Reino Unido van ligados al número de pasaporte. Con un pasaporte nuevo tendrás que pedir otra autorización.</p>
+<h2>Antes de salir de casa</h2><ul><li>Guarda una foto o copia del pasaporte en el correo o en la nube.</li><li>Apunta el teléfono y la dirección del consulado de tu país en el destino.</li></ul>`,
+  s:[['Administración General del Estado, pasaportes perdidos o robados','https://administracion.gob.es/pag_Home/Tu-espacio-europeo/derechos-obligaciones/ciudadanos/viajes/documentos/pasaportes-perdidos.html']]},
+
+ {id:'autorizaciones-electronicas',cat:'consejos',img:'gb',f:'2026-12-21',t:'ESTA, eTA, ETA y ETIAS: las cuatro autorizaciones, cara a cara',
+  d:'Qué es cada una, cuánto cuesta en la web oficial y qué pasa si no la tienes.',
+  r:['ES-US','ES-CA','ES-GB','CL-US'],
+  b:`<p>Cada vez más países piden una <strong>autorización electrónica</strong> a quien entra sin visado. No es un visado: se pide por internet, es más barata y suele resolverse en poco tiempo. Estas son las cuatro que más afectan a los viajeros hispanohablantes.</p>
+<div class="tblw"><table class="tbl"><thead><tr><th>Destino</th><th>Nombre</th><th>Precio oficial</th><th>Dónde se pide</th></tr></thead><tbody>
+<tr><td>Estados Unidos</td><td>ESTA</td><td><strong>40,62 $</strong></td><td><a href="https://esta.cbp.dhs.gov/">esta.cbp.dhs.gov</a></td></tr>
+<tr><td>Canadá (en avión)</td><td>eTA</td><td><strong>7 CAD</strong></td><td><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html">canada.ca</a></td></tr>
+<tr><td>Reino Unido</td><td>ETA</td><td><strong>20 £</strong></td><td><a href="https://www.gov.uk/eta">gov.uk/eta</a></td></tr>
+<tr><td>Europa (Schengen)</td><td>ETIAS</td><td><strong>20 €</strong> (cuando funcione)</td><td>Aún no se puede pedir</td></tr>
+</tbody></table></div>
+<h2>ESTA, Estados Unidos</h2><p>Vale <strong>dos años</strong> o hasta que caduque el pasaporte, con estancias de hasta 90 días. Lo necesitan los países del Programa de Exención de Visados, como España y Chile. Más detalles en <a href="#guia-esta-precio">nuestra guía del ESTA</a>.</p>
+<h2>eTA, Canadá</h2><p>Vale <strong>hasta cinco años</strong> o hasta que caduque el pasaporte. Solo hace falta si llegas en avión. <a href="#guia-canada-eta">Guía de la eTA</a>.</p>
+<h2>ETA, Reino Unido</h2><p>Permite visitas de hasta 6 meses. Desde el 25 de febrero de 2026, sin ETA aprobada <strong>no te dejan embarcar</strong>. También hace falta si haces escala y pasas el control de pasaportes. La necesitan, entre otros, los ciudadanos de España, ${UK_ETA.map(c=>esc(nm(c))).join(', ')}.</p>
+<h2>ETIAS, Europa</h2><p>Todavía no funciona. La tasa está fijada en 20 euros y la UE anunciará la fecha con meses de antelación. <a href="#guia-etias">Lo que sabemos del ETIAS</a>.</p>
+<h2>Lo que tienen en común</h2><ul><li>Van ligadas al <strong>número de pasaporte</strong>: si lo renuevas, pides otra.</li><li><strong>No garantizan la entrada</strong>: la decisión final es del agente de frontera.</li><li>Hay webs no oficiales que cobran varias veces el precio. <a href="#guia-webs-oficiales">Aprende a distinguirlas</a>.</li></ul>`,
+  s:[PROG.US.src[0],PROG.CA.src[0],['GOV.UK, Electronic travel authorisation (ETA)','https://www.gov.uk/eta'],ETIAS_SRC]},
+
+ {id:'pasaportes-hispanohablantes',cat:'datos',img:'ar',f:'2026-12-21',t:'Qué pasaporte hispanohablante abre más puertas',
+  d:'Comparamos los 20 pasaportes de habla hispana: a cuántos destinos entra cada uno sin visado previo.',
+  r:['ES-JP','CL-US','MX-ES'],dyn:true,
+  b:()=>{const rows=origSorted.map(o=>{const [c]=counts(o);return [o,(c.f||0)+(c.o||0),c.a||0,(c.e||0),c.v||0]}).sort((a,b)=>b[1]-a[1]||coll.compare(nm(a[0]),nm(b[0])));const mx=rows[0][1];
+   return `<p>¿Con qué pasaporte de habla hispana se viaja más fácil? Hemos contado, para cada uno, a cuántos destinos se puede entrar <strong>sin tramitar nada antes</strong>: sin visado o con visado a la llegada.</p>
+<div class="note"><b>Datos orientativos</b>El cálculo sale de ${esc(DATASET)}. Los requisitos cambian: antes de viajar, comprueba siempre la ficha de tu ruta.</div>
+<h2>La clasificación</h2><div class="rank">${rows.map(([o,n,a,e,v],i)=>`<a class="rk" href="#destinos-${o.toLowerCase()}"><span class="pos">${i+1}</span><span class="nm">${esc(nm(o))}</span><span class="barw"><i style="--w:${(n/mx*100).toFixed(1)}%"></i></span><b>${n}</b></a>`).join('')}</div>
+<p class="src">Número de destinos sin visado previo (incluye visado a la llegada). Toca un país para ver su lista completa.</p>
+<h2>Lo que muestran los datos</h2><p>Los pasaportes de <strong>${esc(nm(rows[0][0]))}</strong>, <strong>${esc(nm(rows[1][0]))}</strong> y <strong>${esc(nm(rows[2][0]))}</strong> encabezan la lista. En el otro extremo, <strong>${esc(nm(rows[rows.length-1][0]))}</strong> es el que menos destinos tiene sin trámite previo.</p>
+<p>La diferencia se nota sobre todo en Europa, Estados Unidos y Japón. Puedes ponerlos frente a frente con nuestro <a href="#comparar">comparador de pasaportes</a>.</p>`},
+  s:[[DATASET,DATASET_URL]]},
+
+ {id:'latinoamericanos-europa-uk-japon',cat:'datos',img:'jp',f:'2026-12-21',t:'Europa, Reino Unido y Japón sin visado: qué pasaportes latinoamericanos pueden',
+  d:'Tres destinos muy buscados y tres listas comprobadas en las webs oficiales de cada gobierno.',
+  r:['MX-JP','AR-GB','CO-ES'],
+  b:`<p>Para ir de vacaciones a Europa, al Reino Unido o a Japón, no todos los pasaportes de América Latina tienen las mismas condiciones. Estas listas están <strong>verificadas en las fuentes oficiales</strong> de cada destino.</p>
+<h2>Espacio Schengen: sin visado, hasta 90 días</h2>${chips(latamSet(EXEMPT_SCH))}<p>Necesitan visado Schengen: ${latamSet(VISA_SCH).map(c=>esc(nm(c))).join(', ')}. Recuerda la <a href="#blog-regla-90-180">regla de 90 días en 180</a>.</p>
+<h2>Reino Unido: con ETA de 20 libras</h2>${chips(UK_ETA)}<p>El resto de países hispanohablantes necesita el visado de visitante estándar, que cuesta 135 libras. Nicaragua figura en la lista de países que necesitan visado.</p>
+<h2>Japón: sin visado, hasta 90 días</h2>${chips(latamSet(JPX_SET))}<p>Paraguay, Perú y Panamá necesitan <strong>pasaporte electrónico</strong> con chip. Uruguay tiene un problema con los pasaportes emitidos desde el 16/04/2025 sin el campo «lugar de nacimiento»: con ellos hace falta visado.</p>
+<h2>¿Y tu país no está?</h2><p>Busca tu ruta en el <a href="#inicio">buscador de Victyc</a>: te decimos qué trámite necesitas y te enlazamos a la web oficial.</p>`,
+  s:[REG_SRC,['GOV.UK, lista de nacionalidades que necesitan visado (actualizada el 10/12/2026)','https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list'],JPSRC[0]]},
+
+ {id:'checklist-antes-de-viajar',cat:'consejos',img:'hero',f:'2026-12-21',t:'Antes de viajar: la lista de comprobación de 10 puntos',
+  d:'Pasaporte, autorizaciones, seguro, copias y teléfonos de emergencia. Repásala dos semanas antes de salir.',
+  r:['ES-US','MX-ES','CO-ES'],
+  b:`<p>La mayoría de problemas en la frontera se evitan con una revisión tranquila unas semanas antes. Esta es la nuestra. Puedes ir marcando cada punto.</p>
+<ol class="check">
+<li><label><input type="checkbox"> <span><strong>Validez del pasaporte.</strong> Mira cuántos meses te pide el destino. En Europa, 3 meses tras la salida y expedido hace menos de 10 años. <a href="#blog-pasaporte-validez-europa">Más</a></span></label></li>
+<li><label><input type="checkbox"> <span><strong>Visado o autorización.</strong> Busca tu ruta en Victyc y pide el trámite solo en la web oficial.</span></label></li>
+<li><label><input type="checkbox"> <span><strong>Escalas.</strong> Algunos países, como el Reino Unido, piden autorización aunque solo estés de paso si cruzas el control de pasaportes.</span></label></li>
+<li><label><input type="checkbox"> <span><strong>Seguro de viaje.</strong> Obligatorio para el visado Schengen y muy recomendable siempre. <a href="#blog-seguro-viaje-schengen">Qué debe cubrir</a></span></label></li>
+<li><label><input type="checkbox"> <span><strong>Billete de vuelta y alojamiento.</strong> Ten las reservas a mano: pueden pedírtelas en la frontera.</span></label></li>
+<li><label><input type="checkbox"> <span><strong>Medios económicos.</strong> Lleva cómo demostrar que puedes pagar tu estancia, por ejemplo extractos o tarjetas.</span></label></li>
+<li><label><input type="checkbox"> <span><strong>Menores.</strong> Si viajan sin sus padres, revisa los permisos. <a href="#blog-menores-viajar-solos-espana">El caso de España</a></span></label></li>
+<li><label><input type="checkbox"> <span><strong>Copias.</strong> Guarda una foto del pasaporte y de las autorizaciones en el correo o en la nube.</span></label></li>
+<li><label><input type="checkbox"> <span><strong>Consulado.</strong> Apunta la dirección y el teléfono del consulado de tu país en el destino.</span></label></li>
+<li><label><input type="checkbox"> <span><strong>Días de estancia.</strong> Si vuelves a Europa este año, cuenta los días con la <a href="#calculadora-schengen">calculadora Schengen</a>.</span></label></li>
+</ol>
+<p>¿Algo sale mal en el viaje? Ten a mano nuestra guía sobre <a href="#blog-perder-pasaporte-extranjero">qué hacer si pierdes el pasaporte</a>.</p>`,
+  s:[]},
+
+ {id:'glosario-viajero',cat:'consejos',img:'pt',f:'2026-12-21',t:'Diccionario del viajero: 12 palabras que conviene entender',
+  d:'Visado, exención, e-Visa, tránsito, apostilla… Qué significa cada término sin lenguaje de ventanilla.',
+  r:['MX-US','ES-CN','AR-AU'],
+  b:`<p>Los trámites de viaje tienen su propio idioma. Aquí lo traducimos. Toca cada palabra para ver su significado.</p>
+${[['Visado','Permiso que da un país para entrar en su territorio. Se pide antes de viajar, normalmente en un consulado o por internet, y suele tener tasa y requisitos.'],
+['Exención de visado','Acuerdo o decisión de un país por la que ciertas nacionalidades pueden entrar sin visado durante un tiempo limitado.'],
+['Autorización electrónica de viaje','Permiso previo por internet para quienes no necesitan visado. Ejemplos: ESTA, eTA, ETA y, en el futuro, ETIAS.'],
+['e-Visa','Visado que se pide y se recibe por internet, sin ir al consulado.'],
+['Visado a la llegada','Visado que se obtiene en el aeropuerto o en la frontera al llegar, a veces pagando una tasa.'],
+['Tránsito','Paso por un país para tomar otro vuelo. Según el país y si sales de la zona internacional, puede pedir visado o autorización.'],
+['Espacio Schengen','Grupo de 29 países europeos sin controles en sus fronteras internas, con normas comunes de visado para estancias cortas.'],
+['Regla 90/180','Límite de estancia en Schengen para quien entra sin visado: 90 días dentro de cualquier periodo de 180.'],
+['Tasa consular','Lo que se paga por tramitar un visado. Normalmente no se devuelve aunque te lo nieguen.'],
+['Carta de invitación','Documento de una persona que te recibe en el destino. Algunos países pueden pedirla para demostrar el motivo del viaje.'],
+['Salvoconducto','Documento de emergencia que da un consulado para volver a tu país si pierdes el pasaporte.'],
+['Apostilla','Sello que reconoce un documento público de un país en otro país del Convenio de La Haya. Se usa en trámites de residencia, estudios o matrimonio, no para turismo.']]
+ .map(([k,v])=>`<details class="acc2"><summary>${k}</summary><p>${v}</p></details>`).join('')}
+<p>Si quieres saber cuál de estos trámites necesitas tú, <a href="#inicio">consulta tu ruta</a>.</p>`,
+  s:[]}
+];
+const BP=Object.fromEntries(POSTS.map(p=>[p.id,p]));
+const bBody=p=>typeof p.b==='function'?p.b():p.b;
+const bDate=iso=>{const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})};
+const bMins=p=>Math.max(2,Math.round(bBody(p).replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length/200));
+const bMeta=p=>`<span class="meta"><b class="bcat">${esc(BCATS[p.cat])}</b> · ${bDate(p.f)} · ${bMins(p)} min de lectura</span>`;
+const bCard=p=>`<a class="gcard bcard rv" href="#blog-${p.id}" data-cat="${p.cat}"><div class="im"><img src="img/${p.img}.jpg" alt="" loading="lazy"></div>${bMeta(p)}<h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></a>`;
+const bSide=p=>`<a class="side-story rv" href="#blog-${p.id}"><div class="im"><img src="img/${p.img}.jpg" alt="" loading="lazy"></div><div>${bMeta(p)}<h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div></a>`;
+
+function blogView(cat){
+ const list=cat?POSTS.filter(p=>p.cat===cat):POSTS;const [lead,...rest]=list;
+ return `<section class="phead"><img src="img/pt.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/${cat?`<a href="#blog">Blog</a>/<span>${esc(BCATS[cat])}</span>`:'<span>Blog</span>'}</div><p class="eyebrow" style="color:#ffb3a8">Blog de Victyc</p><h1>${cat?esc(BCATS[cat]):'Historias para viajar sin sorpresas.'}</h1><p class="lead" style="color:#ffffffd0">Consejos, documentos, datos y novedades para viajeros hispanohablantes. Siempre con su fuente.</p></div></section>
+ <section class="wrap band" style="padding-top:28px">
+  <nav class="tabs btabs" aria-label="Categorías del blog"><a href="#blog"${cat?'':' aria-current="page"'}>Todo <em>${POSTS.length}</em></a>${Object.entries(BCATS).map(([k,v])=>`<a href="#blog-tema-${k}"${cat===k?' aria-current="page"':''}>${esc(v)} <em>${POSTS.filter(p=>p.cat===k).length}</em></a>`).join('')}</nav>
+  ${lead?`<a class="bfeat rv" href="#blog-${lead.id}"><div class="im"><img src="img/${lead.img}.jpg" alt="" loading="lazy"></div><div class="tx">${bMeta(lead)}<h2>${esc(lead.t)}</h2><p>${esc(lead.d)}</p><span class="arrow">Leer artículo ${arrow}</span></div></a>`:''}
+  <div class="gcards" style="margin-top:56px">${rest.map(bCard).join('')}</div>
+ </section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><div><p class="eyebrow">Guías</p><h2>¿Buscas un trámite concreto?</h2></div><a class="arrow" href="#guias">Todas las guías ${arrow}</a></div><div class="ed"><div>${GUIDES.slice(0,2).map(sideStory).join('')}</div><div>${GUIDES.slice(2,4).map(sideStory).join('')}</div></div></div></section>`}
+
+function postView(p){
+ const body=bBody(p);const hs=[...body.matchAll(/<h2>([\s\S]*?)<\/h2>/g)].map(m=>m[1].replace(/<[^>]+>/g,''));
+ let i=0;const bodyA=body.replace(/<h2>/g,()=>`<h2 id="sec_${++i}">`);
+ const same=POSTS.filter(x=>x!==p&&x.cat===p.cat),more=[...same,...POSTS.filter(x=>x!==p&&x.cat!==p.cat)].slice(0,4);
+ const dc=p.r[0].split('-')[1];
+ return `<div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+ <section class="phead"><img src="img/${p.img}.jpg" alt="${esc(p.t)}"><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#blog">Blog</a>/<a href="#blog-tema-${p.cat}">${esc(BCATS[p.cat])}</a></div><p class="eyebrow" style="color:#ffb3a8">${esc(BCATS[p.cat])} · ${bDate(p.f)} · ${bMins(p)} min</p><h1 style="font-size:clamp(34px,5vw,64px);max-width:22ch">${esc(p.t)}</h1></div></section>
+ <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post"><p class="lead">${esc(p.d)}</p>
+ ${hs.length>2?`<details class="toc"><summary>En este artículo</summary><ol>${hs.map((h,k)=>`<li><a href="#sec_${k+1}" data-toc>${esc(h)}</a></li>`).join('')}</ol></details>`:''}
+ ${bodyA}${srcList(p.s)}<p class="src">Por la redacción de Victyc. Información orientativa: verifica siempre en la web oficial antes de viajar.</p></article>
+ <aside class="side"><div class="box"><h3>Fichas relacionadas</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${p.r.map(k=>{const [o,d]=k.split('-');const t=st(REQ[o][d]);return `<a href="${pairLink(o,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(o))} → ${esc(nm(d))}</a>`}).join('')}</div></div><div class="box mini"><h3>Consultar una ruta</h3>${miniSearch(origin,dc)}</div><div class="ad">Espacio publicitario</div></aside></div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Sigue leyendo.</h2><a class="arrow" href="#blog">Todo el blog ${arrow}</a></div><div class="ed"><div>${more.slice(0,2).map(bSide).join('')}</div><div>${more.slice(2).map(bSide).join('')}</div></div></div></section>`}

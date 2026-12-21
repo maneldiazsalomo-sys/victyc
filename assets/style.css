@@ -641,3 +641,6 @@ details.lv .body p,details.lv .body li{color:var(--mute)}
 .kpill a b{background:var(--red);border-radius:6px;padding:6px 12px;font-size:14px}
 .kpill button{background:none;border:0;color:#a9a6a0;font-size:22px;line-height:1;padding:8px 12px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.kit::before,.bars i{animation:none}}
+/* selector de idioma (también en la web europea) */
+.ix-lm{width:min(560px,92vw)!important}.ix-lm .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}.ix-lm .list h4{grid-column:1/-1}
+@media(max-width:900px){.ix-lm .list{grid-template-columns:repeat(2,minmax(0,1fr))}}

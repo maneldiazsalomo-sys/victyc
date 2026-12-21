@@ -18,7 +18,7 @@ function writeAssets() {
   const dir = path.join(ROOT, 'assets');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'style.css'), read('style.css'));
-  const app = `window.VICTYC_DATA=${read('data.json').trim()};\n{\n${read('logic.js')}\n${read('views.js')}\n}\n`;
+  const app = `window.VICTYC_DATA=${read('data.json').trim()};\n{\n${read('logic.js')}\n${read('blog.js')}\n${read('views.js')}\n}\n`;
   fs.writeFileSync(path.join(dir, 'app.js'), app);
   return path.join(dir, 'app.js');
 }
@@ -43,7 +43,7 @@ function jsonld(h, title, url, main) {
     if (items.length && items[items.length - 1].item !== url && h1) items.push({ name: strip(h1[1]), item: url });
     if (items.length > 1) out.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: x.item })) });
   }
-  if (h.startsWith('guia-')) {
+  if (h.startsWith('guia-') || (h.startsWith('blog-') && !h.startsWith('blog-tema-'))) {
     const im = main.match(/<section class="phead"><img src="([^"]+)"/);
     out.push({ '@context': 'https://schema.org', '@type': 'Article', headline: title.replace(/ \| Victyc$/, ''), inLanguage: 'es', mainEntityOfPage: url, ...(im ? { image: ORIGIN + im[1] } : {}), ...(REV_ISO ? { datePublished: REV_ISO, dateModified: REV_ISO } : {}), author: org, publisher: org });
   }
@@ -89,6 +89,9 @@ function page(tpl, { h, title, desc, url, main, noindex }) {
     const V = window.__V, out = ['inicio', 'destinos', 'guias', 'herramientas', 'calculadora-schengen', 'comparar', 'metodo', 'legal', 'afiliados'];
     for (const o of V.ORIG) out.push('destinos-' + o.toLowerCase());
     for (const g of V.GUIDES) out.push('guia-' + g.id);
+    out.push('blog');
+    for (const c of Object.keys(V.BCATS)) out.push('blog-tema-' + c);
+    for (const b of V.POSTS) out.push('blog-' + b.id);
     for (const o of V.ORIG) for (const d of V.DESTS) if (o !== d) out.push(`ruta-${o.toLowerCase()}-${d.toLowerCase()}`);
     return out;
   });
@@ -121,7 +124,7 @@ function page(tpl, { h, title, desc, url, main, noindex }) {
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     urls.map(u => `<url><loc>${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n') + '\n</urlset>\n');
   // Avisos: canal RSS con las guías (novedades y cambios de normativa).
-  const guides = await (async () => { const b = await chromium.launch({ executablePath: process.env.CHROME || undefined }); const pg = await b.newPage(); await pg.goto('file://' + tmp2); await pg.waitForFunction(() => window.__V); const g = await pg.evaluate(() => window.__V.GUIDES.map(x => ({ id: x.id, t: x.t, d: x.d, f: x.f || null, path: window.__V.H2P('guia-' + x.id) }))); await b.close(); return g; })();
+  const guides = await (async () => { const b = await chromium.launch({ executablePath: process.env.CHROME || undefined }); const pg = await b.newPage(); await pg.goto('file://' + tmp2); await pg.waitForFunction(() => window.__V); const g = await pg.evaluate(() => [...window.__V.POSTS.map(x => ({ id: x.id, t: x.t, d: x.d, f: x.f || null, path: window.__V.H2P('blog-' + x.id) })), ...window.__V.GUIDES.map(x => ({ id: x.id, t: x.t, d: x.d, f: x.f || null, path: window.__V.H2P('guia-' + x.id) }))]); await b.close(); return g; })();
   const xml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const rfc = iso => new Date(iso + 'T09:00:00Z').toUTCString();
   fs.writeFileSync(path.join(ROOT, 'feed.xml'),

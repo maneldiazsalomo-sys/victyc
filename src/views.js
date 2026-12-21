@@ -3,12 +3,14 @@ const H2P=h=>{let m;if(h==='inicio'||!h)return BASE;
  if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/))return `${BASE}ruta/${m[1]}-${m[2]}/`;
  if(h==='destinos')return `${BASE}destinos/`;if(m=h.match(/^destinos-([a-z]{2})$/))return `${BASE}destinos/${m[1]}/`;
  if(h==='guias')return `${BASE}guias/`;if(m=h.match(/^guia-(.+)$/))return `${BASE}guias/${m[1]}/`;
+ if(h==='blog')return `${BASE}blog/`;if(m=h.match(/^blog-tema-(.+)$/))return `${BASE}blog/tema/${m[1]}/`;if(m=h.match(/^blog-(.+)$/))return `${BASE}blog/${m[1]}/`;
  if(h==='herramientas')return `${BASE}herramientas/`;if(h==='calculadora-schengen'||h==='comparar')return `${BASE}herramientas/${h}/`;
  return `${BASE}${h}/`};
 const P2H=p=>{let r=p.startsWith(BASE)?p.slice(BASE.length):p.replace(/^\//,'');r=r.replace(/index\.html$/,'').replace(/\/$/,'');let m;if(!r)return 'inicio';
  if(m=r.match(/^ruta\/([a-z]{2})-([a-z]{2})$/))return `ruta-${m[1]}-${m[2]}`;
  if(r==='destinos')return 'destinos';if(m=r.match(/^destinos\/([a-z]{2})$/))return 'destinos-'+m[1];
  if(r==='guias')return 'guias';if(m=r.match(/^guias\/(.+)$/))return 'guia-'+m[1];
+ if(r==='blog')return 'blog';if(m=r.match(/^blog\/tema\/(.+)$/))return 'blog-tema-'+m[1];if(m=r.match(/^blog\/(.+)$/))return 'blog-'+m[1];
  if(r==='herramientas')return 'herramientas';if(m=r.match(/^herramientas\/(.+)$/))return m[1];
  return r};
 const fix=html=>BASE?html.replace(/(href|data-h)="#([a-z0-9-]+)"/g,(x,a,h)=>`${a}="${H2P(h)}"`).replace(/src="img\//g,`src="${BASE}img/`):html;
@@ -93,6 +95,11 @@ function home(){
    ${leadStory(GUIDES[0])}
    <div>${GUIDES.slice(1,5).map(sideStory).join('')}</div>
   </div></div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sh rv"><div><p class="eyebrow">Blog</p><h2>Para leer antes de hacer la maleta.</h2></div><a class="arrow" href="#blog">Todo el blog ${arrow}</a></div>
+  <div class="gcards">${POSTS.slice(0,3).map(bCard).join('')}</div>
+ </div></section>
 
  <section class="band" style="padding-top:0"><div class="wrap">
   <div class="sh rv"><div><p class="eyebrow">Herramientas gratuitas</p><h2>Planifica sin sorpresas.</h2></div><a class="arrow" href="#herramientas">Todas las herramientas ${arrow}</a></div>
@@ -228,6 +235,9 @@ function viewFor(h){
  else if(m=h.match(/^destinos(?:-([a-z]{2}))?$/)){const o=m[1]?m[1].toUpperCase():origin;if(REQ[o]){setOrigin(o);html=dirView(o);view='destinos';after=()=>drawDir(o)}}
  else if(h==='guias'){html=guidesView();view='guias'}
  else if(m=h.match(/^guia-([a-z0-9-]+)$/)){if(G[m[1]]){html=guideView(G[m[1]]);view='guias'}}
+ else if(h==='blog'){html=blogView();view='blog'}
+ else if(m=h.match(/^blog-tema-([a-z]+)$/)){if(BCATS[m[1]]){html=blogView(m[1]);view='blog'}}
+ else if(m=h.match(/^blog-([a-z0-9-]+)$/)){if(BP[m[1]]){html=postView(BP[m[1]]);view='blog';after=()=>bindProg()}}
  else if(['metodo','legal','afiliados'].includes(h)){html=textView(h);view=h==='metodo'?'metodo':''}
  else if(h==='herramientas'){html=toolsView();view='herramientas'}
  else if(h==='calculadora-schengen'){html=calcView();view='herramientas';after=()=>{addStay(-40,-30);addStay(-10,-3);calc()}}
@@ -240,7 +250,9 @@ function meta(h){let m;const T=' | Victyc';
   return [`De ${nm(o)} a ${nm(d)}: ${v?v.name:s[0]}${T}`,`Requisitos para viajar de ${nm(o)} a ${nm(d)}: ${v?v.full:s[0]}.${(()=>{const f=v&&v.facts.find(x=>/tasa|precio|coste|gratu/i.test(x[1]));return f?' Precio oficial: '+f[0]+'.':''})()} Pasos, documentos y enlace a la web oficial.`]}}
  if(m=h.match(/^destinos-([a-z]{2})$/)){const o=m[1].toUpperCase();if(REQ[o])return [`Adónde viajar con pasaporte de ${nm(o)}: requisitos por país${T}`,`Requisito de entrada para turismo en ${DESTS.length-1} países con pasaporte de ${nm(o)}: sin visado, autorización electrónica, e-Visa o visado.`]}
  if(m=h.match(/^guia-(.+)$/)){const g=G[m[1]];if(g)return [g.t+T,g.d]}
- const F={destinos:['Directorio de destinos por pasaporte','Requisitos de entrada en cada país del mundo para viajeros hispanohablantes.'],guias:['Guías de visados y autorizaciones de viaje','Novedades sobre ESTA, ETA, eTA, ETIAS y visados, con fuentes oficiales.'],herramientas:['Herramientas gratuitas para viajeros','Calculadora Schengen 90/180, comparador de pasaportes y directorio de destinos.'],'calculadora-schengen':['Calculadora Schengen 90/180 días','Calcula cuántos días te quedan en el espacio Schengen según la regla de 90 días en 180.'],comparar:['Comparar pasaportes','Compara dos nacionalidades hispanohablantes y mira adónde entra cada una sin visado.'],metodo:['Cómo trabajamos','Fuentes oficiales, datos verificados y datos orientativos en Victyc.'],legal:['Aviso legal y privacidad','Aviso legal y política de privacidad de Victyc.'],afiliados:['Publicidad y afiliados','Cómo se financia Victyc y cómo marcamos los enlaces de afiliado.']};
+ if(m=h.match(/^blog-tema-(.+)$/)){if(BCATS[m[1]])return [`${BCATS[m[1]]}: artículos del blog${T}`,`Artículos de Victyc sobre ${BCATS[m[1]].toLowerCase()}: consejos y datos para viajeros hispanohablantes, con fuentes oficiales.`]}
+ if(m=h.match(/^blog-(.+)$/)){const p=BP[m[1]];if(p)return [p.t+T,p.d]}
+ const F={blog:['Blog de viajes y visados','Consejos, documentos, datos y novedades para viajeros hispanohablantes, siempre con su fuente oficial.'],destinos:['Directorio de destinos por pasaporte','Requisitos de entrada en cada país del mundo para viajeros hispanohablantes.'],guias:['Guías de visados y autorizaciones de viaje','Novedades sobre ESTA, ETA, eTA, ETIAS y visados, con fuentes oficiales.'],herramientas:['Herramientas gratuitas para viajeros','Calculadora Schengen 90/180, comparador de pasaportes y directorio de destinos.'],'calculadora-schengen':['Calculadora Schengen 90/180 días','Calcula cuántos días te quedan en el espacio Schengen según la regla de 90 días en 180.'],comparar:['Comparar pasaportes','Compara dos nacionalidades hispanohablantes y mira adónde entra cada una sin visado.'],metodo:['Cómo trabajamos','Fuentes oficiales, datos verificados y datos orientativos en Victyc.'],legal:['Aviso legal y privacidad','Aviso legal y política de privacidad de Victyc.'],afiliados:['Publicidad y afiliados','Cómo se financia Victyc y cómo marcamos los enlaces de afiliado.']};
  if(F[h])return [F[h][0]+T,F[h][1]];
  return ['Victyc · Requisitos de entrada y visados para viajeros hispanohablantes','Qué visado o autorización necesitas para viajar desde cualquier país hispanohablante: precios oficiales verificados, pasos y enlace a la web del gobierno.']}
 function render(){
@@ -273,6 +285,10 @@ document.addEventListener('click',e=>{
  const rm=e.target.closest('.stay button');if(rm){rm.closest('.stay').remove();calc()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+let progEl=null;function bindProg(){progEl=$('#rprog');updProg()}
+function updProg(){if(!progEl||!progEl.isConnected)return;const a=document.querySelector('article.post');if(!a)return;const r=a.getBoundingClientRect(),t=r.height-innerHeight*.6;progEl.style.transform=`scaleX(${Math.min(1,Math.max(0,-r.top/(t>0?t:1)))})`}
+addEventListener('scroll',updProg,{passive:true});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-toc]');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 
 $('#burger').addEventListener('click',()=>{const o=hdr.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
 $('#mDest').innerHTML=['US','JP','FR','PE','GB','MX'].map(d=>`<a href="${pairLink(origin==='ES'&&d==='ES'?'MX':origin,d)}" data-d="${d}"><img src="${img(d)}" alt="" loading="lazy"><span>${esc(nm(d))}</span></a>`).join('');
@@ -280,6 +296,8 @@ $('#mOrig').innerHTML=origSorted.map(o=>`<a href="#destinos-${o.toLowerCase()}">
 $('#mGuides').innerHTML=GUIDES.map(g=>`<a href="#guia-${g.id}">${esc(g.t)}</a>`).join('');
 $('#fOrig').innerHTML=origSorted.slice(0,10).map(o=>`<a href="#destinos-${o.toLowerCase()}">${esc(nm(o))}</a>`).join('');
 $('#fOrig2').innerHTML=origSorted.slice(10).map(o=>`<a href="#destinos-${o.toLowerCase()}">${esc(nm(o))}</a>`).join('');
+$('#mBlog').innerHTML=Object.entries(BCATS).map(([k,v])=>`<a href="#blog-tema-${k}">${esc(v)}</a>`).join('');
+$('#mBlogP').innerHTML=POSTS.slice(0,4).map(p=>`<a href="#blog-${p.id}">${esc(p.t)}</a>`).join('');
 $('#fGuides').innerHTML=GUIDES.map(g=>`<a href="#guia-${g.id}">${esc(g.t.split(':')[0])}</a>`).join('');
 
 /* herramientas */
@@ -346,5 +364,5 @@ function drawCmp(){
 if(BASE)document.querySelectorAll('header a[href^="#"],footer a[href^="#"]').forEach(a=>a.setAttribute('href',H2P(a.getAttribute('href').slice(1))));
 if(BASE)document.querySelectorAll('header img,footer img').forEach(i=>{const s=i.getAttribute('src');if(s&&s.startsWith('img/'))i.setAttribute('src',BASE+s)});
 if(!BASE)addEventListener('hashchange',render);
-window.__V={viewFor:h=>fix(viewFor(h).html),meta,H2P,ORIG,DESTS,GUIDES};
+window.__V={viewFor:h=>fix(viewFor(h).html),meta,H2P,ORIG,DESTS,GUIDES,POSTS:POSTS.map(p=>({id:p.id,t:p.t,d:p.d,f:p.f,img:p.img})),BCATS};
 if(!window.VICTYC_BUILD)render();

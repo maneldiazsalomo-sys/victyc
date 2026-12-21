@@ -8,6 +8,7 @@
 //   GSC_SITE             propietat de Search Console (per defecte, https://victyc.com/)
 //   IG_TOKEN             token de la API d'Instagram amb permís d'estadístiques (IG… o EAA…)
 //   IG_USER_ID           id del compte d'Instagram (només per a tokens EAA; per defecte @somosvictyc)
+//   YT_HANDLE            canal de YouTube (per defecte @victyc); es llegeix amb el mateix token de Google
 //   TT_CLIENT_KEY, TT_CLIENT_SECRET, TT_REFRESH_TOKEN   app de TikTok (Login Kit) i el refresh token del compte
 //   TT_NEW_REFRESH_FILE  on deixar el refresh token de TikTok nou, si canvia (opcional)
 //   OUT                  fitxer de sortida xifrat
@@ -199,6 +200,43 @@ async function collectIG() {
   };
 }
 
+// ---------- YouTube ----------
+// Dades públiques del canal (YouTube Data API v3) amb el token de Google de la federació.
+const YT = 'https://www.googleapis.com/youtube/v3';
+async function collectYT() {
+  const token = process.env.GSC_ACCESS_TOKEN;
+  if (!token) return { error: 'Falta la connexió amb Google.' };
+  const handle = process.env.YT_HANDLE || '@victyc';
+  const get = path => getJSON(`${YT}/${path}`, { headers: { authorization: `Bearer ${token}` } });
+  const ch = (await get(`channels?part=snippet,statistics,contentDetails&forHandle=${encodeURIComponent(handle)}`)).items?.[0];
+  if (!ch) throw new Error(`No s'ha trobat el canal ${handle}.`);
+  const st = ch.statistics || {};
+  const num = v => v == null ? null : Number(v);
+  const uploads = ch.contentDetails?.relatedPlaylists?.uploads;
+  let videos = [];
+  if (uploads) {
+    const pl = await get(`playlistItems?part=contentDetails&maxResults=50&playlistId=${uploads}`).catch(() => ({ items: [] }));
+    const ids = (pl.items || []).map(i => i.contentDetails.videoId);
+    if (ids.length) {
+      const vs = await get(`videos?part=snippet,statistics,contentDetails&id=${ids.join(',')}`);
+      const secs = d => { const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d || '') || []; return (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0); };
+      videos = (vs.items || []).map(v => ({
+        id: v.id, date: v.snippet.publishedAt, title: (v.snippet.title || '').slice(0, 140), permalink: `https://www.youtube.com/watch?v=${v.id}`,
+        duration: secs(v.contentDetails?.duration), type: secs(v.contentDetails?.duration) <= 180 ? 'Short' : 'Vídeo',
+        views: num(v.statistics?.viewCount), likes: num(v.statistics?.likeCount), comments: num(v.statistics?.commentCount),
+      })).sort((a, b) => b.date.localeCompare(a.date));
+    }
+  }
+  const old = prev?.youtube || {};
+  const hist = Object.fromEntries((old.history || []).map(f => [f.date, f]));
+  hist[day(new Date())] = { date: day(new Date()), subscribers: num(st.subscriberCount), views: num(st.viewCount) };
+  return {
+    handle: ch.snippet?.customUrl || handle, name: ch.snippet?.title, subscribers: num(st.subscriberCount), views: num(st.viewCount),
+    videoCount: num(st.videoCount), videos,
+    history: Object.values(hist).sort((a, b) => a.date.localeCompare(b.date)).slice(-400),
+  };
+}
+
 // ---------- TikTok ----------
 const TT = 'https://open.tiktokapis.com/v2';
 async function collectTT() {
@@ -235,7 +273,7 @@ async function collectTT() {
 const safe = async (name, fn) => {
   try { return await fn(); } catch (e) { console.error(`${name}:`, e.message); return { error: e.message }; }
 };
-const [google, instagram, tiktok] = await Promise.all([safe('Search Console', collectGSC), safe('Instagram', collectIG), safe('TikTok', collectTT)]);
+const [google, instagram, tiktok, youtube] = await Promise.all([safe('Search Console', collectGSC), safe('Instagram', collectIG), safe('TikTok', collectTT), safe('YouTube', collectYT)]);
 
 // Si una font falla, es mantenen les dades anteriors i es marca l'error.
 const keep = (now, old) => now.error && old && !old.error ? { ...old, error: now.error, stale: true } : now;
@@ -244,8 +282,9 @@ const data = {
   google: keep(google, prev?.google),
   instagram: keep(instagram, prev?.instagram),
   tiktok: keep(tiktok, prev?.tiktok),
+  youtube: keep(youtube, prev?.youtube),
 };
 
 fs.mkdirSync(OUT.split('/').slice(0, -1).join('/') || '.', { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(encrypt(data, salt)) + '\n');
-console.log(`Desat ${OUT}. Google: ${data.google.error ? 'error' : 'ok'} · Instagram: ${data.instagram.error ? 'error' : 'ok'} · TikTok: ${data.tiktok.pending ? 'pendent' : data.tiktok.error ? 'error' : 'ok'}`);
+console.log(`Desat ${OUT}. Google: ${data.google.error ? 'error' : 'ok'} · Instagram: ${data.instagram.error ? 'error' : 'ok'} · TikTok: ${data.tiktok.pending ? 'pendent' : data.tiktok.error ? 'error' : 'ok'} · YouTube: ${data.youtube.error ? 'error' : 'ok'}`);

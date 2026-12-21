@@ -18,7 +18,7 @@ function writeAssets() {
   const dir = path.join(ROOT, 'assets');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'style.css'), read('style.css'));
-  const app = `window.VICTYC_DATA=${read('data.json').trim()};\n{\n${read('logic.js')}\n${read('blog.js')}\n${read('views.js')}\n}\n`;
+  const app = `window.VICTYC_DATA=${read('data.json').trim()};\nwindow.VICTYC_LARGAS=${read('largas.json').trim()};\n{\n${read('logic.js')}\n${read('blog.js')}\n${read('views.js')}\n}\n`;
   fs.writeFileSync(path.join(dir, 'app.js'), app);
   return path.join(dir, 'app.js');
 }
@@ -89,6 +89,7 @@ function page(tpl, { h, title, desc, url, main, noindex }) {
     const V = window.__V, out = ['inicio', 'destinos', 'guias', 'herramientas', 'calculadora-schengen', 'comparar', 'metodo', 'legal', 'afiliados'];
     for (const o of V.ORIG) out.push('destinos-' + o.toLowerCase());
     for (const g of V.GUIDES) out.push('guia-' + g.id);
+    out.push('visados'); for (const c of V.LV_C) out.push('visados-' + c.toLowerCase());
     out.push('blog');
     for (const c of Object.keys(V.BCATS)) out.push('blog-tema-' + c);
     for (const b of V.POSTS) out.push('blog-' + b.id);

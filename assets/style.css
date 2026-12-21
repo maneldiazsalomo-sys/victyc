@@ -24,7 +24,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:40;color:#fff;transition:back
 header.solid,header.open{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .bar{display:flex;align-items:center;gap:28px;height:72px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-stretch:90%;font-size:25px;letter-spacing:-.03em}
-.logo i{width:12px;height:12px;background:var(--red);display:inline-block;transform:rotate(45deg)}
+.logo svg{width:30px;height:30px;flex:none;display:block}.logo i{width:12px;height:12px;background:var(--red);display:inline-block;transform:rotate(45deg)}
 nav.main{display:flex;gap:4px;align-items:center;margin-left:auto}
 nav.main>a,.dd>a{padding:10px 14px;text-decoration:none;font-weight:500;font-size:15px;background:none;border:0;color:inherit;cursor:pointer;display:flex;align-items:center;gap:6px;border-radius:var(--r)}
 nav.main>a:hover,.dd>a:hover{background:#ffffff1f}
@@ -280,6 +280,30 @@ footer .legal{border-top:1px solid #ffffff1f;padding-block:20px;font-size:13px;c
 .hero .wrap>*:nth-child(2){animation-delay:.1s}.hero .wrap>*:nth-child(3){animation-delay:.2s}.hero .wrap>*:nth-child(4){animation-delay:.3s}.hero .wrap>*:nth-child(5){animation-delay:.4s}.hero .wrap>*:nth-child(6){animation-delay:.5s}
 @supports (animation-timeline:view()){.rv{animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* visados de larga estancia */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);font-size:15px;font-weight:500;color:var(--ink);text-decoration:none;transition:border-color .2s,color .2s,background .2s}
+.chip:hover{border-color:var(--red);color:var(--red)}
+.lv-nav{margin:6px 0 30px}
+details.lv summary{justify-content:flex-start}
+details.lv summary i{margin-left:auto}
+.lv-k{flex:none;font-size:14px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;width:28px}
+.lv-h{display:flex;flex-direction:column;gap:2px}
+.lv-h small{font-size:14px;font-weight:400;color:var(--mute)}
+details.lv .body{color:var(--ink)}
+details.lv .body p,details.lv .body li{color:var(--mute)}
+.lvf{margin:22px 0 26px}
+.lvf b{font-size:16px;font-weight:500;font-stretch:100%;line-height:1.35;color:var(--ink)}
+.lvf div:first-child b{color:var(--red)}
+.pendv{color:var(--mute);font-weight:500;font-style:italic}
+.lv-el{background:var(--soft);padding:20px 22px;margin:0 0 24px}
+.lv-el p{color:var(--ink)!important}
+.lv-s{font-size:17px;margin:22px 0 8px}
+.dt.wh th,.dt.wh td{text-align:center;white-space:nowrap}
+.dt.wh th:first-child,.dt.wh td:first-child{text-align:left}
+.dt.wh th a{color:inherit}
+.lvg .ph .tag{color:#ffffffe6}
+@media(max-width:600px){.lvf div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
 
 /* blog */
 .btabs a{flex:none;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;padding:14px 0;color:var(--mute);font-weight:500;display:flex;align-items:center;gap:8px;min-height:44px;transition:color .2s,border-color .2s}

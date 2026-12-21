@@ -92,11 +92,25 @@ function tilt(){
   c.addEventListener('pointerleave',()=>{c.style.transform=''})});
 }
 
+
+/* Títulos que entran palabra a palabra */
+function wordsIn(){
+ if(RM)return;const h=document.querySelector('#app .phead h1, #app .hero h1');if(!h||h.dataset.w)return;h.dataset.w=1;
+ const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const s=document.createElement('span');s.className='wi';s.textContent=w;f.appendChild(s)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};
+ walk(h);h.querySelectorAll('.wi').forEach((s,i)=>s.style.animationDelay=(60+i*55)+'ms');
+}
+/* Rejillas que aparecen en cascada */
+function stagger(){
+ const seen=new Set();document.querySelectorAll('#app .rv').forEach(e=>{const p=e.parentElement;if(seen.has(p))return;seen.add(p);
+  const kids=[...p.children].filter(k=>k.classList.contains('rv'));if(kids.length<3)return;
+  kids.forEach((k,i)=>{const o=(i%4)*5;k.style.animationRange=`entry ${o}% cover ${25+o}%`})});
+}
+
 function enhance(){
  const h=curHash();let m;
  if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c);boardingPass(o,d,s);tripList(o,d,s,getProg(o,d,s,c))}}
  if(h==='esim')esimCalc();
  if(h==='inicio')routeTicker();
- tilt();
+ tilt();wordsIn();stagger();
 }
 if(!window.VICTYC_BUILD){const app=$('#app');if(app){new MutationObserver(()=>enhance()).observe(app,{childList:true});enhance()}}

@@ -552,3 +552,7 @@ details.lv .body p,details.lv .body li{color:var(--mute)}
 .tool,.lead-story,.side-story{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .tool:hover{box-shadow:0 24px 40px -24px #0005}
 @media(prefers-reduced-motion:reduce){.bp-plane,.tk-in,.bpass{animation:none!important}.bp-plane{left:calc(50% - 12px)}}
+.wi{display:inline-block;animation:wi .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wi{from{opacity:0;transform:translateY(.45em) rotate(2deg)}}
+.btn:active,.cta:active,.search button:active,.chips button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.wi{animation:none}}

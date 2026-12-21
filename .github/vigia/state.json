@@ -1,0 +1,157 @@
+{
+ "https://ais.usvisa-info.com/": {
+  "hash": "5f3bbe7cd38285c7d9be2cd250ee604fc034cbd503e592b11358ed4a7e1613cd",
+  "len": 460,
+  "checked": "2026-12-21"
+ },
+ "https://ais.usvisa-info.com/es-co/niv": {
+  "hash": "186f0be73f1796c5408bb0af5d89d13004fdc4b5521e8868893400dd05b8e6cf",
+  "len": 3591,
+  "checked": "2026-12-21"
+ },
+ "https://ais.usvisa-info.com/es-co/niv/information/asc": {
+  "hash": "eb848c9f1f43084126b4d206dac09d1bf9c3c8927e9cc68a3bc7409b2fca33b3",
+  "len": 3236,
+  "checked": "2026-12-21"
+ },
+ "https://ais.usvisa-info.com/es-co/niv/information/fee": {
+  "hash": "4a0e9c61307a12103e6f3125769dfca5b0b14bfcad2db295de64fddd7c88d91c",
+  "len": 6267,
+  "checked": "2026-12-21"
+ },
+ "https://ais.usvisa-info.com/es-co/niv/information/niv": {
+  "hash": "455793b77dabdf25227740b7569ede10f68499c8d16c7023fb65180d3a1c04dd",
+  "len": 10649,
+  "checked": "2026-12-21"
+ },
+ "https://ais.usvisa-info.com/es-mx/niv": {
+  "hash": "19e1167d7a6f7a7de92b4e1cd4a218fc080fd235adc9ff592aeacc5a4169f86d",
+  "len": 3478,
+  "checked": "2026-12-21"
+ },
+ "https://ais.usvisa-info.com/es-mx/niv/information/asc": {
+  "hash": "42b11ba7b91c0577335309b5a358d13ef3cee3b22be21447a0096392f537f2cf",
+  "len": 4986,
+  "checked": "2026-12-21"
+ },
+ "https://ais.usvisa-info.com/es-mx/niv/information/fee": {
+  "hash": "46c7031e2ae0f4c590ee74f93fbd647b380b5748f539b38938273ccd4c35e89f",
+  "len": 7233,
+  "checked": "2026-12-21"
+ },
+ "https://ais.usvisa-info.com/es-mx/niv/information/niv": {
+  "hash": "b69c97c3e4aaf9e97c4fcdf1c9133e48c2c6c439ace8089ada286f9e456176a7",
+  "len": 11215,
+  "checked": "2026-12-21"
+ },
+ "https://ais.usvisa-info.com/es-mx/niv/information/required_docs": {
+  "hash": "fea66d83fe9a8d48da8e989b4fb01bd143b93dceae6de846eb50c9a0c89a51fb",
+  "len": 27316,
+  "checked": "2026-12-21"
+ },
+ "https://esta.cbp.dhs.gov/": {
+  "hash": "a0cbcc1a9b5656f2610634d4f6079247be7b244c92d1259453789dc94cf8f172",
+  "len": 69,
+  "checked": "2026-12-21"
+ },
+ "https://home-affairs.ec.europa.eu/news/schengen-visa-fee-increased-11-june-2024-2024-06-13_en": {
+  "hash": "20bc28ac9148d0f475faeb8543be1e6dde2e8730f80e062b35c3436b76f7b87b",
+  "len": 8134,
+  "checked": "2026-12-21"
+ },
+ "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en": {
+  "hash": "575d68e203d24c64b009b7897f5e82fad58f261998081d441dce40be7099afad",
+  "len": 10284,
+  "checked": "2026-12-21"
+ },
+ "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas_en": {
+  "hash": "a9edd76cd9abb506f7d37c9c2a2c695bae579698441c222f6fbe55c7f9806e1c",
+  "len": 8759,
+  "checked": "2026-12-21"
+ },
+ "https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en": {
+  "hash": "65e5650506400f546443bcbb7b0e905a4c34bc73a1047056d069f6e7bf9be0f5",
+  "len": 9442,
+  "checked": "2026-12-21"
+ },
+ "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651": {
+  "hash": "e906a8ae12bb0bf7799ea6c3355add8045734a01edcb43bc0c66a6327d1e22b0",
+  "len": 1885,
+  "checked": "2026-12-21"
+ },
+ "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas": {
+  "hash": "cf415be790653436a455f36cb5772adc081db7e891a37c363aae04c31cecae95",
+  "len": 2534,
+  "checked": "2026-12-21"
+ },
+ "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/apply.html": {
+  "hash": "605b1da011eb4e838eed9039e53bb0cb2acd3d4317e60769ca95b1c393874d4c",
+  "len": 4350,
+  "checked": "2026-12-21"
+ },
+ "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/facts.html": {
+  "hash": "6765e9bb2afdeea984a7ef059130e2077f68389b1d1082a9c04ac3119e50d68b",
+  "len": 6126,
+  "checked": "2026-12-21"
+ },
+ "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/visitor-visa.html": {
+  "hash": "c434ee6aa79e593d1aa50d7e8efa18f1bf74b1d4d822b150ddd82b156961679e",
+  "len": 3258,
+  "checked": "2026-12-21"
+ },
+ "https://www.exteriores.gob.es/Consulados/londres/en/Information-consular-services/Documents/Reglamento%202018-1806%20_%20anexos.pdf": {
+  "hash": "ae6d6443179ac9d0e6d3ec354211788088670179f1a71ca612724f29103c0ad1",
+  "len": 61906,
+  "checked": "2026-12-21"
+ },
+ "https://www.exteriores.gob.es/Consulados/pekin/es/Comunicacion/Noticias/Paginas/Articulos/China-prorroga-hasta-el-31-de-diciembre-de-2028-la-pol%C3%ADtica-de-exenci%C3%B3n-unilateral-de-visados-para-ciudadanos-espa%C3%B1oles.aspx": {
+  "hash": "813ad7332b1b90bacd86138f4842bad41c745dd76e97a9b5a5432dbd41861a56",
+  "len": 3335,
+  "checked": "2026-12-21"
+ },
+ "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Estados-Unidos": {
+  "hash": "fe664ff34e615e76ec9401f2523884f421212db750e67041d6bf9560c15a6303",
+  "len": 47747,
+  "checked": "2026-12-21"
+ },
+ "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Reino-Unido": {
+  "hash": "b0daa0b209084af10bbf4df5f073f74e9564298764b9183e55c7dcf4286defa7",
+  "len": 31023,
+  "checked": "2026-12-21"
+ },
+ "https://www.federalregister.gov/documents/2026/10/01/2026-20185/certain-dhs-immigration-related-fees-required-by-hr-1-fiscal-year-2027-adjustments-for-inflation": {
+  "hash": "b52ec7b44467113ce1452cbd4635b53be506cfc2cdf569b8f43ea23505aa6c34",
+  "len": 26635,
+  "checked": "2026-12-21"
+ },
+ "https://www.gov.uk/eta": {
+  "hash": "a39a8a424878193580207381625e03e7f9418d233d49bd8ea6730e8e9802823f",
+  "len": 5071,
+  "checked": "2026-12-21"
+ },
+ "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-eta-national-list": {
+  "hash": "b736778b3aa60b659cabb25b9fe8181f445d2d819032ac5d41635c3b2589d94c",
+  "len": 4774,
+  "checked": "2026-12-21"
+ },
+ "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list": {
+  "hash": "7fd3e6a5566d60e7ac8778a386ddf74a825562c3c1fe41b1ac95f62184678d6d",
+  "len": 8689,
+  "checked": "2026-12-21"
+ },
+ "https://www.gov.uk/standard-visitor": {
+  "hash": "a3f2cd502a148a59be5e0dc7d01067db62761f59f387768df69710ff9ddce420",
+  "len": 7546,
+  "checked": "2026-12-21"
+ },
+ "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html": {
+  "hash": "da37e65361937dc9264fd94c064fe7a814011e8ffc37d680ab8b1fb550d899e7",
+  "len": 6733,
+  "checked": "2026-12-21"
+ },
+ "https://ircc.canada.ca/english/information/fees/result.asp?lob=trv": {
+  "hash": "732675f67d5fed21ae6ca778e66918bb4b1afd67bcfcc19867571d43b979249e",
+  "len": 17562,
+  "checked": "2026-12-21"
+ }
+}

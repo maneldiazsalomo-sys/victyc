@@ -8,8 +8,10 @@ const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'src');
-const BASE = process.argv[2] || '/';
-const ORIGIN = process.argv[3] || 'https://victyc.com';
+// La web vive en https://victyc.com desde el 21/12/2026. Los argumentos antiguos (/victyc/ y github.io) se ignoran.
+const OLD = a => !a || a === '/victyc/' || /github\.io/.test(a);
+const BASE = OLD(process.argv[2]) ? '/' : process.argv[2];
+const ORIGIN = OLD(process.argv[3]) ? 'https://victyc.com' : process.argv[3];
 
 const read = f => fs.readFileSync(path.join(SRC, f), 'utf8');
 const attr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

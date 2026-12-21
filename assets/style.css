@@ -45,7 +45,7 @@ header.closing .menu{opacity:0!important;visibility:hidden!important}
 .menu .thumbs a:hover img{transform:scale(1.08)}
 .menu .list a{display:block;padding:7px 0;text-decoration:none;font-size:15px;border-bottom:1px solid var(--line)}
 .menu .list a:hover{color:var(--red)}
-.menu.g{grid-template-columns:minmax(0,1fr);width:min(440px,92vw)}
+.menu.g{grid-template-columns:minmax(0,1fr);width:min(440px,92vw)}@media(min-width:901px){nav.main .dd:nth-of-type(-n+2) .menu{right:auto;left:0}}@media(min-width:901px) and (max-width:1199px){nav.main{position:relative}nav.main .dd{position:static}nav.main .dd .menu,nav.main .dd:nth-of-type(-n+2) .menu{left:auto;right:0}}
 .cta{background:var(--red);color:#fff!important;padding:10px 16px!important;border-radius:var(--r);font-weight:600!important}
 .cta:hover{background:var(--red2)!important}nav.main>a.cta{background:var(--red);margin-left:8px}nav.main>a.cta:hover{background:var(--red2)}
 .burger{display:none;margin-left:auto;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}

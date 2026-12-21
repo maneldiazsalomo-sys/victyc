@@ -120,10 +120,29 @@ function heroPlane(){
  const d=document.createElement('div');d.className='hfly';d.setAttribute('aria-hidden','true');d.innerHTML=`<span>${fxPlane}</span>`;hero.appendChild(d);
 }
 
+/* Bloque de viaje dentro de artículos y guías */
+function kitInPost(h){
+ if(h==='esim'||!/^(blog-|guia-)/.test(h))return;const post=document.querySelector('#app article.post');if(!post||post.querySelector('.kit'))return;
+ const hs=post.querySelectorAll('h2');const at=hs[2]||hs[1];if(!at)return;
+ const w=document.createElement('div');w.innerHTML=fix(kit(null,null,'inpost'));at.before(w.firstElementChild);
+}
+/* Aviso discreto en las fichas, al bajar */
+function kitPill(o,d){
+ if(document.querySelector('.kpill'))return;try{if(sessionStorage.getItem('victyc-pill'))return}catch(e){}
+ if(o==='ES'&&RLAH.has(d))return;
+ const el=document.createElement('div');el.className='kpill';
+ el.innerHTML=`<a href="${hl('esim')}">${bars}<span>Internet en ${esc(nm(d))}</span><b>Ver eSIM</b></a><button type="button" aria-label="Cerrar">×</button>`;
+ document.body.appendChild(el);
+ const on=()=>{const k=scrollY/(document.documentElement.scrollHeight-innerHeight);el.classList.toggle('on',k>.28&&k<.9)};
+ addEventListener('scroll',on,{passive:true});
+ el.querySelector('button').addEventListener('click',()=>{el.remove();try{sessionStorage.setItem('victyc-pill','1')}catch(e){}});
+}
+
 function enhance(){
  const h=curHash();let m;
- if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c);boardingPass(o,d,s);tripList(o,d,s,getProg(o,d,s,c))}}
+ if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c);boardingPass(o,d,s);tripList(o,d,s,getProg(o,d,s,c));if(s[1]!=='n'&&s[1]!=='x')kitPill(o,d)}}
  if(h==='esim')esimCalc();
+ kitInPost(h);const kp=document.querySelector('.kpill');if(kp&&!/^ruta-/.test(h))kp.remove();
  if(h==='inicio')routeTicker();
  tilt();wordsIn();stagger();countUp();heroPlane();
 }

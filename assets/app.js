@@ -461,6 +461,8 @@ function home(){
   <p style="margin-top:28px"><a class="arrow" href="#destinos" id="allLink">Ver los ${DESTS.length} destinos ${arrow}</a></p>
  </div></section>
 
+ <section class="band" style="padding-top:0"><div class="wrap">${kit(null,null,'wide')}</div></section>
+
  <section class="dark band"><div class="wrap">
   <div class="sh rv"><div><p class="eyebrow">Tasas oficiales verificadas</p><h2>Paga lo que cuesta. Ni un euro más.</h2></div><p class="lead" style="max-width:30ch">Tarifas de los gobiernos, comprobadas el ${REV}.</p></div>
   <div class="prices">
@@ -557,6 +559,7 @@ function route(o,d){
     ${etias?`<div class="note"><b>ETIAS, cuando llegue</b>Hoy no se puede pedir. Costará 20 € y la UE avisará de la fecha con meses de antelación. <a href="#guia-etias">Leer la guía</a></div>`:''}
     ${notes.length?`<h2 class="h2s">Lo que tienes que saber</h2><ul style="padding-left:1.2em">${notes.map(n=>`<li style="margin-bottom:10px">${esc(n)}</li>`).join('')}</ul>`:''}
     ${steps.length?`<h2 class="h2s">Paso a paso</h2>${stepCards(steps)}`:''}
+    ${s[1]!=='n'&&s[1]!=='x'?kit(o,d):''}
     <div style="margin-top:36px">
     <details class="acc"><summary>Documentos que conviene llevar<i aria-hidden="true"></i></summary><div class="body"><ul><li>Pasaporte en vigor${o==='ES'&&(EU.has(d)||SCH.has(d))?' o DNI':''}.</li>${s[1]!=='f'&&s[1]!=='x'?`<li>La autorización o el visado aprobado, impreso o en el móvil.</li>`:''}<li>Billete de vuelta o de salida del país.</li><li>Reserva de alojamiento o carta de invitación.</li><li>Seguro de viaje: no siempre es obligatorio, pero es muy recomendable.</li></ul><p class="src">Lista general orientativa. Los documentos exactos los fija el país de destino.</p></div></details>
     <details class="acc"${LV[d]?' open':''}><summary>¿Y si viajo por estudios o trabajo?<i aria-hidden="true"></i></summary><div class="body"><p>Esta ficha cubre viajes cortos de turismo o negocios. ${euMove?`Como ciudadano de la UE puedes estudiar, trabajar y vivir en ${esc(nm(d))} sin visado.`:`Para estudiar, trabajar o vivir en ${esc(nm(d))} hace falta un visado específico, que se pide en la embajada o el consulado.`}</p>${LV[d]&&!euMove?`${(()=>{const t=LV[d].types.find(t=>t.id==='vacaciones_trabajo');return t&&(t.eligible||[]).includes(o)?`<p><b>Buena noticia:</b> con pasaporte de ${esc(nm(o))} puedes pedir el visado de vacaciones y trabajo. <a href="${whLink(o,d)}">Ver tu Working Holiday</a></p>`:''})()}<p><a class="arrow" href="#visados-${d.toLowerCase()}">Ver visados de estudios, trabajo y residencia en ${esc(nm(d))} ${arrow}</a></p>`:''}</div></details>
@@ -568,7 +571,6 @@ function route(o,d){
     ${ver?`<a class="official" href="${esc(ver.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(ver.urlName)}</small></span>${arrow}</a>`:`<div class="box"><h3>Dónde confirmarlo</h3><p style="font-size:15px;margin:0;color:var(--mute)">En la embajada o el consulado de ${esc(nm(d))} en ${esc(nm(o))}, y en las recomendaciones de viaje del Ministerio de Exteriores de ${esc(nm(o))}.</p></div>`}
     <div class="box mini"><h3>Consultar otra ruta</h3>${miniSearch(o,d)}</div>
     ${rel.length?`<div class="box"><h3>Guías relacionadas</h3>${rel.map(g=>`<p style="margin:0 0 12px"><a class="arrow" style="border:0" href="#guia-${g.id}">${esc(g.t)}</a></p>`).join('')}</div>`:''}
-    ${esimBox(o,d)}
     <div class="ad">Espacio publicitario</div>
    </aside>
   </div></section>
@@ -862,6 +864,14 @@ const ESIM_P=[
  {id:'holafly',n:'Holafly',url:'https://esim.holafly.com/es/',aff:null,src:'https://esim.holafly.com/es/',k:'Datos ilimitados por días',pts:['Más de 200 destinos','Plan ilimitado con opción de compartir internet (límite según días)','Soporte por chat las 24 horas']},
  {id:'saily',n:'Saily',url:'https://saily.com/',aff:'https://saily.tpx.lu/HxCxPGOo',src:'https://saily.com/',k:'De 1 GB a ilimitado, de Nord Security',pts:['Más de 200 destinos','Planes de 1 GB a ilimitado','Bloqueo de webs maliciosas y anuncios; número de EE. UU. opcional']}];
 const esimA=(p,cls='btn')=>`<a class="${cls}" href="${esc(p.aff||p.url)}" rel="${p.aff?'sponsored ':''}noopener" target="_blank">${esc(p.n)}${p.aff?' <small>· enlace de afiliado</small>':''}</a>`;
+const AFL=()=>ESIM_P.some(p=>p.aff)?'Enlaces de afiliado · no oficiales':'Servicios no oficiales';
+const kitBtn=p=>`<a class="kbtn" href="${esc(p.aff||p.url)}" rel="${p.aff?'sponsored ':''}noopener" target="_blank"><b>${esc(p.n)}</b><small>${p.aff?'enlace de afiliado':'web del proveedor'}</small>${arrow}</a>`;
+const bars='<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+function kit(o,d,cls=''){
+ if(o==='ES'&&d&&RLAH.has(d))return `<div class="kit soft ${cls} rv">${bars}<div class="kt"><p class="eyebrow">Para tu viaje</p><h3>En ${esc(nm(d))} navegas como en casa</h3><p>Con línea española no pagas roaming. ¿Sales de la UE después?</p><a class="arrow" href="#esim">Ver eSIM para otros destinos ${arrow}</a></div></div>`;
+ const pick=ESIM_P.filter(p=>p.aff);
+ return `<div class="kit ${cls} rv">${bars}<div class="kt"><p class="eyebrow">Para tu viaje</p><h3>${d?`Aterriza en ${esc(nm(d))} con internet`:'Internet desde que aterrizas'}</h3><p>Instala la eSIM antes de salir. Sin roaming ni cambiar de número.</p></div>
+ <div class="kb"><span class="afl">${AFL()}</span><div class="kbs">${(pick.length?pick:ESIM_P).map(kitBtn).join('')}</div><a class="kcalc" href="#esim">¿Cuántos datos necesito? ${arrow}</a></div></div>`}
 function esimBox(o,d){
  const home=o==='ES'&&RLAH.has(d);
  return `<div class="aff"><span class="lbl">${ESIM_P.some(p=>p.aff)?'Enlaces de afiliado · no oficiales':'Servicios no oficiales'}</span><h3 style="font-size:19px">Internet en ${esc(nm(d))}</h3><p style="font-size:15px;margin:0 0 12px;color:var(--mute)">${home?`Con una línea española, en ${esc(nm(d))} navegas como en casa (roaming UE). Solo necesitas eSIM si gastas muchos datos.`:`${o==='ES'&&d==='GB'?'La regla de roaming de la UE no cubre el Reino Unido. ':''}Una eSIM de datos suele salir más barata que el roaming de tu operador.`}</p><p style="margin:0"><a class="arrow" href="#esim">Cómo elegir una eSIM ${arrow}</a></p></div>`}
@@ -1167,10 +1177,29 @@ function heroPlane(){
  const d=document.createElement('div');d.className='hfly';d.setAttribute('aria-hidden','true');d.innerHTML=`<span>${fxPlane}</span>`;hero.appendChild(d);
 }
 
+/* Bloque de viaje dentro de artículos y guías */
+function kitInPost(h){
+ if(h==='esim'||!/^(blog-|guia-)/.test(h))return;const post=document.querySelector('#app article.post');if(!post||post.querySelector('.kit'))return;
+ const hs=post.querySelectorAll('h2');const at=hs[2]||hs[1];if(!at)return;
+ const w=document.createElement('div');w.innerHTML=fix(kit(null,null,'inpost'));at.before(w.firstElementChild);
+}
+/* Aviso discreto en las fichas, al bajar */
+function kitPill(o,d){
+ if(document.querySelector('.kpill'))return;try{if(sessionStorage.getItem('victyc-pill'))return}catch(e){}
+ if(o==='ES'&&RLAH.has(d))return;
+ const el=document.createElement('div');el.className='kpill';
+ el.innerHTML=`<a href="${hl('esim')}">${bars}<span>Internet en ${esc(nm(d))}</span><b>Ver eSIM</b></a><button type="button" aria-label="Cerrar">×</button>`;
+ document.body.appendChild(el);
+ const on=()=>{const k=scrollY/(document.documentElement.scrollHeight-innerHeight);el.classList.toggle('on',k>.28&&k<.9)};
+ addEventListener('scroll',on,{passive:true});
+ el.querySelector('button').addEventListener('click',()=>{el.remove();try{sessionStorage.setItem('victyc-pill','1')}catch(e){}});
+}
+
 function enhance(){
  const h=curHash();let m;
- if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c);boardingPass(o,d,s);tripList(o,d,s,getProg(o,d,s,c))}}
+ if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c);boardingPass(o,d,s);tripList(o,d,s,getProg(o,d,s,c));if(s[1]!=='n'&&s[1]!=='x')kitPill(o,d)}}
  if(h==='esim')esimCalc();
+ kitInPost(h);const kp=document.querySelector('.kpill');if(kp&&!/^ruta-/.test(h))kp.remove();
  if(h==='inicio')routeTicker();
  tilt();wordsIn();stagger();countUp();heroPlane();
 }

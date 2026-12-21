@@ -2,12 +2,14 @@ const BASE=window.VICTYC_BASE||null;
 const H2P=h=>{let m;if(h==='inicio'||!h)return BASE;
  if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/))return `${BASE}ruta/${m[1]}-${m[2]}/`;
  if(h==='destinos')return `${BASE}destinos/`;if(m=h.match(/^destinos-([a-z]{2})$/))return `${BASE}destinos/${m[1]}/`;
+ if(h==='visados')return `${BASE}visados/`;if(m=h.match(/^visados-([a-z]{2})$/))return `${BASE}visados/${m[1]}/`;
  if(h==='guias')return `${BASE}guias/`;if(m=h.match(/^guia-(.+)$/))return `${BASE}guias/${m[1]}/`;
  if(h==='herramientas')return `${BASE}herramientas/`;if(h==='calculadora-schengen'||h==='comparar')return `${BASE}herramientas/${h}/`;
  return `${BASE}${h}/`};
 const P2H=p=>{let r=p.startsWith(BASE)?p.slice(BASE.length):p.replace(/^\//,'');r=r.replace(/index\.html$/,'').replace(/\/$/,'');let m;if(!r)return 'inicio';
  if(m=r.match(/^ruta\/([a-z]{2})-([a-z]{2})$/))return `ruta-${m[1]}-${m[2]}`;
  if(r==='destinos')return 'destinos';if(m=r.match(/^destinos\/([a-z]{2})$/))return 'destinos-'+m[1];
+ if(r==='visados')return 'visados';if(m=r.match(/^visados\/([a-z]{2})$/))return 'visados-'+m[1];
  if(r==='guias')return 'guias';if(m=r.match(/^guias\/(.+)$/))return 'guia-'+m[1];
  if(r==='herramientas')return 'herramientas';if(m=r.match(/^herramientas\/(.+)$/))return m[1];
  return r};
@@ -152,7 +154,7 @@ function route(o,d){
     ${steps.length?`<h2 class="h2s">Paso a paso</h2><ol class="tl">${steps.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol>`:''}
     <div style="margin-top:36px">
     <details class="acc"><summary>Documentos que conviene llevar<i aria-hidden="true"></i></summary><div class="body"><ul><li>Pasaporte en vigor${o==='ES'&&(EU.has(d)||SCH.has(d))?' o DNI':''}.</li>${s[1]!=='f'&&s[1]!=='x'?`<li>La autorización o el visado aprobado, impreso o en el móvil.</li>`:''}<li>Billete de vuelta o de salida del país.</li><li>Reserva de alojamiento o carta de invitación.</li><li>Seguro de viaje: no siempre es obligatorio, pero es muy recomendable.</li></ul><p class="src">Lista general orientativa. Los documentos exactos los fija el país de destino.</p></div></details>
-    <details class="acc"><summary>¿Y si viajo por estudios o trabajo?<i aria-hidden="true"></i></summary><div class="body"><p>Esta ficha cubre viajes cortos de turismo o negocios. Para estudiar, trabajar o vivir en ${esc(nm(d))} casi siempre hace falta un visado específico, que se pide en la embajada o el consulado.</p></div></details>
+    <details class="acc"${LV[d]?' open':''}><summary>¿Y si viajo por estudios o trabajo?<i aria-hidden="true"></i></summary><div class="body"><p>Esta ficha cubre viajes cortos de turismo o negocios. ${euMove?`Como ciudadano de la UE puedes estudiar, trabajar y vivir en ${esc(nm(d))} sin visado.`:`Para estudiar, trabajar o vivir en ${esc(nm(d))} hace falta un visado específico, que se pide en la embajada o el consulado.`}</p>${LV[d]&&!euMove?`${(()=>{const t=LV[d].types.find(t=>t.id==='vacaciones_trabajo');return t&&(t.eligible||[]).includes(o)?`<p><b>Buena noticia:</b> con pasaporte de ${esc(nm(o))} puedes pedir el visado de vacaciones y trabajo${t.ages?` (${esc(t.ages)})`:''}.</p>`:''})()}<p><a class="arrow" href="#visados-${d.toLowerCase()}">Ver visados de estudios, trabajo y residencia en ${esc(nm(d))} ${arrow}</a></p>`:''}</div></details>
     <details class="acc"><summary>Fuentes y fecha de revisión<i aria-hidden="true"></i></summary><div class="body">${srcList(srcs)}<p class="src">Requisito general: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. Ficha revisada el ${REV}.</p></div></details>
     </div>
     <p class="src" style="margin-top:22px">Información orientativa. Verifica siempre en la web oficial antes de viajar. Victyc no se hace responsable de cambios de normativa posteriores a la fecha de revisión.</p>
@@ -171,6 +173,57 @@ function route(o,d){
    <h3 style="margin-top:56px;font-size:28px">Viajar a ${esc(nm(d))} desde otros países</h3>
    <div class="links">${others.map(x=>{const t=st(REQ[x][d]);return `<a href="${pairLink(x,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(x))}<em>${t[2]?t[2]+' días':short[t[1]]}</em></a>`}).join('')}</div>
   </div></section>`}
+
+/* Visados de larga estancia: estudios, trabajo, residencia (datos en src/largas.json, revisados en fuentes oficiales) */
+const LV=window.VICTYC_LARGAS||{};
+const LV_C=Object.keys(LV).sort((a,b)=>coll.compare(nm(a),nm(b)));
+const LV_T={estudios:'Estudios',trabajo:'Trabajo',trabajo_bluecard:'Tarjeta Azul UE',busqueda_empleo:'Buscar empleo',vacaciones_trabajo:'Vacaciones y trabajo',nomada_digital:'Nómada digital',residencia:'Vivir sin trabajar',familiar:'Familia y pareja',permanente:'Residencia permanente'};
+const isoDate=s=>s?s.split('-').reverse().join('/'):REV;
+const pend='<span class="pendv">Pendiente de verificar</span>';
+const lvFact=(v,l)=>`<div><b>${v?esc(v):pend}</b><span>${esc(l)}</span></div>`;
+const whFor=(o)=>LV_C.filter(d=>d!==o&&LV[d].types.some(t=>t.id==='vacaciones_trabajo'&&(t.eligible||[]).includes(o)));
+function lvType(c,t,i){
+ const el=t.eligible&&t.eligible.length?`<div class="lv-el"><p class="eyebrow" style="margin:0 0 10px">Nacionalidades hispanohablantes que pueden pedirlo</p><div class="chips">${t.eligible.map(o=>`<a class="chip" href="#ruta-${o.toLowerCase()}-${c.toLowerCase()}">${esc(nm(o))}</a>`).join('')}</div>${t.ages?`<p style="margin:12px 0 0"><b>Edad:</b> ${esc(t.ages)}</p>`:''}${t.quota?`<p style="margin:6px 0 0"><b>Cupos:</b> ${esc(t.quota)}</p>`:''}</div>`:'';
+ return `<details class="acc lv" id="${t.id}"${i===0?' open':''}><summary><span class="lv-k">${String(i+1).padStart(2,'0')}</span><span class="lv-h"><b>${esc(LV_T[t.id]||t.id)}</b><small>${esc(t.name)}</small></span><i aria-hidden="true"></i></summary><div class="body">
+  <p class="lead" style="font-size:19px;margin-top:0">${esc(t.what||'')}</p>${t.who?`<p><b>Quién puede pedirlo.</b> ${esc(t.who)}</p>`:''}
+  <div class="fstrip lvf">${lvFact(t.fee,'Tasa oficial')}${lvFact(t.duration,'Duración')}${t.money?lvFact(t.money,'Medios económicos'):''}</div>
+  ${el}
+  ${t.requirements&&t.requirements.length?`<h3 class="lv-s">Requisitos principales</h3><ul>${t.requirements.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}
+  ${t.how?`<h3 class="lv-s">Cómo se pide</h3><p>${esc(t.how)}</p>`:''}
+  ${t.url?`<p><a class="arrow" href="${esc(t.url)}" rel="noopener">Web oficial ${arrow}</a></p>`:''}
+  ${srcList(t.sources)}
+ </div></details>`}
+function lvView(c){
+ const L=LV[c];const im=img(c);const ue=EU.has(c);
+ return `<section class="phead${im?'':' plain'}">${im?`<img class="par" data-k=".2" src="${im}" alt="${esc(nm(c))}">`:''}<div class="wrap">
+  <div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#visados">Estudiar, trabajar y vivir fuera</a>/<span>${esc(nm(c))}</span></div>
+  <p class="eyebrow" style="color:#ffb3a8">Visados de larga estancia</p><h1>Estudiar, trabajar o vivir en ${esc(nm(c))}</h1>
+  <p class="lead" style="color:#ffffffd0">${esc(L.intro)}</p></div></section>
+ <section class="band" style="padding-top:56px"><div class="wrap rgrid"><div>
+  <p class="badge ok">${check}Revisado en fuentes oficiales el ${isoDate(L.checked)}</p>
+  <nav class="chips lv-nav" aria-label="Tipos de visado">${L.types.map(t=>`<a class="chip" href="#visados-${c.toLowerCase()}" data-a="${t.id}">${esc(LV_T[t.id]||t.id)}</a>`).join('')}</nav>
+  ${ue?`<div class="note"><b>Ciudadanos de la Unión Europea</b>Si tienes nacionalidad de un país de la UE${c!=='ES'?', como la española,':''} no necesitas visado para estudiar, trabajar o vivir en ${esc(nm(c))}. Solo tienes que registrarte si te quedas más de tres meses. Esta página es para nacionalidades de fuera de la UE.</div>`:''}
+  ${L.special.map(s=>`<div class="note"><b>A tener en cuenta</b>${esc(s.text)}${s.src?` <a href="${esc(s.src[1])}" rel="noopener">Fuente</a>`:''}</div>`).join('')}
+  <div style="margin-top:32px">${L.types.map((t,i)=>lvType(c,t,i)).join('')}</div>
+  <p class="src" style="margin-top:22px">Cuando un dato aparece como «pendiente de verificar» es porque no lo hemos encontrado en una fuente oficial. Las tasas y los importes cambian a menudo: confírmalos en la web oficial o en el consulado antes de presentar la solicitud. Victyc no tramita visados.</p>
+ </div><aside class="side">
+  <div class="box"><h3>Viajar a ${esc(nm(c))} de turismo</h3><p style="font-size:15px;margin:0 0 14px;color:var(--mute)">Requisitos de entrada para viajes cortos, según tu nacionalidad.</p><div class="links" style="grid-template-columns:1fr 1fr">${origSorted.filter(o=>o!==c).map(o=>`<a href="${pairLink(o,c)}">${esc(nm(o))}</a>`).join('')}</div></div>
+  <div class="box"><h3>Otros países</h3>${LV_C.filter(x=>x!==c).map(x=>`<p style="margin:0 0 10px"><a class="arrow" style="border:0" href="#visados-${x.toLowerCase()}">${esc(nm(x))}</a></p>`).join('')}</div>
+  <div class="aff"><span class="lbl">Enlaces de afiliado · no oficiales</span><h3 style="font-size:19px">Seguro médico para estudiantes y expatriados</h3><p style="font-size:15px;margin:0;color:var(--mute)">Espacio reservado para partners. Sin acuerdo activo todavía.</p></div>
+  <div class="ad">Espacio publicitario</div>
+ </aside></div></section>`}
+function lvHub(){
+ const W=LV_C.filter(c=>LV[c].types.some(t=>t.id==='vacaciones_trabajo'&&t.eligible));
+ const whO=origSorted.filter(o=>W.some(c=>(LV[c].types.find(t=>t.id==='vacaciones_trabajo').eligible||[]).includes(o)));
+ return `<section class="phead"><img src="img/avion.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Estudiar, trabajar y vivir fuera</span></div><p class="eyebrow" style="color:#ffb3a8">Visados de larga estancia</p><h1>Estudiar, trabajar o vivir fuera.</h1><p class="lead" style="color:#ffffffd0">Visados de estudios, trabajo, nómada digital, vacaciones y trabajo, familia y residencia, explicados país por país y con la web oficial de cada trámite.</p></div></section>
+ <section class="wrap band" style="padding-top:56px">
+  <div class="sh"><div><p class="eyebrow">${LV_C.length} países</p><h2>Elige destino.</h2></div></div>
+  <div class="rail lvg">${LV_C.map(c=>`<a class="ph" href="#visados-${c.toLowerCase()}"><img src="${img(c)}" alt="" loading="lazy"><h3>${esc(nm(c))}</h3><span class="tag">${LV[c].types.length} tipos de visado</span></a>`).join('')}</div>
+  <h2 style="margin-top:72px;font-size:clamp(28px,3vw,40px)">Vacaciones y trabajo: quién puede ir adónde</h2>
+  <p style="max-width:62ch">Los programas Working Holiday permiten a jóvenes vivir hasta un año en otro país y trabajar para pagarse el viaje. Solo existen entre países con acuerdo. Esta tabla muestra los acuerdos confirmados en fuentes oficiales para nacionalidades hispanohablantes.</p>
+  <div style="overflow:auto"><table class="dt wh"><thead><tr><th>Nacionalidad</th>${W.map(c=>`<th><a href="${BASE?H2P('visados-'+c.toLowerCase())+'#vacaciones_trabajo':'#visados-'+c.toLowerCase()}">${esc(nm(c))}</a></th>`).join('')}</tr></thead><tbody>${whO.map(o=>`<tr><td>${esc(nm(o))}</td>${W.map(c=>{const t=LV[c].types.find(t=>t.id==='vacaciones_trabajo');return `<td>${(t.eligible||[]).includes(o)?`<span class="vf">Sí</span>`:'<span class="src">—</span>'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="src" style="margin-top:16px">Nacionalidades hispanohablantes sin ningún acuerdo confirmado en estos ${LV_C.length} países: ${esc(origSorted.filter(o=>!whO.includes(o)).map(nm).join(', '))}.</p>
+ </section>`}
 const miniSearch=(o,d)=>`<form id="mini"><label for="mO">Nacionalidad<select id="mO">${opt(origSorted,o)}</select></label><label for="mD">Destino<select id="mD">${opt(DESTS,d)}</select></label><button>Ver ficha ${arrow}</button></form>`;
 
 let filt='all',q='';
@@ -226,6 +279,8 @@ function viewFor(h){
  let m;
  if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&DESTS.includes(d)&&o!==d){setOrigin(o);html=route(o,d);view='';}}
  else if(m=h.match(/^destinos(?:-([a-z]{2}))?$/)){const o=m[1]?m[1].toUpperCase():origin;if(REQ[o]){setOrigin(o);html=dirView(o);view='destinos';after=()=>drawDir(o)}}
+ else if(h==='visados'){html=lvHub();view='visados'}
+ else if(m=h.match(/^visados-([a-z]{2})$/)){const c=m[1].toUpperCase();if(LV[c]){html=lvView(c);view='visados';after=()=>{const a=location.hash.slice(1);const el=BASE&&a&&document.getElementById(a);if(el){el.open=true;setTimeout(()=>el.scrollIntoView({block:'start'}),60)}}}}
  else if(h==='guias'){html=guidesView();view='guias'}
  else if(m=h.match(/^guia-([a-z0-9-]+)$/)){if(G[m[1]]){html=guideView(G[m[1]]);view='guias'}}
  else if(['metodo','legal','afiliados'].includes(h)){html=textView(h);view=h==='metodo'?'metodo':''}
@@ -240,6 +295,8 @@ function meta(h){let m;const T=' | Victyc';
   return [`De ${nm(o)} a ${nm(d)}: ${v?v.name:s[0]}${T}`,`Requisitos para viajar de ${nm(o)} a ${nm(d)}: ${v?v.full:s[0]}.${(()=>{const f=v&&v.facts.find(x=>/tasa|precio|coste|gratu/i.test(x[1]));return f?' Precio oficial: '+f[0]+'.':''})()} Pasos, documentos y enlace a la web oficial.`]}}
  if(m=h.match(/^destinos-([a-z]{2})$/)){const o=m[1].toUpperCase();if(REQ[o])return [`Adónde viajar con pasaporte de ${nm(o)}: requisitos por país${T}`,`Requisito de entrada para turismo en ${DESTS.length-1} países con pasaporte de ${nm(o)}: sin visado, autorización electrónica, e-Visa o visado.`]}
  if(m=h.match(/^guia-(.+)$/)){const g=G[m[1]];if(g)return [g.t+T,g.d]}
+ if(m=h.match(/^visados-([a-z]{2})$/)){const c=m[1].toUpperCase();if(LV[c])return [`Visados para estudiar, trabajar o vivir en ${nm(c)}${T}`,`${LV[c].types.map(t=>LV_T[t.id]).join(', ')}: requisitos, tasas oficiales y web de cada visado de larga estancia en ${nm(c)}.`]}
+ if(h==='visados')return [`Visados para estudiar, trabajar o vivir en el extranjero${T}`,`Visados de estudios, trabajo, nómada digital, Working Holiday y residencia en ${LV_C.length} países, con fuentes oficiales.`];
  const F={destinos:['Directorio de destinos por pasaporte','Requisitos de entrada en cada país del mundo para viajeros hispanohablantes.'],guias:['Guías de visados y autorizaciones de viaje','Novedades sobre ESTA, ETA, eTA, ETIAS y visados, con fuentes oficiales.'],herramientas:['Herramientas gratuitas para viajeros','Calculadora Schengen 90/180, comparador de pasaportes y directorio de destinos.'],'calculadora-schengen':['Calculadora Schengen 90/180 días','Calcula cuántos días te quedan en el espacio Schengen según la regla de 90 días en 180.'],comparar:['Comparar pasaportes','Compara dos nacionalidades hispanohablantes y mira adónde entra cada una sin visado.'],metodo:['Cómo trabajamos','Fuentes oficiales, datos verificados y datos orientativos en Victyc.'],legal:['Aviso legal y privacidad','Aviso legal y política de privacidad de Victyc.'],afiliados:['Publicidad y afiliados','Cómo se financia Victyc y cómo marcamos los enlaces de afiliado.']};
  if(F[h])return [F[h][0]+T,F[h][1]];
  return ['Victyc · Requisitos de entrada y visados para viajeros hispanohablantes','Qué visado o autorización necesitas para viajar desde cualquier país hispanohablante: precios oficiales verificados, pasos y enlace a la web del gobierno.']}
@@ -265,6 +322,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='dq'){q=e.target.value;drawDir(origin)}if(e.target.closest('#calcF'))calc()});
 document.addEventListener('click',e=>{
+ const ja=e.target.closest('a[data-a]');if(ja){const t=document.getElementById(ja.dataset.a);if(t){e.preventDefault();t.open=true;t.scrollIntoView({behavior:'smooth',block:'start'});if(BASE)history.replaceState(null,'','#'+t.id)}return}
  const b=e.target.closest('#ftabs button');if(b){filt=b.dataset.k;document.querySelectorAll('#ftabs button').forEach(x=>x.setAttribute('aria-selected',x===b));drawDir(origin)}
  const tr=e.target.closest('tr[data-h]');if(tr&&!e.target.closest('a'))go(tr.dataset.h);
  const dd=e.target.closest('.ddt');if(dd){const p=dd.parentElement;const on=!p.classList.contains('on');closeMenus(p);p.classList.toggle('on',on);dd.setAttribute('aria-expanded',on);return}
@@ -277,6 +335,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
 $('#burger').addEventListener('click',()=>{const o=hdr.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
 $('#mDest').innerHTML=['US','JP','FR','PE','GB','MX'].map(d=>`<a href="${pairLink(origin==='ES'&&d==='ES'?'MX':origin,d)}" data-d="${d}"><img src="${img(d)}" alt="" loading="lazy"><span>${esc(nm(d))}</span></a>`).join('');
 $('#mOrig').innerHTML=origSorted.map(o=>`<a href="#destinos-${o.toLowerCase()}">Viajar desde ${esc(nm(o))}</a>`).join('');
+$('#mLv').innerHTML=LV_C.map(c=>`<a href="#visados-${c.toLowerCase()}">${esc(nm(c))}</a>`).join('');
+$('#fLv').innerHTML=LV_C.map(c=>`<a href="#visados-${c.toLowerCase()}">${esc(nm(c))}</a>`).join('');
 $('#mGuides').innerHTML=GUIDES.map(g=>`<a href="#guia-${g.id}">${esc(g.t)}</a>`).join('');
 $('#fOrig').innerHTML=origSorted.slice(0,10).map(o=>`<a href="#destinos-${o.toLowerCase()}">${esc(nm(o))}</a>`).join('');
 $('#fOrig2').innerHTML=origSorted.slice(10).map(o=>`<a href="#destinos-${o.toLowerCase()}">${esc(nm(o))}</a>`).join('');
@@ -346,5 +406,5 @@ function drawCmp(){
 if(BASE)document.querySelectorAll('header a[href^="#"],footer a[href^="#"]').forEach(a=>a.setAttribute('href',H2P(a.getAttribute('href').slice(1))));
 if(BASE)document.querySelectorAll('header img,footer img').forEach(i=>{const s=i.getAttribute('src');if(s&&s.startsWith('img/'))i.setAttribute('src',BASE+s)});
 if(!BASE)addEventListener('hashchange',render);
-window.__V={viewFor:h=>fix(viewFor(h).html),meta,H2P,ORIG,DESTS,GUIDES};
+window.__V={viewFor:h=>fix(viewFor(h).html),meta,H2P,ORIG,DESTS,GUIDES,LV_C};
 if(!window.VICTYC_BUILD)render();

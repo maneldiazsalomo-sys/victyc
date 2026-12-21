@@ -89,7 +89,7 @@ function page(tpl, { h, title, desc, url, main, noindex }) {
     const V = window.__V, out = ['inicio', 'destinos', 'guias', 'herramientas', 'calculadora-schengen', 'comparar', 'metodo', 'legal', 'afiliados'];
     for (const o of V.ORIG) out.push('destinos-' + o.toLowerCase());
     for (const g of V.GUIDES) out.push('guia-' + g.id);
-    out.push('visados'); for (const c of V.LV_C) out.push('visados-' + c.toLowerCase());
+    out.push('working-holiday'); out.push(...V.WH); out.push('visados'); for (const c of V.LV_C) out.push('visados-' + c.toLowerCase());
     out.push('blog');
     for (const c of Object.keys(V.BCATS)) out.push('blog-tema-' + c);
     for (const b of V.POSTS) out.push('blog-' + b.id);

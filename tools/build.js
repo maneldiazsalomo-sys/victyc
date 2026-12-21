@@ -111,7 +111,7 @@ function page(tpl, { h, title, desc, url, main, noindex }) {
       const url = ORIGIN + r.path;
       const noindex = !indexable(r.h, r.main);
       fs.writeFileSync(path.join(dir, 'index.html'), page(tpl, { ...r, url, noindex }));
-      if (r.h === 'inicio') fs.writeFileSync(path.join(ROOT, '404.html'), page(tpl, { ...r, url, noindex: true }));
+      if (r.h === 'inicio') fs.writeFileSync(path.join(ROOT, '404.html'), page(tpl, { ...r, url, noindex: true }).replace('<head>', '<head>\n<script>if(location.pathname.indexOf("/victyc/")===0)location.replace(location.pathname.slice(7)+location.search+location.hash)</script>'));
       if (noindex) hidden++; else urls.push(url);
     }
   }

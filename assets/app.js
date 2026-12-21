@@ -839,9 +839,9 @@ const RLAH=new Set([...EU,'IS','LI','NO','UA','MD']);
 const RLAH_URL='https://digital-strategy.ec.europa.eu/en/faqs/roaming-questions-answers';
 // aff: enlace de afiliado cuando el programa esté aprobado; mientras sea null se enlaza la web normal, sin comisión.
 const ESIM_P=[
- {id:'airalo',n:'Airalo',url:'https://www.airalo.com/es',aff:null,src:'https://www.airalo.com/es',k:'Paquetes por país, región o todo el mundo',pts:['Más de 200 destinos','Paquetes locales, regionales y globales, también ilimitados','App para iOS y Android para comprar y recargar']},
+ {id:'airalo',n:'Airalo',url:'https://www.airalo.com/es',aff:'https://airalo.tpx.lu/V6V9t72v',src:'https://www.airalo.com/es',k:'Paquetes por país, región o todo el mundo',pts:['Más de 200 destinos','Paquetes locales, regionales y globales, también ilimitados','App para iOS y Android para comprar y recargar']},
  {id:'holafly',n:'Holafly',url:'https://esim.holafly.com/es/',aff:null,src:'https://esim.holafly.com/es/',k:'Datos ilimitados por días',pts:['Más de 200 destinos','Plan ilimitado con opción de compartir internet (límite según días)','Soporte por chat las 24 horas']},
- {id:'saily',n:'Saily',url:'https://saily.com/',aff:null,src:'https://saily.com/',k:'De 1 GB a ilimitado, de Nord Security',pts:['Más de 200 destinos','Planes de 1 GB a ilimitado','Bloqueo de webs maliciosas y anuncios; número de EE. UU. opcional']}];
+ {id:'saily',n:'Saily',url:'https://saily.com/',aff:'https://saily.tpx.lu/HxCxPGOo',src:'https://saily.com/',k:'De 1 GB a ilimitado, de Nord Security',pts:['Más de 200 destinos','Planes de 1 GB a ilimitado','Bloqueo de webs maliciosas y anuncios; número de EE. UU. opcional']}];
 const esimA=(p,cls='btn')=>`<a class="${cls}" href="${esc(p.aff||p.url)}" rel="${p.aff?'sponsored ':''}noopener" target="_blank">${esc(p.n)}${p.aff?' <small>· enlace de afiliado</small>':''}</a>`;
 function esimBox(o,d){
  const home=o==='ES'&&RLAH.has(d);

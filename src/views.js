@@ -26,6 +26,7 @@ const srcList=s=>s&&s.length?`<p class="src">Fuentes: ${s.map(([t,u])=>`<a href=
 const arrow='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>';
 const check='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
 const KEYS=['f','a','e','o','v','n'];
+const VW=o=>o==='ES'||o==='GQ'?'visado':'visa';
 const IMG={US:'us',FR:'fr',GB:'gb',JP:'jp',IT:'it',ES:'es',MX:'mx',PE:'pe',BR:'br',AU:'au',TH:'th',CA:'ca',PT:'pt',DE:'de',CN:'cn',AR:'ar',CO:'co'};
 const img=c=>IMG[c]?`img/${IMG[c]}.jpg`:null;
 const GIMG={'visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion'};
@@ -419,25 +420,29 @@ let filt='all',q='';
 function dirView(o){
  const [c,t]=counts(o);
  return `<section class="phead"><img src="img/es-barcelona.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Destinos</span></div><p class="eyebrow" style="color:#ffb3a8">Directorio de destinos</p><h1>Desde ${esc(nm(o))}, al mundo.</h1>
-  <p class="lead" style="color:#ffffffd0">Requisito de entrada para turismo en ${t} países con pasaporte de ${esc(nm(o))}.</p></div></section>
+  <p class="lead" style="color:#ffffffd0">Países sin ${VW(o)} y requisito de entrada para turismo en ${t} destinos con pasaporte de ${esc(nm(o))}.</p></div></section>
   <section class="wrap band" style="padding-top:48px">
    <div class="sh"><div><p class="eyebrow">Destacados</p><h2>Los más buscados desde ${esc(nm(o))}.</h2></div></div>
    <div class="rail" style="margin-bottom:56px">${MOS.map(x=>x[0]).filter(x=>x!==o).map(x=>`<a class="ph" href="${pairLink(o,x)}"><img src="${img(x)}" alt="" loading="lazy"><h3>${esc(nm(x))}</h3>${label(o,x)}</a>`).join('')}</div>
-   <h2 style="font-size:clamp(28px,3vw,40px)">Todos los destinos</h2>
+   <h2 style="font-size:clamp(28px,3vw,40px)">Países sin ${VW(o)} con pasaporte de ${esc(nm(o))}</h2>
+   <p style="max-width:70ch;margin:0 0 26px;color:var(--mute)">Con pasaporte de ${esc(nm(o))} puedes entrar por turismo <strong>sin ${VW(o)} en ${c.f||0} países</strong>${c.o?` y con visado a la llegada en ${c.o}`:''}. ${c.a?`${c.a} piden una autorización electrónica de viaje, `:''}${c.e?`${c.e} un visado electrónico `:''}${c.v?`y ${c.v} un visado tramitado antes de viajar`:''}. Abre la ficha de cada país para ver la estancia permitida, el precio oficial y el enlace a la web del gobierno.</p>
    <div class="tools"><label for="dO">Nacionalidad<select id="dO">${opt(origSorted,o)}</select></label><label for="dq">Buscar destino<input id="dq" type="search" placeholder="Escribe un país" value="${esc(q)}"></label></div>
    <div class="tabs" role="tablist" id="ftabs"><button role="tab" data-k="all" aria-selected="${filt==='all'}">Todos <em>${t}</em></button>${KEYS.filter(k=>c[k]).map(k=>`<button role="tab" data-k="${k}" aria-selected="${filt===k}"><i class="sq s-${k}"></i>${ST[k][0]} <em>${c[k]}</em></button>`).join('')}</div>
-   <table class="dt"><thead><tr><th>País</th><th>Requisito</th><th class="hide">Estancia sin visado</th><th class="hide">Ficha</th></tr></thead><tbody id="dir"></tbody></table>
+   <table class="dt"><thead><tr><th>País</th><th>Requisito</th><th class="hide">Estancia sin visado</th><th class="hide">Ficha</th></tr></thead><tbody id="dir">${dirRows(o)}</tbody></table>
    <p class="src" style="margin-top:28px">Datos orientativos: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. «Verificado» indica ficha con precio oficial comprobado.</p>
   </section>`}
 const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
-function drawDir(o){
- const el=$('#dir');if(!el)return;const nq=fold(q.trim());
+function dirRows(o){
+ const nq=fold(q.trim());
  const rows=DESTS.filter(d=>d!==o).filter(d=>{const s=st(REQ[o][d]);return(filt==='all'||s[1]===filt)&&(!nq||fold(nm(d)).includes(nq))});
  let L='',h='';
  for(const d of rows){const n=nm(d),l=fold(n)[0].toUpperCase();if(l!==L){L=l;h+=`<tr class="L"><td colspan="4">${esc(l)}</td></tr>`}
   const s=st(REQ[o][d]);const v=isVer(o,d);
   h+=`<tr data-h="${pairLink(o,d)}"><td><a href="${pairLink(o,d)}">${esc(n)}</a></td><td><span class="req"><i class="sq s-${s[1]}"></i>${esc(ST[s[1]]?ST[s[1]][0]:s[0])}</span></td><td class="hide num">${s[2]?s[2]+' días':'—'}</td><td class="hide">${v?'<span class="vf">Verificado</span>':'<span class="src">Orientativo</span>'}</td></tr>`}
- el.innerHTML=fix(h)||'<tr><td colspan="4">No hay países con ese filtro.</td></tr>';
+ return h}
+function drawDir(o){
+ const el=$('#dir');if(!el)return;
+ el.innerHTML=fix(dirRows(o))||'<tr><td colspan="4">No hay países con ese filtro.</td></tr>';
 }
 
 function guidesView(){return `<section class="phead"><img src="img/avion.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Guías</span></div><p class="eyebrow" style="color:#ffb3a8">Guías Victyc</p><h1>Lo que cambia en visados, explicado.</h1><p class="lead" style="color:#ffffffd0">Novedades sobre autorizaciones y tasas, siempre con su fuente oficial.</p></div></section>
@@ -532,7 +537,7 @@ function viewFor(h){
 function meta(h){let m;const T=' | Victyc';
  if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c),p=getProg(o,d,s,c),pr=PAIR[o+'-'+d],v=pr&&pr.facts?pr:p;
   return [`De ${nm(o)} a ${nm(d)}: ${v?v.name:s[0]}${T}`,`Requisitos para viajar de ${nm(o)} a ${nm(d)}: ${v?v.full:s[0]}.${(()=>{const f=v&&v.facts.find(x=>/tasa|precio|coste|gratu/i.test(x[1]));return f?' Precio oficial: '+f[0]+'.':''})()} Pasos, documentos y enlace a la web oficial.`]}}
- if(m=h.match(/^destinos-([a-z]{2})$/)){const o=m[1].toUpperCase();if(REQ[o])return [`Adónde viajar con pasaporte de ${nm(o)}: requisitos por país${T}`,`Requisito de entrada para turismo en ${DESTS.length-1} países con pasaporte de ${nm(o)}: sin visado, autorización electrónica, e-Visa o visado.`]}
+ if(m=h.match(/^destinos-([a-z]{2})$/)){const o=m[1].toUpperCase();if(REQ[o]){const c=counts(o)[0];return [`Países sin ${VW(o)} con pasaporte de ${nm(o)}: lista de ${DESTS.length-1} destinos${T}`,`Con pasaporte de ${nm(o)} entras sin ${VW(o)} en ${c.f||0} países. Lista completa de ${DESTS.length-1} destinos: sin ${VW(o)}, autorización electrónica, e-Visa o visado obligatorio.`]}}
  if(m=h.match(/^guia-(.+)$/)){const g=G[m[1]];if(g)return [g.t+T,g.d]}
  if(m=h.match(/^blog-tema-(.+)$/)){if(BCATS[m[1]])return [`${BCATS[m[1]]}: artículos del blog${T}`,`Artículos de Victyc sobre ${BCATS[m[1]].toLowerCase()}: consejos y datos para viajeros hispanohablantes, con fuentes oficiales.`]}
  if(m=h.match(/^blog-(.+)$/)){const p=BP[m[1]];if(p)return [p.t+T,p.d]}

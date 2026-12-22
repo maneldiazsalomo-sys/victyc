@@ -33,7 +33,7 @@ const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(
 // Datos estructurados: migas en todas las páginas con migas, Organization y WebSite en el inicio, Article en las guías.
 function jsonld(h, title, url, main, date) {
   const out = [];
-  const org = { '@type': 'Organization', name: 'Victyc', url: ORIGIN + BASE, logo: ORIGIN + BASE + 'img/favicon-192.png', email: 'hola.victyc@outlook.com', sameAs: ['https://www.instagram.com/somosvictyc/', 'https://www.youtube.com/@victyc'] };
+  const org = { '@type': 'Organization', name: 'Victyc', url: ORIGIN + BASE, logo: ORIGIN + BASE + 'img/favicon-192.png', email: 'hola.victyc@outlook.com', sameAs: ['https://www.instagram.com/somosvictyc/', 'https://www.youtube.com/@victyc', 'https://www.facebook.com/profile.php?id=61598015216040'] };
   if (h === 'inicio') {
     out.push({ '@context': 'https://schema.org', ...org });
     out.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Victyc', url: ORIGIN + BASE, inLanguage: 'es' });

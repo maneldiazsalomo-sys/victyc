@@ -211,7 +211,7 @@ async function collectFB() {
   const get = path => getJSON(`${FB}/${path}${path.includes('?') ? '&' : '?'}access_token=${token}`);
   // Si el token és d'usuari (no de pàgina), se'n treu el de la pàgina. FB_PAGE_ID tria la pàgina si n'hi ha més d'una.
   const acc = await get('me/accounts?fields=id,name,access_token&limit=100').catch(e => { console.warn('Facebook me/accounts:', e.message); return null; });
-  const pid = process.env.FB_PAGE_ID || '61598015216040';
+  const pid = process.env.FB_PAGE_ID || '1446460828557949';
   if (acc?.data?.length) {
     const pg = acc.data.find(a => a.id === pid) || acc.data.find(a => /victyc/i.test(a.name)) || acc.data[0];
     token = pg.access_token;

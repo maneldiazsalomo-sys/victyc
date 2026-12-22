@@ -206,9 +206,15 @@ const FB = 'https://graph.facebook.com/v25.0';
 // Facebook ha anat retirant mètriques: cadascuna es demana per separat i, si no existeix, queda buida.
 const FB_METRICS = ['page_media_view', 'page_post_engagements', 'page_views_total', 'page_daily_follows_unique'];
 async function collectFB() {
-  const token = process.env.FB_TOKEN;
+  let token = process.env.FB_TOKEN;
   if (!token) return { pending: true };
   const get = path => getJSON(`${FB}/${path}${path.includes('?') ? '&' : '?'}access_token=${token}`);
+  // Si el token és d'usuari (no de pàgina), se'n treu el de la pàgina. FB_PAGE_ID tria la pàgina si n'hi ha més d'una.
+  const acc = await get('me/accounts?fields=id,name,access_token&limit=100').catch(() => null);
+  if (acc?.data?.length) {
+    const pg = acc.data.find(a => a.id === process.env.FB_PAGE_ID) || acc.data.find(a => /victyc/i.test(a.name)) || acc.data[0];
+    token = pg.access_token;
+  }
   const me = await get('me?fields=id,name,username,link,followers_count,fan_count');
   const old = prev?.facebook || {};
 

@@ -35,6 +35,7 @@ const POSTS=[
   d:'Cómo se cuentan de verdad los días en el espacio Schengen, por qué no se «reinicia» al salir y cómo evitar pasarte.',
   r:['MX-ES','AR-FR','CO-IT'],
   b:`<p>Si viajas a Europa sin visado desde México, Argentina, Colombia, Chile, Perú o la mayoría de países de América Latina, puedes quedarte en el espacio Schengen <strong>hasta 90 días dentro de cualquier periodo de 180 días</strong>. Parece sencillo, pero es la regla que más confusión provoca.</p>
+<h2>La regla, en 20 segundos</h2><div class="ytsh"><iframe src="https://www.youtube-nocookie.com/embed/vE-jM5cuob8?rel=0" title="¿Cuántos días puedes estar en Europa? La regla 90/180" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 <h2>No son 90 días por viaje</h2><p>Los 90 días se cuentan sumando <strong>todas</strong> tus estancias en los 29 países que aplican la regla. Salir de Europa unos días no pone el contador a cero.</p>
 <h2>La ventana se mueve contigo</h2><p>Cada día que pasas en Schengen, mira hacia atrás 180 días y suma cuántos estuviste dentro. Si la suma, contando el día de hoy, pasa de 90, te has excedido. El día de entrada y el de salida cuentan como días completos.</p>
 <h2>Tres ejemplos</h2>

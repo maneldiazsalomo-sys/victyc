@@ -780,6 +780,7 @@ const POSTS=[
   d:'Cómo se cuentan de verdad los días en el espacio Schengen, por qué no se «reinicia» al salir y cómo evitar pasarte.',
   r:['MX-ES','AR-FR','CO-IT'],
   b:`<p>Si viajas a Europa sin visado desde México, Argentina, Colombia, Chile, Perú o la mayoría de países de América Latina, puedes quedarte en el espacio Schengen <strong>hasta 90 días dentro de cualquier periodo de 180 días</strong>. Parece sencillo, pero es la regla que más confusión provoca.</p>
+<h2>La regla, en 20 segundos</h2><div class="ytsh"><iframe src="https://www.youtube-nocookie.com/embed/vE-jM5cuob8?rel=0" title="¿Cuántos días puedes estar en Europa? La regla 90/180" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 <h2>No son 90 días por viaje</h2><p>Los 90 días se cuentan sumando <strong>todas</strong> tus estancias en los 29 países que aplican la regla. Salir de Europa unos días no pone el contador a cero.</p>
 <h2>La ventana se mueve contigo</h2><p>Cada día que pasas en Schengen, mira hacia atrás 180 días y suma cuántos estuviste dentro. Si la suma, contando el día de hoy, pasa de 90, te has excedido. El día de entrada y el de salida cuentan como días completos.</p>
 <h2>Tres ejemplos</h2>
@@ -1850,6 +1851,7 @@ function calcView(){return `<section class="phead"><img src="img/fr.jpg" alt="">
    <div id="stays"></div>
    <p style="margin-top:16px"><button type="button" class="btn" id="addStay">+ Añadir estancia</button></p>
    <details class="acc" style="margin-top:30px"><summary>Cómo se calcula<i aria-hidden="true"></i></summary><div class="body"><p>El máximo es de 90 días en cualquier periodo de 180 días. El periodo se cuenta hacia atrás desde la fecha de control, y los días de entrada y de salida cuentan como días de estancia.</p><p>Herramienta orientativa. Para un cálculo oficial usa la <a href="${SCH_URL}" rel="noopener">calculadora de la Comisión Europea</a>.</p></div></details>
+   <h3 style="margin-top:30px">La regla, en 20 segundos</h3><div class="ytsh"><iframe src="https://www.youtube-nocookie.com/embed/vE-jM5cuob8?rel=0" title="¿Cuántos días puedes estar en Europa? La regla 90/180" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
    <p class="src" style="margin-top:16px">Ejemplo precargado con dos viajes recientes: cambia las fechas por las tuyas.</p>
   </form>
   <div class="result" aria-live="polite"><p style="margin:0 0 6px">Días disponibles en la fecha de control</p><div class="n num" id="rLeft">90</div><p id="rUsed" style="margin-top:10px"></p>

@@ -658,7 +658,13 @@ $('#lockbtn').addEventListener('click', async () => {
   document.querySelectorAll('.view').forEach(v => v.innerHTML = '');
   $('#pw').focus();
 });
+// Versió de la pàgina: cal canviar-la cada cop que es toca aquest fitxer, perquè l'app oberta es recarregui sola.
+const BUILD = '2026-12-22.2';
+async function newerPage() {
+  try { const t = await (await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' })).text(); const m = /const BUILD = '([^']+)'/.exec(t); return !!m && m[1] !== BUILD; } catch { return false; }
+}
 $('#reload').addEventListener('click', async () => {
+  if (await newerPage()) { location.reload(); return; }
   if (!KEY) return;
   $('#reload').textContent = '…';
   try { const f = await fetchFile(); DATA = await decryptWith(KEY, f); render(); }
@@ -668,7 +674,8 @@ $('#reload').addEventListener('click', async () => {
 // Quan la finestra torna a primer pla, refresca si ja hi ha d'haver dades noves.
 // Una imatge que no carrega (enllaç caducat) es treu i queda el text de la targeta.
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.closest('.pc')) e.target.remove(); }, true);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && KEY && DATA && Date.now() - new Date(DATA.generated) > 3.2 * 3600e3) $('#reload').click(); });
+document.addEventListener('visibilitychange', async () => { if (!document.hidden && await newerPage()) { location.reload(); return; }
+  if (!document.hidden && KEY && DATA && Date.now() - new Date(DATA.generated) > 3.2 * 3600e3) $('#reload').click(); });
 
 tryStored().then(ok => { if (!ok) $('#pw').focus(); });
 })();

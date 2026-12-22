@@ -4,6 +4,8 @@ const H2P=h=>{let m;if(h==='inicio'||!h)return BASE;
  if(h==='destinos')return `${BASE}destinos/`;if(m=h.match(/^destinos-([a-z]{2})$/))return `${BASE}destinos/${m[1]}/`;
  if(h==='working-holiday')return `${BASE}working-holiday/`;if(m=h.match(/^wh-([a-z]{2})-([a-z]{2})$/))return `${BASE}working-holiday/${m[1]}-${m[2]}/`;
  if(h==='visados')return `${BASE}visados/`;if(m=h.match(/^visados-([a-z]{2})$/))return `${BASE}visados/${m[1]}/`;
+ if(h==='becas')return `${BASE}becas/`;if(m=h.match(/^becas-([a-z]{2})$/))return `${BASE}becas/para/${m[1]}/`;if(m=h.match(/^beca-(.+)$/))return `${BASE}becas/${m[1]}/`;
+ if(h==='estudiar')return `${BASE}estudiar/`;if(m=h.match(/^estudiar-([a-z]{2})$/))return `${BASE}estudiar/${m[1]}/`;
  if(h==='guias')return `${BASE}guias/`;if(m=h.match(/^guia-(.+)$/))return `${BASE}guias/${m[1]}/`;
  if(h==='blog')return `${BASE}blog/`;if(m=h.match(/^blog-tema-(.+)$/))return `${BASE}blog/tema/${m[1]}/`;if(m=h.match(/^blog-(.+)$/))return `${BASE}blog/${m[1]}/`;
  if(h==='herramientas')return `${BASE}herramientas/`;if(h==='calculadora-schengen'||h==='comparar')return `${BASE}herramientas/${h}/`;
@@ -13,6 +15,8 @@ const P2H=p=>{let r=p.startsWith(BASE)?p.slice(BASE.length):p.replace(/^\//,'');
  if(r==='destinos')return 'destinos';if(m=r.match(/^destinos\/([a-z]{2})$/))return 'destinos-'+m[1];
  if(r==='working-holiday')return 'working-holiday';if(m=r.match(/^working-holiday\/([a-z]{2})-([a-z]{2})$/))return `wh-${m[1]}-${m[2]}`;
  if(r==='visados')return 'visados';if(m=r.match(/^visados\/([a-z]{2})$/))return 'visados-'+m[1];
+ if(r==='becas')return 'becas';if(m=r.match(/^becas\/para\/([a-z]{2})$/))return 'becas-'+m[1];if(m=r.match(/^becas\/(.+)$/))return 'beca-'+m[1];
+ if(r==='estudiar')return 'estudiar';if(m=r.match(/^estudiar\/([a-z]{2})$/))return 'estudiar-'+m[1];
  if(r==='guias')return 'guias';if(m=r.match(/^guias\/(.+)$/))return 'guia-'+m[1];
  if(r==='blog')return 'blog';if(m=r.match(/^blog\/tema\/(.+)$/))return 'blog-tema-'+m[1];if(m=r.match(/^blog\/(.+)$/))return 'blog-'+m[1];
  if(r==='herramientas')return 'herramientas';if(m=r.match(/^herramientas\/(.+)$/))return m[1];
@@ -68,6 +72,7 @@ function home(){
  </div></section>
 
  <section class="band" style="padding-top:0"><div class="wrap">${kit(null,null,'wide')}</div></section>
+ ${becasHome()}
 
  <section class="dark band"><div class="wrap">
   <div class="sh rv"><div><p class="eyebrow">Tasas oficiales verificadas</p><h2>Paga lo que cuesta. Ni un euro más.</h2></div><p class="lead" style="max-width:30ch">Tarifas de los gobiernos, comprobadas el ${REV}.</p></div>
@@ -234,6 +239,7 @@ function lvType(c,t){
  return `<details class="acc lv" id="${t.id}" style="--c:${col}"><summary>${sqc(col)}<span class="lv-h"><b>${esc(LV_T[t.id]||t.id)}</b><small>${esc(t.name)}</small></span><i aria-hidden="true"></i></summary><div class="body">
   <p class="lead" style="font-size:19px;margin-top:0">${esc(t.what||'')}</p>
   <div class="fstrip lvf">${lvFacts(t).map(([v,l])=>`<div><b>${v?esc(lvShort(v)):pend}</b><span>${esc(l)}</span></div>`).join('')}</div>
+  ${t.id==='estudios'&&EST[c]?`<p class="lvst">${EST[c].w?`<span><b>Trabajar mientras estudias.</b> ${esc(EST[c].w)}.</span>`:''}<a class="arrow" href="#estudiar-${c.toLowerCase()}">Estudiar en ${esc(nm(c))}: visado y becas ${arrow}</a></p>`:''}
   ${el}
   ${t.requirements&&t.requirements.length?`<ul class="lv-req">${t.requirements.map(r=>`<li>${icoSm}<span>${esc(r)}</span></li>`).join('')}</ul>`:''}
   ${t.url?`<a class="official lvo" href="${esc(t.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(new URL(t.url).hostname.replace(/^www\./,''))}</small></span>${arrow}</a>`:''}
@@ -309,6 +315,7 @@ function lvHub(){
   <div class="sh"><div><p class="eyebrow" id="lvEy">${esc(r.eyebrow)}</p><h2 id="lvH">${esc(r.h)}</h2></div></div>
   <div class="lvgoals" role="group" aria-label="Qué quieres hacer">${LV_G.map(x=>`<button type="button" class="lvgoal" data-g="${x[0]}" aria-pressed="${x[0]===g}">${sqc(x[3])}${esc(x[1])}</button>`).join('')}</div>
   <div class="lvcards" id="lvCards">${r.html}</div><div id="lvRest">${r.rest}</div>
+  <div style="margin-top:44px"><a class="ebn rv" href="#becas"><img src="img/graduacion.jpg" alt="" loading="lazy"><div><p class="eyebrow">¿Vas a estudiar?</p><h3>${BC.length} becas y ayudas para irte</h3><p>De la Unión Europea, de tu gobierno o del país al que vas.</p></div><span class="go">${arrow}</span></a></div>
  </div></section>
  <section class="dark band"><div class="wrap">
   <div class="sh rv"><div><p class="eyebrow">Siete formas de irte</p><h2>¿Qué te lleva fuera?</h2></div></div>
@@ -520,7 +527,7 @@ let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAn
 
 function viewFor(h){
  let html,view='inicio',after=null,title='',desc='';
- let m;
+ let m;const bc=becasFor(h);if(bc)return bc;
  if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&DESTS.includes(d)&&o!==d){setOrigin(o);html=route(o,d);view='';}}
  else if(m=h.match(/^destinos(?:-([a-z]{2}))?$/)){const o=m[1]?m[1].toUpperCase():origin;if(REQ[o]){setOrigin(o);html=dirView(o);view='destinos';after=()=>drawDir(o)}}
  else if(h==='working-holiday'){html=whHub();view='visados'}
@@ -540,7 +547,7 @@ function viewFor(h){
  if(!html){html=home();view='inicio';after=()=>paintHome(origin)}
  return {html,view,after};
 }
-function meta(h){let m;const T=' | Victyc';
+function meta(h){let m;const T=' | Victyc';const bm=becasMeta(h);if(bm)return bm;
  if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c),p=getProg(o,d,s,c),pr=PAIR[o+'-'+d],v=pr&&pr.facts?pr:p;
   return [`De ${nm(o)} a ${nm(d)}: ${v?v.name:s[0]}${T}`,`Requisitos para viajar de ${nm(o)} a ${nm(d)}: ${v?v.full:s[0]}.${(()=>{const f=v&&v.facts.find(x=>/tasa|precio|coste|gratu/i.test(x[1]));return f?' Precio oficial: '+f[0]+'.':''})()} Pasos, documentos y enlace a la web oficial.`]}}
  if(m=h.match(/^destinos-([a-z]{2})$/)){const o=m[1].toUpperCase();if(REQ[o]){const c=counts(o)[0];return [`Países sin ${VW(o)} con pasaporte de ${nm(o)}: lista de ${DESTS.length-1} destinos${T}`,`Con pasaporte de ${nm(o)} entras sin ${VW(o)} en ${c.f||0} países. Lista completa de ${DESTS.length-1} destinos: sin ${VW(o)}, autorización electrónica, e-Visa o visado obligatorio.`]}}
@@ -667,5 +674,5 @@ function drawCmp(){
 if(BASE)document.querySelectorAll('header a[href^="#"],footer a[href^="#"]').forEach(a=>a.setAttribute('href',H2P(a.getAttribute('href').slice(1))));
 if(BASE)document.querySelectorAll('header img,footer img').forEach(i=>{const s=i.getAttribute('src');if(s&&s.startsWith('img/'))i.setAttribute('src',BASE+s)});
 if(!BASE)addEventListener('hashchange',render);
-window.__V={viewFor:h=>fix(viewFor(h).html),meta,H2P,ORIG,DESTS,GUIDES,dateOf:h=>{const g=h.startsWith('guia-')&&G[h.slice(5)];if(g)return (g.rev||REV).split('/').reverse().join('-');const b=h.startsWith('blog-')&&BP[h.slice(5)];return b?b.f:null},LV_C,WH:WH_D.flatMap(c=>WH_O.filter(o=>lvEl(c,o)).map(o=>`wh-${o.toLowerCase()}-${c.toLowerCase()}`)),POSTS:POSTS.map(p=>({id:p.id,t:p.t,d:p.d,f:p.f,img:p.img})),BCATS};
+window.__V={viewFor:h=>fix(viewFor(h).html),meta,H2P,ORIG,DESTS,GUIDES,dateOf:h=>{const g=h.startsWith('guia-')&&G[h.slice(5)];if(g)return (g.rev||REV).split('/').reverse().join('-');const b=h.startsWith('blog-')&&BP[h.slice(5)];return b?b.f:null},LV_C,WH:WH_D.flatMap(c=>WH_O.filter(o=>lvEl(c,o)).map(o=>`wh-${o.toLowerCase()}-${c.toLowerCase()}`)),POSTS:POSTS.map(p=>({id:p.id,t:p.t,d:p.d,f:p.f,img:p.img})),BCATS,BECAS:BC_HASH()};
 if(!window.VICTYC_BUILD)render();

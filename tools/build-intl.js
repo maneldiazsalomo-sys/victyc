@@ -97,6 +97,7 @@ const CLS = { f: 'f', F: 'f', d: 'f', a: 'a', e: 'e', o: 'o', v: 'v', n: 'n' };
 const AFF = [
   ['Airalo', 'https://airalo.tpx.lu/V6V9t72v'],
   ['Saily', 'https://saily.tpx.lu/HxCxPGOo'],
+  ['Simbye', 'https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3195661&ued=https%3A%2F%2Fsimbye.com%2F'],
 ];
 
 // Tiqets (Awin) por idioma: solo programas aprobados que pagan en EUR

@@ -40,7 +40,7 @@ const LANGS = [
   ['ru', 'ru', 'Русский', ['RU', 'BY'], 'hero'],
   ['tr', 'tr', 'Türkçe', ['TR'], 'avion'],
 ];
-const PHOTO = new Set(['ar', 'au', 'br', 'ca', 'cn', 'co', 'de', 'es', 'fr', 'gb', 'it', 'jp', 'mx', 'pe', 'pt', 'th', 'us']);
+const PHOTO = new Set(['ar', 'au', 'br', 'ca', 'cn', 'co', 'de', 'es', 'fr', 'gb', 'it', 'jp', 'mx', 'pe', 'pt', 'th', 'us', 'gr', 'nl', 'ch', 'tr']);
 
 // --- Datos verificados en fuentes oficiales (21/12/2026) ---
 const EUX = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH'.split(' '));
@@ -97,6 +97,7 @@ const CLS = { f: 'f', F: 'f', d: 'f', a: 'a', e: 'e', o: 'o', v: 'v', n: 'n' };
 const AFF = [
   ['Airalo', 'https://airalo.tpx.lu/V6V9t72v'],
   ['Saily', 'https://saily.tpx.lu/HxCxPGOo'],
+  ['Simbye', 'https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3195661&ued=https%3A%2F%2Fsimbye.com%2F'],
 ];
 
 // Tiqets (Awin) por idioma: solo programas aprobados que pagan en EUR

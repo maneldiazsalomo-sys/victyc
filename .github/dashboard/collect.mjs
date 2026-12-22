@@ -8,6 +8,7 @@
 //   GSC_SITE             propietat de Search Console (per defecte, https://victyc.com/)
 //   IG_TOKEN             token de la API d'Instagram amb permís d'estadístiques (IG… o EAA…)
 //   IG_USER_ID           id del compte d'Instagram (només per a tokens EAA; per defecte @somosvictyc)
+//   FB_TOKEN             token de la pàgina de Facebook (pages_read_engagement, read_insights); sense ell queda «pendent»
 //   YT_HANDLE            canal de YouTube (per defecte @victyc); es llegeix amb el mateix token de Google
 //   TT_CLIENT_KEY, TT_CLIENT_SECRET, TT_REFRESH_TOKEN   app de TikTok (Login Kit) i el refresh token del compte
 //   TT_NEW_REFRESH_FILE  on deixar el refresh token de TikTok nou, si canvia (opcional)
@@ -200,6 +201,47 @@ async function collectIG() {
   };
 }
 
+// ---------- Facebook (pàgina) ----------
+const FB = 'https://graph.facebook.com/v25.0';
+// Facebook ha anat retirant mètriques: cadascuna es demana per separat i, si no existeix, queda buida.
+const FB_METRICS = ['page_media_view', 'page_post_engagements', 'page_views_total', 'page_daily_follows_unique'];
+async function collectFB() {
+  const token = process.env.FB_TOKEN;
+  if (!token) return { pending: true };
+  const get = path => getJSON(`${FB}/${path}${path.includes('?') ? '&' : '?'}access_token=${token}`);
+  const me = await get('me?fields=id,name,username,link,followers_count,fan_count');
+  const old = prev?.facebook || {};
+
+  const daily = Object.fromEntries((old.daily || []).map(d => [d.date, d]));
+  const since = Math.floor(daysAgo(Object.keys(daily).length ? 4 : 29) / 1000), until = Math.floor(daysAgo(0) / 1000);
+  await Promise.all(FB_METRICS.map(async m => {
+    try {
+      const j = await get(`${me.id}/insights?metric=${m}&period=day&since=${since}&until=${until}`);
+      for (const v of j.data?.[0]?.values || []) {
+        // end_time és el final del dia mesurat: la data del dia és el dia abans.
+        const d = day(new Date(new Date(v.end_time) - 864e5));
+        daily[d] = { ...(daily[d] || { date: d }), [m]: typeof v.value === 'number' ? v.value : null };
+      }
+    } catch (e) { console.warn(`Facebook ${m}:`, e.message); }
+  }));
+
+  const hist = Object.fromEntries((old.history || []).map(f => [f.date, f]));
+  hist[day(new Date())] = { date: day(new Date()), followers: me.followers_count ?? null, likes: me.fan_count ?? null };
+
+  const pl = await get(`${me.id}/posts?fields=id,message,created_time,permalink_url,shares,reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0)&limit=25`).catch(e => { console.warn('Facebook posts:', e.message); return { data: [] }; });
+  const posts = [];
+  for (const p of pl.data || []) {
+    let views = null;
+    try { views = (await get(`${p.id}/insights?metric=post_media_view`)).data?.[0]?.values?.[0]?.value ?? null; } catch { /* mètrica no disponible */ }
+    posts.push({
+      id: p.id, date: p.created_time, caption: (p.message || '').slice(0, 140), permalink: p.permalink_url, views,
+      reactions: p.reactions?.summary?.total_count ?? null, comments: p.comments?.summary?.total_count ?? null, shares: p.shares?.count ?? 0,
+    });
+  }
+  const sorted = o => Object.values(o).sort((a, b) => a.date.localeCompare(b.date)).slice(-400);
+  return { name: me.name, username: me.username || null, link: me.link, followers: me.followers_count ?? null, likes: me.fan_count ?? null, history: sorted(hist), daily: sorted(daily), posts };
+}
+
 // ---------- YouTube ----------
 // Dades públiques del canal (YouTube Data API v3) amb el token de Google de la federació.
 const YT = 'https://www.googleapis.com/youtube/v3';
@@ -273,7 +315,7 @@ async function collectTT() {
 const safe = async (name, fn) => {
   try { return await fn(); } catch (e) { console.error(`${name}:`, e.message); return { error: e.message }; }
 };
-const [google, instagram, tiktok, youtube] = await Promise.all([safe('Search Console', collectGSC), safe('Instagram', collectIG), safe('TikTok', collectTT), safe('YouTube', collectYT)]);
+const [facebook, google, instagram, tiktok, youtube] = await Promise.all([safe('Facebook', collectFB), safe('Search Console', collectGSC), safe('Instagram', collectIG), safe('TikTok', collectTT), safe('YouTube', collectYT)]);
 
 // Si una font falla, es mantenen les dades anteriors i es marca l'error.
 const keep = (now, old) => now.error && old && !old.error ? { ...old, error: now.error, stale: true } : now;
@@ -283,8 +325,9 @@ const data = {
   instagram: keep(instagram, prev?.instagram),
   tiktok: keep(tiktok, prev?.tiktok),
   youtube: keep(youtube, prev?.youtube),
+  facebook: keep(facebook, prev?.facebook),
 };
 
 fs.mkdirSync(OUT.split('/').slice(0, -1).join('/') || '.', { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(encrypt(data, salt)) + '\n');
-console.log(`Desat ${OUT}. Google: ${data.google.error ? 'error' : 'ok'} · Instagram: ${data.instagram.error ? 'error' : 'ok'} · TikTok: ${data.tiktok.pending ? 'pendent' : data.tiktok.error ? 'error' : 'ok'} · YouTube: ${data.youtube.error ? 'error' : 'ok'}`);
+console.log(`Desat ${OUT}. Google: ${data.google.error ? 'error' : 'ok'} · Instagram: ${data.instagram.error ? 'error' : 'ok'} · TikTok: ${data.tiktok.pending ? 'pendent' : data.tiktok.error ? 'error' : 'ok'} · YouTube: ${data.youtube.error ? 'error' : 'ok'} · Facebook: ${data.facebook.pending ? 'pendent' : data.facebook.error ? 'error' : 'ok'}`);

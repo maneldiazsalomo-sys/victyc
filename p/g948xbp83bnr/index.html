@@ -149,7 +149,7 @@ td .barc i{position:absolute;inset:0 auto 0 0;background:var(--lime)}
   <form class="lockbox" id="lockform" autocomplete="off">
     <div class="brand"><i class="mark"></i>Victyc<small>Privat</small></div>
     <h1>Panell de dades</h1>
-    <p>Search Console, Instagram, YouTube i TikTok. Les dades estan xifrades: només s'obren amb la contrasenya, aquí, al teu navegador.</p>
+    <p>Search Console, Instagram, Facebook, YouTube i TikTok. Les dades estan xifrades: només s'obren amb la contrasenya, aquí, al teu navegador.</p>
     <div class="field">
       <input id="pw" type="password" placeholder="Contrasenya" aria-label="Contrasenya" autocomplete="current-password" required>
       <button id="go" type="submit">Obrir</button>
@@ -167,6 +167,7 @@ td .barc i{position:absolute;inset:0 auto 0 0;background:var(--lime)}
         <button role="tab" data-v="resum" aria-selected="true">Resum</button>
         <button role="tab" data-v="google" aria-selected="false">Google</button>
         <button role="tab" data-v="instagram" aria-selected="false">Instagram</button>
+        <button role="tab" data-v="facebook" aria-selected="false">Facebook</button>
         <button role="tab" data-v="youtube" aria-selected="false">YouTube</button>
         <button role="tab" data-v="tiktok" aria-selected="false">TikTok</button>
       </nav>
@@ -182,9 +183,10 @@ td .barc i{position:absolute;inset:0 auto 0 0;background:var(--lime)}
     <div class="view on" id="v-resum"></div>
     <div class="view" id="v-google"></div>
     <div class="view" id="v-instagram"></div>
+    <div class="view" id="v-facebook"></div>
     <div class="view" id="v-youtube"></div>
     <div class="view" id="v-tiktok"></div>
-    <div class="foot"><span>Dades: Google Search Console · Instagram Graph API · YouTube Data API · TikTok API</span><span>Es recullen cada 3 hores</span><span>Xifrat AES-256-GCM</span></div>
+    <div class="foot"><span>Dades: Google Search Console · Instagram i Facebook Graph API · YouTube Data API · TikTok API</span><span>Es recullen cada 3 hores</span><span>Xifrat AES-256-GCM</span></div>
   </main>
 </div>
 
@@ -372,6 +374,16 @@ function viewResum() {
     ${card('Compartits', n(igd.length ? sum(igd, 'shares') : null), delta(sum(igd, 'shares'), igPrev.length >= 28 ? sum(igPrev, 'shares') : null), '', 4)}
     ${card('Clics a l\'enllaç', n(igd.length ? sum(igd, 'profile_links_taps') : null), delta(sum(igd, 'profile_links_taps'), igPrev.length >= 28 ? sum(igPrev, 'profile_links_taps') : null), '', 5)}
   </div></section>`;
+  const fb = DATA.facebook || {};
+  const fbd = (fb.daily || []).slice(-28);
+  h += `<section class="sec"><div class="sh"><h2><b>Facebook</b>${fb.name ? ' · ' + esc(fb.name) : ''} · últims 28 dies</h2></div>${fb.followers == null
+    ? `<div class="panel"><div class="empty" style="height:120px">${fbPending(fb)}</div></div>`
+    : `<div class="cards">
+    ${card('Seguidors', n(fb.followers), '<span class="d">' + n(fb.likes) + ' m\'agrada a la pàgina</span>', spark((fb.history || []).slice(-30).map(r => r.followers)), 0)}
+    ${card('Visualitzacions', compact(fbSum(fbd, 'page_media_view')), '', spark(fbd.map(r => r.page_media_view)), 1)}
+    ${card('Interaccions', n(fbSum(fbd, 'page_post_engagements')), '', '', 2)}
+    ${card('Visites a la pàgina', n(fbSum(fbd, 'page_views_total')), '', '', 3)}
+  </div>`}</section>`;
   const yt = DATA.youtube || {};
   const yv = yt.videos || [];
   h += `<section class="sec"><div class="sh"><h2><b>YouTube</b>${yt.handle ? ' · ' + esc(yt.handle) : ''}</h2></div>${yt.subscribers == null
@@ -462,6 +474,39 @@ function viewInstagram() {
     <section class="sec"><div class="sh"><h2><b>Publicacions</b></h2><span class="note">últimes ${(ig.posts || []).length} · clica una columna per ordenar</span></div>${table(pcols, ig.posts || [], { sort: 0 })}</section>`;
 }
 
+// Suma d'una mètrica diària; si Facebook no la dona cap dia, queda «—».
+function fbSum(d, k) { return d.some(r => r[k] != null) ? sum(d, k) : null; }
+function fbPending(fb) {
+  return fb.error ? 'No s\'ha pogut connectar amb Facebook. Cal tornar a fer la connexió.'
+    : 'Pendent: falta connectar la pàgina de Facebook de Victyc.';
+}
+function viewFacebook() {
+  const fb = DATA.facebook || {};
+  if (fb.followers == null) return `<div class="panel"><div class="empty" style="height:180px">${fbPending(fb)}</div></div>`;
+  const days = STATE.fbRange || 28, d = (fb.daily || []).slice(-days);
+  const seg = `<div class="seg" data-k="fbRange">${[7, 28, 90].map(x => `<button aria-pressed="${x === days}" data-d="${x}">${x} d</button>`).join('')}</div>`;
+  const pcols = [
+    { h: 'Publicació', get: r => r.date, html: r => `<a href="${esc(r.permalink)}" target="_blank" rel="noopener noreferrer">${esc(r.caption.split('\n')[0] || 'Sense text')}</a><div style="font:11.5px var(--mono);color:var(--mu2);margin-top:3px">${new Date(r.date).toLocaleDateString('ca-ES', { day: 'numeric', month: 'short', year: 'numeric' })}</div>` },
+    { h: 'Visualitz.', get: r => r.views, fmt: n, bar: true },
+    { h: 'Reaccions', get: r => r.reactions, fmt: n },
+    { h: 'Coment.', get: r => r.comments, fmt: n },
+    { h: 'Compartits', get: r => r.shares, fmt: n },
+  ];
+  const posts = fb.posts || [];
+  return `<section class="sec"><div class="sh"><h2><b>${esc(fb.name || 'Facebook')}</b> · pàgina de Facebook</h2>${seg}</div><div class="cards">
+      ${card('Seguidors', n(fb.followers), `<span class="d">${n(fb.likes)} m'agrada a la pàgina</span>`, '', 0)}
+      ${card('Visualitzacions', n(fbSum(d, 'page_media_view')), '<span class="d">' + days + ' dies</span>', '', 1)}
+      ${card('Interaccions', n(fbSum(d, 'page_post_engagements')), '<span class="d">' + days + ' dies</span>', '', 2)}
+      ${card('Visites a la pàgina', n(fbSum(d, 'page_views_total')), '<span class="d">' + days + ' dies</span>', '', 3)}
+    </div></section>
+    <section class="sec grid2">
+      ${chartBox('Seguidors', 'un registre per dia', (fb.history || []).slice(-days).map(r => ({ date: r.date, value: r.followers })), { zero: false })}
+      ${chartBox('Visualitzacions diàries', days + ' dies', d.filter(r => r.page_media_view != null).map(r => ({ date: r.date, value: r.page_media_view })), { kind: 'bar' })}
+      ${chartBox('Interaccions diàries', 'reaccions, comentaris, compartits i clics', d.filter(r => r.page_post_engagements != null).map(r => ({ date: r.date, value: r.page_post_engagements })), { kind: 'bar' })}
+      ${chartBox('Visites diàries a la pàgina', days + ' dies', d.filter(r => r.page_views_total != null).map(r => ({ date: r.date, value: r.page_views_total })))}
+    </section>
+    <section class="sec"><div class="sh"><h2><b>Publicacions</b></h2><span class="note">últimes ${posts.length} · clica una columna per ordenar</span></div>${posts.length ? table(pcols, posts, { sort: 0 }) : '<div class="panel"><div class="empty" style="height:120px">Encara no hi ha cap publicació a la pàgina.</div></div>'}</section>`;
+}
 function ytPending(yt) {
   return yt.error ? 'Encara no s\'han pogut llegir les dades de YouTube. Es tornarà a provar al proper recull.'
     : 'Pendent: les dades de YouTube sortiran aquí al proper recull.';
@@ -520,7 +565,7 @@ function viewTikTok() {
     <section class="sec"><div class="sh"><h2><b>Vídeos</b></h2><span class="note">últims ${v.length} · clica una columna per ordenar</span></div>${table(vcols, v, { sort: 0 })}</section>`;
 }
 
-const VIEWS = { resum: viewResum, google: viewGoogle, instagram: viewInstagram, youtube: viewYouTube, tiktok: viewTikTok };
+const VIEWS = { resum: viewResum, google: viewGoogle, instagram: viewInstagram, facebook: viewFacebook, youtube: viewYouTube, tiktok: viewTikTok };
 let current = 'resum';
 function render() {
   charts.length = 0;
@@ -531,7 +576,7 @@ function render() {
   // Avisos només quan una font que funcionava deixa de funcionar; si encara no
   // s'ha connectat mai, ja ho diuen les seves targetes.
   const al = [];
-  for (const [k, name] of [['google', 'Google'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['tiktok', 'TikTok']]) {
+  for (const [k, name] of [['google', 'Google'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['youtube', 'YouTube'], ['tiktok', 'TikTok']]) {
     const src = DATA[k];
     if (src?.error && src.stale) al.push(`<div class="alert"><b>${name}:</b> ${friendly(k, src.error)} Es mostren les últimes dades bones.</div>`);
   }

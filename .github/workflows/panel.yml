@@ -45,6 +45,7 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           OUT: p/g948xbp83bnr/data.enc.json
           IG_NEW_TOKEN_FILE: ${{ secrets.SECRETS_ADMIN_TOKEN != '' && format('{0}/ig_token', runner.temp) || '' }}
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
           TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
           TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
           TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}

@@ -32,7 +32,7 @@ const check='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
 const KEYS=['f','a','e','o','v','n'];
 const VW=o=>o==='ES'||o==='GQ'?'visado':'visa';
 const IMG={US:'us',FR:'fr',GB:'gb',JP:'jp',IT:'it',ES:'es',MX:'mx',PE:'pe',BR:'br',AU:'au',TH:'th',CA:'ca',PT:'pt',DE:'de',CN:'cn',AR:'ar',CO:'co'};
-for(const c of 'tr ma eg id vn in lk jo ae kr cu do ke tz tn nz mv sg my ph kh np sn za qa cv pa cl ec cr uy py bo gt gr nl ch'.split(' '))IMG[c.toUpperCase()]=c;
+for(const c of 'tr ma eg id vn in lk jo ae kr cu do ke tz tn nz mv sg my ph kh np sn za qa cv pa cl ec cr uy py bo gt gr nl ch at be bg hr cy cz dk ee fi hu ie is lv lt lu mt no pl ro sk si se ad al me rs ba ge am om mc hn sv ni uz tw mu sc et'.split(' '))IMG[c.toUpperCase()]=c;
 const img=c=>IMG[c]?`img/${IMG[c]}.jpg`:null;
 const GIMG={'visa-americana-peru':'us','visa-americana-ecuador':'us','cita-visa-americana':'us','eta-canada-mexico':'ca','visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion'};
 const counts=o=>{const c={};let t=0;for(const d of DESTS){if(d===o)continue;const k=st(REQ[o][d])[1];c[k]=(c[k]||0)+1;t++}return [c,t]};
@@ -353,7 +353,7 @@ const WH_P={
  JP:{ES:['18 a 30 años','700 al año'],AR:['18 a 30 años','400 al año'],CL:['18 a 30 años','200 al año'],UY:['18 a 30 años','100 al año'],PA:['18 a 30 años','100 al año']},
  DE:{AR:['18 a 30 años',null],CL:['18 a 30 años',null],UY:['18 a 30 años',null]},
  GB:{UY:['18 a 30 años',null]},
- PT:{AR:['18 a 30 años',null],CL:['18 a 30 años',null],PE:['18 a 31 años',null],UY:['18 a 35 años',null]}};
+ PT:{AR:['18 a 30 años','100 al año'],CL:['18 a 30 años',null],PE:['18 a 31 años',null],UY:['18 a 35 años','200 al año']}};
 const WH_D=LV_C.filter(c=>{const t=lvWH(c);return t&&t.eligible&&t.eligible.length});
 const WH_O=origSorted.filter(o=>WH_D.some(c=>lvEl(c,o)));
 const whLink=(o,c)=>`#wh-${o.toLowerCase()}-${c.toLowerCase()}`;

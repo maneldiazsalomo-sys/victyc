@@ -56,15 +56,27 @@ const POSTS=[
 <h2>Consejo práctico</h2><p>Como el sistema calcula solo tus días de estancia, conviene llevar la cuenta de la <a href="#blog-regla-90-180">regla de 90 días en 180</a> antes de cada viaje.</p>`,
   s:[['Comisión Europea, Sistema de Entradas y Salidas (EES)','https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/smart-borders/entry-exit-system_en'],['Comisión Europea, el EES empezó a funcionar el 12 de octubre de 2025','https://home-affairs.ec.europa.eu/news/new-entryexit-system-went-live-12-october-2025-10-13_en']]},
 
- {id:'pasaporte-validez-europa',cat:'documentos',img:'avion',f:'2026-12-21',t:'¿Te caduca el pasaporte? La regla de los 3 meses y los 10 años en Europa',
-  d:'Para entrar en el espacio Schengen, tu pasaporte tiene que cumplir dos fechas. Muchos viajeros solo miran una.',
+ {id:'pasaporte-validez-europa',cat:'documentos',img:'avion',f:'2026-12-21',t:'Validez del pasaporte para viajar a Europa: la regla de los 3 meses y los 10 años',
+  d:'Cuánta vigencia debe tener tu pasaporte para entrar en el espacio Schengen: 3 meses tras la salida y expedido hace menos de 10 años. Con ejemplos.',
   r:['MX-ES','PE-ES','CO-ES'],
-  b:`<p>Si no eres ciudadano de la UE, tu pasaporte tiene que cumplir <strong>dos condiciones</strong> el día que entras en el espacio Schengen.</p>
+  b:`<p>Si no eres ciudadano de la UE, tu pasaporte tiene que cumplir <strong>dos condiciones</strong> el día que entras en el espacio Schengen. No basta con que «no esté caducado».</p>
+<div class="note"><b>En resumen</b>Válido al menos <strong>3 meses después</strong> del día en que sales de la UE y expedido en los <strong>últimos 10 años</strong>. Tienen que cumplirse las dos.</div>
 <h2>1. Validez de 3 meses tras la salida</h2><p>Debe seguir siendo válido al menos <strong>3 meses después del día en que piensas salir</strong> de la UE. Si viajas del 1 al 20 de julio, el pasaporte tiene que valer como mínimo hasta el 20 de octubre.</p>
 <h2>2. Expedido hace menos de 10 años</h2><p>Además, tiene que haberse expedido <strong>en los últimos 10 años</strong> contando desde el día de entrada. Es la condición que más se olvida, sobre todo con pasaportes que tienen la fecha de caducidad prorrogada.</p>
-<h2>Qué más pueden pedirte en la frontera</h2><ul><li>Justificar el motivo del viaje.</li><li>Pruebas de que tienes medios económicos suficientes.</li><li>Una carta de invitación o la reserva del alojamiento.</li><li>El billete de vuelta o de salida.</li></ul>
-<h2>Fuera de Europa, cada país pone su regla</h2><p>Muchos países piden <strong>seis meses</strong> de validez, como Estados Unidos para la entrevista de visado. Antes de cada viaje, revisa la ficha de tu ruta en Victyc.</p>`,
-  s:[['Tu Europa, documentos de viaje para ciudadanos de fuera de la UE','https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm']]},
+<h2>Ejemplos</h2><div class="tblw"><table class="tbl"><thead><tr><th>Viaje</th><th>Pasaporte</th><th>¿Cumple?</th></tr></thead><tbody>
+<tr><td>Del 1 al 20 de julio de 2027</td><td>Expedido en 2020, caduca el 15 de diciembre de 2027</td><td><strong>Sí</strong></td></tr>
+<tr><td>Del 1 al 20 de julio de 2027</td><td>Expedido en 2020, caduca el 30 de septiembre de 2027</td><td><strong>No</strong>: le faltan los 3 meses tras la salida</td></tr>
+<tr><td>Entrada el 1 de julio de 2027</td><td>Expedido el 1 de marzo de 2017, vigente hasta 2028</td><td><strong>No</strong>: se expidió hace más de 10 años</td></tr>
+</tbody></table></div>
+<h2>En qué países se aplica</h2><p>En los <strong>29 países del espacio Schengen</strong>: 25 de la UE (entre ellos España, Francia, Italia, Alemania y Portugal) más Islandia, Liechtenstein, Noruega y Suiza. <strong>Irlanda y Chipre</strong> no aplican las normas comunes y tienen reglas propias; el Reino Unido tampoco forma parte de Schengen.</p>
+<h2>¿Y cuánto tiempo puedo quedarme?</h2><p>Como máximo <strong>90 días dentro de cada periodo de 180</strong>, con o sin visado. Calcúlalo con nuestra <a href="#calculadora-schengen">calculadora Schengen</a> o lee <a href="#blog-regla-90-180">cómo funciona la regla 90/180</a>.</p>
+<h2>Qué más pueden pedirte en la frontera</h2><ul><li>Justificar el motivo del viaje.</li><li>Pruebas de que tienes medios económicos suficientes.</li><li>Una carta de invitación o la reserva del alojamiento.</li><li>El billete de vuelta o de salida.</li></ul><p>Los menores necesitan <strong>su propio pasaporte</strong>. Si te deniegan la entrada puedes recurrir según la ley de ese país, pero el recurso no suspende la decisión.</p>
+<h2>Fuera de Europa, cada país pone su regla</h2><p>Muchos países piden <strong>seis meses</strong> de validez, como Estados Unidos para la entrevista de visado. Antes de cada viaje, revisa la ficha de tu ruta en Victyc, por ejemplo <a href="#ruta-mx-es">de México a España</a> o <a href="#ruta-co-es">de Colombia a España</a>.</p>
+<h2>Preguntas frecuentes</h2>
+<details class="acc2"><summary>¿Los 3 meses cuentan desde la entrada o desde la salida?</summary><p>Desde la <strong>fecha prevista de salida</strong> de la UE, no desde la entrada.</p></details>
+<details class="acc2"><summary>Mi pasaporte vale más de 10 años. ¿Sirve?</summary><p>Solo mientras no hayan pasado 10 años desde la fecha de expedición el día que entras. Mira la fecha de expedición, no solo la de caducidad.</p></details>
+<details class="acc2"><summary>¿Esto afecta a los ciudadanos de la UE?</summary><p>No. Estas dos condiciones son para nacionales de países de fuera de la UE.</p></details>`,
+  s:[['Tu Europa, documentos de viaje para ciudadanos de fuera de la UE','https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_es.htm']]},
 
  {id:'seguro-viaje-schengen',cat:'documentos',img:'it',f:'2026-12-21',t:'Seguro médico para el visado Schengen: 30.000 euros y qué debe cubrir',
   d:'Si necesitas visado para Europa, el seguro de viaje es obligatorio. Esto es lo que tiene que incluir.',
@@ -98,18 +110,25 @@ const POSTS=[
 <h2>Menores extranjeros que viven en España</h2><p>Sus padres deben acudir al consulado de su país para preparar la documentación.</p>`,
   s:[['Ministerio del Interior, autorización para viaje de menores al extranjero','https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/pasaporte/autorizacion-para-viaje-de-menores-al-extranjero/']]},
 
- {id:'perder-pasaporte-extranjero',cat:'imprevistos',img:'th',f:'2026-12-21',t:'He perdido el pasaporte de viaje: qué hacer paso a paso',
-  d:'Denuncia, consulado y documento para volver a casa. Lo que dice la Administración española y qué aplica a todos.',
+ {id:'perder-pasaporte-extranjero',cat:'imprevistos',img:'th',f:'2026-12-21',t:'He perdido el pasaporte en el extranjero: qué hacer paso a paso',
+  d:'Pasaporte perdido o robado de viaje: denuncia, consulado, salvoconducto gratuito o pasaporte provisional, y qué pasa con tu ESTA o tu ETA.',
   r:['ES-TH','ES-JP','ES-US'],
-  b:`<p>Perder el pasaporte lejos de casa tiene solución. Estos son los pasos, con lo que indica la Administración española para sus ciudadanos.</p>
-<h2>1. Denuncia en la policía local</h2><p>Ve a la comisaría más cercana y pon una denuncia. Te protege si alguien usa tu documento de forma fraudulenta.</p>
-<h2>2. Avisa al consulado</h2><p>Comunica la pérdida o el robo en el consulado de tu país. En el caso de España, la declaración en el consulado <strong>no sustituye a la denuncia</strong>. En cuanto lo comunicas, el pasaporte queda <strong>anulado</strong>: si lo encuentras después, no lo uses para viajar.</p>
+  b:`<p>Perder el pasaporte lejos de casa, o que te lo roben, tiene solución. Estos son los pasos, con lo que indica la Administración española para sus ciudadanos y lo que vale para cualquier nacionalidad.</p>
+<div class="note"><b>En resumen</b>Denuncia en la policía local, declara la pérdida en tu consulado y pide allí el documento para volver: en el caso de España, un <strong>salvoconducto gratuito</strong> que puede salir el mismo día.</div>
+<h2>1. Denuncia en la policía local</h2><p>Ve a la comisaría más cercana y pon una denuncia. Te protege si alguien usa tu documento de forma fraudulenta. Pide una copia: te servirá en el consulado y con tu seguro de viaje.</p>
+<h2>2. Avisa al consulado</h2><p>Comunica la pérdida o el robo en el consulado de tu país. En el caso de España, la declaración en el consulado <strong>no sustituye a la denuncia</strong>. En cuanto lo comunicas, el pasaporte queda <strong>anulado</strong>: si lo encuentras después, no lo uses para viajar, porque figura como anulado en las bases de datos de las fronteras. El consulado más cercano lo encuentras en el <a href="https://www.exteriores.gob.es/es/EmbajadasConsulados/Paginas/index.aspx" rel="noopener">buscador de embajadas y consulados de España</a>.</p>
 <h2>3. Elige el documento para volver</h2>
-<details class="acc2" open><summary>Salvoconducto</summary><p>Sirve para un solo viaje de vuelta a España. Es <strong>gratuito</strong> y puede expedirse el mismo día si la documentación está en regla. Al llegar, se entrega a la policía en el aeropuerto o en una comisaría en los tres días hábiles siguientes.</p></details>
-<details class="acc2"><summary>Pasaporte provisional</summary><p>Para cuando necesitas seguir viajando o vas a quedarte fuera. Vale como máximo <strong>12 meses</strong> y no lleva chip. Algunos países no lo aceptan o piden visado con él, así que compruébalo antes.</p></details>
-<h2>Si viajas con autorización electrónica</h2><p>El ESTA, la eTA de Canadá y la ETA del Reino Unido van ligados al número de pasaporte. Con un pasaporte nuevo tendrás que pedir otra autorización.</p>
-<h2>Antes de salir de casa</h2><ul><li>Guarda una foto o copia del pasaporte en el correo o en la nube.</li><li>Apunta el teléfono y la dirección del consulado de tu país en el destino.</li></ul>`,
-  s:[['Administración General del Estado, pasaportes perdidos o robados','https://administracion.gob.es/pag_Home/Tu-espacio-europeo/derechos-obligaciones/ciudadanos/viajes/documentos/pasaportes-perdidos.html']]},
+<details class="acc2" open><summary>Salvoconducto</summary><p>Sirve para un solo viaje de vuelta a España. Es <strong>gratuito</strong> y puede expedirse el mismo día si la documentación está en regla. Al llegar, se entrega a la policía en el aeropuerto o en una comisaría en los tres días hábiles siguientes. Se pide <strong>en persona</strong>; los menores van con sus padres o tutores. La lista de documentos que hay que llevar la da cada consulado.</p></details>
+<details class="acc2"><summary>Pasaporte provisional</summary><p>Para cuando necesitas seguir viajando o vas a quedarte fuera. Tienes que justificar que el viaje es urgente y que no puedes esperar al pasaporte ordinario. Vale como máximo <strong>12 meses</strong>, no se prorroga y no lleva chip. Algunos países no lo aceptan o piden visado con él, así que compruébalo antes.</p></details>
+<h2>Si viajas con autorización electrónica</h2><p>El ESTA, la eTA de Canadá y la ETA del Reino Unido van ligados al número de pasaporte. Con un pasaporte nuevo tendrás que pedir otra autorización. Aquí tienes <a href="#blog-autorizaciones-electronicas">las cuatro autorizaciones, con su precio oficial</a>.</p>
+<h2>Si lo pierdes en España antes de salir</h2><p>Puedes pedir un duplicado urgente justificando el viaje. En los aeropuertos de <strong>Madrid y Barcelona</strong> hay un equipo de urgencia que expide pasaportes las 24 horas cuando el viaje es inminente y está justificado. La cita ordinaria se pide en el <strong>060</strong> o en citapreviadnie.es.</p>
+<h2>Si no eres español</h2><p>Los dos primeros pasos son los mismos: denuncia y consulado de tu país. El documento para volver cambia de nombre y de condiciones según el país, así que pregunta en tu consulado cuál te corresponde, cuánto cuesta y si te sirve para hacer escala en otros países. Si necesitabas visado para el país donde estás, pregunta también a las autoridades de inmigración locales cómo acreditar tu entrada.</p>
+<h2>Preguntas frecuentes</h2>
+<details class="acc2"><summary>¿Puedo volar solo con la denuncia?</summary><p>La denuncia no es un documento de viaje. Para cruzar una frontera exterior necesitas un pasaporte o un documento de viaje válido, como el salvoconducto. Además, las aerolíneas pueden pedir su propia documentación.</p></details>
+<details class="acc2"><summary>¿Cuánto tarda el salvoconducto?</summary><p>Según la Administración española, puede expedirse el mismo día si llevas la documentación necesaria y no hay impedimentos.</p></details>
+<details class="acc2"><summary>He encontrado el pasaporte después de denunciarlo. ¿Puedo usarlo?</summary><p>No. Desde que lo declaras perdido o robado queda anulado, y así consta en los controles fronterizos.</p></details>
+<h2>Antes de salir de casa</h2><ul><li>Guarda una foto o copia del pasaporte en el correo o en la nube.</li><li>Apunta el teléfono y la dirección del consulado de tu país en el destino.</li><li>Lleva otro documento con foto y un par de fotos de carné: agilizan el trámite.</li><li>Revisa qué cubre tu seguro de viaje si pierdes documentos.</li></ul>`,
+  s:[['Administración General del Estado, pasaportes perdidos o robados','https://administracion.gob.es/pag_Home/Tu-espacio-europeo/derechos-obligaciones/ciudadanos/viajes/documentos/pasaportes-perdidos.html'],['Real Decreto 116/2013, pasaporte provisional y salvoconducto (BOE)','https://boe.es/buscar/act.php?id=BOE-A-2013-2033']]},
 
  {id:'autorizaciones-electronicas',cat:'consejos',img:'gb',f:'2026-12-21',t:'ESTA, eTA, ETA y ETIAS: las cuatro autorizaciones, cara a cara',
   d:'Qué es cada una, cuánto cuesta en la web oficial y qué pasa si no la tienes.',

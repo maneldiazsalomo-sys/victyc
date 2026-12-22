@@ -395,7 +395,7 @@ ol.check input:checked+span a{text-decoration:none}
 .lvt:hover .go{opacity:1;transform:none}
 .lvpass{border:1px solid var(--line);border-left:5px solid var(--red);border-radius:10px;padding:22px 24px;margin-bottom:24px}
 .lvpass label{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:600;font-size:15px;color:var(--mute)}
-.lvpass select{font:inherit;font-size:20px;font-weight:700;color:var(--ink);border:0;border-bottom:2px solid var(--red);background:transparent;padding:2px 4px;cursor:pointer}
+.lvpass select{font:inherit;font-size:20px;font-weight:700;color:var(--ink);border:0;border-bottom:2px solid var(--red);background:transparent;padding:2px 4px;min-height:44px;cursor:pointer}
 .lvpass p{margin:14px 0 0}.lvpass .ok{display:flex;gap:10px;color:var(--st-f)}.lvpass .ok svg{flex:none;margin-top:5px}.lvpass .no{color:var(--mute)}
 details.lv summary{justify-content:flex-start;gap:16px}
 details.lv summary i{margin-left:auto}
@@ -411,7 +411,8 @@ details.lv .body p,details.lv .body li{color:var(--mute)}
 .lv-el{background:var(--soft);border-radius:8px;padding:20px 22px;margin:0 0 24px}
 .lv-el p{color:var(--ink)!important}
 .lv-s{font-size:17px;margin:22px 0 8px}
-.lv-req{list-style:none;padding:0}.lv-req li{position:relative;padding-left:22px;margin-bottom:6px}.lv-req li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:2px;background:var(--c)}
+.lv-req{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}.lv-req li{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:8px;padding:12px 14px;margin:0!important;font-size:15px;line-height:1.4}.lv-req .ico{flex:none;width:20px;height:20px;color:var(--c)}
+.lvm{border-top:1px solid var(--line);margin-top:20px}.lvm summary{cursor:pointer;font-size:15px!important;font-weight:600;padding:14px 0!important;min-height:44px;color:var(--ink);display:flex;justify-content:space-between!important;align-items:center;list-style:none}.lvm summary::-webkit-details-marker{display:none}.lvm summary::after{content:"+";font-size:22px;font-weight:400;line-height:1;color:var(--c)}.lvm[open] summary::after{content:"–"}
 .lvo{margin:22px 0 10px;max-width:420px}
 
 .lvtoc a{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;transition:padding .25s,color .25s}

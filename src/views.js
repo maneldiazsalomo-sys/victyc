@@ -28,6 +28,7 @@ const check='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
 const KEYS=['f','a','e','o','v','n'];
 const VW=o=>o==='ES'||o==='GQ'?'visado':'visa';
 const IMG={US:'us',FR:'fr',GB:'gb',JP:'jp',IT:'it',ES:'es',MX:'mx',PE:'pe',BR:'br',AU:'au',TH:'th',CA:'ca',PT:'pt',DE:'de',CN:'cn',AR:'ar',CO:'co'};
+for(const c of 'tr ma eg id vn in lk jo ae kr cu do ke tz tn nz mv sg my ph kh np sn za qa cv pa cl ec cr uy py bo gt gr nl ch'.split(' '))IMG[c.toUpperCase()]=c;
 const img=c=>IMG[c]?`img/${IMG[c]}.jpg`:null;
 const GIMG={'cita-visa-americana':'us','eta-canada-mexico':'ca','visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion'};
 const counts=o=>{const c={};let t=0;for(const d of DESTS){if(d===o)continue;const k=st(REQ[o][d])[1];c[k]=(c[k]||0)+1;t++}return [c,t]};
@@ -176,7 +177,6 @@ function route(o,d){
     ${ver?`<a class="official" href="${esc(ver.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(ver.urlName)}</small></span>${arrow}</a>`:`<div class="box"><h3>Dónde confirmarlo</h3><p style="font-size:15px;margin:0;color:var(--mute)">En la embajada o el consulado de ${esc(nm(d))} en ${esc(nm(o))}, y en las recomendaciones de viaje del Ministerio de Exteriores de ${esc(nm(o))}.</p></div>`}
     <div class="box mini"><h3>Consultar otra ruta</h3>${miniSearch(o,d)}</div>
     ${rel.length?`<div class="box"><h3>Guías relacionadas</h3>${rel.map(g=>`<p style="margin:0 0 12px"><a class="arrow" style="border:0" href="#guia-${g.id}">${esc(g.t)}</a></p>`).join('')}</div>`:''}
-    <div class="ad">Espacio publicitario</div>
    </aside>
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap">
@@ -225,17 +225,18 @@ function lvPass(c,o){
  out.push(`<p><a class="arrow" href="${pairLink(o,c)}">Requisitos para un viaje corto de turismo ${arrow}</a></p>`);
  return out.join('')}
 
+const icoSm=ico('ok');
+const lvFacts=t=>[[t.fee,'Tasa oficial'],[t.duration,'Duración'],...(t.money?[[t.money,'Medios económicos']]:[])];
 function lvType(c,t){
  const col=lvCol(t.id);
  const el=t.eligible&&t.eligible.length?`<div class="lv-el"><p class="eyebrow" style="margin:0 0 10px">Nacionalidades hispanohablantes que pueden pedirlo</p><div class="chips">${t.eligible.map(o=>`<a class="chip" href="${whLink(o,c)}">${esc(nm(o))}</a>`).join('')}</div>${t.ages?`<p style="margin:12px 0 0"><b>Edad:</b> ${esc(t.ages)}</p>`:''}${t.quota?`<p style="margin:6px 0 0"><b>Cupos:</b> ${esc(t.quota)}</p>`:''}</div>`:'';
  return `<details class="acc lv" id="${t.id}" style="--c:${col}"><summary>${sqc(col)}<span class="lv-h"><b>${esc(LV_T[t.id]||t.id)}</b><small>${esc(t.name)}</small></span><i aria-hidden="true"></i></summary><div class="body">
-  <p class="lead" style="font-size:19px;margin-top:0">${esc(t.what||'')}</p>${t.who?`<p><b>Quién puede pedirlo.</b> ${esc(t.who)}</p>`:''}
-  <div class="fstrip lvf">${[[t.fee,'Tasa oficial'],[t.duration,'Duración'],...(t.money?[[t.money,'Medios económicos']]:[])].map(([v,l])=>`<div><b>${v?esc(v):pend}</b><span>${esc(l)}</span></div>`).join('')}</div>
+  <p class="lead" style="font-size:19px;margin-top:0">${esc(t.what||'')}</p>
+  <div class="fstrip lvf">${lvFacts(t).map(([v,l])=>`<div><b>${v?esc(lvShort(v)):pend}</b><span>${esc(l)}</span></div>`).join('')}</div>
   ${el}
-  ${t.requirements&&t.requirements.length?`<h3 class="lv-s">Requisitos principales</h3><ul class="lv-req">${t.requirements.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}
-  ${t.how?`<h3 class="lv-s">Cómo se pide</h3><p>${esc(t.how)}</p>`:''}
+  ${t.requirements&&t.requirements.length?`<ul class="lv-req">${t.requirements.map(r=>`<li>${icoSm}<span>${esc(r)}</span></li>`).join('')}</ul>`:''}
   ${t.url?`<a class="official lvo" href="${esc(t.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(new URL(t.url).hostname.replace(/^www\./,''))}</small></span>${arrow}</a>`:''}
-  ${srcList(t.sources)}
+  <details class="lvm"><summary>Quién, cómo y letra pequeña</summary><div>${t.who?`<p><b>Quién puede pedirlo.</b> ${esc(t.who)}</p>`:''}${t.how?`<p><b>Cómo se pide.</b> ${esc(t.how)}</p>`:''}${lvFacts(t).filter(([v])=>v&&lvShort(v)!==v.replace(/[.,]$/,'')).map(([v,l])=>`<p><b>${esc(l)}.</b> ${esc(v)}</p>`).join('')}${srcList(t.sources)}</div></details>
  </div></details>`}
 
 function lvView(c){
@@ -244,7 +245,7 @@ function lvView(c){
  return `<section class="phead lvph${im?'':' plain'}">${im?`<img class="par" data-k=".2" src="${im}" alt="${esc(nm(c))}">`:''}<div class="wrap">
   <div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#visados">Vivir fuera</a>/<span>${esc(nm(c))}</span></div>
   <p class="eyebrow" style="color:#ffb3a8">Visados de larga estancia</p><h1>Vivir en ${esc(nm(c))}.</h1>
-  <p class="lead" style="color:#ffffffd0">${esc(L.intro)}</p>
+  <p class="lead" style="color:#ffffffd0">${esc(L.intro.split(/(?<=\.)\s/)[0])}</p>
   <div class="lvleg">${goals.map(g=>`<a href="${lvHref(c,L.types.find(t=>g[2].includes(t.id)).id)}" data-a="${L.types.find(t=>g[2].includes(t.id)).id}">${sqc(g[3])}${esc(g[1])}</a>`).join('')}</div></div></section>
  <section class="band" style="padding-top:56px"><div class="wrap">
   <div class="sh rv"><div><p class="eyebrow">En resumen</p><h2>${L.types.length} maneras de quedarte en ${esc(nm(c))}.</h2></div><p class="badge ok" style="margin:0">${check}Revisado en fuentes oficiales el ${isoDate(L.checked)}</p></div>
@@ -255,10 +256,9 @@ function lvView(c){
   ${L.special.map(s=>`<div class="note"><b>A tener en cuenta</b>${esc(s.text)}${s.src?` <a href="${esc(s.src[1])}" rel="noopener">Fuente</a>`:''}</div>`).join('')}
   <h2 class="h2s" style="margin-top:48px">Cada visado, en detalle</h2>
   <div>${L.types.map(t=>lvType(c,t)).join('')}</div>
-  <p class="src" style="margin-top:22px">Cuando un dato aparece como «pendiente de verificar» es porque no lo hemos encontrado en una fuente oficial. Las tasas y los importes cambian a menudo: confírmalos en la web oficial o en el consulado antes de presentar la solicitud. Victyc no tramita visados.</p>
+  <p class="src" style="margin-top:22px">Las tasas cambian a menudo: confírmalas en la web oficial. Victyc no tramita visados.</p>
  </div><aside class="side">
   <div class="box lvtoc"><h3>En esta página</h3>${L.types.map(t=>`<a href="${lvHref(c,t.id)}" data-a="${t.id}">${sqc(lvCol(t.id))}${esc(LV_T[t.id]||t.id)}</a>`).join('')}</div>
-  <div class="ad">Espacio publicitario</div>
  </aside></div></section>
  <section class="band" style="padding-top:0"><div class="wrap">
   <div class="sh"><div><p class="eyebrow">Compara</p><h2>Otros países para vivir fuera.</h2></div><a class="arrow" href="#visados">Ver todos ${arrow}</a></div>
@@ -294,12 +294,12 @@ function lvHub(){
  const o=origin,g='estudios';const r=lvCards(o,g);
  const W=LV_C.filter(c=>{const t=lvWH(c);return t&&t.eligible});
  const whO=origSorted.filter(x=>W.some(c=>lvEl(c,x)));
- const MZ=[['CA','big'],['JP',''],['FR',''],['ES','wide'],['DE',''],['GB',''],['AU','wide'],['IT',''],['US','']].filter(([c])=>LV[c]);
+ const MZ=[['CA','big'],['JP',''],['FR',''],['ES','wide'],['DE',''],['GB',''],['AU','wide'],['IT',''],['US',''],['PT','wide']].filter(([c])=>LV[c]);
  return `<section class="hero lvhero"><img class="bg par" data-k=".25" src="img/ca.jpg" alt="">
   <div class="wrap">
    <p class="eyebrow" style="color:#ffb3a8">Visados de larga estancia</p>
    <h1>Tu próxima etapa, en otro país.</h1>
-   <p class="lead">Estudiar, trabajar, teletrabajar o empezar de cero: los visados de ${LV_C.length} países explicados para tu pasaporte, con las tasas y la web oficial de cada trámite.</p>
+   <p class="lead">Estudiar, trabajar o empezar de cero en ${LV_C.length} países, según tu pasaporte.</p>
    <form class="search" id="lvF" aria-label="Buscar visados de larga estancia"><label for="lvO">Soy de<select id="lvO">${opt(origSorted,o)}</select></label><label for="lvG">Quiero<select id="lvG">${LV_G.map(x=>`<option value="${x[0]}"${x[0]===g?' selected':''}>${esc(x[1])}</option>`).join('')}</select></label><button>Ver opciones ${arrow}</button></form>
    <div class="quick"><span>Lo más buscado:</span><a href="#working-holiday">Working Holiday</a><a href="${lvHref('ES','nomada_digital')}">Nómada digital en España</a><a href="${lvHref('CA','estudios')}">Estudiar en Canadá</a><a href="${lvHref('DE','busqueda_empleo')}">Chancenkarte de Alemania</a></div>
    <div class="hstats"><div><b class="num">${LV_C.length}</b>países</div><div><b class="num">${LV_N}</b>visados explicados</div><div><b class="num">${LV_WHN}</b>acuerdos Working Holiday</div><div><b>0 €</b>por consultar</div></div>
@@ -310,8 +310,8 @@ function lvHub(){
   <div class="lvcards" id="lvCards">${r.html}</div><div id="lvRest">${r.rest}</div>
  </div></section>
  <section class="dark band"><div class="wrap">
-  <div class="sh rv"><div><p class="eyebrow">Siete formas de irte</p><h2>¿Qué te lleva fuera?</h2></div><p class="lead" style="max-width:40ch">Cada país tiene sus vías. Elige la tuya y te enseñamos dónde existe.</p></div>
-  <div class="lvways">${LV_G.map((x,i)=>{const n=LV_C.filter(c=>LV[c].types.some(t=>x[2].includes(t.id))).length;return `<a class="lvw rv" href="#visados" data-g="${x[0]}" style="--c:${x[3]}"><span class="k">${String(i+1).padStart(2,'0')}</span><h3>${esc(x[1])}</h3><p>${esc(x[4])}</p><span class="n"><b class="num">${n}</b> ${n===1?'país':'países'}</span></a>`}).join('')}<a class="lvw lvcta rv" href="#visados" data-s="wh"><span class="k">08</span><h3>¿Tienes menos de 35 años?</h3><p>Mira con qué países tiene acuerdo de Working Holiday tu nacionalidad.</p><span class="n">Ver la tabla ${arrow}</span></a></div>
+  <div class="sh rv"><div><p class="eyebrow">Siete formas de irte</p><h2>¿Qué te lleva fuera?</h2></div></div>
+  <div class="lvways">${LV_G.map((x,i)=>{const n=LV_C.filter(c=>LV[c].types.some(t=>x[2].includes(t.id))).length;return `<a class="lvw rv" href="#visados" data-g="${x[0]}" style="--c:${x[3]}"><span class="k">${String(i+1).padStart(2,'0')}</span><h3>${esc(x[1])}</h3><p>${esc(x[4])}</p><span class="n"><b class="num">${n}</b> ${n===1?'país':'países'}</span></a>`}).join('')}<a class="lvw lvcta rv" href="#visados" data-s="wh"><span class="k">08</span><h3>¿Tienes menos de 35 años?</h3><p>Mira tus acuerdos de Working Holiday.</p><span class="n">Ver la tabla ${arrow}</span></a></div>
  </div></section>
  <section class="band"><div class="wrap">
   <div class="sh rv"><div><p class="eyebrow">${LV_C.length} países, a fondo</p><h2>Elige destino.</h2></div></div>
@@ -319,7 +319,7 @@ function lvHub(){
   <div class="lvkey">${LV_G.map(x=>`<span>${sqc(x[3])}${esc(x[1])}</span>`).join('')}</div>
  </div></section>
  <section class="band soft" id="wh"><div class="wrap">
-  <div class="sh rv"><div><p class="eyebrow">Working Holiday</p><h2>¿Qué puertas te abre tu pasaporte?</h2></div><p class="lead" style="max-width:44ch">Un año para viajar y trabajar, solo entre países con acuerdo. Pulsa tu nacionalidad y embarca. <a href="#working-holiday">Ver la guía completa</a></p></div>
+  <div class="sh rv"><div><p class="eyebrow">Working Holiday</p><h2>¿Qué puertas te abre tu pasaporte?</h2></div><p class="lead" style="max-width:44ch">Pulsa tu nacionalidad y embarca. <a href="#working-holiday">Ver la guía</a></p></div>
   ${whx(o)}${whMatrix(o)}
  </div></section>
  <section class="band"><div class="wrap faq">
@@ -344,7 +344,8 @@ const WH_P={
  ES:{AR:['18 a 35 años','500 al año']},
  JP:{ES:['18 a 30 años','700 al año'],AR:['18 a 30 años','400 al año'],CL:['18 a 30 años','200 al año'],UY:['18 a 30 años','100 al año'],PA:['18 a 30 años','100 al año']},
  DE:{AR:['18 a 30 años',null],CL:['18 a 30 años',null],UY:['18 a 30 años',null]},
- GB:{UY:['18 a 30 años',null]}};
+ GB:{UY:['18 a 30 años',null]},
+ PT:{AR:['18 a 30 años',null],CL:['18 a 30 años',null],PE:['18 a 31 años',null],UY:['18 a 35 años',null]}};
 const WH_D=LV_C.filter(c=>{const t=lvWH(c);return t&&t.eligible&&t.eligible.length});
 const WH_O=origSorted.filter(o=>WH_D.some(c=>lvEl(c,o)));
 const whLink=(o,c)=>`#wh-${o.toLowerCase()}-${c.toLowerCase()}`;
@@ -373,12 +374,12 @@ function whHub(){
   <div class="wrap"><div class="crumbs" style="color:#fff"><a href="#inicio">Inicio</a>/<a href="#visados">Vivir fuera</a>/<span>Working Holiday</span></div>
    <p class="eyebrow" style="color:#ffb3a8">Working Holiday para hispanohablantes</p>
    <h1>Un año fuera. Trabajando. Con tu pasaporte.</h1>
-   <p class="lead">Elige tu nacionalidad y te enseñamos qué puertas tienes abiertas, con edad, cupo y tasa oficial de cada programa.</p>
+   <p class="lead">Edad, cupo y tasa oficial de cada programa.</p>
    <div class="hstats"><div><b class="num">${WH_D.length}</b>países con programa</div><div><b class="num">${WH_O.length}</b>nacionalidades con acuerdo</div><div><b class="num">${LV_WHN}</b>combinaciones</div></div></div></section>
  <section class="band"><div class="wrap">${whx(origin)}${whMatrix(origin)}</div></section>`}
 function whPage(o,c){
  const t=lvWH(c);const p=(WH_P[c]||{})[o]||[t.ages,t.quota];const im=img(c);const m=whMoney(o,c);
- const others=WH_D.filter(x=>x!==c&&lvEl(x,o));const mates=(t.eligible||[]).filter(x=>x!==o);
+ const reqs=(t.requirements||[]).filter(r=>{const m=r.match(/^([^:]{3,40}):/);const cs=m?(t.eligible||[]).filter(x=>m[1].includes(nm(x))):[];return !cs.length||cs.includes(o)});const others=WH_D.filter(x=>x!==c&&lvEl(x,o));const mates=(t.eligible||[]).filter(x=>x!==o);
  const key=`wh-${o}-${c}`;
  return `<section class="phead${im?'':' plain'}">${im?`<img class="par" data-k=".2" src="${im}" alt="${esc(nm(c))}">`:''}<div class="wrap">
   <div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#working-holiday">Working Holiday</a>/<span>${esc(nm(o))} → ${esc(nm(c))}</span></div>
@@ -388,17 +389,17 @@ function whPage(o,c){
   ${pass(o,c,true)}
   <p class="badge ok" style="margin-top:26px">${check}Revisado en fuentes oficiales el ${isoDate(LV[c].checked)}</p>
   <p class="lead">${esc(t.what||'')}</p>
-  <div class="fstrip lvf" style="--c:#d98a1c">${[[p[0],'Edad'],[t.duration,'Duración'],[p[1],'Cupo anual'],[t.fee,'Tasa oficial'],...(m?[[m,'Fondos']]:[])].map(([v,l])=>`<div><b>${v?esc(v):pend}</b><span>${esc(l)}</span></div>`).join('')}</div>
+  ${m?`<div class="note"><b>Fondos</b>${esc(m)}</div>`:''}
   <h2 class="h2s">Tu lista antes de irte</h2>
-  <div class="wchk" data-k="${key}">${(t.requirements||[]).map((r,i)=>`<label><input type="checkbox" data-i="${i}"><span>${esc(r)}</span></label>`).join('')}<p class="wprog"><b id="wDone">0</b> de ${(t.requirements||[]).length} listos<span class="bar"><i id="wBar"></i></span></p></div>
+  <div class="wchk" data-k="${key}">${reqs.map((r,i)=>`<label><input type="checkbox" data-i="${i}"><span>${esc(r)}</span></label>`).join('')}<p class="wprog"><b id="wDone">0</b> de ${reqs.length} listos<span class="bar"><i id="wBar"></i></span></p></div>
   <h2 class="h2s">Calcula tu colchón</h2>
-  <div class="wcalc" id="wcalc"><p class="src" style="margin:0 0 14px">Pon tus cifras en la moneda que quieras. Es tu estimación, no un dato oficial.</p>
+  <div class="wcalc" id="wcalc"><p class="src" style="margin:0 0 14px">Tu estimación, en tu moneda.</p>
    <div class="wgrid">${[['wv','Vuelo de ida'],['wt','Tasa del visado'],['ws','Seguro médico'],['wa','Primer mes de alojamiento'],['wf','Fondos que debes demostrar'],['we','Ahorro semanal trabajando allí']].map(([id,l])=>`<label for="${id}">${l}<input id="${id}" type="number" min="0" inputmode="decimal" placeholder="0"></label>`).join('')}</div>
    <div class="wres"><div><span>Necesitas salir con</span><b class="num" id="wTot">0</b></div><div><span>Recuperas el gasto en</span><b class="num" id="wWk">—</b></div></div></div>
   <h2 class="h2s">Cómo se pide</h2><p>${esc(t.how||'')}</p>
   ${t.url?`<a class="official lvo" href="${esc(t.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(new URL(t.url).hostname.replace(/^www\./,''))}</small></span>${arrow}</a>`:''}
   ${srcList(t.sources)}
-  <p class="src" style="margin-top:18px">Información orientativa. Los cupos y las condiciones pueden cambiar cada año: confírmalos en la web oficial antes de presentar la solicitud.</p>
+  <p class="src" style="margin-top:18px">Los cupos cambian cada año: confírmalos en la web oficial.</p>
  </div><aside class="side">
   <div class="box"><h3>Más puertas para ${esc(nm(o))}</h3>${others.length?others.map(x=>`<p style="margin:0 0 10px"><a class="arrow" style="border:0" href="${whLink(o,x)}">Working Holiday en ${esc(nm(x))}</a></p>`).join(''):'<p style="font-size:15px;color:var(--mute);margin:0">Este es tu único acuerdo en los países que cubrimos.</p>'}<p style="margin:14px 0 0"><a class="arrow" href="#working-holiday">Ver todas</a></p></div>
   <div class="aff"><span class="lbl">Para tu viaje</span><h3 style="font-size:19px">eSIM para tus primeras semanas</h3><p style="font-size:15px;margin:0 0 12px;color:var(--mute)">Datos desde que aterrizas, mientras consigues una línea local.</p><p style="margin:0"><a class="arrow" href="#esim">Cómo elegir una eSIM ${arrow}</a></p></div>
@@ -451,7 +452,7 @@ function guideView(g){
  const others=GUIDES.filter(x=>x!==g).slice(0,4);const dc=g.r[0].split('-')[1];
  return `<section class="phead"><img src="img/${GIMG[g.id]}.jpg" alt="${esc(g.t)}"><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#guias">Guías</a></div><p class="eyebrow" style="color:#ffb3a8">Guía · revisada el ${g.rev||REV}</p><h1 style="font-size:clamp(36px,5vw,68px);max-width:20ch">${esc(g.t)}</h1></div></section>
  <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post"><p class="lead">${esc(g.d)}</p>${g.b}${srcList(g.s)}<p class="src">Información orientativa. Verifica siempre en la web oficial.</p></article>
- <aside class="side"><div class="box"><h3>Fichas relacionadas</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${g.r.map(k=>{const [o,d]=k.split('-');const t=st(REQ[o][d]);return `<a href="${pairLink(o,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(o))} → ${esc(nm(d))}</a>`}).join('')}</div></div><div class="box mini"><h3>Consultar una ruta</h3>${miniSearch(origin,dc)}</div><div class="ad">Espacio publicitario</div></aside></div></section>
+ <aside class="side"><div class="box"><h3>Fichas relacionadas</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${g.r.map(k=>{const [o,d]=k.split('-');const t=st(REQ[o][d]);return `<a href="${pairLink(o,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(o))} → ${esc(nm(d))}</a>`}).join('')}</div></div><div class="box mini"><h3>Consultar una ruta</h3>${miniSearch(origin,dc)}</div></aside></div></section>
  <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Sigue leyendo.</h2><a class="arrow" href="#guias">Todas las guías ${arrow}</a></div><div class="ed"><div>${others.slice(0,2).map(sideStory).join('')}</div><div>${others.slice(2).map(sideStory).join('')}</div></div></div></section>`}
 
 function textView(kind){
@@ -505,7 +506,7 @@ function esimView(){
  ${srcList([['Comisión Europea: roaming, preguntas y respuestas',RLAH_URL],...ESIM_P.map(p=>[p.n,p.src])])}
  <p class="src">${ESIM_P.some(p=>p.aff)?'Algunos enlaces son de afiliado: si compras, Victyc recibe una comisión sin coste para ti. ':''}<a href="#afiliados">Cómo se financia Victyc</a>.</p>
  </article>
- <aside class="side"><div class="aff"><span class="lbl">${lbl}</span><h3 style="font-size:19px">Ver planes</h3><div style="display:grid;gap:10px">${ESIM_P.map(p=>esimA(p,'arrow')).join('')}</div><p class="kn">Podemos recibir una comisión si contratas, sin coste para ti.</p></div><div class="box mini"><h3>Requisitos de entrada</h3>${miniSearch(origin,'US')}</div><div class="ad">Espacio publicitario</div></aside></div></section>`}
+ <aside class="side"><div class="aff"><span class="lbl">${lbl}</span><h3 style="font-size:19px">Ver planes</h3><div style="display:grid;gap:10px">${ESIM_P.map(p=>esimA(p,'arrow')).join('')}</div><p class="kn">Podemos recibir una comisión si contratas, sin coste para ti.</p></div><div class="box mini"><h3>Requisitos de entrada</h3>${miniSearch(origin,'US')}</div></aside></div></section>`}
 
 /* movimiento */
 let pars=[];

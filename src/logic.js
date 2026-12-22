@@ -85,6 +85,92 @@ PAIR['NI-US']={rev:'22/12/2026',name:'Visado B1/B2 con fianza',full:'Visado de v
  url:'https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html',urlName:'travel.state.gov',src:[US_FEES,US_BOND],guide:null};
 const ETIAS_SRC=['Comisión Europea, Asuntos de Interior: ETIAS','https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en'];
 
+/* Rutas verificadas el 22/12/2026.
+   España: recomendaciones de viaje del Ministerio de Asuntos Exteriores. Clave: [código, nombre, título, datos, notas, slug, fecha de la página] */
+const EXT='https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=';
+const PP6=['6 meses','Validez mínima del pasaporte'];
+const FREE=['0 €','Sin visado previo'];
+const ESR={
+ MX:['180','Entrada sin visado','Sin visado: hasta 180 días',[['Hasta 180 días','Los fija el agente a la entrada'],FREE],['Mira cuántos días te conceden: pueden ser menos de 180.','Lleva pruebas del motivo del viaje, reserva de alojamiento y billete de vuelta: ha habido españoles inadmitidos por no acreditarlo.'],'M%C3%A9xico','18/11/2026'],
+ EG:['o','Visado a la llegada','Visado a la llegada o electrónico, 30 días',[['36 $','Tasa: 30 de visado y 6 de gestión'],['30 días','Una sola entrada'],PP6],['También puedes pedirlo por internet antes de viajar.','Si entras directamente por el Sinaí y no sales de allí, no necesitas visado para menos de 15 días, pero pagas una tasa de 30 $.'],'Egipto','19/10/2026'],
+ ID:['o','Visado a la llegada','Visado a la llegada (VoA) o electrónico (e-VoA)',[['500.000 IDR','Tasa del visado'],['30 días','Prorrogables otros 30'],PP6],['El pasaporte debe valer 6 meses desde la salida de Indonesia y tener una página en blanco por entrada.','El e-VoA se pide en evisa.imigrasi.go.id.','No admiten pasaportes provisionales sin visado previo.'],'Indonesia','27/05/2026'],
+ VN:['45','Exención de visado','Sin visado: hasta 45 días',[['45 días','Estancia máxima sin visado'],['14/03/2028','Fecha hasta la que vale la exención'],PP6],['Para quedarte entre 45 y 90 días puedes pedir el visado electrónico.'],'Vietnam','09/07/2025'],
+ IN:['e','e-Tourist Visa','Visado electrónico de turismo (e-Tourist Visa)',[['30 días','Desde la llegada, sin prórroga'],['2','Entradas permitidas'],PP6],['Pídelo antes de volar: sin visado te devuelven al origen.','El pasaporte necesita 2 páginas en blanco.'],'India','04/09/2026'],
+ LK:['a','ETA gratuita','ETA de Sri Lanka, gratuita para españoles',[['Gratis','Tasa de la ETA desde el 25/05/2026'],['30 días','Estancia máxima, doble entrada'],PP6],['Es obligatoria: pídela antes de viajar.','El pasaporte necesita 2 páginas en blanco.'],'Sri%20Lanka','18/06/2026'],
+ JO:['o','Visado a la llegada','Visado a la llegada o en línea',[['40 JOD','Tasa del visado de una entrada'],['70 a 80 JOD','Jordan Pass, con Petra incluida'],['30 días','Duración habitual']],['El Jordan Pass sirve como visado si pasas al menos 3 noches en Jordania.','Si te quedas más de 14 días con el visado normal, debes registrarte en una comisaría.','Pasaporte con 6 meses de validez.'],'Jordania','11/12/2026'],
+ AE:['90','Exención de visado','Sin visado: hasta 90 días en 180',[['90 días','Máximo en un periodo de 180 días'],FREE,PP6],[],'Emiratos%20%C3%81rabes%20Unidos','09/12/2026'],
+ KR:['90','Exención de visado','Sin visado ni K-ETA: hasta 90 días',[['90 días','Estancia máxima'],['31/12/2027','Fecha hasta la que no piden K-ETA'],PP6],['Rellena la tarjeta de llegada electrónica (e-Arrival Card) en los 3 días antes de llegar.'],'Corea','14/12/2026'],
+ BR:['90','Entrada sin visado','Sin visado: menos de 90 días',[['90 días','Estancia por turismo o negocios'],FREE,PP6],['El DNI no sirve.','Pueden pedirte billete de vuelta, reserva de alojamiento y tarjeta de crédito con su última factura.'],'Brasil','17/12/2026'],
+ CU:['e','e-Visa de turismo','Visado electrónico de turismo (e-Visa)',[['90 días','Estancia máxima, prorrogable una vez'],['1','Entrada permitida'],PP6],['Se pide en evisacuba.cu.','También necesitas el código QR del formulario D’Viajeros, seguro médico y billete de ida y vuelta.'],'Cuba','16/10/2026'],
+ DO:['30','Entrada sin visado','Sin visado: hasta 30 días',[['30 días','Estancia máxima como turista'],FREE,PP6],['Si te quedas más tiempo sin visado, pagas una tasa a la salida que puede superar los 1.400 €.'],'Rep%C3%BAblica%20Dominicana','21/05/2026'],
+ MA:['90','Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Máximo en cada periodo de 6 meses'],FREE,PP6],['El DNI español no permite entrar en Marruecos.'],'Marruecos','03/12/2026'],
+ TR:['90','Exención de visado','Sin visado: hasta 90 días en 180',[['90 días','Máximo en un periodo de 180 días'],FREE,['6 meses','Validez mínima del pasaporte o DNI']],['Puedes entrar con DNI por algunos aeropuertos y pasos, pero el Ministerio recomienda el pasaporte.'],'Turqu%C3%ADa','17/04/2026'],
+ KE:['a','eTA de Kenia','Autorización electrónica de viaje (eTA)',[['3 días','Hábiles, tiempo mínimo de tramitación'],['3 meses','Antelación máxima para pedirla'],PP6],['La necesitan todos los viajeros, también los menores.','Hay webs fraudulentas: usa solo la oficial.'],'Kenia','14/10/2026'],
+ TZ:['o','Visado de turismo','Visado de turismo, en línea o a la llegada',[['50 $','Tasa del visado de turismo'],['90 días','Validez máxima']],['Los menores también necesitan visado.','Para ir a Zanzíbar lleva el pasaporte: hay control de inmigración.'],'Tanzania','20/10/2026'],
+ TN:['90','Entrada sin visado','Sin visado: menos de 90 días',[['90 días','Estancia máxima'],FREE,['3 meses','Validez del pasaporte tras la salida']],['El DNI no sirve.'],'T%C3%BAnez','22/04/2026'],
+ NZ:['a','NZeTA','Autorización electrónica de Nueva Zelanda (NZeTA)',[['3 meses','Estancia máxima por visita'],['2 años','Validez de la NZeTA']],['También tienes que rellenar la declaración de viajero y llevar billete de salida.','Pueden pedirte pruebas de fondos: 1.000 NZD al mes, o 400 NZD si ya tienes alojamiento.'],'Nueva%20Zelanda','17/03/2026'],
+ MV:['o','Visado gratuito a la llegada','Visado de turista gratuito a la llegada',[['Gratis','Visado a la llegada'],['30 días','Estancia inicial'],PP6],['Rellena la Traveller Declaration en las 96 horas antes del viaje.','Lleva billete de salida y reserva de hotel o prueba de fondos.'],'Maldivas','18/06/2026'],
+ SG:['90','Entrada sin visado','Sin visado: menos de 90 días',[['90 días','Límite de la estancia'],['Gratis','SG Arrival Card'],PP6],['Rellena la SG Arrival Card en los 3 días antes de llegar.'],'Singapur','25/11/2026'],
+ MY:['90','Exención de visado','Sin visado: hasta 3 meses',[['3 meses','Estancia máxima'],FREE,PP6],['Rellena la Malaysia Digital Arrival Card (MDAC) en los 3 días antes de llegar.','Comprueba los días que te conceden a la entrada.'],'Malasia','21/04/2026'],
+ PH:['30','Entrada sin visado','Sin visado: hasta 30 días',[['30 días','Prorrogables en Inmigración'],FREE,PP6],['Lleva impreso el billete de salida de Filipinas.'],'Filipinas','24/09/2025'],
+ KH:['o','Visado a la llegada','Visado electrónico o a la llegada',[['1 mes','Validez, prorrogable una vez'],PP6],['El Ministerio recomienda pedir la e-Visa antes, en evisa.gov.kh.','Si lo pides a la llegada, lleva una foto y dólares en efectivo.'],'Camboya','22/07/2026'],
+ LA:['e','e-Visa','Visado electrónico (e-Visa)',[['30 días','Estancia con la e-Visa'],PP6],['La e-Visa solo vale en algunos aeropuertos y pasos: compruébalo antes.','Hay visado a la llegada en ciertos puestos, pero el Ministerio recomienda la e-Visa.'],'Laos','22/07/2026'],
+ NP:['o','Visado a la llegada','Visado a la llegada o en la embajada',[PP6,['2','Páginas en blanco en el pasaporte']],['Lleva dólares en efectivo para la tasa.','En los pasos terrestres piden dos fotos de carnet.'],'Nepal','07/09/2026'],
+ SN:['90','Entrada sin visado','Sin visado: menos de 90 días',[['90 días','Estancia máxima'],FREE,PP6],['El DNI no sirve.','La vacuna de la fiebre amarilla es obligatoria si llegas desde un país con riesgo.'],'Senegal','03/12/2026'],
+ ZA:['90','Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Estancia máxima por turismo'],FREE,['30 días','Validez del pasaporte tras la salida']],['El pasaporte necesita 2 páginas en blanco.','Desde el 01/07/2026 debes presentar una declaración aduanera electrónica antes de viajar.'],'Sud%C3%A1frica','09/12/2026'],
+ QA:['o','Permiso a la llegada','Permiso de entrada múltiple a la llegada, sin visado previo',[['50 QAR','Seguro mínimo, si te quedas más de 30 días'],PP6],['Lleva la reserva o el billete de vuelta.','No aceptan pasaportes provisionales sin visado.'],'Catar','09/12/2026'],
+ CV:['30','Entrada sin visado','Sin visado: hasta 30 días',[['30 días','Estancia máxima'],PP6],['Es obligatorio el registro previo en línea y pagar la Tasa de Seguridad Aeroportuaria (TSA).'],'Cabo%20Verde','17/12/2026'],
+ GE:['360','Entrada sin visado','Sin visado: hasta un año',[['1 año','Estancia máxima'],FREE],['Puedes entrar con DNI. Sal del país con el mismo documento con el que entraste.'],'Georgia','23/11/2026'],
+ AL:['90','Entrada sin visado','Sin visado: menos de 3 meses',[['3 meses','Estancia por turismo'],FREE],['Puedes entrar con DNI con 3 meses de validez, aunque la embajada recomienda llevar también el pasaporte.'],'Albania','01/12/2026'],
+ SA:['o','Visado de turismo','Visado de turismo, en línea o a la llegada',[['380 SAR','Tasa del visado a la llegada'],PP6],['Si sales de la zona internacional en una escala, también necesitas visado.'],'Arabia%20Saud%C3%AD','04/12/2026'],
+ UZ:['30','Exención de visado','Sin visado: hasta 30 días',[['30 días','Estancia máxima por turismo'],FREE,['3 meses','Validez del pasaporte tras la estancia']],['Si te quedas más de 3 días, hay que registrarse. El hotel lo hace por ti.'],'Uzbekist%C3%A1n','29/10/2026'],
+ AR:['90','Entrada sin visado','Sin visado: menos de 90 días',[['90 días','Prorrogables otros 90'],FREE,['3 meses','Validez mínima del pasaporte']],['El DNI español no sirve.','A la entrada rellenas una declaración jurada.'],'Argentina','12/05/2026'],
+ CL:['90','Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Estancia máxima por turismo'],FREE],['El DNI no sirve.','Pueden pedirte billete de regreso y pruebas de fondos (46 $ al día).'],'Chile','04/09/2026'],
+ CO:['90','Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Permiso inicial de turista'],['180 días','Máximo al año, con prórroga'],FREE],['Necesitas billete de ida y vuelta.'],'Colombia','15/08/2026'],
+ PE:['90','Entrada sin visado','Sin visado: normalmente 90 días',[['90 días','Lo habitual; se fija a la entrada'],['183 días','Máximo con prórrogas'],PP6],[],'Per%C3%BA','28/08/2026'],
+ EC:['90','Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Estancia máxima'],FREE,PP6],[],'Ecuador','29/07/2026'],
+ BO:['90','Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Estancia máxima'],FREE,PP6],['Si te quedas más de un mes, pide un sello en la Dirección General de Migración.'],'Bolivia','16/10/2026'],
+ PY:['90','Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Con una sola prórroga posible'],FREE,['3 meses','Validez mínima del pasaporte']],['Pide el comprobante de entrada y guárdalo.'],'Paraguay','07/05/2026'],
+ UY:['90','Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Prorrogables'],FREE],['El pasaporte debe cubrir toda la estancia.'],'Uruguay','21/12/2026'],
+ VE:['90','Entrada sin visado','Sin visado: hasta 3 meses',[['3 meses','Estancia por turismo'],PP6],['Te pueden pedir billete de retorno, medios económicos y reserva de hotel o carta de invitación notariada.'],'Venezuela','17/09/2026'],
+ PA:['90','Entrada sin visado','Sin visado: menos de 90 días',[['90 días','Estancia máxima por turismo'],FREE,['3 meses','Validez mínima del pasaporte']],[],'Panam%C3%A1','19/08/2026'],
+ CR:['180','Entrada sin visado','Sin visado: menos de 180 días',[['180 días','Estancia máxima'],FREE],['Necesitas billete de vuelta.','Si haces escala en Estados Unidos, necesitas ESTA.'],'Costa%20Rica','30/04/2026'],
+ SV:['180','Entrada sin visado','Sin visado: hasta 180 días',[['180 días','Estancia máxima por turismo'],FREE,PP6],['Lleva billete de vuelta, reserva de hotel y medios económicos.'],'El%20Salvador','02/06/2026'],
+ GT:['90','Entrada sin visado','Entrada sin visado por turismo',[['Gratis','Entrada, sin tasas'],PP6],['Comprueba que te sellan el pasaporte, sobre todo en los pasos terrestres.','Lleva billete de vuelta y reserva de alojamiento.'],'Guatemala','08/05/2026'],
+ NI:['90','Entrada sin visado','Sin visado: menos de 90 días',[['90 días','Estancia máxima'],['10 $','Tasa de entrada'],PP6],[],'Nicaragua','26/05/2026']
+};
+for(const d in ESR){const [c,name,full,facts,notes,slug,f]=ESR[d];REQ.ES[d]=c;PAIR['ES-'+d]={rev:'22/12/2026',name,full,facts,notes,url:EXT+slug,urlName:'Exteriores · viajar a '+nm(d),src:[[`Ministerio de Asuntos Exteriores de España, recomendaciones de viaje a ${nm(d)} (actualizado el ${f})`,EXT+slug]],guide:null}}
+
+/* México como destino (Instituto Nacional de Migración, lista de países que requieren visa, archivo del 26/05/2026) */
+const MXV=['Instituto Nacional de Migración de México, países que requieren visa','https://www.inm.gob.mx/gobmx/word/index.php/paises-requieren-visa-para-mexico/'];
+const MXN=['Instituto Nacional de Migración de México, países que no requieren visa','https://www.inm.gob.mx/gobmx/word/index.php/paises-no-requieren-visa-para-mexico/'];
+for(const o of 'CU EC SV GT HN NI PE DO VE GQ'.split(' ')){REQ[o].MX='v';PAIR[o+'-MX']={rev:'22/12/2026',name:'Visa de visitante',full:'Visa de visitante, salvo si tienes visa o residencia de ciertos países',
+ facts:[['180 días','Estancia máxima como visitante'],['No hace falta','Si tienes visa vigente de EE. UU., Canadá, Japón, Reino Unido o Schengen']],
+ notes:['Tampoco necesitas visa con residencia permanente en Canadá, EE. UU., Japón, Reino Unido, un país Schengen, Chile, Colombia o Perú.','Se pide en un consulado de México. Lleva reserva de hotel y billete de regreso: pueden pedírtelos al entrar.'],
+ url:MXV[1],urlName:'inm.gob.mx',src:[MXV],guide:null}}
+for(const o of 'AR BO CL CO CR PA PY UY'.split(' ')){REQ[o].MX='180';PAIR[o+'-MX']={rev:'22/12/2026',name:'Entrada sin visa',full:'Sin visa: hasta 180 días',
+ facts:[['Hasta 180 días','Los fija el agente a la entrada'],['0','Trámites previos']],
+ notes:['Lleva reserva de hotel, billete de regreso e itinerario: pueden pedírtelos en el filtro migratorio.'],url:MXN[1],urlName:'inm.gob.mx',src:[MXN,MXV],guide:null}}
+
+/* Turquía (Ministerio de Asuntos Exteriores de Turquía) */
+const TRS=['Ministerio de Asuntos Exteriores de Turquía, información de visados para extranjeros (en inglés)','https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa'];
+const TRB={rev:'22/12/2026',url:TRS[1],urlName:'mfa.gov.tr',src:[TRS],guide:null};
+const TR_X={EC:'en cualquier periodo de 180 días',PA:'en 180 días desde la primera entrada',PE:'en 180 días',PY:'en 6 meses desde la primera entrada',VE:'en cada periodo de 6 meses'};
+for(const o of 'AR BO CL CO CR EC SV GT HN NI PA PY PE UY VE'.split(' ')){const n=o==='CR'?30:90;REQ[o].TR=String(n);PAIR[o+'-TR']={...TRB,name:'Exención de visado',full:`Sin visado: hasta ${n} días`,facts:[[n+' días',TR_X[o]?'Máximo '+TR_X[o]:'Estancia máxima'],['0','Trámites previos']],notes:[]}}
+PAIR['MX-TR']={...TRB,name:'e-Visa de Turquía',full:'Visado electrónico (e-Visa) o visado en el consulado',facts:[['30 días','Con la e-Visa, una entrada'],['90 días','Con visado del consulado, varias entradas']],notes:['La e-Visa se pide en evisa.gov.tr.']};
+PAIR['CU-TR']={...TRB,name:'Visado obligatorio',full:'Visado obligatorio para pasaporte ordinario',facts:[['Visado','Antes de viajar'],['Consulado','Dónde se pide']],notes:[]};
+
+/* Colombia (Resolución 12189 de 2026, lista vigente de países exentos) */
+const COS=['Cancillería de Colombia, Resolución 12189 de 2026: países exentos de visa (31/08/2026)','https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_12189_2026.htm'];
+const COR=['Cancillería de Colombia, Resolución 5488 de 2022, exención de visas','https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5488_2022.htm'];
+const COB={rev:'22/12/2026',url:COR[1],urlName:'cancilleria.gov.co',src:[COS,COR],guide:null};
+for(const o of 'AR BO CL CR DO EC SV GT HN MX PA PY PE UY VE'.split(' ')){REQ[o].CO='90';PAIR[o+'-CO']={...COB,name:'Entrada sin visa',full:'Sin visa para estancias cortas',facts:[['90 días','Límite habitual de la estancia corta'],['180 días','Máximo, si te lo amplían']],notes:[]}}
+REQ.NI.CO='v';PAIR['NI-CO']={...COB,name:'Visa, con excepciones',full:'Visa, salvo si tienes visa o residencia de EE. UU. o Schengen',facts:[['180 días','Vigencia mínima de tu visa de EE. UU. o Schengen para no necesitar la colombiana'],['90 días','Límite habitual de la estancia corta']],notes:['Con residencia vigente en Estados Unidos o en un país Schengen tampoco necesitas visa.','La exención también cubre a los naturales de las regiones autónomas de la Costa Caribe Norte y Sur.']};
+
+/* México → Corea del Sur (Embajada de México en Corea) */
+REQ.MX.KR='90';PAIR['MX-KR']={rev:'22/12/2026',name:'Exención de visado',full:'Sin visa ni K-ETA: hasta 90 días',facts:[['90 días','Estancia máxima'],['31/12/2027','Fecha hasta la que no piden K-ETA']],notes:['Vale para turismo, negocios, estancias cortas y tránsito. Trabajar sin permiso puede acabar en deportación.'],
+ url:'https://embamex.sre.gob.mx/corea/servicios-a-mexicanos/avisos/119-keta-corea',urlName:'Embajada de México en Corea',src:[['Embajada de México en Corea, aviso sobre la K-ETA','https://embamex.sre.gob.mx/corea/servicios-a-mexicanos/avisos/119-keta-corea']],guide:null};
+
 const ICO={
  pas:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>',
  web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',

@@ -40,7 +40,7 @@ const LANGS = [
   ['ru', 'ru', 'Русский', ['RU', 'BY'], 'hero'],
   ['tr', 'tr', 'Türkçe', ['TR'], 'avion'],
 ];
-const PHOTO = new Set(['ar', 'au', 'br', 'ca', 'cn', 'co', 'de', 'es', 'fr', 'gb', 'it', 'jp', 'mx', 'pe', 'pt', 'th', 'us']);
+const PHOTO = new Set(['ar', 'au', 'br', 'ca', 'cn', 'co', 'de', 'es', 'fr', 'gb', 'it', 'jp', 'mx', 'pe', 'pt', 'th', 'us', 'gr', 'nl', 'ch', 'tr']);
 
 // --- Datos verificados en fuentes oficiales (21/12/2026) ---
 const EUX = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH'.split(' '));

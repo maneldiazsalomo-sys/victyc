@@ -114,6 +114,21 @@ main{max-width:1320px;margin:0 auto;padding:28px 28px 80px}
 .empty{display:grid;place-items:center;height:100%;color:var(--mu2);font:13px var(--mono);text-align:center;padding:0 20px}
 
 table{width:100%;border-collapse:collapse;font-size:13.5px}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.pc{display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.pc:hover{border-color:var(--red);transform:translateY(-2px)}
+.pc .ph{position:relative;aspect-ratio:4/5;background:var(--s2);overflow:hidden}
+.pc .ph.wide{aspect-ratio:16/9}
+.pc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pc .ph .noimg{position:absolute;inset:0;display:flex;align-items:flex-end;padding:44px 16px;font:600 17px/1.25 var(--sans);color:var(--mu);background:linear-gradient(160deg,var(--s2),var(--bg))}
+.pc .ph .dt{position:absolute;left:10px;bottom:10px;background:rgba(15,15,16,.88);border:1px solid var(--line2);border-radius:var(--r);padding:3px 8px;font:11.5px var(--mono);color:var(--up)}
+.pc .ph .ty{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;border-radius:var(--r);padding:2px 7px;font:500 10.5px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.pc .pb{padding:14px 14px 12px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pc .cap{font-size:14px;font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.pc .ms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;margin-top:auto}
+.pc .ms div{min-width:0}
+.pc .ms span{display:block;font:10.5px var(--mono);color:var(--mu);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .ms b{display:block;font:600 16px var(--mono);font-variant-numeric:tabular-nums;margin-top:3px}
 .tw{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);overflow:auto;max-height:560px}
 th{position:sticky;top:0;background:var(--s2);text-align:right;font:500 11px var(--mono);color:var(--mu);text-transform:uppercase;letter-spacing:.1em;padding:10px 14px;cursor:pointer;user-select:none;white-space:nowrap;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
@@ -471,7 +486,7 @@ function viewInstagram() {
       ${chartBox('Visualitzacions diàries', days + ' dies', d.map(r => ({ date: r.date, value: r.views })), { kind: 'bar' })}
       ${chartBox('Interaccions diàries', 'm\'agrada, comentaris, desats, compartits', d.map(r => ({ date: r.date, value: r.total_interactions })), { kind: 'bar' })}
     </section>
-    <section class="sec"><div class="sh"><h2><b>Publicacions</b></h2><span class="note">últimes ${(ig.posts || []).length} · clica una columna per ordenar</span></div>${table(pcols, ig.posts || [], { sort: 0 })}</section>`;
+    <section class="sec"><div class="sh"><h2><b>Publicacions</b></h2><span class="note">últimes ${(ig.posts || []).length} · clica una targeta per obrir-la</span></div>${postGrid(ig.posts || [], [['Abast', 'reach'], ['Vistes', 'views'], ['Desats', 'saved'], ['M\'agrada', 'likes'], ['Coment.', 'comments'], ['Compart.', 'shares']])}</section>`;
 }
 
 // Suma d'una mètrica diària; si Facebook no la dona cap dia, queda «—».
@@ -505,7 +520,19 @@ function viewFacebook() {
       ${chartBox('Interaccions diàries', 'reaccions, comentaris, compartits i clics', d.filter(r => r.page_post_engagements != null).map(r => ({ date: r.date, value: r.page_post_engagements })), { kind: 'bar' })}
       ${chartBox('Visites diàries a la pàgina', days + ' dies', d.filter(r => r.page_views_total != null).map(r => ({ date: r.date, value: r.page_views_total })))}
     </section>
-    <section class="sec"><div class="sh"><h2><b>Publicacions</b></h2><span class="note">últimes ${posts.length} · clica una columna per ordenar</span></div>${posts.length ? table(pcols, posts, { sort: 0 }) : '<div class="panel"><div class="empty" style="height:120px">Encara no hi ha cap publicació a la pàgina.</div></div>'}</section>`;
+    <section class="sec"><div class="sh"><h2><b>Publicacions</b></h2><span class="note">últimes ${posts.length} · clica una targeta per obrir-la</span></div>${posts.length ? postGrid(posts, [['Abast', 'reach'], ['Vistes', 'views'], ['Clics', 'clicks'], ['Reacc.', 'reactions'], ['Coment.', 'comments'], ['Compart.', 'shares']]) : '<div class="panel"><div class="empty" style="height:120px">Encara no hi ha cap publicació a la pàgina.</div></div>'}</section>`;
+}
+// Graella de publicacions: imatge, data, text i xifres. Una xifra que no es coneix surt com a «—».
+function postGrid(items, cells, opt = {}) {
+  const sorted = [...items].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  return `<div class="pg">${sorted.map(r => {
+    const t = (r.caption ?? r.title ?? '').split('\n')[0] || 'Sense text';
+    const safe = /^https:\/\//.test(r.image || '') ? r.image : null, link = /^https:\/\//.test(r.permalink || '') ? r.permalink : '#';
+    return `<a class="pc" href="${esc(link)}" target="_blank" rel="noopener noreferrer">
+      <div class="ph${opt.wide ? ' wide' : ''}"><div class="noimg">${esc(t.slice(0, 70))}</div>${safe ? `<img src="${esc(safe)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
+        ${r.type ? `<span class="ty">${esc(r.type)}</span>` : ''}<span class="dt">${new Date(r.date).toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' })}</span></div>
+      <div class="pb"><div class="cap">${esc(t)}</div><div class="ms">${cells.map(c => `<div><span>${c[0]}</span><b>${n(r[c[1]])}</b></div>`).join('')}</div></div></a>`;
+  }).join('')}</div>`;
 }
 function ytPending(yt) {
   return yt.error ? 'Encara no s\'han pogut llegir les dades de YouTube. Es tornarà a provar al proper recull.'
@@ -534,7 +561,7 @@ function viewYouTube() {
       ${chartBox('Subscriptors', 'un registre per dia', hist.map(r => ({ date: r.date, value: r.subscribers })), { zero: false })}
       ${chartBox('Visualitzacions noves per dia', 'tot el canal', gain, { kind: 'bar' })}
     </section>
-    <section class="sec"><div class="sh"><h2><b>Vídeos</b></h2><span class="note">últims ${v.length} · clica una columna per ordenar</span></div>${v.length ? table(vcols, v, { sort: 0 }) : '<div class="panel"><div class="empty" style="height:120px">Encara no hi ha cap vídeo publicat al canal.</div></div>'}</section>`;
+    <section class="sec"><div class="sh"><h2><b>Vídeos</b></h2><span class="note">últims ${v.length} · clica una targeta per obrir-la</span></div>${v.length ? postGrid(v, [['Vistes', 'views'], ['M\'agrada', 'likes'], ['Coment.', 'comments']], { wide: true }) : '<div class="panel"><div class="empty" style="height:120px">Encara no hi ha cap vídeo publicat al canal.</div></div>'}</section>`;
 }
 function ttPending(tt) {
   return tt.error ? 'No s\'ha pogut connectar amb TikTok. Cal tornar a fer la connexió.'
@@ -562,7 +589,7 @@ function viewTikTok() {
       ${chartBox('Seguidors', 'un registre per dia', hist.map(r => ({ date: r.date, value: r.followers })), { zero: false })}
       ${chartBox('M\'agrada totals', 'un registre per dia', hist.map(r => ({ date: r.date, value: r.likes })), { zero: false })}
     </section>
-    <section class="sec"><div class="sh"><h2><b>Vídeos</b></h2><span class="note">últims ${v.length} · clica una columna per ordenar</span></div>${table(vcols, v, { sort: 0 })}</section>`;
+    <section class="sec"><div class="sh"><h2><b>Vídeos</b></h2><span class="note">últims ${v.length} · clica una targeta per obrir-la</span></div>${postGrid(v, [['Vistes', 'views'], ['M\'agrada', 'likes'], ['Coment.', 'comments'], ['Compart.', 'shares']])}</section>`;
 }
 
 const VIEWS = { resum: viewResum, google: viewGoogle, instagram: viewInstagram, facebook: viewFacebook, youtube: viewYouTube, tiktok: viewTikTok };
@@ -639,6 +666,8 @@ $('#reload').addEventListener('click', async () => {
   finally { $('#reload').textContent = 'Actualitza'; }
 });
 // Quan la finestra torna a primer pla, refresca si ja hi ha d'haver dades noves.
+// Una imatge que no carrega (enllaç caducat) es treu i queda el text de la targeta.
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.closest('.pc')) e.target.remove(); }, true);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && KEY && DATA && Date.now() - new Date(DATA.generated) > 3.2 * 3600e3) $('#reload').click(); });
 
 tryStored().then(ok => { if (!ok) $('#pw').focus(); });

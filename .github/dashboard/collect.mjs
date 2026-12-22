@@ -180,7 +180,7 @@ async function collectIG() {
   for (const m of media.data || []) {
     posts.push({
       id: m.id, date: m.timestamp, type: m.media_product_type === 'REELS' ? 'Reel' : m.media_type === 'CAROUSEL_ALBUM' ? 'Carrusel' : m.media_type === 'VIDEO' ? 'Vídeo' : 'Imatge',
-      caption: (m.caption || '').slice(0, 140), permalink: m.permalink,
+      caption: (m.caption || '').slice(0, 140), permalink: m.permalink, image: m.thumbnail_url || (m.media_type === 'VIDEO' ? null : m.media_url) || null,
       likes: m.like_count, comments: m.comments_count, ...(await mediaInsights(token, m.id)),
     });
   }
@@ -243,16 +243,20 @@ async function collectFB() {
 
   // Els comentaris demanen un permís més (pages_read_user_content): si no hi és, es llegeix la resta.
   const base = 'id,message,created_time,permalink_url,shares';
+  const rc = ',reactions.summary(total_count).limit(0)', cm = ',comments.summary(total_count).limit(0)';
   let pl = { data: [] };
-  for (const extra of [',reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0)', ',reactions.summary(total_count).limit(0)', '']) {
+  for (const extra of [',full_picture' + rc + cm, ',full_picture' + rc, ',full_picture', '']) {
     try { pl = await get(`${me.id}/published_posts?fields=${base}${extra}&limit=25`); break; } catch (e) { console.warn('Facebook posts:', e.message.slice(0, 90)); }
   }
   const posts = [];
   for (const p of pl.data || []) {
-    let views = null;
-    try { views = (await get(`${p.id}/insights?metric=post_media_view`)).data?.[0]?.values?.[0]?.value ?? null; } catch { /* mètrica no disponible */ }
+    const ins = {};
+    await Promise.all(['post_media_view', 'post_impressions_unique', 'post_clicks'].map(async m => {
+      try { ins[m] = (await get(`${p.id}/insights?metric=${m}`)).data?.[0]?.values?.[0]?.value ?? null; } catch { ins[m] = null; /* mètrica no disponible */ }
+    }));
     posts.push({
-      id: p.id, date: p.created_time, caption: (p.message || '').slice(0, 140), permalink: p.permalink_url, views,
+      id: p.id, date: p.created_time, caption: (p.message || '').slice(0, 140), permalink: p.permalink_url, image: p.full_picture || null,
+      views: ins.post_media_view, reach: ins.post_impressions_unique, clicks: ins.post_clicks,
       reactions: p.reactions?.summary?.total_count ?? null, comments: p.comments?.summary?.total_count ?? null, shares: p.shares?.count ?? 0,
     });
   }
@@ -282,6 +286,7 @@ async function collectYT() {
       const secs = d => { const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d || '') || []; return (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0); };
       videos = (vs.items || []).map(v => ({
         id: v.id, date: v.snippet.publishedAt, title: (v.snippet.title || '').slice(0, 140), permalink: `https://www.youtube.com/watch?v=${v.id}`,
+        image: v.snippet.thumbnails?.high?.url || v.snippet.thumbnails?.medium?.url || v.snippet.thumbnails?.default?.url || null,
         duration: secs(v.contentDetails?.duration), type: secs(v.contentDetails?.duration) <= 180 ? 'Short' : 'Vídeo',
         views: num(v.statistics?.viewCount), likes: num(v.statistics?.likeCount), comments: num(v.statistics?.commentCount),
       })).sort((a, b) => b.date.localeCompare(a.date));
@@ -312,7 +317,7 @@ async function collectTT() {
   }
   const auth = { Authorization: `Bearer ${tok.access_token}` };
   const u = (await getJSON(`${TT}/user/info/?fields=open_id,username,display_name,follower_count,following_count,likes_count,video_count`, { headers: auth })).data?.user || {};
-  const vl = await getJSON(`${TT}/video/list/?fields=id,title,video_description,create_time,share_url,duration,view_count,like_count,comment_count,share_count`, {
+  const vl = await getJSON(`${TT}/video/list/?fields=id,title,video_description,create_time,cover_image_url,share_url,duration,view_count,like_count,comment_count,share_count`, {
     method: 'POST', headers: { ...auth, 'Content-Type': 'application/json' }, body: JSON.stringify({ max_count: 20 }),
   });
   const old = prev?.tiktok || {};
@@ -320,7 +325,7 @@ async function collectTT() {
   hist[day(new Date())] = { date: day(new Date()), followers: u.follower_count, likes: u.likes_count };
   const videos = (vl.data?.videos || []).map(v => ({
     id: v.id, date: new Date(v.create_time * 1000).toISOString(), caption: (v.title || v.video_description || '').slice(0, 140),
-    permalink: v.share_url, duration: v.duration, views: v.view_count, likes: v.like_count, comments: v.comment_count, shares: v.share_count,
+    permalink: v.share_url, image: v.cover_image_url || null, duration: v.duration, views: v.view_count, likes: v.like_count, comments: v.comment_count, shares: v.share_count,
   }));
   return {
     username: u.username, name: u.display_name, followers: u.follower_count, follows: u.following_count,

@@ -215,9 +215,11 @@ ${alts.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${ORIGIN}${u
     </nav>
   </div>
 </header>`;
+    // Mismos iconos de redes que el pie en español (src/page.html).
+    const social = fs.readFileSync(path.join(ROOT, 'src/page.html'), 'utf8').match(/<div class="fsoc">.*?<\/div>/s)[0];
     const footer = cc => `<footer>
   <div class="wrap top">
-    <div><div class="logo" style="margin-bottom:16px">${logo}</div><p style="color:#bdbab3;font-size:15px;max-width:40ch">${esc(t.disc)}</p></div>
+    <div><div class="logo" style="margin-bottom:16px">${logo}</div><p style="color:#bdbab3;font-size:15px;max-width:40ch">${esc(t.disc)}</p>${social}</div>
     <div id="lang"><h4>${esc(t.langs)}</h4><div class="ix-fl">${langMenu(cc)}</div></div>
     <div><h4>${esc(t.all_pp)}</h4><div class="ix-fl">${passportList.slice(0, 47).map(c => `<a href="${U(pageLang(l, c), c)}">${esc(name(c))}</a>`).join('')}</div></div>
   </div>

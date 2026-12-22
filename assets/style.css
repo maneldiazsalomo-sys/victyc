@@ -659,3 +659,7 @@ details.lv .body p,details.lv .body li{color:var(--mute)}
 /* Nota discreta de comisión bajo los bloques de recomendación */
 .kn{font-size:11px;line-height:1.4;color:var(--mute);margin:12px 0 0;opacity:.85}.kit .kn{color:#8f8b85}.aff .kn{margin-top:10px}
 #dcPick p.kn,.dcalc p.kn{font-size:11px;color:var(--mute);margin-top:12px}
+
+@media(max-width:600px){#cmpRows td{overflow-wrap:anywhere;padding-right:8px}#cmpRows .req{align-items:flex-start}}
+.fstrip b.lg{font-size:clamp(22px,2.1vw,28px);line-height:1.25;overflow-wrap:break-word}
+.fstrip b.lg:first-child{min-height:1.4em}

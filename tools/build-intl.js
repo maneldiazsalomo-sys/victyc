@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const REVISION = '21/12/2026'; // fecha de la última comprobación de las fuentes oficiales de VERIFIED
+const REVISION = '22/12/2026'; // fecha de la última comprobación de las fuentes oficiales de VERIFIED
 
 // Idiomas: [ruta, lang HTML, nombre propio, pasaportes en ese idioma, foto de portada]
 const LANGS = [
@@ -60,6 +60,15 @@ const SRC = {
   ukv: ['gov.uk, Standard Visitor visa', 'https://www.gov.uk/standard-visitor'],
   etias: ['home-affairs.ec.europa.eu, ETIAS', 'https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en'],
 };
+// Tailandia, 15/09/2026: 30 días para la lista oficial; Rusia conserva su acuerdo bilateral. Fuera de la lista hace falta visado.
+const TH_30 = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH TR UA GB'.split(' '));
+const TH_OUT = new Set('AD AL MC SM XK'.split(' '));
+// China: exención de 30 días hasta el 31/12/2028, lista oficial de 49 países (01/12/2026).
+const CN_30 = new Set('FR DE ES IT NL CH IE HU AT BE LU PL PT GR CY SI SK NO FI DK IS MC LI AD BG RO HR ME MK MT EE LV RU SE GB'.split(' '));
+SRC.th = ['tatnews.org, Tourism Authority of Thailand', 'https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/'];
+SRC.cn = ['cs.mfa.gov.cn, Ministry of Foreign Affairs of China', 'https://cs.mfa.gov.cn/zyxx/202612/t20261201_12070696.html'];
+// ETIAS: no afecta a quien necesita visado Schengen ni a Andorra, Mónaco, San Marino y Vaticano (Reglamento UE 2018/1240, art. 2).
+const ETIAS_NO = new Set('BY RU TR AD MC SM VA'.split(' '));
 // Devuelve {s, n?, fee?, src?, note?, ok}. s: f libre circulación, F sin visado, d días, a autorización, e e-visado, o a la llegada, v visado, n sin entrada.
 function status(o, d, raw) {
   if (EUX.has(o) && EUX.has(d)) return { s: 'f', ok: true, src: [SRC.eu] };
@@ -75,6 +84,10 @@ function status(o, d, raw) {
     return { s: 'v', ok: true, fee: [135, 'GBP'], src: [SRC.ukl, SRC.ukv] };
   }
   if (raw === 'x') return null;
+  if (d === 'TH' && TH_30.has(o)) return { s: 'd', n: 30, ok: true, src: [SRC.th] };
+  if (d === 'TH' && o === 'RU') return { s: 'd', n: 30, ok: false };
+  if (d === 'TH' && TH_OUT.has(o)) return { s: 'e', ok: false };
+  if (d === 'CN' && CN_30.has(o)) return { s: 'd', n: 30, ok: true, src: [SRC.cn] };
   if (/^\d+$/.test(raw)) return { s: 'd', n: +raw, ok: false };
   return { s: raw === '?' ? 'v' : raw, ok: false };
 }
@@ -267,7 +280,7 @@ ${esim}`;
       const chip = st => `<em class="st s-${CLS[st.s]}">${esc(label(st))}${st.name ? ` · ${st.name}` : ''}</em>`;
       const key = (d, img, title) => { const st = d === 'EU' ? (EUX.has(o) ? { s: 'f', ok: true, src: [SRC.eu] } : null) : status(o, d, DATA[o][d]); if (!st) return ''; return `<article class="ix-key reveal"><img src="${BASE}img/${img}.jpg" alt="" loading="lazy"><div><h3>${esc(title)}</h3>${chip(st)}${st.fee ? `<p class="ix-fee"><small>${esc(t.fee)}</small><b class="num">${feeTxt(st)}</b></p>` : (st.s === 'f' ? `<p class="ix-eu">${esc(t.eu_p)}</p>` : '')}${st.note ? `<p class="ix-note">${esc(t[st.note])}</p>` : ''}${st.ok ? `<span class="ix-ok">✓ ${esc(t.ok)}</span>` : ''}${srcs(st)}</div></article>`; };
       const keys = [EUX.has(o) ? key('EU', 'it', t.eu_t) : '', o !== 'GB' ? key('GB', 'gb', name('GB')) : '', key('US', 'us', name('US')), key('CA', 'ca', name('CA'))].join('');
-      const etias = !EUX.has(o) ? `<p class="ix-etias reveal"><b>ETIAS</b> ${esc(t.etias)} <a href="${SRC.etias[1]}" target="_blank" rel="noopener">${esc(t.src)}</a></p>` : '';
+      const etias = !EUX.has(o) && !ETIAS_NO.has(o) ? `<p class="ix-etias reveal"><b>ETIAS</b> ${esc(t.etias)} <a href="${SRC.etias[1]}" target="_blank" rel="noopener">${esc(t.src)}</a></p>` : '';
       const list = rows.map(([d, st]) => `<details class="ix-row" id="d-${d}" data-g="${GROUP[st.s]}" data-n="${esc(name(d).toLowerCase())}"><summary><i>${d}</i><span class="nm">${esc(name(d))}</span>${chip(st)}${st.ok ? `<span class="ix-ok">✓ ${esc(t.ok)}</span>` : ''}<b class="pl" aria-hidden="true"></b></summary><div class="ix-det">${st.fee ? `<p class="ix-fee"><small>${esc(t.fee)}</small><b class="num">${feeTxt(st)}</b></p>` : ''}${st.note ? `<p class="ix-note">${esc(t[st.note])}</p>` : ''}${st.ok ? srcs(st) : `<span class="ix-src">${esc(t.guide)} · Passport Index 17/02/2026</span>`}<div class="ix-es"></div></div></details>`).join('');
       const stats = [['free', t.st_free, 'f'], ['auth', t.st_auth, 'a'], ['voa', t.voa, 'o'], ['visa', t.st_visa, 'v']];
       const main = `<section class="hero ix-hero ix-oh"><img class="bg" src="${BASE}img/${im}.jpg" alt="" fetchpriority="high"><div class="wrap">

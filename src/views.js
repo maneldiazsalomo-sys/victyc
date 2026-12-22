@@ -118,11 +118,11 @@ function home(){
   <div>${faq([['¿Victyc tramita visados?','No. Somos una web informativa. No pedimos pasaportes, DNI ni datos de viaje, y no hacemos trámites por nadie. Te enlazamos a la web oficial para que lo hagas tú.'],
   ['¿De dónde salen los datos?','Los precios y condiciones marcados como verificados salen de webs oficiales de gobiernos, con fecha de revisión. El requisito general para cada combinación de países sale de un conjunto de datos público y lo marcamos como orientativo hasta verificarlo.'],
   ['¿Qué significa «pendiente de verificar»?','Que todavía no hemos comprobado ese dato en una fuente oficial. Úsalo como orientación y confírmalo en la web del gobierno de destino o en tu Ministerio de Exteriores.'],
-  ['¿Cobráis algo?','No. La información es gratuita. La web se mantiene con publicidad y, cuando los haya, con enlaces de afiliado, siempre con un aviso de que podemos recibir una comisión.'],
+  ['¿Cobráis algo?','No. La información es gratuita. La web se mantiene con publicidad y con enlaces de afiliado, siempre con un aviso de que podemos recibir una comisión.'],
   ['¿Los enlaces de afiliado cambian lo que contáis?','No. Una comisión nunca cambia el contenido de una ficha ni el orden de la información oficial, que siempre va primero.']])}</div>
  </div></section>`}
 const leadStory=g=>`<a class="lead-story rv" href="#guia-${g.id}"><div class="im"><img src="img/${GIMG[g.id]}.jpg" alt="" loading="lazy"></div><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></a>`;
-const sideStory=g=>`<a class="side-story rv" href="#guia-${g.id}"><div class="im"><img src="img/${GIMG[g.id]}.jpg" alt="" loading="lazy"></div><div><span class="meta">Guía · ${REV}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></div></a>`;
+const sideStory=g=>`<a class="side-story rv" href="#guia-${g.id}"><div class="im"><img src="img/${GIMG[g.id]}.jpg" alt="" loading="lazy"></div><div><span class="meta">Guía · ${g.rev||REV}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></div></a>`;
 const faq=list=>list.map(([q,a])=>`<details class="acc"><summary>${esc(q)}<i aria-hidden="true"></i></summary><div class="body"><p>${esc(a)}</p></div></details>`).join('');
 
 function paintHome(o){
@@ -141,12 +141,12 @@ function route(o,d){
  const code=REQ[o]&&REQ[o][d];const s=st(code);const k=o+'-'+d;
  const pair=PAIR[k];const prog=getProg(o,d,s,code);
  const ver=pair&&pair.facts?pair:prog;
- const etias=SCH.has(d)&&!EU.has(o)&&s[1]==='f';
+ const etias=(SCH.has(d)||d==='CY')&&!EU.has(o)&&s[1]==='f';
  const euMove=EU.has(o)&&(EU.has(d)||SCH.has(d));
  const title=ver?ver.full:s[0];
  const notes=[...(prog&&prog.extra?[prog.extra]:[]),...(pair&&pair.notes?pair.notes:[])];
  const srcs=[...(ver?ver.src:[]),...(pair&&pair.src&&pair!==ver?pair.src:[])];
- const steps=STEPS[s[1]]||[];
+ const steps=(pair&&pair.steps)||STEPS[s[1]]||[];const rev=(ver&&ver.rev)||REV;
  const others=ORIG.filter(x=>x!==o&&x!==d);
  const more=Object.keys(IMG).filter(x=>x!==o&&x!==d).slice(0,10);
  const rel=GUIDES.filter(g=>g.r.includes(k)||(ver&&ver.guide===g.id)||(etias&&g.id==='etias'));
@@ -158,17 +158,17 @@ function route(o,d){
   </div></section>
   <section class="band" style="padding-top:56px"><div class="wrap rgrid">
    <div>
-    ${ver?`<p class="badge ok">${check}Verificado en fuente oficial el ${REV}</p><div class="fstrip">${ver.facts.map(([a,b])=>`<div><b class="num">${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`
+    ${ver?`<p class="badge ok">${check}Verificado en fuente oficial el ${rev}</p><div class="fstrip">${ver.facts.map(([a,b])=>`<div><b class="num${a.length>8?' lg':''}">${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`
      :`<p class="badge pend">Pendiente de verificar</p><div class="note w"><b>Dato orientativo</b>Aún sin comprobar en fuente oficial. Confírmalo con la embajada de ${esc(nm(d))} antes de viajar.</div>`}
     ${euMove?`<div class="note"><b>Libre circulación</b>Como ciudadano de la Unión Europea, viajas a este país con tu documento de identidad o pasaporte en vigor.</div>`:''}
     ${etias?`<div class="note"><b>ETIAS, cuando llegue</b>Hoy no se puede pedir. Costará 20 € y la UE avisará de la fecha con meses de antelación. <a href="#guia-etias">Leer la guía</a></div>`:''}
     ${notes.length?`<h2 class="h2s">Lo que tienes que saber</h2><ul style="padding-left:1.2em">${notes.map(n=>`<li style="margin-bottom:10px">${esc(n)}</li>`).join('')}</ul>`:''}
     ${steps.length?`<h2 class="h2s">Paso a paso</h2>${stepCards(steps)}`:''}
-    ${s[1]!=='n'&&s[1]!=='x'?kit(o,d)+tiq(d):''}
+    ${s[1]!=='n'&&s[1]!=='x'&&!(pair&&pair.steps)?kit(o,d)+tiq(d):''}
     <div style="margin-top:36px">
     <details class="acc"><summary>Documentos que conviene llevar<i aria-hidden="true"></i></summary><div class="body"><ul><li>Pasaporte en vigor${o==='ES'&&(EU.has(d)||SCH.has(d))?' o DNI':''}.</li>${s[1]!=='f'&&s[1]!=='x'?`<li>La autorización o el visado aprobado, impreso o en el móvil.</li>`:''}<li>Billete de vuelta o de salida del país.</li><li>Reserva de alojamiento o carta de invitación.</li><li>Seguro de viaje: no siempre es obligatorio, pero es muy recomendable.</li></ul><p class="src">Lista general orientativa. Los documentos exactos los fija el país de destino.</p></div></details>
     <details class="acc"${LV[d]?' open':''}><summary>¿Y si viajo por estudios o trabajo?<i aria-hidden="true"></i></summary><div class="body"><p>Esta ficha cubre viajes cortos de turismo o negocios. ${euMove?`Como ciudadano de la UE puedes estudiar, trabajar y vivir en ${esc(nm(d))} sin visado.`:`Para estudiar, trabajar o vivir en ${esc(nm(d))} hace falta un visado específico, que se pide en la embajada o el consulado.`}</p>${LV[d]&&!euMove?`${(()=>{const t=LV[d].types.find(t=>t.id==='vacaciones_trabajo');return t&&(t.eligible||[]).includes(o)?`<p><b>Buena noticia:</b> con pasaporte de ${esc(nm(o))} puedes pedir el visado de vacaciones y trabajo. <a href="${whLink(o,d)}">Ver tu Working Holiday</a></p>`:''})()}<p><a class="arrow" href="#visados-${d.toLowerCase()}">Ver visados de estudios, trabajo y residencia en ${esc(nm(d))} ${arrow}</a></p>`:''}</div></details>
-    <details class="acc"><summary>Fuentes y fecha de revisión<i aria-hidden="true"></i></summary><div class="body">${srcList(srcs)}<p class="src">Requisito general: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. Ficha revisada el ${REV}.</p></div></details>
+    <details class="acc"><summary>Fuentes y fecha de revisión<i aria-hidden="true"></i></summary><div class="body">${srcList(srcs)}<p class="src">Requisito general: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. Ficha revisada el ${rev}.</p></div></details>
     </div>
     <p class="src" style="margin-top:22px">Información orientativa. Confírmala en la web oficial antes de viajar.</p>
    </div>
@@ -273,7 +273,7 @@ function lvCards(o,g){
  const card=c=>{const t=LV[c].types.find(t=>G[2].includes(t.id));const f=lvShort(t.fee),m=lvShort(t.money),d=lvShort(t.duration);
   const free=EU.has(c)&&EU.has(o);
   return `<a class="lvc" href="${lvHref(c,t.id)}" style="--c:${G[3]}"><div class="im"><img src="${img(c)}" alt="" loading="lazy"><span>${esc(nm(c))}</span></div><div class="bd"><p class="nm">${esc(t.name)}</p>
-   ${free?`<p class="flag">${check} Con tu pasaporte no necesitas visado</p>`:''}${g==='vacaciones_trabajo'&&t.ages?`<p class="flag">${check} Tu nacionalidad tiene acuerdo · ${esc(t.ages)}</p>`:''}
+   ${free?`<p class="flag">${check} Con tu pasaporte no necesitas visado</p>`:''}${g==='vacaciones_trabajo'&&t.ages?`<p class="flag">${check} Tu nacionalidad tiene acuerdo · ${esc(((WH_P[c]||{})[o]||[])[0]||t.ages)}</p>`:''}
    <dl>${f?`<div><dt>Tasa</dt><dd>${esc(f)}</dd></div>`:''}${d?`<div><dt>Duración</dt><dd>${esc(d)}</dd></div>`:''}${m?`<div><dt>Fondos</dt><dd>${esc(m)}</dd></div>`:''}${!f&&!d&&!m?`<div><dt>Datos</dt><dd>Pendientes de verificar</dd></div>`:''}</dl><span class="arrow">Ver requisitos ${arrow}</span></div></a>`};
  const eyebrow=`${G[1]} · con pasaporte de ${nm(o)}`;
  const h=ok.length?(g==='vacaciones_trabajo'?`${ok.length} ${ok.length===1?'país te abre':'países te abren'} la puerta.`:`${ok.length} países con esta vía.`):(g==='vacaciones_trabajo'?'Ningún acuerdo confirmado para tu nacionalidad.':'Ningún país con esta vía.');
@@ -340,7 +340,7 @@ document.addEventListener('click',e=>{
 const WH_P={
  FR:{AR:['18 a 35 años','1.500 al año'],CL:['18 a 30 años','400 al año'],CO:['18 a 30 años','400 al año'],EC:['18 a 30 años','300 al año'],MX:['18 a 30 años','300 al año'],PE:['18 a 30 años','300 al año'],UY:['18 a 30 años','300 al año']},
  AU:{AR:['18 a 30 años','3.400'],CL:['18 a 30 años','3.400'],ES:['18 a 30 años','3.400'],PE:['18 a 30 años','1.500'],UY:['18 a 30 años','1.500']},
- CA:{CL:['18 a 35 años','725 plazas'],CR:['18 a 35 años','80 plazas'],ES:[null,null]},
+ CA:{CL:['18 a 35 años','655 plazas en 2027'],CR:['18 a 35 años','80 plazas en 2027'],ES:['18 a 35 años','834 plazas en 2027']},
  ES:{AR:['18 a 35 años','500 al año']},
  JP:{ES:['18 a 30 años','700 al año'],AR:['18 a 30 años','400 al año'],CL:['18 a 30 años','200 al año'],UY:['18 a 30 años','100 al año'],PA:['18 a 30 años','100 al año']},
  DE:{AR:['18 a 30 años',null],CL:['18 a 30 años',null],UY:['18 a 30 años',null]},
@@ -446,18 +446,18 @@ function drawDir(o){
 }
 
 function guidesView(){return `<section class="phead"><img src="img/avion.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Guías</span></div><p class="eyebrow" style="color:#ffb3a8">Guías Victyc</p><h1>Lo que cambia en visados, explicado.</h1><p class="lead" style="color:#ffffffd0">Novedades sobre autorizaciones y tasas, siempre con su fuente oficial.</p></div></section>
- <section class="wrap band" style="padding-top:56px"><div class="gcards">${GUIDES.map(g=>`<a class="gcard rv" href="#guia-${g.id}"><div class="im"><img src="img/${GIMG[g.id]}.jpg" alt="" loading="lazy"></div><span class="meta">Guía · revisada el ${REV}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></a>`).join('')}</div></section>`}
+ <section class="wrap band" style="padding-top:56px"><div class="gcards">${GUIDES.map(g=>`<a class="gcard rv" href="#guia-${g.id}"><div class="im"><img src="img/${GIMG[g.id]}.jpg" alt="" loading="lazy"></div><span class="meta">Guía · revisada el ${g.rev||REV}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></a>`).join('')}</div></section>`}
 function guideView(g){
  const others=GUIDES.filter(x=>x!==g).slice(0,4);const dc=g.r[0].split('-')[1];
- return `<section class="phead"><img src="img/${GIMG[g.id]}.jpg" alt="${esc(g.t)}"><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#guias">Guías</a></div><p class="eyebrow" style="color:#ffb3a8">Guía · revisada el ${REV}</p><h1 style="font-size:clamp(36px,5vw,68px);max-width:20ch">${esc(g.t)}</h1></div></section>
+ return `<section class="phead"><img src="img/${GIMG[g.id]}.jpg" alt="${esc(g.t)}"><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#guias">Guías</a></div><p class="eyebrow" style="color:#ffb3a8">Guía · revisada el ${g.rev||REV}</p><h1 style="font-size:clamp(36px,5vw,68px);max-width:20ch">${esc(g.t)}</h1></div></section>
  <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post"><p class="lead">${esc(g.d)}</p>${g.b}${srcList(g.s)}<p class="src">Información orientativa. Verifica siempre en la web oficial.</p></article>
  <aside class="side"><div class="box"><h3>Fichas relacionadas</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${g.r.map(k=>{const [o,d]=k.split('-');const t=st(REQ[o][d]);return `<a href="${pairLink(o,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(o))} → ${esc(nm(d))}</a>`}).join('')}</div></div><div class="box mini"><h3>Consultar una ruta</h3>${miniSearch(origin,dc)}</div><div class="ad">Espacio publicitario</div></aside></div></section>
  <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Sigue leyendo.</h2><a class="arrow" href="#guias">Todas las guías ${arrow}</a></div><div class="ed"><div>${others.slice(0,2).map(sideStory).join('')}</div><div>${others.slice(2).map(sideStory).join('')}</div></div></div></section>`}
 
 function textView(kind){
  const T={
- metodo:['Cómo trabajamos','img/es.jpg',`<p>Cada ficha combina dos tipos de información, y siempre te decimos cuál es cuál.</p><h2>Datos verificados</h2><p>Precios, validez y condiciones que hemos comprobado en la web oficial de un gobierno. Llevan la marca «Verificado», la fecha de revisión y el enlace a la fuente.</p><h2>Datos orientativos</h2><p>El requisito general de entrada para cada combinación de países sale de ${esc(DATASET)}. Lo marcamos como «Pendiente de verificar» hasta comprobarlo en una fuente oficial.</p><h2>Revisión periódica</h2><p>Revisamos enlaces y precios de forma periódica. Si una ficha supera su plazo de revisión sin comprobarse, la marcamos como no vigente.</p><h2>Qué no hacemos</h2><p>No tramitamos visados, no representamos a nadie y no pedimos ni guardamos pasaportes, DNI ni datos de viaje.</p><h2>Fotografías</h2><p>Las fotografías proceden de Unsplash y se usan bajo la Licencia Unsplash.</p>`],
- legal:['Aviso legal y privacidad',null,`<div class="note w"><b>Borrador</b>Pendiente de revisión por un abogado.</div><h2>Naturaleza de la web</h2><p>Victyc es una web de información general sobre requisitos de entrada. No es un organismo oficial, no presta servicios de tramitación y no actúa en representación de nadie.</p><h2>Responsabilidad</h2><p>La información es orientativa y puede cambiar sin aviso. Antes de viajar, comprueba siempre los requisitos en la web oficial del país de destino o de tu Ministerio de Exteriores. Victyc no se hace responsable de decisiones tomadas a partir de esta información.</p><h2>Privacidad</h2><p>No pedimos ni guardamos datos personales. Tu nacionalidad se recuerda solo en tu navegador para tu comodidad.</p><h2>Titular</h2><p>En cumplimiento de la Ley 34/2002 de servicios de la sociedad de la información, se informa de que el titular de esta web es Manel Díaz Salomó, con NIF 26650190K y domicilio en Carrer de l'Abat Marcet, 39, Sant Cugat del Vallès (Barcelona).</p><p>Correo de contacto: <a href="mailto:hola.victyc@outlook.com">hola.victyc@outlook.com</a>.</p>`],
+ metodo:['Cómo trabajamos','img/es.jpg',`<p>Cada ficha combina dos tipos de información, y siempre te decimos cuál es cuál.</p><h2>Datos verificados</h2><p>Precios, validez y condiciones que hemos comprobado en la web oficial de un gobierno. Llevan la marca «Verificado», la fecha de revisión y el enlace a la fuente.</p><h2>Datos orientativos</h2><p>El requisito general de entrada para cada combinación de países sale de ${esc(DATASET)}. Lo marcamos como «Pendiente de verificar» hasta comprobarlo en una fuente oficial.</p><h2>Revisión periódica</h2><p>Cada día comprobamos de forma automática si han cambiado las páginas oficiales que citamos en las fichas. Cuando cambia un dato, corregimos la ficha y su fecha de revisión.</p><h2>Qué no hacemos</h2><p>No tramitamos visados, no representamos a nadie y no pedimos ni guardamos pasaportes, DNI ni datos de viaje.</p><h2>Fotografías</h2><p>Las fotografías proceden de Unsplash y se usan bajo la Licencia Unsplash.</p>`],
+ legal:['Aviso legal y privacidad',null,`<div class="note w"><b>Borrador</b>Pendiente de revisión por un abogado.</div><h2>Naturaleza de la web</h2><p>Victyc es una web de información general sobre requisitos de entrada. No es un organismo oficial, no presta servicios de tramitación y no actúa en representación de nadie.</p><h2>Responsabilidad</h2><p>La información es orientativa y puede cambiar sin aviso. Antes de viajar, comprueba siempre los requisitos en la web oficial del país de destino o de tu Ministerio de Exteriores. Victyc no se hace responsable de decisiones tomadas a partir de esta información.</p><h2>Privacidad</h2><p>No pedimos ni guardamos datos personales. Tu nacionalidad y tus listas de viaje se guardan solo en tu navegador para tu comodidad.</p><p>La web carga servicios de terceros, como Google Fonts y la red de afiliación Travelpayouts, que pueden recibir datos técnicos (por ejemplo, tu dirección IP) y usar cookies según sus propias políticas.</p><h2>Titular</h2><p>En cumplimiento de la Ley 34/2002 de servicios de la sociedad de la información, se informa de que el titular de esta web es Manel Díaz Salomó, con NIF 26650190K y domicilio en Carrer de l'Abat Marcet, 39, Sant Cugat del Vallès (Barcelona).</p><p>Correo de contacto: <a href="mailto:hola.victyc@outlook.com">hola.victyc@outlook.com</a>.</p>`],
  afiliados:['Publicidad y afiliados',null,`<p>Victyc es gratuita y se mantiene con publicidad y con enlaces de afiliado.</p><h2>Cómo los marcamos</h2><p>Cualquier enlace a un servicio de pago, como seguros de viaje, eSIM o tramitación, aparece en bloques de «Empresas que recomendamos», separados de la información oficial, con un aviso de que podemos recibir una comisión si contratas.</p><h2>Qué no cambia nunca</h2><p>La web oficial y su precio aparecen siempre primero. Una comisión no modifica el contenido de ninguna ficha.</p><h2>Con quién trabajamos</h2><p>Victyc forma parte de la red de afiliación Travelpayouts, que puede añadir enlaces de afiliado a servicios de viaje. Cuando un enlace a un proveedor de eSIM, seguros o actividades es de afiliado, lo indicamos con ese aviso y el enlace lleva la marca rel="sponsored".</p><h2>Cookies</h2><p>Los enlaces de afiliado usan cookies del proveedor para atribuir la compra. Victyc no guarda datos personales.</p>`]};
  const [t,im,b]=T[kind];
  return `<section class="phead${im?'':' plain'}">${im?`<img src="${im}" alt="">`:''}<div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>${t}</span></div><h1>${t}</h1></div></section><section class="wrap band" style="padding-top:56px"><article class="post">${b}</article></section>`}
@@ -661,5 +661,5 @@ function drawCmp(){
 if(BASE)document.querySelectorAll('header a[href^="#"],footer a[href^="#"]').forEach(a=>a.setAttribute('href',H2P(a.getAttribute('href').slice(1))));
 if(BASE)document.querySelectorAll('header img,footer img').forEach(i=>{const s=i.getAttribute('src');if(s&&s.startsWith('img/'))i.setAttribute('src',BASE+s)});
 if(!BASE)addEventListener('hashchange',render);
-window.__V={viewFor:h=>fix(viewFor(h).html),meta,H2P,ORIG,DESTS,GUIDES,LV_C,WH:WH_D.flatMap(c=>WH_O.filter(o=>lvEl(c,o)).map(o=>`wh-${o.toLowerCase()}-${c.toLowerCase()}`)),POSTS:POSTS.map(p=>({id:p.id,t:p.t,d:p.d,f:p.f,img:p.img})),BCATS};
+window.__V={viewFor:h=>fix(viewFor(h).html),meta,H2P,ORIG,DESTS,GUIDES,dateOf:h=>{const g=h.startsWith('guia-')&&G[h.slice(5)];if(g)return (g.rev||REV).split('/').reverse().join('-');const b=h.startsWith('blog-')&&BP[h.slice(5)];return b?b.f:null},LV_C,WH:WH_D.flatMap(c=>WH_O.filter(o=>lvEl(c,o)).map(o=>`wh-${o.toLowerCase()}-${c.toLowerCase()}`)),POSTS:POSTS.map(p=>({id:p.id,t:p.t,d:p.d,f:p.f,img:p.img})),BCATS};
 if(!window.VICTYC_BUILD)render();

@@ -5,13 +5,15 @@ const ORIG=Object.keys(RAW.o);
 const REQ={};for(const o of ORIG){REQ[o]={};for(const p of RAW.o[o].split(',')){const [k,v]=p.split(':');REQ[o][k]=v}}
 /* Correcciones verificadas en fuente oficial: Nicaragua pasó a necesitar visado para el Reino Unido (gov.uk, lista de visa nationals, 10/12/2026) */
 /* Tailandia (15/09/2026): fin de la exención de 60 días; 30 días solo para 60 países (España sí; ningún país latinoamericano). Sin acuerdo bilateral, hace falta visado, que se pide en thaievisa.go.th (TAT News y lista del Ministerio de Asuntos Exteriores de Tailandia) */
-const OVR={'NI-GB':'v','ES-TH':'30'};for(const o of 'MX CO EC GT CU DO PA UY VE BO PY SV CR'.split(' '))OVR[o+'-TH']='e';for(const k in OVR){const [o,d]=k.split('-');if(REQ[o])REQ[o][d]=OVR[k]}
+/* Perú-Tailandia: acuerdo bilateral, 90 días (lista de acuerdos bilaterales del Ministerio de Asuntos Exteriores de Tailandia) */
+const OVR={'NI-GB':'v','ES-TH':'30','PE-TH':'90'};for(const o of 'MX CO EC GT CU DO PA UY VE BO PY SV CR'.split(' '))OVR[o+'-TH']='e';for(const k in OVR){const [o,d]=k.split('-');if(REQ[o])REQ[o][d]=OVR[k]}
 let dn;try{dn=new Intl.DisplayNames(['es'],{type:'region'})}catch(e){dn=null}
-const NM={XK:'Kosovo',PS:'Palestina',TW:'Taiwán',MO:'Macao',HK:'Hong Kong'};
+const NM={XK:'Kosovo',PS:'Palestina',TW:'Taiwán',MO:'Macao',HK:'Hong Kong',CI:'Costa de Marfil'};
 const nm=c=>NM[c]||(dn?(dn.of(c)||c):c);
 const coll=new Intl.Collator('es');
 const DESTS=RAW.dests.filter(c=>c.length===2).sort((a,b)=>coll.compare(nm(a),nm(b)));
-const SCH=new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH'.split(' '));
+/* Chipre no está aún en Schengen (ingreso previsto en 2027, a falta de la decisión del Consejo) */
+const SCH=new Set('AT BE BG HR CZ DK EE FI FR DE GR HU IS IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH'.split(' '));
 const EU=new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' '));
 const REV='20/12/2026';
 const DATASET='Passport Index (conjunto de datos público, actualizado el 17/02/2026)';
@@ -57,6 +59,30 @@ const PAIR={
   src:[['Consulado General de España en Pekín, aviso del 03/12/2026','https://www.exteriores.gob.es/Consulados/pekin/es/Comunicacion/Noticias/Paginas/Articulos/China-prorroga-hasta-el-31-de-diciembre-de-2028-la-pol%C3%ADtica-de-exenci%C3%B3n-unilateral-de-visados-para-ciudadanos-espa%C3%B1oles.aspx']],
   guide:'china-sin-visado'}
 };
+/* China: AR, CL, PE y UY están en la lista oficial de 49 países (Ministerio de Asuntos Exteriores de China, 01/12/2026) */
+for(const o of ['AR','CL','PE','UY'])PAIR[o+'-CN']={rev:'22/12/2026',name:'Exención de visado',full:'Entrada sin visado hasta 30 días',
+ facts:[['30 días','Estancia máxima sin visado'],['31/12/2028','Fecha hasta la que se amplía la medida'],['0 €','No hay trámite previo']],
+ notes:['Vale para negocios, turismo, visitas a familiares o amigos, intercambios y tránsito. Para trabajar o estudiar hace falta visado.','Necesitas un pasaporte ordinario válido.'],
+ url:'https://cs.mfa.gov.cn/zyxx/202612/t20261201_12070696.html',urlName:'Ministerio de Asuntos Exteriores de China',
+ src:[['Ministerio de Asuntos Exteriores de China, prórroga de la exención de visado y lista de 49 países (01/12/2026, en chino)','https://cs.mfa.gov.cn/zyxx/202612/t20261201_12070696.html']],guide:'china-sin-visado'};
+/* Estados Unidos: suspensiones (Proclamación 10998, desde el 01/01/2026) y fianza de visado B1/B2 */
+const US_BAN=['Departamento de Estado de EE. UU., suspensión de la emisión de visados (Proclamación 10998)','https://travel.state.gov/en/newsroom/visas/2026/suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-security-of-the-united-states.html'];
+const US_BOND=['Departamento de Estado de EE. UU., países sujetos a fianza de visado (02/10/2026)','https://travel.state.gov/en/newsroom/visas/2026/countries-subject-to-visa-bonds.html'];
+const US_FEES=['Departamento de Estado de EE. UU., tasas de visado','https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html'];
+const US_EXC='Hay excepciones, por ejemplo para residentes permanentes de EE. UU. y para quien tiene otra nacionalidad y viaja con ese otro pasaporte.';
+const US_STOP=['no|Emisión suspendida|No pagues la tasa sin confirmarlo','doc|Mira las excepciones|Otra nacionalidad o residencia','web|Consulta la embajada|La medida puede cambiar'];
+for(const o of ['CU','VE'])PAIR[o+'-US']={rev:'22/12/2026',name:'Visado de turista suspendido',full:'Visado B1/B2: emisión suspendida, salvo excepciones',steps:US_STOP,
+ facts:[['Suspendido','Emisión de visados de turista B1/B2'],['01/01/2026','Fecha desde la que se aplica']],
+ notes:['Estados Unidos ha suspendido la emisión de visados de turismo y negocios (B1/B2), de estudios e intercambio (F, M y J) y de inmigrante para esta nacionalidad.',US_EXC,'Si te aplican una excepción, el país también está en la lista de fianza: pueden pedirte un depósito de 10.000, 15.000 o 20.000 dólares.'],
+ url:US_BAN[1],urlName:'travel.state.gov',src:[US_BAN,US_BOND],guide:null};
+PAIR['GQ-US']={rev:'22/12/2026',name:'Visados suspendidos',full:'Emisión de visados suspendida, salvo excepciones',steps:US_STOP,
+ facts:[['Suspendido','Emisión de visados de todo tipo'],['01/01/2026','Fecha desde la que se aplica']],
+ notes:['Estados Unidos ha suspendido la emisión de visados de no inmigrante y de inmigrante para los ciudadanos de Guinea Ecuatorial.',US_EXC],
+ url:US_BAN[1],urlName:'travel.state.gov',src:[US_BAN],guide:null};
+PAIR['NI-US']={rev:'22/12/2026',name:'Visado B1/B2 con fianza',full:'Visado de visitante B1/B2, con posible fianza',
+ facts:[['185 $','Tasa de solicitud, no reembolsable'],['10.000 a 20.000 $','Fianza que pueden pedirte si te aprueban el visado']],
+ notes:['Desde el 02/04/2026, Nicaragua está en la lista de países sujetos a fianza para el visado B1/B2. El importe (10.000, 15.000 o 20.000 dólares) se fija en la entrevista.','Paga la fianza solo si te lo indica el funcionario consular, y solo en Pay.gov, la web oficial de pagos.'],
+ url:'https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html',urlName:'travel.state.gov',src:[US_FEES,US_BOND],guide:null};
 const ETIAS_SRC=['Comisión Europea, Asuntos de Interior: ETIAS','https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en'];
 
 const ICO={
@@ -88,7 +114,7 @@ const STEPS={
 };
 
 const GUIDES=[
- {id:"eta-canada-mexico",t:"eTA de Canadá para mexicanos: quién puede pedirla y cuándo toca visa",d:"Los mexicanos necesitan visa para Canadá desde 2024, salvo que cumplan tres condiciones para la eTA de 7 dólares canadienses. Compruébalo antes de comprar el vuelo.",r:["MX-CA"],
+ {id:"eta-canada-mexico",rev:"22/12/2026",t:"eTA de Canadá para mexicanos: quién puede pedirla y cuándo toca visa",d:"Los mexicanos necesitan visa para Canadá desde 2024, salvo que cumplan tres condiciones para la eTA de 7 dólares canadienses. Compruébalo antes de comprar el vuelo.",r:["MX-CA"],
   b:`<p>Desde el <strong>29 de febrero de 2024</strong>, los ciudadanos mexicanos necesitan <strong>visa de visitante</strong> para entrar en Canadá. Hay una excepción: si cumples tres condiciones, puedes pedir la <strong>eTA</strong>, que cuesta <strong>7 dólares canadienses</strong> y se tramita por internet.</p>
 <div class="note"><b>En resumen</b>eTA si <strong>vuelas</strong>, vas por poco tiempo y tienes una <strong>visa estadounidense de no inmigrante vigente</strong> o tuviste una <strong>visa canadiense de visitante en los últimos 10 años</strong>. En cualquier otro caso, visa.</div>
 <h2>Las tres condiciones de la eTA</h2><p>Tienes que cumplir <strong>las tres a la vez</strong>:</p><ol><li>Viajas con pasaporte mexicano válido y llegas <strong>en avión</strong> a Canadá, o haces escala en un aeropuerto canadiense.</li><li>Vas por una estancia corta, normalmente de <strong>hasta 6 meses</strong>.</li><li>Has tenido una <strong>visa de visitante de Canadá en los últimos 10 años</strong>, o tienes ahora una <strong>visa de no inmigrante de Estados Unidos vigente</strong>.</li></ol><p>La visa de Estados Unidos tiene que estar vigente <strong>el día que pides la eTA</strong>; el Gobierno de Canadá indica que no hace falta que lo esté el día del viaje. Si la visa está en otro pasaporte, pide la eTA con el pasaporte con el que vas a viajar y explícalo en la casilla de preguntas de antecedentes, con el número del otro pasaporte.</p>
@@ -106,23 +132,23 @@ const GUIDES=[
 <details class="acc2"><summary>Solo hago escala en Toronto o Vancouver. ¿Necesito algo?</summary><p>Sí. Para hacer escala en un aeropuerto canadiense necesitas la eTA, si cumples las condiciones, o una visa.</p></details>
 <p>Si además vas a Estados Unidos, aquí tienes la <a href="#guia-visa-americana-mexico">guía de la visa americana desde México</a>.</p>`,
   s:[["Gobierno de Canadá, cambios en la eTA y la visa de visitante para los ciudadanos mexicanos","https://www.canada.ca/en/immigration-refugees-citizenship/campaigns/eta-work-visa-mexico-es.html"],["Gobierno de Canadá, eTA para ciudadanos de algunos países que requieren visa (actualizada el 02/12/2026)","https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility/eta-x.html"],["Gobierno de Canadá, datos sobre la eTA","https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/facts.html"]]},
- {id:"visa-americana-mexico",t:"Visa americana desde México: pasos, costo y citas",d:"Cuánto cuesta, cómo pedir la cita en el CAS y en el consulado, qué llevar y cuándo se puede renovar sin entrevista.",r:["MX-US"],
+ {id:"visa-americana-mexico",rev:"22/12/2026",t:"Visa americana desde México: pasos, costo y citas",d:"Cuánto cuesta, cómo pedir la cita en el CAS y en el consulado, qué llevar y cuándo se puede renovar sin entrevista.",r:["MX-US"],
   b:`<p>Para viajar a Estados Unidos por turismo o negocios, los mexicanos necesitan la <strong>visa de visitante B1/B2</strong>. La tasa de solicitud es de <strong>185 dólares</strong> por persona, también para los niños, y no se devuelve aunque te nieguen la visa.</p>
 <h2>Los pasos, en orden</h2><ol><li>Llena el formulario <strong>DS-160</strong> en <a href="https://ceac.state.gov/genniv/">ceac.state.gov</a>, la única web oficial. Guarda el número de confirmación.</li><li>Crea una cuenta en <a href="https://ais.usvisa-info.com/es-mx/niv">ais.usvisa-info.com</a>, añade tus datos y el número del DS-160.</li><li>Elige dónde quieres recoger el pasaporte.</li><li>Paga la tasa. Si pagas en efectivo, el pago tarda hasta 2 días hábiles en aparecer.</li><li>Programa dos citas: la del <strong>CAS</strong> (huellas y foto) y la de la <strong>Sección Consular</strong> (entrevista). La del CAS tiene que ser al menos un día antes.</li><li>Acude a las dos citas y sigue las instrucciones de entrega.</li></ol>
 <h2>Dónde se tramita</h2><p>Hay Sección Consular en Ciudad de México, Guadalajara, Monterrey, Mérida, Tijuana, Ciudad Juárez, Hermosillo, Nogales, Nuevo Laredo y Matamoros. Desde septiembre de 2025, la cita debe pedirse en el país donde vives o del que eres ciudadano.</p>
 <h2>Qué llevar</h2><ul><li>Pasaporte vigente, con al menos <strong>seis meses</strong> de validez después de la fecha en que piensas entrar.</li><li>El pasaporte con tu última visa, si ya tuviste una.</li><li>La hoja de confirmación del DS-160 y la de la cita, impresas.</li><li>Una foto a color de 5 x 5 cm, de los últimos seis meses.</li></ul><p>Para turismo no hace falta carta de invitación. Aun así, el funcionario puede pedirte pruebas de tu viaje, de tus lazos en México o de cómo lo pagarás.</p>
 <h2>El pago dura un año</h2><p>La tasa pagada vale <strong>365 días</strong>, solo para una solicitud y solo en México. Si cambias la cita dentro del país, no pagas otra vez.</p>
 <h2>Si necesitas viajar pronto</h2><p>Primero reserva una cita normal en la primera fecha libre. Después, desde tu cuenta, pide la <strong>cita urgente</strong> e indica la fecha y el motivo del viaje.</p><h2>Renovar sin entrevista</h2><p>Algunos solicitantes pueden renovar sin entrevista en persona. En general, el Departamento de Estado lo permite si renuevas una visa B1/B2 que está vigente o caducó en los últimos <strong>12 meses</strong>, tenías al menos <strong>18 años</strong> cuando te la dieron, te tomaron las diez huellas entonces, la visa no se perdió ni fue revocada y no te han negado una visa después. El propio sistema de citas te dice si calificas, y el consulado puede pedirte entrevista igualmente.</p><h2>Si te la niegan</h2><p>El funcionario te entrega una carta con el motivo. Si es la sección <strong>214(b)</strong>, para volver a intentarlo hay que hacer una solicitud nueva, pagar otra vez la tasa y explicar qué ha cambiado en tu situación.</p>
-<h2>Otra tasa que conviene vigilar</h2><p>Una ley de EE. UU. de 2025 prevé una tasa adicional llamada «visa integrity fee». A 20/12/2026, la página oficial de tasas del Departamento de Estado no la incluye. Si te la cobran, debe constar en la web de la embajada.</p><p>No compres boletos no reembolsables hasta tener la visa en el pasaporte.</p>`,
+<h2>Otra tasa que conviene vigilar</h2><p>Una ley de EE. UU. de 2025 prevé una tasa adicional llamada «visa integrity fee». A 22/12/2026, la página oficial de tasas del Departamento de Estado no la incluye, pero la Universidad de Boston avisa a sus estudiantes de que <a href="https://www.bu.edu/isso/2026/05/19/visa-integrity-fee/" rel="noopener">algunos consulados ya la cobran</a>: <strong>250 dólares</strong>, al aprobarte la visa. Cuenta con ella en tu presupuesto y confírmala en la web de la embajada.</p><p>No compres boletos no reembolsables hasta tener la visa en el pasaporte.</p>`,
   s:[["Departamento de Estado de EE. UU., cómo solicitar la visa en México (ais.usvisa-info.com)", "https://ais.usvisa-info.com/es-mx/niv/information/niv"], ["Pagos de la visa en México", "https://ais.usvisa-info.com/es-mx/niv/information/fee"], ["Información del CAS en México", "https://ais.usvisa-info.com/es-mx/niv/information/asc"], ["Documentación requerida en México", "https://ais.usvisa-info.com/es-mx/niv/information/required_docs"], ["Departamento de Estado de EE. UU., visa de visitante", "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html"], ["Departamento de Estado de EE. UU., tasas de visado", "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"]]},
- {id:"visa-americana-colombia",t:"Visa americana desde Colombia: pasos, costo y cita en Bogotá",d:"Cuánto cuesta, cómo pagar, la cita en el CAS de Bogotá y qué documentos llevar a la entrevista.",r:["CO-US"],
+ {id:"visa-americana-colombia",rev:"22/12/2026",t:"Visa americana desde Colombia: pasos, costo y cita en Bogotá",d:"Cuánto cuesta, cómo pagar, la cita en el CAS de Bogotá y qué documentos llevar a la entrevista.",r:["CO-US"],
   b:`<p>Los colombianos necesitan la <strong>visa de visitante B1/B2</strong> para viajar a Estados Unidos por turismo o negocios. La tasa es de <strong>185 dólares</strong> por persona, niños incluidos, y no es reembolsable.</p>
 <h2>Los pasos, en orden</h2><ol><li>Llena el formulario <strong>DS-160</strong> en <a href="https://ceac.state.gov/genniv/">ceac.state.gov</a>. Guarda el número de confirmación.</li><li>Crea una cuenta en <a href="https://ais.usvisa-info.com/es-co/niv">ais.usvisa-info.com</a> y registra el DS-160.</li><li>Paga la tasa: en efectivo (tarda hasta 3 días hábiles en registrarse), con tarjeta de crédito o por ePayco.</li><li>Programa la cita del <strong>CAS</strong> (huellas y foto) al menos un día antes de la entrevista en la Embajada.</li><li>Acude a las dos citas.</li></ol>
 <h2>El CAS de Bogotá</h2><p>Está en la <strong>Calle 26 # 92-32, Connecta, Gold 4</strong>, primer piso, lado occidental. Abre de lunes a viernes de 7:00 a 18:00 y los sábados de 8:00 a 13:00. Lleva el pasaporte vigente, la confirmación del DS-160 y la hoja de la cita impresa.</p>
 <h2>Qué llevar a la entrevista</h2><ul><li>Pasaporte con al menos <strong>seis meses</strong> de validez después de tu llegada prevista.</li><li>El pasaporte con tu última visa, si la tuviste.</li><li>Confirmación del DS-160 y de la cita.</li><li>Pruebas de tu viaje y de tus lazos en Colombia, por si las piden.</li></ul>
 <h2>El pago dura un año</h2><p>Vale <strong>365 días</strong> para una sola solicitud en Colombia. Puedes cambiar la cita sin pagar de nuevo.</p>
 <h2>Si necesitas viajar pronto</h2><p>Reserva una cita normal y, después, pide la <strong>cita urgente</strong> desde tu cuenta con la fecha y el motivo del viaje.</p><h2>Renovar sin entrevista</h2><p>Algunos solicitantes pueden renovar sin entrevista en persona. En general, el Departamento de Estado lo permite si renuevas una visa B1/B2 que está vigente o caducó en los últimos <strong>12 meses</strong>, tenías al menos <strong>18 años</strong> cuando te la dieron, te tomaron las diez huellas entonces, la visa no se perdió ni fue revocada y no te han negado una visa después. El propio sistema de citas te dice si calificas, y el consulado puede pedirte entrevista igualmente.</p><h2>Si te la niegan</h2><p>El funcionario te entrega una carta con el motivo. Si es la sección <strong>214(b)</strong>, para volver a intentarlo hay que hacer una solicitud nueva, pagar otra vez la tasa y explicar qué ha cambiado en tu situación.</p>
-<h2>Otra tasa que conviene vigilar</h2><p>Una ley de EE. UU. de 2025 prevé una tasa adicional llamada «visa integrity fee». A 20/12/2026, la página oficial de tasas del Departamento de Estado no la incluye. Si te la cobran, debe constar en la web de la embajada.</p>`,
+<h2>Otra tasa que conviene vigilar</h2><p>Una ley de EE. UU. de 2025 prevé una tasa adicional llamada «visa integrity fee». A 22/12/2026, la página oficial de tasas del Departamento de Estado no la incluye, pero la Universidad de Boston avisa a sus estudiantes de que <a href="https://www.bu.edu/isso/2026/05/19/visa-integrity-fee/" rel="noopener">algunos consulados ya la cobran</a>: <strong>250 dólares</strong>, al aprobarte la visa. Cuenta con ella en tu presupuesto y confírmala en la web de la embajada.</p>`,
   s:[["Departamento de Estado de EE. UU., cómo solicitar la visa en Colombia (ais.usvisa-info.com)", "https://ais.usvisa-info.com/es-co/niv/information/niv"], ["Aranceles de visa en Colombia", "https://ais.usvisa-info.com/es-co/niv/information/fee"], ["Información del CAS en Colombia", "https://ais.usvisa-info.com/es-co/niv/information/asc"], ["Departamento de Estado de EE. UU., visa de visitante", "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html"], ["Departamento de Estado de EE. UU., tasas de visado", "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"]]},
  {id:"ds-160",t:"Formulario DS-160 paso a paso: cómo llenarlo sin perder lo hecho",d:"Dónde se llena, cómo guardar el avance, qué foto subir y qué hacer cuando lo envías.",r:["MX-US", "CO-US", "AR-US", "PE-US"],
   b:`<p>El <strong>DS-160</strong> es el formulario de solicitud de visa de no inmigrante de Estados Unidos. Es obligatorio para la visa de turista B1/B2 y se llena antes de pedir cualquier cita. <strong>Es gratis</strong>: la tasa de 185 dólares se paga después, en la web de citas.</p>
@@ -144,11 +170,12 @@ const GUIDES=[
 <h2>Cuándo empieza</h2><p>No hay fecha oficial. La Unión Europea ha dicho que la anunciará varios meses antes del lanzamiento. Desconfía de cualquier web que hoy te cobre por un ETIAS.</p>
 <h2>A quién afecta</h2><p>A los viajeros de países exentos de visado, como México, Argentina, Colombia, Chile o Perú, entre otros. Los ciudadanos de la UE, como los españoles, no lo necesitan para moverse por Europa.</p>`,
   s:[ETIAS_SRC]},
- {id:'china-sin-visado',t:'China amplía hasta 2028 la entrada sin visado para españoles',d:'Hasta 30 días sin visado para turismo, negocios y visitas. Qué cubre y qué no.',r:['ES-CN'],
+ {id:'china-sin-visado',rev:'22/12/2026',t:'China amplía hasta 2028 la entrada sin visado para españoles',d:'Hasta 30 días sin visado para turismo, negocios y visitas. También para argentinos, chilenos, peruanos y uruguayos.',r:['ES-CN','AR-CN','CL-CN','PE-CN','UY-CN'],
   b:`<p>China ha prorrogado hasta el <strong>31 de diciembre de 2028</strong> la exención unilateral de visado para los ciudadanos españoles. Lo anunció el 1 de diciembre de 2026 y lo recoge el Consulado General de España en Pekín.</p>
-<h2>Qué permite</h2><p>Entrar y quedarte hasta <strong>30 días</strong> por negocios, turismo, visitas a familiares o amigos, intercambios o tránsito. Necesitas un pasaporte ordinario español válido.</p>
+<h2>También para Argentina, Chile, Perú y Uruguay</h2><p>La lista oficial tiene <strong>49 países</strong>. Entre los hispanohablantes están <strong>España, Argentina, Chile, Perú y Uruguay</strong>, con las mismas condiciones y la misma fecha límite.</p>
+<h2>Qué permite</h2><p>Entrar y quedarte hasta <strong>30 días</strong> por negocios, turismo, visitas a familiares o amigos, intercambios o tránsito. Necesitas un pasaporte ordinario válido.</p>
 <h2>Qué no cubre</h2><p>Trabajar, estudiar a largo plazo u otras actividades fuera de esos motivos. Para eso hay que pedir visado en el consulado o centro de visados.</p>`,
-  s:PAIR['ES-CN'].src},
+  s:[...PAIR['ES-CN'].src,...PAIR['AR-CN'].src]},
  {id:'reino-unido-eta',t:'Reino Unido: sin ETA no se embarca y el DNI ya no sirve',d:'Desde febrero de 2026 la ETA es obligatoria para embarcar. Cuesta 20 libras.',r:['ES-GB','MX-GB','AR-GB'],
   b:`<p>Para viajar al Reino Unido por turismo, negocios o visitas de menos de seis meses, los españoles y muchos latinoamericanos necesitan una <strong>ETA</strong>. Cuesta <strong>20 libras</strong> y se pide en <a href="https://www.gov.uk/eta">gov.uk/eta</a>.</p>
 <h2>Sin ETA no se embarca</h2><p>Desde el <strong>25 de febrero de 2026</strong> las compañías no dejan embarcar sin una ETA aprobada. También la necesitan los menores.</p>
@@ -160,7 +187,7 @@ const GUIDES=[
 <h2>Cuánto tarda</h2><p>La mayoría se aprueban en minutos. Algunas tardan varios días si piden documentos, así que mejor pedirla antes de comprar el vuelo.</p>`,
   s:PROG.CA.src},
  {id:'webs-oficiales',t:'Cómo distinguir la web oficial de un intermediario',d:'Cinco comprobaciones rápidas antes de pagar cualquier autorización de viaje.',r:['ES-US','ES-GB','ES-CA'],
-  b:`<p>Los gobiernos de Estados Unidos y la Comisión Europea avisan de webs que cobran de más por trámites que se piden directamente. Estas comprobaciones te ayudan a no caer.</p>
+  b:`<p>El Gobierno de Estados Unidos y la Comisión Europea avisan de webs que cobran de más por trámites que se piden directamente. Estas comprobaciones te ayudan a no caer.</p>
 <h2>1. Mira el dominio</h2><p>Las webs oficiales usan dominios del gobierno: <strong>.gov</strong> en EE. UU., <strong>canada.ca</strong>, <strong>gov.uk</strong>, <strong>europa.eu</strong>. Un nombre con «esta», «visa» o «etias» no la hace oficial.</p>
 <h2>2. Compara el precio</h2><p>En cada ficha de Victyc tienes la tasa oficial verificada. Si te piden más, estás pagando un servicio extra.</p>
 <h2>3. Busca quién está detrás</h2><p>Un intermediario legal debe decir que no es oficial y quién es la empresa. Si no lo dice, no sigas.</p>
@@ -187,6 +214,11 @@ const PROGV={
 const SCHX={name:'Exención de visado Schengen',full:'Sin visado: hasta 90 días en 180 (espacio Schengen)',facts:[['90 días','Máximo en cualquier periodo de 180 días'],['0 €','Sin trámite previo hoy']],
  url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en',urlName:'Comisión Europea · calculadora oficial',
  src:[REG_SRC,['Comisión Europea, calculadora de estancias cortas','https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en']],guide:'etias'};
+/* Chipre: misma lista de países exentos, pero sus días no cuentan en Schengen mientras no ingrese */
+const CYX={rev:'22/12/2026',name:'Exención de visado',full:'Sin visado: hasta 90 días en 180 (Chipre)',facts:[['90 días','Máximo en cualquier periodo de 180 días'],['0 €','Sin trámite previo hoy']],
+ url:'https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_es.htm',urlName:'Tu Europa',
+ extra:'Chipre es de la UE pero todavía no forma parte del espacio Schengen: los días que pasas en Chipre se cuentan aparte de los de Schengen.',
+ src:[REG_SRC,['Tu Europa, documentos de viaje para ciudadanos de fuera de la UE','https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_es.htm']],guide:'etias'};
 const SCHV={name:'Visado Schengen',full:'Visado Schengen de corta duración (tipo C)',facts:[['90 €','Tasa para adultos desde el 11/06/2024'],['45 €','Niños de 6 a 11 años'],['90 días','Estancia máxima en 180 días']],
  url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas_en',urlName:'Comisión Europea · visados Schengen',
  src:[REG_SRC,['Comisión Europea, subida de la tasa del visado Schengen (13/06/2024)','https://home-affairs.ec.europa.eu/news/schengen-visa-fee-increased-11-june-2024-2024-06-13_en']],guide:null};
@@ -216,6 +248,7 @@ function getProg(o,d,s,code){
  if(PROGV[d]&&s[1]==='v')return PROGV[d];
  if(PROGE[d]&&s[1]==='e')return PROGE[d];
  if(d==='JP'&&JPX_SET.has(o)&&s[1]==='f'&&s[2]===90)return jpx(o);
+ if(d==='CY'&&EXEMPT_SCH.has(o)&&s[1]==='f')return CYX;
  if(SCH.has(d)&&EXEMPT_SCH.has(o)&&s[1]==='f')return SCHX;
  if(SCH.has(d)&&VISA_SCH.has(o)&&s[1]==='v')return SCHV;
  return null}

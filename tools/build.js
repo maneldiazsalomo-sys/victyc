@@ -20,7 +20,7 @@ function writeAssets() {
   const dir = path.join(ROOT, 'assets');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'style.css'), read('style.css'));
-  const app = `window.VICTYC_DATA=${read('data.json').trim()};\nwindow.VICTYC_LARGAS=${read('largas.json').trim()};\n{\n${read('logic.js')}\n${read('blog.js')}\n${read('views.js')}\n${read('fun.js')}\n}\n`;
+  const app = `window.VICTYC_DATA=${read('data.json').trim()};\nwindow.VICTYC_LARGAS=${read('largas.json').trim()};\nwindow.VICTYC_BECAS=${read('becas.json').trim()};\nwindow.VICTYC_ESTUDIAR=${read('estudiar.json').trim()};\n{\n${read('logic.js')}\n${read('blog.js')}\n${read('becas.js')}\n${read('views.js')}\n${read('fun.js')}\n}\n`;
   fs.writeFileSync(path.join(dir, 'app.js'), app);
   return path.join(dir, 'app.js');
 }
@@ -92,6 +92,7 @@ function page(tpl, { h, title, desc, url, main, noindex, date }) {
     for (const o of V.ORIG) out.push('destinos-' + o.toLowerCase());
     for (const g of V.GUIDES) out.push('guia-' + g.id);
     out.push('working-holiday'); out.push(...V.WH); out.push('visados'); for (const c of V.LV_C) out.push('visados-' + c.toLowerCase());
+    out.push(...V.BECAS);
     out.push('blog');
     for (const c of Object.keys(V.BCATS)) out.push('blog-tema-' + c);
     for (const b of V.POSTS) out.push('blog-' + b.id);

@@ -1,0 +1,297 @@
+{
+ "US": {
+  "n": "F-1 Student Visa (visado de estudiante F-1)",
+  "fee": "185 $ + 350 $ de tasa SEVIS",
+  "f": "Sin cifra fija: la del I-20",
+  "w": "20 h/semana en el campus durante el curso; jornada completa en vacaciones",
+  "h": 20,
+  "p": "OPT: trabajo relacionado con tus estudios, con permiso de USCIS",
+  "tip": "Puedes pedir el visado hasta 365 días antes del inicio, pero no entrar más de 30 días antes.",
+  "u": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+  "s": [
+   [
+    "ICE: empleo de estudiantes",
+    "https://ice.gov/sevis/employment"
+   ]
+  ],
+  "rev": "2026-12-22"
+ },
+ "GB": {
+  "n": "Student visa (visado de estudiante)",
+  "fee": "558 £ + 776 £ al año de recargo sanitario",
+  "f": "1.570 £/mes en Londres, 1.203 £ fuera",
+  "w": "20 h/semana en curso universitario; 10 h por debajo de ese nivel",
+  "h": 20,
+  "p": "Graduate route: 18 meses si la pides desde el 01/01/2027; 3 años con doctorado",
+  "t": "Normalmente 3 semanas desde fuera del Reino Unido",
+  "tip": "Desde enero de 2027 la Graduate route baja a 18 meses (salvo doctorado): tenlo en cuenta al planificar.",
+  "u": "https://www.gov.uk/student-visa",
+  "s": [
+   [
+    "UKCISA: trabajo de estudiantes",
+    "https://ukcisa.org.uk/information--advice/working/student-work"
+   ]
+  ],
+  "rev": "2026-12-22"
+ },
+ "CA": {
+  "n": "Study permit (permiso de estudios)",
+  "fee": "150 CAD",
+  "f": "23.448 CAD al año, sin contar matrícula",
+  "w": "Hasta 24 h/semana fuera del campus en periodo lectivo; sin límite en vacaciones programadas",
+  "h": 24,
+  "p": "Permiso de trabajo posgraduación (PGWP): hasta 3 años",
+  "tip": "Quebec tiene sus propios requisitos: necesitas también el CAQ del ministerio quebequés.",
+  "u": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html",
+  "s": [
+   [
+    "Canadá: permiso posgraduación",
+    "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/about.html"
+   ],
+   [
+    "Fuente consultada",
+    "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html"
+   ]
+  ],
+  "rev": "2026-12-22"
+ },
+ "AU": {
+  "n": "Student visa (subclass 500)",
+  "fee": "2.500 AUD desde el 01/07/2026",
+  "w": "48 horas cada dos semanas durante el curso; sin límite en vacaciones",
+  "h": 24,
+  "tip": "Las tasas cambian a menudo: comprueba la cifra en immi.homeaffairs.gov.au justo antes de pagar.",
+  "u": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+  "s": [
+   [
+    "Fuente consultada",
+    "https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500"
+   ]
+  ],
+  "rev": "2026-12-22"
+ },
+ "DE": {
+  "n": "Visum zu Studienzwecken (visado nacional de estudios)",
+  "fee": "75 €",
+  "f": "11.904 € al año en cuenta bloqueada",
+  "w": "140 días completos o 280 medios días al año, o hasta 20 h/semana",
+  "h": 20,
+  "p": "Hasta 18 meses para buscar empleo",
+  "tip": "Abre la cuenta bloqueada antes de pedir cita: la embajada pide el justificante.",
+  "u": "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/studying",
+  "s": [
+   [
+    "Fuente consultada",
+    "https://www.make-it-in-germany.com/en/visa-residence/types/studying/print"
+   ]
+  ],
+  "rev": "2026-12-22"
+ },
+ "FR": {
+  "n": "VLS-TS « étudiant » (visado de larga estancia que equivale a permiso de residencia)",
+  "fee": "50 o 99 € según el país (indicativo)",
+  "f": "891,80 € al mes",
+  "w": "964 horas al año, el 60 % de la jornada legal",
+  "h": 18.5,
+  "hl": "964 h/año",
+  "tip": "Al llegar tienes que validar el visado VLS-TS: guárdate 100 € para esa tasa.",
+  "u": "https://france-visas.gouv.fr/en/etudiant",
+  "s": [
+   [
+    "Service-Public: trabajar siendo estudiante",
+    "https://www.service-public.gouv.fr/particuliers/vosdroits/F2713?lang=en"
+   ],
+   [
+    "Fuente consultada",
+    "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-france_en"
+   ]
+  ],
+  "rev": "2026-12-22"
+ },
+ "IT": {
+  "n": "Visto per studio + permesso di soggiorno (visado y permiso de residencia por estudios)",
+  "fee": "50 €",
+  "f": "10.179,85 € al año (2026-2027)",
+  "w": "20 h/semana, hasta 1.040 h al año",
+  "h": 20,
+  "p": "1 año para buscar empleo",
+  "tip": "Además del visado, en Italia pagas el permiso de residencia: cuenta con más de 100 € entre tasas y sellos.",
+  "u": "https://consparigi.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/visto-di-studio-study-visa-visa-etudiant/",
+  "s": [
+   [
+    "Fuente consultada",
+    "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-italy_en"
+   ]
+  ],
+  "rev": "2026-12-22"
+ },
+ "ES": {
+  "n": "Visado de estudios / autorización de estancia por estudios",
+  "fee": "10,94 € + visado del consulado",
+  "f": "100 % del IPREM al mes",
+  "w": "30 h/semana. En estudios superiores el permiso ya viene incluido",
+  "h": 30,
+  "t": "1 mes desde el día siguiente a la solicitud; sin respuesta, se entiende denegada",
+  "tip": "Si a la solicitud no le responden en un mes, se entiende denegada: pídela con tiempo.",
+  "u": "https://www.inclusion.gob.es/web/migraciones/w/estancia-por-estudios",
+  "s": [
+   [
+    "Migraciones: criterios sobre estancia por estudios",
+    "https://inclusion.gob.es/documents/d/migraciones/criterios-interpretativos"
+   ],
+   [
+    "Reglamento de Extranjería (RD 1155/2024), art. 57",
+    "https://www.boe.es/boe/dias/2024/11/20/pdfs/BOE-A-2024-24099.pdf"
+   ]
+  ],
+  "rev": "2026-12-22"
+ },
+ "PT": {
+  "n": "Visto de residência para estudo + autorização de residência temporária",
+  "fee": "110 €",
+  "f": "920 € al mes (2026)",
+  "tip": "Si te admite un centro superior reconocido, no tienes que demostrar medios económicos.",
+  "u": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency",
+  "s": [
+   [
+    "Fuente consultada",
+    "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-portugal_en"
+   ]
+  ],
+  "rev": "2026-12-22"
+ },
+ "JP": {
+  "n": "Ryūgaku (estatus de residencia «Student»)",
+  "f": "Sin cifra fija: ahorros o ingresos",
+  "w": "Con permiso previo: hasta 28 h/semana; hasta 8 h/día en vacaciones largas",
+  "h": 28,
+  "tip": "Pide el permiso de trabajo al llegar al aeropuerto: así puedes trabajar desde el principio.",
+  "u": "https://www.mofa.go.jp/j_info/visit/visa/long/visa6.html",
+  "s": [
+   [
+    "Fuente consultada",
+    "https://www.studyinjapan.go.jp/en/planning/immigration-procedures/"
+   ]
+  ],
+  "rev": "2026-12-22"
+ },
+ "IE": {
+  "n": "Student permission – Stamp 2 (permiso de estudiante)",
+  "f": "10.000 € para un curso de un año",
+  "w": "20 h/semana en curso; 40 h de junio a septiembre y del 15 de diciembre al 15 de enero",
+  "h": 20,
+  "p": "Stamp 1G: 12 o 24 meses según tu nivel",
+  "tip": "El límite de 20 h es semanal: no se puede promediar entre semanas.",
+  "u": "https://www.irishimmigration.ie/reminder-on-student-finance-requirements-from-30-june-2025/",
+  "s": [
+   [
+    "Portal de Inmigración de la UE: Irlanda",
+    "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-ireland_en"
+   ],
+   [
+    "Fuente consultada",
+    "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-ireland_en"
+   ]
+  ],
+  "rev": "2026-12-22"
+ },
+ "NL": {
+  "n": "MVV + verblijfsvergunning studie (visado de larga estancia + permiso de residencia por estudios)",
+  "fee": "La tramita tu universidad",
+  "f": "Cifra en la web del IND",
+  "w": "16 h/semana, o jornada completa de junio a agosto. La empresa necesita permiso TWV",
+  "h": 16,
+  "tip": "No pides el visado tú: lo solicita la universidad que te admite.",
+  "u": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-netherlands_en",
+  "s": [],
+  "rev": "2026-12-22"
+ },
+ "NZ": {
+  "n": "Fee Paying Student Visa (visado de estudiante con matrícula)",
+  "fee": "Desde 850 NZD",
+  "f": "20.000 NZD al año",
+  "w": "Hasta 25 h/semana en periodo lectivo; jornada completa en vacaciones programadas",
+  "h": 25,
+  "p": "Post-Study Work Visa, según tu titulación",
+  "t": "El 80 % se resuelve en 5 semanas",
+  "tip": "Si vas a pedir después el Post-Study Work Visa, elige un grado o un posgrado que dé derecho a él.",
+  "u": "https://www.immigration.govt.nz/visas/fee-paying-student-visa/",
+  "s": [],
+  "rev": "2026-12-22"
+ },
+ "KR": {
+  "n": "D-2 Student Visa (visado de estudiante)",
+  "fee": "Unos 60 $ (más de 90 días)",
+  "w": "Hasta 30 h/semana en grado y 35 en posgrado, con permiso y nivel de coreano (TOPIK)",
+  "h": 30,
+  "p": "D-10 (búsqueda de empleo) para graduados en Corea",
+  "tip": "Sacar el TOPIK 3 (grado) o 4 (posgrado) te deja trabajar desde el principio.",
+  "u": "https://www.studyinkorea.go.kr/ko/plan/visaAndStay.do",
+  "s": [],
+  "rev": "2026-12-22"
+ },
+ "BE": {
+  "n": "Visa D + permiso de residencia (tarjeta A)",
+  "w": "20 h/semana durante el curso; sin límite en vacaciones",
+  "h": 20,
+  "p": "Hasta 12 meses para buscar empleo o emprender",
+  "tip": "Si tu beca es de autoridades belgas o de la UE, no pagas la tasa administrativa.",
+  "u": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-belgium_en",
+  "s": [],
+  "rev": "2026-12-22"
+ },
+ "SE": {
+  "n": "Uppehållstillstånd för studier (permiso de residencia por estudios)",
+  "fee": "1.500 SEK",
+  "f": "10.656 SEK al mes",
+  "w": "15 h/semana en grado y máster, con permisos concedidos desde el 11/06/2026",
+  "h": 15,
+  "p": "Permiso para buscar empleo tras los estudios",
+  "t": "El 75 % de los casos recientes se resolvió en 3 meses",
+  "tip": "Ojo: desde junio de 2026 hay un tope de 15 h/semana que antes no existía.",
+  "u": "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html",
+  "s": [],
+  "rev": "2026-12-22"
+ },
+ "CH": {
+  "n": "Permiso de residencia para estudios (estudiantes de fuera de la UE/AELC)",
+  "w": "15 h/semana, después de 6 meses de estudios y con autorización del cantón",
+  "h": 15,
+  "p": "6 meses para buscar empleo",
+  "tip": "Los primeros 6 meses no puedes trabajar: lleva ahorros para ese periodo.",
+  "u": "https://www.sem.admin.ch/en/faq-working",
+  "s": [],
+  "rev": "2026-12-22"
+ },
+ "AT": {
+  "n": "Aufenthaltsbewilligung – Student (permiso de residencia temporal de estudiante)",
+  "w": "20 h/semana con permiso del servicio de empleo (AMS)",
+  "h": 20,
+  "p": "12 meses para buscar empleo",
+  "tip": "Pide la prórroga de búsqueda de empleo antes de que caduque tu permiso de estudiante.",
+  "u": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-austria_en",
+  "s": [],
+  "rev": "2026-12-22"
+ },
+ "MX": {
+  "n": "Visa de residente temporal estudiante",
+  "f": "Unos 1.150 € al mes de ingresos o 12.000 € de saldo (consulado en España)",
+  "w": "El visado no permite trabajos remunerados",
+  "h": 0,
+  "t": "Hasta 10 días hábiles con la documentación completa",
+  "tip": "Al llegar, tienes 30 días para tramitar la tarjeta de residente temporal en el INM.",
+  "u": "https://embamex.sre.gob.mx/espana/index.php/documentacion-a-mexicanos/509-visa-de-residente-temporal-estudiante",
+  "s": [],
+  "rev": "2026-12-22"
+ },
+ "CL": {
+  "n": "Permiso de Residencia Temporal para Estudiante",
+  "f": "Transferencias periódicas, patrocinador o beca",
+  "w": "30 h/semana sin autorización adicional",
+  "h": 30,
+  "tip": "Solo se solicita desde fuera de Chile, en el Portal de Trámites Digitales.",
+  "u": "https://serviciomigraciones.cl/residencia-temporal/subcategorias/estudiantes",
+  "s": [],
+  "rev": "2026-12-22"
+ }
+}

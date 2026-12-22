@@ -34,7 +34,7 @@ const VW=o=>o==='ES'||o==='GQ'?'visado':'visa';
 const IMG={US:'us',FR:'fr',GB:'gb',JP:'jp',IT:'it',ES:'es',MX:'mx',PE:'pe',BR:'br',AU:'au',TH:'th',CA:'ca',PT:'pt',DE:'de',CN:'cn',AR:'ar',CO:'co'};
 for(const c of 'tr ma eg id vn in lk jo ae kr cu do ke tz tn nz mv sg my ph kh np sn za qa cv pa cl ec cr uy py bo gt gr nl ch'.split(' '))IMG[c.toUpperCase()]=c;
 const img=c=>IMG[c]?`img/${IMG[c]}.jpg`:null;
-const GIMG={'cita-visa-americana':'us','eta-canada-mexico':'ca','visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion'};
+const GIMG={'visa-americana-peru':'us','visa-americana-ecuador':'us','cita-visa-americana':'us','eta-canada-mexico':'ca','visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion'};
 const counts=o=>{const c={};let t=0;for(const d of DESTS){if(d===o)continue;const k=st(REQ[o][d])[1];c[k]=(c[k]||0)+1;t++}return [c,t]};
 const label=(o,d)=>{const s=st(REQ[o][d]);return `<span class="tag"><i class="sq s-${s[1]}"></i>${esc(s[0])}</span>`};
 

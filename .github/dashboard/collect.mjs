@@ -217,7 +217,6 @@ async function collectFB() {
     token = pg.access_token;
   } else if (acc) {
     // Token d'usuari sense pàgines a la llista: es prova la pàgina directament.
-    const perms = await get('me/permissions').catch(() => null);
     console.log('Facebook: pàgina llegida directament pel seu identificador.');
     const pg = await get(`${pid}?fields=access_token`).catch(e => { console.warn('Facebook pàgina:', e.message); return null; });
     if (pg?.access_token) token = pg.access_token;
@@ -242,7 +241,12 @@ async function collectFB() {
   const hist = Object.fromEntries((old.history || []).map(f => [f.date, f]));
   hist[day(new Date())] = { date: day(new Date()), followers: me.followers_count ?? null, likes: me.fan_count ?? null };
 
-  const pl = await get(`${me.id}/published_posts?fields=id,message,created_time,permalink_url,shares,reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0)&limit=25`).catch(e => { console.warn('Facebook posts:', e.message); return { data: [] }; });
+  // Els comentaris demanen un permís més (pages_read_user_content): si no hi és, es llegeix la resta.
+  const base = 'id,message,created_time,permalink_url,shares';
+  let pl = { data: [] };
+  for (const extra of [',reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0)', ',reactions.summary(total_count).limit(0)', '']) {
+    try { pl = await get(`${me.id}/published_posts?fields=${base}${extra}&limit=25`); break; } catch (e) { console.warn('Facebook posts:', e.message.slice(0, 90)); }
+  }
   const posts = [];
   for (const p of pl.data || []) {
     let views = null;

@@ -140,7 +140,7 @@ function kitPill(o,d){
 
 function enhance(){
  const h=curHash();let m;
- if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c);boardingPass(o,d,s);tripList(o,d,s,getProg(o,d,s,c));if(s[1]!=='n'&&s[1]!=='x')kitPill(o,d)}}
+ if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c);const susp=PAIR[o+'-'+d]&&PAIR[o+'-'+d].steps;boardingPass(o,d,s);if(!susp)tripList(o,d,s,getProg(o,d,s,c));if(!susp&&s[1]!=='n'&&s[1]!=='x')kitPill(o,d)}}
  if(h==='esim')esimCalc();
  kitInPost(h);const kp=document.querySelector('.kpill');if(kp&&!/^ruta-/.test(h))kp.remove();
  if(h==='inicio')routeTicker();

@@ -31,7 +31,7 @@ const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').repl
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
 // Datos estructurados: migas en todas las páginas con migas, Organization y WebSite en el inicio, Article en las guías.
-function jsonld(h, title, url, main) {
+function jsonld(h, title, url, main, date) {
   const out = [];
   const org = { '@type': 'Organization', name: 'Victyc', url: ORIGIN + BASE, logo: ORIGIN + BASE + 'img/favicon-192.png', email: 'hola.victyc@outlook.com', sameAs: ['https://www.instagram.com/somosvictyc/', 'https://www.youtube.com/@victyc'] };
   if (h === 'inicio') {
@@ -47,7 +47,7 @@ function jsonld(h, title, url, main) {
   }
   if (h.startsWith('guia-') || (h.startsWith('blog-') && !h.startsWith('blog-tema-'))) {
     const im = main.match(/<section class="phead"><img src="([^"]+)"/);
-    out.push({ '@context': 'https://schema.org', '@type': 'Article', headline: title.replace(/ \| Victyc$/, ''), inLanguage: 'es', mainEntityOfPage: url, ...(im ? { image: ORIGIN + im[1] } : {}), ...(REV_ISO ? { datePublished: REV_ISO, dateModified: REV_ISO } : {}), author: org, publisher: org });
+    out.push({ '@context': 'https://schema.org', '@type': 'Article', headline: title.replace(/ \| Victyc$/, ''), inLanguage: 'es', mainEntityOfPage: url, ...(im ? { image: ORIGIN + im[1] } : {}), ...((date || REV_ISO) ? { datePublished: h.startsWith('blog-') ? (date || REV_ISO) : REV_ISO, dateModified: date || REV_ISO } : {}), author: org, publisher: org });
   }
   return out.map(ld).join('\n');
 }
@@ -55,10 +55,10 @@ function jsonld(h, title, url, main) {
 // Fichas sin verificar: visibles para el usuario, pero fuera del índice de Google y del sitemap hasta verificarlas.
 const indexable = (h, main) => !/^ruta-/.test(h) || main.includes('class="badge ok"');
 
-function page(tpl, { h, title, desc, url, main, noindex }) {
+function page(tpl, { h, title, desc, url, main, noindex, date }) {
   return tpl
     .replace('{{ROBOTS}}', noindex ? '\n<meta name="robots" content="noindex, follow">' : '')
-    .replace('{{JSONLD}}', () => jsonld(h, title, url, main))
+    .replace('{{JSONLD}}', () => jsonld(h, title, url, main, date))
     .replaceAll('{{TITLE}}', attr(title))
     .replaceAll('{{DESC}}', attr(desc))
     .replaceAll('{{URL}}', url)
@@ -99,12 +99,17 @@ function page(tpl, { h, title, desc, url, main, noindex }) {
     return out;
   });
 
+  // Cabecera y pie: enlaces reales en el HTML (antes eran «#ancla» y solo funcionaban con JavaScript).
+  const chrome = [...new Set([...tpl.matchAll(/href="#([a-z0-9-]+)"/g)].map(m => m[1]))];
+  const real = await p.evaluate(hs => Object.fromEntries(hs.map(h => [h, window.__V.H2P(h)])), chrome);
+  const tplOut = tpl.replace(/href="#([a-z0-9-]+)"/g, (_, h) => `href="${real[h]}"`);
+
   const urls = [];
   let hidden = 0;
   for (let i = 0; i < hashes.length; i += 200) {
     const batch = await p.evaluate(hs => hs.map(h => {
       const [title, desc] = window.__V.meta(h);
-      return { h, path: window.__V.H2P(h), title, desc, main: window.__V.viewFor(h) };
+      return { h, path: window.__V.H2P(h), title, desc, main: window.__V.viewFor(h), date: window.__V.dateOf(h) };
     }), hashes.slice(i, i + 200));
     for (const r of batch) {
       const rel = r.path.slice(BASE.length);
@@ -112,8 +117,8 @@ function page(tpl, { h, title, desc, url, main, noindex }) {
       fs.mkdirSync(dir, { recursive: true });
       const url = ORIGIN + r.path;
       const noindex = !indexable(r.h, r.main);
-      fs.writeFileSync(path.join(dir, 'index.html'), page(tpl, { ...r, url, noindex }));
-      if (r.h === 'inicio') fs.writeFileSync(path.join(ROOT, '404.html'), page(tpl, { ...r, url, noindex: true }).replace('<head>', '<head>\n<script>if(location.pathname.indexOf("/victyc/")===0)location.replace(location.pathname.slice(7)+location.search+location.hash)</script>'));
+      fs.writeFileSync(path.join(dir, 'index.html'), page(tplOut, { ...r, url, noindex }));
+      if (r.h === 'inicio') fs.writeFileSync(path.join(ROOT, '404.html'), page(tplOut, { ...r, url, noindex: true }).replace('<head>', '<head>\n<script>if(location.pathname.indexOf("/victyc/")===0)location.replace(location.pathname.slice(7)+location.search+location.hash)</script>'));
       if (noindex) hidden++; else urls.push(url);
     }
   }

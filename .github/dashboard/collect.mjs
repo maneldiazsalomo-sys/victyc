@@ -210,10 +210,18 @@ async function collectFB() {
   if (!token) return { pending: true };
   const get = path => getJSON(`${FB}/${path}${path.includes('?') ? '&' : '?'}access_token=${token}`);
   // Si el token és d'usuari (no de pàgina), se'n treu el de la pàgina. FB_PAGE_ID tria la pàgina si n'hi ha més d'una.
-  const acc = await get('me/accounts?fields=id,name,access_token&limit=100').catch(() => null);
+  const acc = await get('me/accounts?fields=id,name,access_token&limit=100').catch(e => { console.warn('Facebook me/accounts:', e.message); return null; });
+  const pid = process.env.FB_PAGE_ID || '61598015216040';
   if (acc?.data?.length) {
-    const pg = acc.data.find(a => a.id === process.env.FB_PAGE_ID) || acc.data.find(a => /victyc/i.test(a.name)) || acc.data[0];
+    const pg = acc.data.find(a => a.id === pid) || acc.data.find(a => /victyc/i.test(a.name)) || acc.data[0];
     token = pg.access_token;
+  } else if (acc) {
+    // Token d'usuari sense pàgines a la llista: es prova la pàgina directament.
+    const perms = await get('me/permissions').catch(() => null);
+    console.warn('Facebook: el token no veu cap pàgina. Permisos:', (perms?.data || []).map(p => `${p.permission}=${p.status}`).join(', '));
+    const pg = await get(`${pid}?fields=access_token`).catch(e => { console.warn('Facebook pàgina:', e.message); return null; });
+    if (pg?.access_token) token = pg.access_token;
+    else throw new Error('El token no té accés a la pàgina de Victyc.');
   }
   const me = await get('me?fields=id,name,username,link,followers_count,fan_count');
   const old = prev?.facebook || {};

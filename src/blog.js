@@ -46,8 +46,8 @@ const POSTS=[
 <h2>Calcúlalo antes de comprar el vuelo</h2><p>En nuestra <a href="#calculadora-schengen">calculadora Schengen 90/180</a> puedes añadir tus viajes y ver cuántos días te quedan. La Comisión Europea tiene también su propia calculadora oficial.</p>`,
   s:[['Comisión Europea, calculadora de estancias cortas','https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en'],['Comisión Europea, Sistema de Entradas y Salidas (EES)','https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/smart-borders/entry-exit-system_en'],['Tu Europa, documentos de viaje para ciudadanos de fuera de la UE','https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm']]},
 
- {id:'ees-sistema-entradas-salidas',cat:'europa',img:'de',f:'2026-12-21',t:'Adiós a los sellos: así funciona el EES en las fronteras de Europa',
-  d:'El nuevo registro biométrico de entradas y salidas ya funciona en toda Europa. Qué datos toma y a quién afecta.',
+ {id:'ees-sistema-entradas-salidas',cat:'europa',img:'de',f:'2026-12-21',t:'Sistema de Entradas y Salidas (EES): así funciona en las fronteras de Europa',
+  d:'El Sistema de Entradas y Salidas de la UE sustituye a los sellos del pasaporte por un registro biométrico. Qué datos toma y a quién afecta.',
   r:['MX-ES','AR-IT','CL-FR'],
   b:`<p>El <strong>Sistema de Entradas y Salidas (EES)</strong> es el registro automático de las personas de fuera de la UE que viajan a Europa para estancias cortas. Empezó a funcionar de forma progresiva el <strong>12 de octubre de 2025</strong> y está plenamente operativo desde el <strong>10 de abril de 2026</strong>.</p>
 <h2>Qué cambia para ti</h2><ul><li>Ya no te sellan el pasaporte: el EES <strong>sustituye los sellos</strong>.</li><li>La primera vez que cruzas, te toman las <strong>huellas dactilares</strong> y una <strong>foto de la cara</strong>.</li><li>Cada entrada y salida queda registrada con fecha y lugar.</li></ul>

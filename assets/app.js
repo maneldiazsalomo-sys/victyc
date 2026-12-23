@@ -148,9 +148,15 @@ window.VICTYC_ESTUDIAR={
    [
     "Fuente consultada",
     "https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500"
+   ],
+   [
+    "Home Affairs: Temporary Graduate (485)",
+    "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work"
    ]
   ],
-  "rev": "2026-12-22"
+  "rev": "2026-12-23",
+  "f": "29.710 AUD para 12 meses, más el viaje y un año de matrícula",
+  "p": "Visado Temporary Graduate: 2 años con grado o máster, 3 con máster de investigación o doctorado y hasta 18 meses con formación profesional"
  },
  "DE": {
   "n": "Visum zu Studienzwecken (visado nacional de estudios)",
@@ -186,9 +192,14 @@ window.VICTYC_ESTUDIAR={
    [
     "Fuente consultada",
     "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-france_en"
+   ],
+   [
+    "Service-Public: permiso para buscar empleo",
+    "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319?lang=en"
    ]
   ],
-  "rev": "2026-12-22"
+  "rev": "2026-12-23",
+  "p": "1 año para buscar empleo o crear una empresa, con licencia profesional o máster"
  },
  "IT": {
   "n": "Visto per studio + permesso di soggiorno (visado y permiso de residencia por estudios)",
@@ -224,9 +235,14 @@ window.VICTYC_ESTUDIAR={
    [
     "Reglamento de Extranjería (RD 1155/2024), art. 57",
     "https://www.boe.es/boe/dias/2024/11/20/pdfs/BOE-A-2024-24099.pdf"
+   ],
+   [
+    "Migraciones: búsqueda de empleo",
+    "https://ciudadaniaexterior.inclusion.gob.es/web/migraciones/w/20.-autorizacion-de-residencia-para-busqueda-de-empleo-o-inicio-de-proyecto-empresarial"
    ]
   ],
-  "rev": "2026-12-22"
+  "rev": "2026-12-23",
+  "p": "Hasta 24 meses para buscar empleo o emprender, si tienes un título superior. No permite trabajar mientras buscas"
  },
  "PT": {
   "n": "Visto de residência para estudo + autorização de residência temporária",
@@ -238,9 +254,16 @@ window.VICTYC_ESTUDIAR={
    [
     "Fuente consultada",
     "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-portugal_en"
+   ],
+   [
+    "AIMA: estudiantes de enseñanza superior",
+    "https://aima.gov.pt/pt/estudar/autorizacao-de-residencia-emitida-a-estudantes-do-ensino-superior-art-o-91"
    ]
   ],
-  "rev": "2026-12-22"
+  "rev": "2026-12-23",
+  "w": "Puedes trabajar por cuenta ajena o propia además de estudiar",
+  "hl": "Permitido",
+  "p": "Puedes cambiar a un permiso de trabajo"
  },
  "JP": {
   "n": "Ryūgaku (estatus de residencia «Student»)",
@@ -253,9 +276,15 @@ window.VICTYC_ESTUDIAR={
    [
     "Fuente consultada",
     "https://www.studyinjapan.go.jp/en/planning/immigration-procedures/"
+   ],
+   [
+    "Study in Japan: trabajar al terminar",
+    "https://www.studyinjapan.go.jp/en/work-in-japan/employment/"
    ]
   ],
-  "rev": "2026-12-22"
+  "rev": "2026-12-23",
+  "fee": "Unos 15.000 yenes una entrada o 30.000 múltiple (desde el 01/07/2026)",
+  "p": "6 meses para buscar empleo, ampliables otros 6"
  },
  "IE": {
   "n": "Student permission – Stamp 2 (permiso de estudiante)",
@@ -273,20 +302,39 @@ window.VICTYC_ESTUDIAR={
    [
     "Fuente consultada",
     "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-ireland_en"
+   ],
+   [
+    "Inmigración de Irlanda: tasas de visado",
+    "https://www.irishimmigration.ie/preclearance-and-entry-visas-fees/"
    ]
   ],
-  "rev": "2026-12-22"
+  "rev": "2026-12-23",
+  "fee": "60 € una entrada o 100 € múltiple si necesitas visado, más hasta 300 € de registro al llegar"
  },
  "NL": {
   "n": "MVV + verblijfsvergunning studie (visado de larga estancia + permiso de residencia por estudios)",
-  "fee": "La tramita tu universidad",
-  "f": "Cifra en la web del IND",
+  "fee": "254 €. La solicitud la hace tu universidad",
+  "f": "1.130,77 € al mes (2026)",
   "w": "16 h/semana, o jornada completa de junio a agosto. La empresa necesita permiso TWV",
   "h": 16,
   "tip": "No pides el visado tú: lo solicita la universidad que te admite.",
   "u": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-netherlands_en",
-  "s": [],
-  "rev": "2026-12-22"
+  "s": [
+   [
+    "IND: tasas",
+    "https://ind.nl/en/fees-costs-of-an-application"
+   ],
+   [
+    "IND: importes exigidos",
+    "https://ind.nl/en/required-amounts-income-requirements"
+   ],
+   [
+    "IND: año de orientación",
+    "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"
+   ]
+  ],
+  "rev": "2026-12-23",
+  "p": "1 año para buscar trabajo o emprender, con permiso para trabajar. Se pide en los 3 años siguientes"
  },
  "NZ": {
   "n": "Fee Paying Student Visa (visado de estudiante con matrícula)",
@@ -303,14 +351,14 @@ window.VICTYC_ESTUDIAR={
  },
  "KR": {
   "n": "D-2 Student Visa (visado de estudiante)",
-  "fee": "Unos 60 $ (más de 90 días)",
+  "fee": "Unos 60 $ una entrada (más de 90 días) o 90 $ múltiple",
   "w": "Hasta 30 h/semana en grado y 35 en posgrado, con permiso y nivel de coreano (TOPIK)",
   "h": 30,
   "p": "D-10 (búsqueda de empleo) para graduados en Corea",
   "tip": "Sacar el TOPIK 3 (grado) o 4 (posgrado) te deja trabajar desde el principio.",
   "u": "https://www.studyinkorea.go.kr/ko/plan/visaAndStay.do",
   "s": [],
-  "rev": "2026-12-22"
+  "rev": "2026-12-23"
  },
  "BE": {
   "n": "Visa D + permiso de residencia (tarjeta A)",
@@ -319,8 +367,20 @@ window.VICTYC_ESTUDIAR={
   "p": "Hasta 12 meses para buscar empleo o emprender",
   "tip": "Si tu beca es de autoridades belgas o de la UE, no pagas la tasa administrativa.",
   "u": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-belgium_en",
-  "s": [],
-  "rev": "2026-12-22"
+  "s": [
+   [
+    "Bélgica: tasa administrativa 2026",
+    "https://japan.diplomatie.belgium.be/sites/default/files/2026-01/Administrative%20fee.pdf"
+   ],
+   [
+    "Bélgica: visado de estudiante",
+    "https://republicofkorea.diplomatie.belgium.be/en/travel-belgium/visa-belgium/visa-long-stays-over-90-days/student-visa"
+   ]
+  ],
+  "rev": "2026-12-23",
+  "fee": "251 € en universidad pública o 242 € en centro privado (2026), más la tasa del visado",
+  "f": "1.062 € al mes si usas cuenta bloqueada",
+  "t": "Sin plazo fijo. Puedes pedirlo hasta 6 meses antes"
  },
  "SE": {
   "n": "Uppehållstillstånd för studier (permiso de residencia por estudios)",
@@ -342,8 +402,14 @@ window.VICTYC_ESTUDIAR={
   "p": "6 meses para buscar empleo",
   "tip": "Los primeros 6 meses no puedes trabajar: lleva ahorros para ese periodo.",
   "u": "https://www.sem.admin.ch/en/faq-working",
-  "s": [],
-  "rev": "2026-12-22"
+  "s": [
+   [
+    "Embajada de Suiza en España: visados nacionales",
+    "https://www.schweiz-spanien.eda.admin.ch/es/documentos-visado-nacional"
+   ]
+  ],
+  "rev": "2026-12-23",
+  "t": "De 8 a 12 semanas"
  },
  "AT": {
   "n": "Aufenthaltsbewilligung – Student (permiso de residencia temporal de estudiante)",
@@ -352,8 +418,16 @@ window.VICTYC_ESTUDIAR={
   "p": "12 meses para buscar empleo",
   "tip": "Pide la prórroga de búsqueda de empleo antes de que caduque tu permiso de estudiante.",
   "u": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-austria_en",
-  "s": [],
-  "rev": "2026-12-22"
+  "s": [
+   [
+    "OeAD: permiso de estudiante",
+    "https://oead.at/en/to-austria/entry-and-residence/residence-permit-student-no-mobility-programme"
+   ]
+  ],
+  "rev": "2026-12-23",
+  "fee": "218 €",
+  "f": "722,58 € al mes si tienes menos de 24 años; 1.308,39 € desde los 24 (2026)",
+  "t": "Hasta 90 días. Pídelo entre 3 y 6 meses antes"
  },
  "MX": {
   "n": "Visa de residente temporal estudiante",
@@ -363,8 +437,14 @@ window.VICTYC_ESTUDIAR={
   "t": "Hasta 10 días hábiles con la documentación completa",
   "tip": "Al llegar, tienes 30 días para tramitar la tarjeta de residente temporal en el INM.",
   "u": "https://embamex.sre.gob.mx/espana/index.php/documentacion-a-mexicanos/509-visa-de-residente-temporal-estudiante",
-  "s": [],
-  "rev": "2026-12-22"
+  "s": [
+   [
+    "SRE: visa de residencia temporal",
+    "https://www.miconsulado.sre.gob.mx/visasmexicanas/visa/visa-de-residencia-temporal/"
+   ]
+  ],
+  "rev": "2026-12-23",
+  "fee": "56 $"
  },
  "CL": {
   "n": "Permiso de Residencia Temporal para Estudiante",
@@ -373,8 +453,19 @@ window.VICTYC_ESTUDIAR={
   "h": 30,
   "tip": "Solo se solicita desde fuera de Chile, en el Portal de Trámites Digitales.",
   "u": "https://serviciomigraciones.cl/residencia-temporal/subcategorias/estudiantes",
-  "s": [],
-  "rev": "2026-12-22"
+  "s": [
+   [
+    "Migraciones: aranceles",
+    "https://serviciomigraciones.cl/en/immigration-fees/"
+   ],
+   [
+    "Migraciones: cambio de subcategoría",
+    "https://serviciomigraciones.cl/en/residencia-temporal-permit/change-of-subcategory-or-status/"
+   ]
+  ],
+  "rev": "2026-12-23",
+  "fee": "Depende de tu nacionalidad: consulta la tabla oficial",
+  "p": "Puedes pedir otro permiso temporal desde Chile en los 90 días antes de que caduque el tuyo, si cumples sus requisitos"
  }
 };
 {
@@ -1105,7 +1196,73 @@ const UK_ETA=['AR','CL','CR','GT','MX','PA','PY','PE','UY'];
 const latamSet=s=>[...s].filter(c=>c!=='ES').sort((a,b)=>coll.compare(nm(a),nm(b)));
 const chips=l=>`<div class="chipl">${l.map(c=>`<span>${esc(nm(c))}</span>`).join('')}</div>`;
 
+const vjBy=f=>Object.keys(VIAJE).filter(c=>c!=='XK'&&f(VIAJE[c])).sort((a,b)=>coll.compare(nm(a),nm(b)));
+const vjLinks=l=>`<div class="chipl">${l.map(c=>`<a href="${pairLink('ES',c)}">${esc(nm(c))}</a>`).join('')}</div>`;
+const vjAcc=(t,l,x,o)=>`<details class="acc2"${o?' open':''}><summary>${t} (${l.length})</summary>${x?`<p>${x}</p>`:''}${vjLinks(l)}</details>`;
+const vjTips=l=>`<ul>${l.map(c=>`<li><strong>${esc(nm(c))}</strong>: ${esc(VIAJE[c][4])}</li>`).join('')}</ul>`;
+const S_EXT=['Ministerio de Exteriores de España, recomendaciones de viaje por país (consultadas el 23/12/2026)','https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Recomendaciones-de-viaje.aspx'];
+
 const POSTS=[
+ {id:'vuelo-retrasado-cancelado-indemnizacion',cat:'imprevistos',img:'avion',f:'2026-12-23',t:'Vuelo retrasado o cancelado: cuánto te deben y qué cambia en octubre de 2027',
+  d:'De 250 a 600 euros según la distancia. Cuándo te corresponde, qué debe darte la aerolínea mientras esperas y las nuevas normas europeas.',
+  r:['ES-US','MX-ES','CO-ES','AR-ES'],
+  b:`<p>Si tu vuelo sale de un aeropuerto de la Unión Europea, te protegen las normas europeas <strong>sea cual sea tu nacionalidad</strong> y la aerolínea. También si vuelas hacia la UE con una aerolínea europea.</p>
+<h2>Cuánto dinero te corresponde</h2><table class="dt"><tbody><tr><td>Hasta 1.500 km</td><td><strong>250 €</strong></td></tr><tr><td>Más de 1.500 km dentro de la UE, y el resto entre 1.500 y 3.500 km</td><td><strong>400 €</strong></td></tr><tr><td>Más de 3.500 km</td><td><strong>600 €</strong></td></tr></tbody></table><p>Un Bogotá-Madrid o un Ciudad de México-Madrid entran en la última línea. Si te recolocan en otro vuelo y llegas con poco retraso, la aerolínea puede pagar la mitad.</p>
+<h2>Cuándo se cobra</h2><ul><li>Llegas a tu destino con <strong>3 horas o más</strong> de retraso. En vuelos de más de 3.500 km con origen o destino fuera de la UE, el umbral es de 4 horas.</li><li>Te cancelan el vuelo sin avisarte con tiempo.</li><li>No te dejan subir por exceso de reservas.</li></ul><p>No se cobra si la causa es <strong>extraordinaria</strong>, como el mal tiempo. Aun así, conservas el derecho a comida, hotel y vuelo alternativo.</p>
+<h2>Mientras esperas</h2><p>La aerolínea debe darte comida y bebida a partir de 2, 3 o 4 horas de espera, según la distancia, y hotel si tienes que pasar la noche. Si el retraso llega a <strong>5 horas</strong>, puedes renunciar al viaje y pedir que te devuelvan el dinero.</p>
+<h2>Cómo reclamar</h2><details class="acc2" open><summary>1. Guarda las pruebas</summary><p>Tarjeta de embarque, reserva, mensajes de la aerolínea y tiques de lo que gastes.</p></details><details class="acc2"><summary>2. Escribe primero a la aerolínea</summary><p>En su web, con el formulario de reclamación. No hace falta pagar a ningún intermediario.</p></details><details class="acc2"><summary>3. Si no responde o se niega</summary><p>Acude a la autoridad del país donde ocurrió el problema. En España es la Agencia Estatal de Seguridad Aérea (AESA).</p></details>
+<h2>Qué cambia el 23 de octubre de 2027</h2><p>La UE ya ha aprobado la reforma: el <strong>Reglamento (UE) 2026/2202</strong>. Las cantidades no bajan. Hasta esa fecha valen las normas actuales.</p>
+<ul><li>Podrás llevar un <strong>accesorio personal gratis</strong> en cabina: 40×30×15 cm o lo que quepa bajo el asiento.</li><li>El precio que se muestre por defecto incluirá una maleta de mano.</li><li>Si no haces el vuelo de ida, <strong>no podrán anularte la vuelta</strong> ni cobrarte por ello.</li><li>Corregir una errata en tu nombre será gratis al menos una vez, si lo pides 48 horas antes.</li><li>La aerolínea deberá decirte cómo pedir la compensación en 96 horas.</li><li>Tendrás <strong>9 meses</strong> para pedirla y la aerolínea, 30 días para pagar o justificar por qué no.</li><li>Si en 3 horas no te ofrecen otro transporte, podrás buscarlo tú y pedir que te lo paguen, con un límite del 400 % del billete.</li></ul>`,
+  s:[['Tu Europa, derechos de los pasajeros aéreos','https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_es.htm'],['Diario Oficial de la UE, Reglamento (UE) 2026/2202','https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:L_202602202'],['Comisión Europea, acuerdo sobre los derechos de los pasajeros (15/06/2026)','https://transport.ec.europa.eu/news-events/news/commission-welcomes-landmark-agreement-revised-air-passenger-rights-2026-06-15_en']]},
+
+ {id:'paises-vacuna-fiebre-amarilla',cat:'documentos',img:'br',f:'2026-12-23',t:'Qué países exigen la vacuna de la fiebre amarilla: lista completa',
+  d:'Dónde es obligatoria, dónde depende de tu escala y cómo conseguir el certificado, que vale para toda la vida.',
+  r:['ES-GH','ES-NG','ES-BR','ES-TH'],
+  b:()=>{const O=vjBy(x=>x[2]==='O'),R=vjBy(x=>'RFSCPT'.includes(x[2]||'-')),Q=vjBy(x=>x[2]==='B'||x[2]==='Q');return `<p>Hay <strong>${O.length} países</strong> que piden el certificado a todos los viajeros y otros <strong>${R.length}</strong> que solo lo piden según de dónde llegues. Lo segundo pilla a mucha gente: puede bastar con una escala.</p>
+<h2>Obligatoria para todos</h2><p>Sin el certificado pueden no dejarte entrar.</p>${vjLinks(O)}
+<h2>Depende de dónde vengas</h2><p>Si vuelas directo desde España no la necesitas. Sí te la pueden pedir si llegas de un país con fiebre amarilla o haces escala en él, y eso incluye zonas de Sudamérica y África. Míralo si sales de Brasil, Colombia, Perú, Bolivia, Ecuador o Venezuela.</p>${vjAcc('Ver los países',R)}
+<h2>Recomendada, aunque no siempre obligatoria</h2>${vjLinks(Q)}
+<h2>Cómo conseguir el certificado</h2><ul><li>En España, solo en un <strong>Centro de Vacunación Internacional</strong> autorizado. Pide cita con 4 a 6 semanas.</li><li>Vacúnate al menos <strong>10 días antes</strong> del viaje.</li><li>Con <strong>una dosis</strong> basta y el certificado vale <strong>toda la vida</strong>, aunque el tuyo ponga 10 años.</li><li>La tasa oficial es de <strong>19,46 €</strong> por vacuna (modelo 790-058).</li></ul>
+<h2>Quién debe consultarlo antes</h2><details class="acc2"><summary>Bebés y niños</summary><p>No se vacuna a menores de 6 meses. De 6 a 8 meses se valora cada caso. Desde los 9 meses se recomienda si viajan a una zona de riesgo.</p></details><details class="acc2"><summary>Mayores de 60 años</summary><p>El riesgo de efectos graves es mayor: el médico valora si compensa.</p></details><details class="acc2"><summary>Embarazo, lactancia, alergia al huevo o defensas bajas</summary><p>Consúltalo siempre. Si no puedes vacunarte, el centro te da un <strong>certificado médico de exención</strong> para llevar en el viaje.</p></details>
+<h2>¿Y desde América Latina?</h2><p>La lista de países sirve de orientación, pero la vacuna se pone en los centros autorizados de tu país. Confirma el requisito con la embajada del destino.</p>`},
+  s:[S_EXT,['Ministerio de Sanidad, fiebre amarilla: información para el viajero','https://www.sanidad.gob.es/areas/sanidadExterior/laSaludTambienViaja/consejosSanitarios/docs/2023_FiebreAmarilla_ULT_vf.pdf'],['Ministerio de Sanidad, preguntas sobre vacunación internacional','https://www.sanidad.gob.es/areas/sanidadExterior/laSaludTambienViaja/centrosVacunacionInternacional/faq.htm'],['Ministerio de Sanidad, tasa por vacunación internacional','https://www.sanidad.gob.es/areas/sanidadExterior/laSaludTambienViaja/centrosVacunacionInternacional/tasa_Vacunacion_Internacional.htm']]},
+
+ {id:'paises-pasaporte-6-meses-validez',cat:'documentos',img:'th',f:'2026-12-23',t:'Países que piden 6 meses de validez en el pasaporte',
+  d:'La lista completa, los que se conforman con menos y por qué te pueden dejar en tierra con un pasaporte que aún no ha caducado.',
+  r:['ES-TH','ES-ID','ES-EG','ES-CN'],
+  b:()=>{const g=k=>vjBy(x=>x[3]===k),s=g('6'),t=g('3'),u=g('1'),e=g('e');return `<p>Tu pasaporte puede estar en vigor y no servirte. <strong>${s.length} países</strong> piden que le queden al menos <strong>6 meses</strong> de validez, y es la aerolínea quien lo comprueba en el mostrador.</p>
+<h2>Piden 6 meses</h2><p>Son los que indica el Ministerio de Exteriores para quien viaja con pasaporte español.</p>${vjAcc('Ver la lista completa',s,'',1)}
+<h2>Se conforman con menos</h2>${vjAcc('3 meses',t)}${vjAcc('1 mes después de salir',u)}${vjAcc('Válido durante el viaje',e)}
+<h2>¿Y Europa?</h2><p>Para entrar en el espacio Schengen con pasaporte de fuera de la UE bastan 3 meses desde la salida, pero además debe tener menos de 10 años. Lo contamos en <a href="#blog-pasaporte-validez-europa">la regla de los 3 meses y los 10 años</a>.</p>
+<h2>Haz la cuenta en un minuto</h2><ul><li>Mira la fecha de caducidad de tu pasaporte.</li><li>Réstale 6 meses.</li><li>Si tu viaje es después de esa fecha, renuévalo antes de comprar el vuelo.</li></ul><p>Ejemplo: si caduca el 30 de septiembre de 2027, para estos países cuenta como si terminara el 30 de marzo de 2027.</p>
+<h2>Revisa también las páginas</h2><p>Algunos destinos piden una o dos páginas en blanco para sellos y visados. Si te quedan pocas, renuévalo aunque no haya caducado.</p>
+<h2>Con otro pasaporte</h2><p>Esta lista es la de los viajeros españoles. Con otra nacionalidad suele coincidir, pero confírmalo en la embajada del destino. Si vas justo de tiempo, esto te interesa: <a href="#blog-perder-pasaporte-extranjero">qué hacer sin pasaporte en el extranjero</a>.</p>`},
+  s:[S_EXT]},
+
+ {id:'moneda-efectivo-tarjeta-por-pais',cat:'consejos',img:'jp',f:'2026-12-23',t:'Efectivo o tarjeta: qué dinero llevar según el país',
+  d:'Dónde se paga en dólares o en euros, dónde la tarjeta casi no sirve y cuánto efectivo puedes llevar sin declararlo.',
+  r:['ES-JP','ES-CU','ES-VN','ES-EG'],
+  b:()=>{const W=l=>l.filter(c=>VIAJE[c]);const usd=vjBy(x=>x[1]==='USD').filter(c=>c!=='US');return `<p>Cada país tiene sus manías con el dinero. Aquí tienes las que más problemas dan, agrupadas para que encuentres tu destino en segundos.</p>
+<h2>Se paga en dólares de EE. UU.</h2>${vjLinks([...usd,'PA'].sort((a,b)=>coll.compare(nm(a),nm(b))))}<p>En Panamá el dólar convive con el balboa. En Ecuador y El Salvador es la moneda del país.</p>
+<h2>Usan el euro sin ser de la UE</h2>${vjLinks(W(['AD','MC','SM','VA','ME']))}
+<h2>Lleva efectivo: la tarjeta falla</h2>${vjTips(W(['AF','GQ','GW','IQ','JP','LR','NE','NR','RW','SB','SL','SO','UG','UZ']))}
+<h2>La moneda no sale del país</h2><p>Cambia lo justo: luego no podrás recuperarlo en casa.</p>${vjTips(W(['BD','DZ','KH','LY','SL']))}
+<h2>Límites de efectivo más bajos de lo normal</h2><p>Muchos países piden declarar a partir de 10.000 dólares o euros. Estos son más estrictos:</p>${vjTips(W(['CU','EG','KI','MG','MZ','SD','TJ','VN']))}
+<h2>Al entrar o salir de la Unión Europea</h2><p>Si llevas <strong>10.000 euros o más</strong>, o su equivalente en otra moneda, tienes que declararlo en la aduana. Cuentan los billetes, los cheques de viaje y también algunas monedas y lingotes de oro. El límite es <strong>por persona</strong>, y por los menores declaran sus padres. Si no lo haces, pueden retener el dinero y multarte.</p>
+<h2>Tres costumbres que ahorran disgustos</h2><ul><li>Guarda los recibos de cambio: en países como India, Etiopía, Nepal o Sri Lanka te los pueden pedir.</li><li>Cambia en bancos u oficinas autorizadas, nunca en la calle.</li><li>Lleva dos tarjetas distintas y guárdalas separadas.</li></ul>`},
+  s:[S_EXT,['Comisión Europea, control de efectivo en las fronteras de la UE','https://taxation-customs.ec.europa.eu/customs/customs-controls/prohibitions-restrictions/eu-cash-controls_en']]},
+
+ {id:'cuanto-dinero-piden-estudiar-extranjero',cat:'datos',img:'graduacion',f:'2026-12-23',t:'Cuánto dinero te piden para estudiar en el extranjero, país por país',
+  d:'Los fondos que exige el visado de estudiante, cuántas horas puedes trabajar y dónde te dejan quedarte al terminar.',
+  r:['MX-ES','CO-ES','ES-US','AR-DE'],
+  b:()=>{const T=k=>`<ul>${EST_C.filter(c=>EST[c][k]).map(c=>`<li><a href="#estudiar-${c.toLowerCase()}"><strong>${esc(nm(c))}</strong></a>: ${esc(EST[c][k])}</li>`).join('')}</ul>`;return `<p>Para dar un visado de estudiante, casi todos los países quieren ver que puedes mantenerte. La cifra y la forma de demostrarla cambian mucho de uno a otro.</p>
+<h2>Cuánto dinero debes demostrar</h2><p>Es dinero para vivir. La matrícula suele ir aparte.</p>${T('f')}
+<h2>Cuántas horas puedes trabajar</h2>${T('w')}
+<h2>Qué pasa al terminar</h2><p>Muchos países te dejan quedarte un tiempo para buscar empleo.</p>${T('p')}
+<h2>Cómo se demuestra el dinero</h2><details class="acc2" open><summary>Cuenta bloqueada</summary><p>Ingresas el dinero antes de viajar y te lo liberan mes a mes. Es lo habitual en Alemania.</p></details><details class="acc2"><summary>Extractos bancarios</summary><p>Tuyos o de quien te mantiene, con una carta que lo explique si el consulado la pide.</p></details><details class="acc2"><summary>Beca</summary><p>La carta de concesión suele valer como prueba. Mira las <a href="#becas">becas abiertas</a> antes de tocar tus ahorros.</p></details>
+<p>Tienes la comparación completa en <a href="#estudiar">Estudiar fuera</a>.</p>`},
+  get s(){return EST_C.filter(c=>EST[c].f).map(c=>[`${nm(c)}: web oficial`,EST[c].u])}},
+
  {id:'tailandia-30-dias-visado',cat:'novedades',img:'th',f:'2026-12-21',t:'Tailandia recorta a 30 días la entrada sin visado y México y Colombia ya necesitan visado',
   d:'Desde el 15 de septiembre de 2026 se acabaron los 60 días sin visado. Quién sigue entrando libre y quién tiene que pedir el visado electrónico.',
   r:['ES-TH','MX-TH','CO-TH','AR-TH'],
@@ -1480,6 +1637,12 @@ function becasDe(o){
  <section class="band" style="padding-top:0"><div class="wrap">${estBan()}</div></section>`}
 
 /* Ficha de una beca */
+/* Lo que pide el visado de estudiante en el destino de la beca (datos de estudiar.json) */
+const bcRow=c=>{const e=EST[c],f=[['Tasa',e.fee],['Dinero que piden',e.f],['Cuánto tarda',e.t],['Trabajar',e.w],['Al terminar',e.p]].filter(x=>x[1]);return `<ul class="bvi">${f.map(([k,v])=>`<li><small>${k}</small>${esc(v)}</li>`).join('')}</ul><a class="arrow" style="border:0" href="#estudiar-${c.toLowerCase()}">Ver la ficha de ${esc(nm(c))} ${arrow}</a>`};
+function bcVisa(b){
+ const one=b.d.filter(d=>EST[d]),all=b.d.includes('ALL'),eu=b.d.includes('EU');
+ const l=one.length?one:all?EST_C:eu?EST_C.filter(c=>EU.has(c)):[];if(!l.length)return '';
+ return `<h2 class="h2s" style="margin-top:44px">${one.length===1?`El visado para ${esc(nm(one[0]))}`:'El visado, según adónde vayas'}</h2>${eu&&!one.length?'<p class="src" style="margin-top:0">Con pasaporte de la UE no necesitas visado de estudiante.</p>':''}${l.map(c=>`<details class="acc"${l.length===1?' open':''}><summary>${l.length===1?'Qué te pedirán':esc(nm(c))}<i aria-hidden="true"></i></summary><div class="body">${bcRow(c)}</div></details>`).join('')}${one.length===1&&b.d.length===1?viajeBox(null,one[0],'Al llegar'):''}`}
 function becaView(b){
  const s=bcSt(b),im=bcImg(b),reqs=b.r||[];const rel=bcFind('','','').filter(([x])=>x.id!==b.id&&x.l.some(l=>b.l.includes(l))&&(x.d.some(d=>b.d.includes(d))||x.d.some(d=>BC_EUR.has(d))===b.d.some(d=>BC_EUR.has(d)))).slice(0,4);
  const who=b.o==='all'?origSorted:b.o.filter(o=>ORIG.includes(o)).sort((x,y)=>coll.compare(nm(x),nm(y)));
@@ -1493,6 +1656,7 @@ function becaView(b){
   ${reqs.length?`<div class="bqz rv" id="bqz"><div class="trip-h"><div><p class="eyebrow">Compruébalo en 10 segundos</p><h2 class="h2s" style="margin:0">¿Cumples?</h2></div><div class="trip-n"><b>0</b>/${reqs.length}</div></div><div class="trip-bar"><i></i></div>${reqs.map(r=>`<button type="button" aria-pressed="false" data-rq><span class="tick">${check}</span>${esc(r)}</button>`).join('')}<p class="bqo">Tiene buena pinta. Lee las bases y a por ella.</p></div>`:''}
   ${b.tip?`<div class="note rv"><b>Truco</b>${esc(b.tip)}</div>`:''}
   <h2 class="h2s" style="margin-top:44px">Quién puede pedirla</h2><div class="bwho">${who.map(o=>`<a href="#becas-${o.toLowerCase()}">${esc(nm(o))}</a>`).join('')}</div>${b.chk?'<p class="src">Confirma que tu país está en la lista de la convocatoria: cambia de un año a otro.</p>':b.o==='all'?'<p class="src">Abierta a cualquier nacionalidad.</p>':''}
+  ${bcVisa(b)}
   <p class="src">Fuentes: <a href="${esc(b.u)}" rel="noopener">${esc(b.org)}</a>${b.src2?` · <a href="${esc(b.src2[1])}" rel="noopener">${esc(b.src2[0])}</a>`:''}. Victyc no gestiona becas ni solicitudes.</p>
  </div><aside class="side"><a class="official" href="${esc(b.u)}" rel="noopener"><span>Ir a la web oficial<small>${esc(new URL(b.u).hostname.replace(/^www\./,''))}</small></span>${arrow}</a>
   <button type="button" class="bsvb" data-save="${b.id}" aria-pressed="false">${bcStar}<span>Guardar en mi maleta</span></button>
@@ -2095,11 +2259,22 @@ function esimView(){
  <div class="yn t3">${yn('phone','iPhone','Ajustes › General › Información. ¿Ves «EID»? Vale.')}${yn('phone','Android','Marca <b>*#06#</b>. ¿Sale un «EID»? Vale.')}${yn('lock','Móvil libre','Si está bloqueado a un operador, no sirve.')}</div>
  <h2>Instálala en 4 pasos</h2>
  ${stepCards(['wifi|Antes de salir|Instálala con wifi','sim|Solo para datos|Tu SIM sigue para llamadas y SMS','go|Itinerancia|Actívala en la eSIM, apágala en tu SIM','ok|No la borres|Hasta volver a casa'])}
+ <h2>¿Cuántos datos necesitas?</h2>
+ <div class="yn t3">${yn('go','Mapas','Casi nada si descargas la zona con wifi antes de salir.')}${yn('phone','Netflix en el móvil','1 GB cada 4 horas en automático; cada 6 en «Ahorro de datos».')}${yn('no','Vídeo a máxima calidad','1 GB cada 20 minutos o más. Mejor con wifi.')}</div>
+ <h2>Resuelve tu duda</h2>
+ ${acc('¿Qué móviles admiten eSIM?','iPhone: desde el XR, XS y XS Max. En los iPhone de China continental solo unos pocos modelos recientes la admiten. Google Pixel: todos desde el Pixel 4. En otras marcas, marca *#06# y busca el código EID.')}
+ ${acc('¿Cómo sé si mi móvil está libre?','En iPhone: Ajustes › General › Información. En «Bloqueo del operador» debe poner «Sin restricciones de SIM». En Android, pregunta a tu operador.')}
+ ${acc('¿Dónde se añade?','iPhone: Ajustes › Datos móviles › Añadir eSIM. Pixel: Ajustes › Red e Internet › SIM › Añadir SIM. En otros Android, busca «eSIM» en los ajustes.')}
+ ${acc('¿Pierdo mi número?','No. Tu línea sigue en el móvil: la eSIM se suma. Un iPhone compatible puede tener dos eSIM activas a la vez, la de casa y la del viaje.')}
+ ${acc('¿Cuánto tiempo puedo usar mi línea española en la UE?','La norma es para viajar. Si durante 4 meses pasas más tiempo y gastas más datos fuera que en España, tu operador puede pedirte explicaciones y, después, aplicar un recargo pequeño.')}
+ ${acc('¿Y si llamo desde España a otro país de la UE?','Eso no es roaming. Es una llamada internacional y se paga aparte, según tu tarifa.')}
+ ${acc('¿Y en un barco o un avión?','Si el móvil se conecta por satélite, las normas europeas no valen y sale caro. Ponlo en modo avión. En la UE, el servicio se corta al llegar a 50 € de gasto extra, salvo que elijas otro límite.')}
+ ${acc('¿Suiza y Reino Unido entran en el roaming europeo?','No por ley. Algunos operadores los incluyen: míralo en tu contrato antes de salir.')}
  <h2>Compara</h2>
  <p class="afl">${lbl}</p>
  <div class="pcards">${cards}</div>
  <p class="src">Datos de las webs de cada proveedor, consultadas el 21/12/2026. Los precios cambian: compruébalos en su web.</p>
- ${srcList([['Comisión Europea: roaming, preguntas y respuestas',RLAH_URL],...ESIM_P.map(p=>[p.n,p.src])])}
+ ${srcList([['Comisión Europea: roaming, preguntas y respuestas',RLAH_URL],['Tu Europa: roaming','https://europa.eu/youreurope/citizens/consumers/internet-telecoms/mobile-roaming-costs/index_es.htm'],['Apple: eSIM en el extranjero','https://support.apple.com/es-lamr/118227'],['Google: eSIM en Pixel','https://support.google.com/pixelphone/answer/7086887'],['Netflix: consumo de datos','https://help.netflix.com/en/node/87'],['Google Maps: mapas sin conexión','https://support.google.com/maps/answer/6291838?hl=es'],...ESIM_P.map(p=>[p.n,p.src])])}
  <p class="src">${ESIM_P.some(p=>p.aff)?'Algunos enlaces son de afiliado: si compras, Victyc recibe una comisión sin coste para ti. ':''}<a href="#afiliados">Cómo se financia Victyc</a>.</p>
  </article>
  <aside class="side"><div class="aff"><span class="lbl">${lbl}</span><h3 style="font-size:19px">Ver planes</h3><div style="display:grid;gap:10px">${ESIM_P.map(p=>esimA(p,'arrow')).join('')}</div><p class="kn">Podemos recibir una comisión si contratas, sin coste para ti.</p></div><div class="box mini"><h3>Requisitos de entrada</h3>${miniSearch(origin,'US')}</div></aside></div></section>`}

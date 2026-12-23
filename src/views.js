@@ -522,11 +522,22 @@ function esimView(){
  <div class="yn t3">${yn('phone','iPhone','Ajustes › General › Información. ¿Ves «EID»? Vale.')}${yn('phone','Android','Marca <b>*#06#</b>. ¿Sale un «EID»? Vale.')}${yn('lock','Móvil libre','Si está bloqueado a un operador, no sirve.')}</div>
  <h2>Instálala en 4 pasos</h2>
  ${stepCards(['wifi|Antes de salir|Instálala con wifi','sim|Solo para datos|Tu SIM sigue para llamadas y SMS','go|Itinerancia|Actívala en la eSIM, apágala en tu SIM','ok|No la borres|Hasta volver a casa'])}
+ <h2>¿Cuántos datos necesitas?</h2>
+ <div class="yn t3">${yn('go','Mapas','Casi nada si descargas la zona con wifi antes de salir.')}${yn('phone','Netflix en el móvil','1 GB cada 4 horas en automático; cada 6 en «Ahorro de datos».')}${yn('no','Vídeo a máxima calidad','1 GB cada 20 minutos o más. Mejor con wifi.')}</div>
+ <h2>Resuelve tu duda</h2>
+ ${acc('¿Qué móviles admiten eSIM?','iPhone: desde el XR, XS y XS Max. En los iPhone de China continental solo unos pocos modelos recientes la admiten. Google Pixel: todos desde el Pixel 4. En otras marcas, marca *#06# y busca el código EID.')}
+ ${acc('¿Cómo sé si mi móvil está libre?','En iPhone: Ajustes › General › Información. En «Bloqueo del operador» debe poner «Sin restricciones de SIM». En Android, pregunta a tu operador.')}
+ ${acc('¿Dónde se añade?','iPhone: Ajustes › Datos móviles › Añadir eSIM. Pixel: Ajustes › Red e Internet › SIM › Añadir SIM. En otros Android, busca «eSIM» en los ajustes.')}
+ ${acc('¿Pierdo mi número?','No. Tu línea sigue en el móvil: la eSIM se suma. Un iPhone compatible puede tener dos eSIM activas a la vez, la de casa y la del viaje.')}
+ ${acc('¿Cuánto tiempo puedo usar mi línea española en la UE?','La norma es para viajar. Si durante 4 meses pasas más tiempo y gastas más datos fuera que en España, tu operador puede pedirte explicaciones y, después, aplicar un recargo pequeño.')}
+ ${acc('¿Y si llamo desde España a otro país de la UE?','Eso no es roaming. Es una llamada internacional y se paga aparte, según tu tarifa.')}
+ ${acc('¿Y en un barco o un avión?','Si el móvil se conecta por satélite, las normas europeas no valen y sale caro. Ponlo en modo avión. En la UE, el servicio se corta al llegar a 50 € de gasto extra, salvo que elijas otro límite.')}
+ ${acc('¿Suiza y Reino Unido entran en el roaming europeo?','No por ley. Algunos operadores los incluyen: míralo en tu contrato antes de salir.')}
  <h2>Compara</h2>
  <p class="afl">${lbl}</p>
  <div class="pcards">${cards}</div>
  <p class="src">Datos de las webs de cada proveedor, consultadas el 21/12/2026. Los precios cambian: compruébalos en su web.</p>
- ${srcList([['Comisión Europea: roaming, preguntas y respuestas',RLAH_URL],...ESIM_P.map(p=>[p.n,p.src])])}
+ ${srcList([['Comisión Europea: roaming, preguntas y respuestas',RLAH_URL],['Tu Europa: roaming','https://europa.eu/youreurope/citizens/consumers/internet-telecoms/mobile-roaming-costs/index_es.htm'],['Apple: eSIM en el extranjero','https://support.apple.com/es-lamr/118227'],['Google: eSIM en Pixel','https://support.google.com/pixelphone/answer/7086887'],['Netflix: consumo de datos','https://help.netflix.com/en/node/87'],['Google Maps: mapas sin conexión','https://support.google.com/maps/answer/6291838?hl=es'],...ESIM_P.map(p=>[p.n,p.src])])}
  <p class="src">${ESIM_P.some(p=>p.aff)?'Algunos enlaces son de afiliado: si compras, Victyc recibe una comisión sin coste para ti. ':''}<a href="#afiliados">Cómo se financia Victyc</a>.</p>
  </article>
  <aside class="side"><div class="aff"><span class="lbl">${lbl}</span><h3 style="font-size:19px">Ver planes</h3><div style="display:grid;gap:10px">${ESIM_P.map(p=>esimA(p,'arrow')).join('')}</div><p class="kn">Podemos recibir una comisión si contratas, sin coste para ti.</p></div><div class="box mini"><h3>Requisitos de entrada</h3>${miniSearch(origin,'US')}</div></aside></div></section>`}

@@ -137,6 +137,12 @@ function becasDe(o){
  <section class="band" style="padding-top:0"><div class="wrap">${estBan()}</div></section>`}
 
 /* Ficha de una beca */
+/* Lo que pide el visado de estudiante en el destino de la beca (datos de estudiar.json) */
+const bcRow=c=>{const e=EST[c],f=[['Tasa',e.fee],['Dinero que piden',e.f],['Cuánto tarda',e.t],['Trabajar',e.w],['Al terminar',e.p]].filter(x=>x[1]);return `<ul class="bvi">${f.map(([k,v])=>`<li><small>${k}</small>${esc(v)}</li>`).join('')}</ul><a class="arrow" style="border:0" href="#estudiar-${c.toLowerCase()}">Ver la ficha de ${esc(nm(c))} ${arrow}</a>`};
+function bcVisa(b){
+ const one=b.d.filter(d=>EST[d]),all=b.d.includes('ALL'),eu=b.d.includes('EU');
+ const l=one.length?one:all?EST_C:eu?EST_C.filter(c=>EU.has(c)):[];if(!l.length)return '';
+ return `<h2 class="h2s" style="margin-top:44px">${one.length===1?`El visado para ${esc(nm(one[0]))}`:'El visado, según adónde vayas'}</h2>${eu&&!one.length?'<p class="src" style="margin-top:0">Con pasaporte de la UE no necesitas visado de estudiante.</p>':''}${l.map(c=>`<details class="acc"${l.length===1?' open':''}><summary>${l.length===1?'Qué te pedirán':esc(nm(c))}<i aria-hidden="true"></i></summary><div class="body">${bcRow(c)}</div></details>`).join('')}${one.length===1&&b.d.length===1?viajeBox(null,one[0],'Al llegar'):''}`}
 function becaView(b){
  const s=bcSt(b),im=bcImg(b),reqs=b.r||[];const rel=bcFind('','','').filter(([x])=>x.id!==b.id&&x.l.some(l=>b.l.includes(l))&&(x.d.some(d=>b.d.includes(d))||x.d.some(d=>BC_EUR.has(d))===b.d.some(d=>BC_EUR.has(d)))).slice(0,4);
  const who=b.o==='all'?origSorted:b.o.filter(o=>ORIG.includes(o)).sort((x,y)=>coll.compare(nm(x),nm(y)));
@@ -150,6 +156,7 @@ function becaView(b){
   ${reqs.length?`<div class="bqz rv" id="bqz"><div class="trip-h"><div><p class="eyebrow">Compruébalo en 10 segundos</p><h2 class="h2s" style="margin:0">¿Cumples?</h2></div><div class="trip-n"><b>0</b>/${reqs.length}</div></div><div class="trip-bar"><i></i></div>${reqs.map(r=>`<button type="button" aria-pressed="false" data-rq><span class="tick">${check}</span>${esc(r)}</button>`).join('')}<p class="bqo">Tiene buena pinta. Lee las bases y a por ella.</p></div>`:''}
   ${b.tip?`<div class="note rv"><b>Truco</b>${esc(b.tip)}</div>`:''}
   <h2 class="h2s" style="margin-top:44px">Quién puede pedirla</h2><div class="bwho">${who.map(o=>`<a href="#becas-${o.toLowerCase()}">${esc(nm(o))}</a>`).join('')}</div>${b.chk?'<p class="src">Confirma que tu país está en la lista de la convocatoria: cambia de un año a otro.</p>':b.o==='all'?'<p class="src">Abierta a cualquier nacionalidad.</p>':''}
+  ${bcVisa(b)}
   <p class="src">Fuentes: <a href="${esc(b.u)}" rel="noopener">${esc(b.org)}</a>${b.src2?` · <a href="${esc(b.src2[1])}" rel="noopener">${esc(b.src2[0])}</a>`:''}. Victyc no gestiona becas ni solicitudes.</p>
  </div><aside class="side"><a class="official" href="${esc(b.u)}" rel="noopener"><span>Ir a la web oficial<small>${esc(new URL(b.u).hostname.replace(/^www\./,''))}</small></span>${arrow}</a>
   <button type="button" class="bsvb" data-save="${b.id}" aria-pressed="false">${bcStar}<span>Guardar en mi maleta</span></button>

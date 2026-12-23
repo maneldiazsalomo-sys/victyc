@@ -181,6 +181,11 @@ const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] ?? '');
 
 module.exports = function buildIntl({ ROOT, ORIGIN, BASE }) {
   const T = require('../src/intl/i18n.js');
+  const TIPS = require('../src/intl/tips.js');
+  const VJ = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/viaje.json'), 'utf8'));
+  // «Tu Europa» existe en las lenguas oficiales de la UE; el resto enlaza a la versión inglesa.
+  const YE = new Set('bg cs da de el en et fi fr hr hu it lt lv nl pl pt ro sk sl sv'.split(' '));
+  const EU27 = c => EUX.has(c) && !['IS', 'LI', 'NO', 'CH'].includes(c);
   const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/intl/passports.json'), 'utf8'));
   const DATA = {};
   for (const [o, s] of Object.entries(P.o)) DATA[o] = Object.fromEntries(s.split(',').map(x => x.split(':')));
@@ -207,6 +212,18 @@ module.exports = function buildIntl({ ROOT, ORIGIN, BASE }) {
     const dn = new Intl.DisplayNames([loc], { type: 'region' });
     const name = c => { try { return dn.of(c) || c; } catch { return c; } };
     const coll = new Intl.Collator(loc);
+    const tip = TIPS[l];
+    const cn = new Intl.DisplayNames([loc], { type: 'currency' });
+    // Moneda del destino en el idioma de la página (código ISO 4217 de src/viaje.json)
+    const curOf = d => { const k = (d === 'ES' ? 'EUR' : (VJ[d] || [])[1] || '').split(' / '); return k[0] ? k.map(x => { let n = x; try { n = cn.of(x) || x; } catch (e) {} return n === x ? x : `${n} (${x})`; }).join(' · ') : ''; };
+    const ye = p => `https://europa.eu/youreurope/citizens/${p}/index_${YE.has(l) ? l : 'en'}.htm`;
+    const know = o => {
+      const c = [[tip.e, 'https://digital-strategy.ec.europa.eu/en/policies/112'], [tip.fly, ye('travel/passenger-rights/air')]];
+      if (EU27(o)) c.push([tip.emb, ye('travel/security-and-emergencies/consular-protection')]);
+      if (EUX.has(o)) c.push([tip.ehic, 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/european-health-insurance-card_en']);
+      if (EUX.has(o) && o !== 'CH') c.push([tip.roam, ye('consumers/internet-telecoms/mobile-roaming-costs')]);
+      return `<section class="band ix-tight"><div class="wrap"><h2 class="reveal">${esc(tip.h)}</h2><div class="ix-know stag">${c.filter(x => x[0]).map(([[h, x], u]) => `<div><h3>${esc(h)}</h3><p>${esc(x)}</p><a href="${u}" target="_blank" rel="noopener">${esc(T[l].src)} →</a></div>`).join('')}</div></div></section>`;
+    };
     const money = ([v, cur]) => new Intl.NumberFormat(loc, { style: 'currency', currency: cur, minimumFractionDigits: v % 1 ? 2 : 0 }).format(v);
     const label = st => st.s === 'd' ? fill(t.days, { n: st.n }) : ({ f: t.fm, F: t.free, a: t.eta, e: t.evisa, o: t.voa, v: t.visa, n: t.noadm })[st.s];
     const others = ORIGINS.filter(c => !mine.includes(c)).sort((a, b) => coll.compare(name(a), name(b)));
@@ -322,7 +339,7 @@ ${esim}`;
       const key = (d, img, title) => { const st = d === 'EU' ? (EUX.has(o) ? { s: 'f', ok: true, src: [SRC.eu] } : null) : status(o, d, DATA[o][d]); if (!st) return ''; return `<article class="ix-key reveal"><img src="${BASE}img/${img}.jpg" alt="" loading="lazy"><div><h3>${esc(title)}</h3>${chip(st)}${st.fee ? `<p class="ix-fee"><small>${esc(t.fee)}</small><b class="num">${feeTxt(st)}</b></p>` : (st.s === 'f' ? `<p class="ix-eu">${esc(t.eu_p)}</p>` : '')}${st.note ? `<p class="ix-note">${esc(t[st.note])}</p>` : ''}${st.ok ? `<span class="ix-ok">✓ ${esc(t.ok)}</span>` : ''}${srcs(st)}</div></article>`; };
       const keys = [EUX.has(o) ? key('EU', 'it', t.eu_t) : '', o !== 'GB' ? key('GB', 'gb', name('GB')) : '', key('US', 'us', name('US')), key('CA', 'ca', name('CA'))].join('');
       const etias = !EUX.has(o) && !ETIAS_NO.has(o) ? `<p class="ix-etias reveal"><b>ETIAS</b> ${esc(t.etias)} <a href="${SRC.etias[1]}" target="_blank" rel="noopener">${esc(t.src)}</a></p>` : '';
-      const list = rows.map(([d, st]) => `<details class="ix-row" id="d-${d}" data-g="${GROUP[st.s]}" data-n="${esc(name(d).toLowerCase())}"><summary><i>${d}</i><span class="nm">${esc(name(d))}</span>${chip(st)}${st.ok ? `<span class="ix-ok">✓ ${esc(t.ok)}</span>` : ''}<b class="pl" aria-hidden="true"></b></summary><div class="ix-det">${st.fee ? `<p class="ix-fee"><small>${esc(t.fee)}</small><b class="num">${feeTxt(st)}</b></p>` : ''}${st.note ? `<p class="ix-note">${esc(t[st.note])}</p>` : ''}${st.ok ? srcs(st) : `<span class="ix-src">${esc(t.guide)} · Passport Index 17/02/2026</span>`}<div class="ix-es"></div></div></details>`).join('');
+      const list = rows.map(([d, st]) => `<details class="ix-row" id="d-${d}" data-g="${GROUP[st.s]}" data-n="${esc(name(d).toLowerCase())}"><summary><i>${d}</i><span class="nm">${esc(name(d))}</span>${chip(st)}${st.ok ? `<span class="ix-ok">✓ ${esc(t.ok)}</span>` : ''}<b class="pl" aria-hidden="true"></b></summary><div class="ix-det">${st.fee ? `<p class="ix-fee"><small>${esc(t.fee)}</small><b class="num">${feeTxt(st)}</b></p>` : ''}${st.note ? `<p class="ix-note">${esc(t[st.note])}</p>` : ''}${st.ok ? srcs(st) : `<span class="ix-src">${esc(t.guide)} · Passport Index 17/02/2026</span>`}${curOf(d) ? `<p class="ix-cur"><small>${esc(tip.c)}</small>${esc(curOf(d))}</p>` : ''}<div class="ix-es"></div></div></details>`).join('');
       const stats = [['free', t.st_free, 'f'], ['auth', t.st_auth, 'a'], ['voa', t.voa, 'o'], ['visa', t.st_visa, 'v']];
       const main = `<section class="hero ix-hero ix-oh"><img class="bg" src="${BASE}img/${im}.jpg" alt="" fetchpriority="high"><div class="wrap">
   <div class="crumbs"><a href="${U(l)}">${esc(t.home)}</a> / <span>${esc(nm)}</span></div>
@@ -342,6 +359,7 @@ ${esim}`;
   <p class="ix-none" hidden>${esc(t.none)}</p>
   <p class="ix-small">${esc(fill(t.data_n, { d: REVISION }))}</p>
 </div></section>
+${know(o)}
 ${esim}
 <template id="esimT"><p class="ix-esr"><span>eSIM · ${esc(t.rec)}</span>${AFF.map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener">${n} →</a>`).join('')}</p>${tqTpl(l, t)}${fbTpl(l)}<p class="ix-esr"><small>${esc(t.aff_n)}</small></p></template>`;
       const dir = path.join(ROOT, l, o.toLowerCase());

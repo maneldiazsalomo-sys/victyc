@@ -5,7 +5,73 @@ const UK_ETA=['AR','CL','CR','GT','MX','PA','PY','PE','UY'];
 const latamSet=s=>[...s].filter(c=>c!=='ES').sort((a,b)=>coll.compare(nm(a),nm(b)));
 const chips=l=>`<div class="chipl">${l.map(c=>`<span>${esc(nm(c))}</span>`).join('')}</div>`;
 
+const vjBy=f=>Object.keys(VIAJE).filter(c=>c!=='XK'&&f(VIAJE[c])).sort((a,b)=>coll.compare(nm(a),nm(b)));
+const vjLinks=l=>`<div class="chipl">${l.map(c=>`<a href="${pairLink('ES',c)}">${esc(nm(c))}</a>`).join('')}</div>`;
+const vjAcc=(t,l,x,o)=>`<details class="acc2"${o?' open':''}><summary>${t} (${l.length})</summary>${x?`<p>${x}</p>`:''}${vjLinks(l)}</details>`;
+const vjTips=l=>`<ul>${l.map(c=>`<li><strong>${esc(nm(c))}</strong>: ${esc(VIAJE[c][4])}</li>`).join('')}</ul>`;
+const S_EXT=['Ministerio de Exteriores de España, recomendaciones de viaje por país (consultadas el 23/12/2026)','https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Recomendaciones-de-viaje.aspx'];
+
 const POSTS=[
+ {id:'vuelo-retrasado-cancelado-indemnizacion',cat:'imprevistos',img:'avion',f:'2026-12-23',t:'Vuelo retrasado o cancelado: cuánto te deben y qué cambia en octubre de 2027',
+  d:'De 250 a 600 euros según la distancia. Cuándo te corresponde, qué debe darte la aerolínea mientras esperas y las nuevas normas europeas.',
+  r:['ES-US','MX-ES','CO-ES','AR-ES'],
+  b:`<p>Si tu vuelo sale de un aeropuerto de la Unión Europea, te protegen las normas europeas <strong>sea cual sea tu nacionalidad</strong> y la aerolínea. También si vuelas hacia la UE con una aerolínea europea.</p>
+<h2>Cuánto dinero te corresponde</h2><table class="dt"><tbody><tr><td>Hasta 1.500 km</td><td><strong>250 €</strong></td></tr><tr><td>Más de 1.500 km dentro de la UE, y el resto entre 1.500 y 3.500 km</td><td><strong>400 €</strong></td></tr><tr><td>Más de 3.500 km</td><td><strong>600 €</strong></td></tr></tbody></table><p>Un Bogotá-Madrid o un Ciudad de México-Madrid entran en la última línea. Si te recolocan en otro vuelo y llegas con poco retraso, la aerolínea puede pagar la mitad.</p>
+<h2>Cuándo se cobra</h2><ul><li>Llegas a tu destino con <strong>3 horas o más</strong> de retraso. En vuelos de más de 3.500 km con origen o destino fuera de la UE, el umbral es de 4 horas.</li><li>Te cancelan el vuelo sin avisarte con tiempo.</li><li>No te dejan subir por exceso de reservas.</li></ul><p>No se cobra si la causa es <strong>extraordinaria</strong>, como el mal tiempo. Aun así, conservas el derecho a comida, hotel y vuelo alternativo.</p>
+<h2>Mientras esperas</h2><p>La aerolínea debe darte comida y bebida a partir de 2, 3 o 4 horas de espera, según la distancia, y hotel si tienes que pasar la noche. Si el retraso llega a <strong>5 horas</strong>, puedes renunciar al viaje y pedir que te devuelvan el dinero.</p>
+<h2>Cómo reclamar</h2><details class="acc2" open><summary>1. Guarda las pruebas</summary><p>Tarjeta de embarque, reserva, mensajes de la aerolínea y tiques de lo que gastes.</p></details><details class="acc2"><summary>2. Escribe primero a la aerolínea</summary><p>En su web, con el formulario de reclamación. No hace falta pagar a ningún intermediario.</p></details><details class="acc2"><summary>3. Si no responde o se niega</summary><p>Acude a la autoridad del país donde ocurrió el problema. En España es la Agencia Estatal de Seguridad Aérea (AESA).</p></details>
+<h2>Qué cambia el 23 de octubre de 2027</h2><p>La UE ya ha aprobado la reforma: el <strong>Reglamento (UE) 2026/2202</strong>. Las cantidades no bajan. Hasta esa fecha valen las normas actuales.</p>
+<ul><li>Podrás llevar un <strong>accesorio personal gratis</strong> en cabina: 40×30×15 cm o lo que quepa bajo el asiento.</li><li>El precio que se muestre por defecto incluirá una maleta de mano.</li><li>Si no haces el vuelo de ida, <strong>no podrán anularte la vuelta</strong> ni cobrarte por ello.</li><li>Corregir una errata en tu nombre será gratis al menos una vez, si lo pides 48 horas antes.</li><li>La aerolínea deberá decirte cómo pedir la compensación en 96 horas.</li><li>Tendrás <strong>9 meses</strong> para pedirla y la aerolínea, 30 días para pagar o justificar por qué no.</li><li>Si en 3 horas no te ofrecen otro transporte, podrás buscarlo tú y pedir que te lo paguen, con un límite del 400 % del billete.</li></ul>`,
+  s:[['Tu Europa, derechos de los pasajeros aéreos','https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_es.htm'],['Diario Oficial de la UE, Reglamento (UE) 2026/2202','https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:L_202602202'],['Comisión Europea, acuerdo sobre los derechos de los pasajeros (15/06/2026)','https://transport.ec.europa.eu/news-events/news/commission-welcomes-landmark-agreement-revised-air-passenger-rights-2026-06-15_en']]},
+
+ {id:'paises-vacuna-fiebre-amarilla',cat:'documentos',img:'br',f:'2026-12-23',t:'Qué países exigen la vacuna de la fiebre amarilla: lista completa',
+  d:'Dónde es obligatoria, dónde depende de tu escala y cómo conseguir el certificado, que vale para toda la vida.',
+  r:['ES-GH','ES-NG','ES-BR','ES-TH'],
+  b:()=>{const O=vjBy(x=>x[2]==='O'),R=vjBy(x=>'RFSCPT'.includes(x[2]||'-')),Q=vjBy(x=>x[2]==='B'||x[2]==='Q');return `<p>Hay <strong>${O.length} países</strong> que piden el certificado a todos los viajeros y otros <strong>${R.length}</strong> que solo lo piden según de dónde llegues. Lo segundo pilla a mucha gente: puede bastar con una escala.</p>
+<h2>Obligatoria para todos</h2><p>Sin el certificado pueden no dejarte entrar.</p>${vjLinks(O)}
+<h2>Depende de dónde vengas</h2><p>Si vuelas directo desde España no la necesitas. Sí te la pueden pedir si llegas de un país con fiebre amarilla o haces escala en él, y eso incluye zonas de Sudamérica y África. Míralo si sales de Brasil, Colombia, Perú, Bolivia, Ecuador o Venezuela.</p>${vjAcc('Ver los países',R)}
+<h2>Recomendada, aunque no siempre obligatoria</h2>${vjLinks(Q)}
+<h2>Cómo conseguir el certificado</h2><ul><li>En España, solo en un <strong>Centro de Vacunación Internacional</strong> autorizado. Pide cita con 4 a 6 semanas.</li><li>Vacúnate al menos <strong>10 días antes</strong> del viaje.</li><li>Con <strong>una dosis</strong> basta y el certificado vale <strong>toda la vida</strong>, aunque el tuyo ponga 10 años.</li><li>La tasa oficial es de <strong>19,46 €</strong> por vacuna (modelo 790-058).</li></ul>
+<h2>Quién debe consultarlo antes</h2><details class="acc2"><summary>Bebés y niños</summary><p>No se vacuna a menores de 6 meses. De 6 a 8 meses se valora cada caso. Desde los 9 meses se recomienda si viajan a una zona de riesgo.</p></details><details class="acc2"><summary>Mayores de 60 años</summary><p>El riesgo de efectos graves es mayor: el médico valora si compensa.</p></details><details class="acc2"><summary>Embarazo, lactancia, alergia al huevo o defensas bajas</summary><p>Consúltalo siempre. Si no puedes vacunarte, el centro te da un <strong>certificado médico de exención</strong> para llevar en el viaje.</p></details>
+<h2>¿Y desde América Latina?</h2><p>La lista de países sirve de orientación, pero la vacuna se pone en los centros autorizados de tu país. Confirma el requisito con la embajada del destino.</p>`},
+  s:[S_EXT,['Ministerio de Sanidad, fiebre amarilla: información para el viajero','https://www.sanidad.gob.es/areas/sanidadExterior/laSaludTambienViaja/consejosSanitarios/docs/2023_FiebreAmarilla_ULT_vf.pdf'],['Ministerio de Sanidad, preguntas sobre vacunación internacional','https://www.sanidad.gob.es/areas/sanidadExterior/laSaludTambienViaja/centrosVacunacionInternacional/faq.htm'],['Ministerio de Sanidad, tasa por vacunación internacional','https://www.sanidad.gob.es/areas/sanidadExterior/laSaludTambienViaja/centrosVacunacionInternacional/tasa_Vacunacion_Internacional.htm']]},
+
+ {id:'paises-pasaporte-6-meses-validez',cat:'documentos',img:'th',f:'2026-12-23',t:'Países que piden 6 meses de validez en el pasaporte',
+  d:'La lista completa, los que se conforman con menos y por qué te pueden dejar en tierra con un pasaporte que aún no ha caducado.',
+  r:['ES-TH','ES-ID','ES-EG','ES-CN'],
+  b:()=>{const g=k=>vjBy(x=>x[3]===k),s=g('6'),t=g('3'),u=g('1'),e=g('e');return `<p>Tu pasaporte puede estar en vigor y no servirte. <strong>${s.length} países</strong> piden que le queden al menos <strong>6 meses</strong> de validez, y es la aerolínea quien lo comprueba en el mostrador.</p>
+<h2>Piden 6 meses</h2><p>Son los que indica el Ministerio de Exteriores para quien viaja con pasaporte español.</p>${vjAcc('Ver la lista completa',s,'',1)}
+<h2>Se conforman con menos</h2>${vjAcc('3 meses',t)}${vjAcc('1 mes después de salir',u)}${vjAcc('Válido durante el viaje',e)}
+<h2>¿Y Europa?</h2><p>Para entrar en el espacio Schengen con pasaporte de fuera de la UE bastan 3 meses desde la salida, pero además debe tener menos de 10 años. Lo contamos en <a href="#blog-pasaporte-validez-europa">la regla de los 3 meses y los 10 años</a>.</p>
+<h2>Haz la cuenta en un minuto</h2><ul><li>Mira la fecha de caducidad de tu pasaporte.</li><li>Réstale 6 meses.</li><li>Si tu viaje es después de esa fecha, renuévalo antes de comprar el vuelo.</li></ul><p>Ejemplo: si caduca el 30 de septiembre de 2027, para estos países cuenta como si terminara el 30 de marzo de 2027.</p>
+<h2>Revisa también las páginas</h2><p>Algunos destinos piden una o dos páginas en blanco para sellos y visados. Si te quedan pocas, renuévalo aunque no haya caducado.</p>
+<h2>Con otro pasaporte</h2><p>Esta lista es la de los viajeros españoles. Con otra nacionalidad suele coincidir, pero confírmalo en la embajada del destino. Si vas justo de tiempo, esto te interesa: <a href="#blog-perder-pasaporte-extranjero">qué hacer sin pasaporte en el extranjero</a>.</p>`},
+  s:[S_EXT]},
+
+ {id:'moneda-efectivo-tarjeta-por-pais',cat:'consejos',img:'jp',f:'2026-12-23',t:'Efectivo o tarjeta: qué dinero llevar según el país',
+  d:'Dónde se paga en dólares o en euros, dónde la tarjeta casi no sirve y cuánto efectivo puedes llevar sin declararlo.',
+  r:['ES-JP','ES-CU','ES-VN','ES-EG'],
+  b:()=>{const W=l=>l.filter(c=>VIAJE[c]);const usd=vjBy(x=>x[1]==='USD').filter(c=>c!=='US');return `<p>Cada país tiene sus manías con el dinero. Aquí tienes las que más problemas dan, agrupadas para que encuentres tu destino en segundos.</p>
+<h2>Se paga en dólares de EE. UU.</h2>${vjLinks([...usd,'PA'].sort((a,b)=>coll.compare(nm(a),nm(b))))}<p>En Panamá el dólar convive con el balboa. En Ecuador y El Salvador es la moneda del país.</p>
+<h2>Usan el euro sin ser de la UE</h2>${vjLinks(W(['AD','MC','SM','VA','ME']))}
+<h2>Lleva efectivo: la tarjeta falla</h2>${vjTips(W(['AF','GQ','GW','IQ','JP','LR','NE','NR','RW','SB','SL','SO','UG','UZ']))}
+<h2>La moneda no sale del país</h2><p>Cambia lo justo: luego no podrás recuperarlo en casa.</p>${vjTips(W(['BD','DZ','KH','LY','SL']))}
+<h2>Límites de efectivo más bajos de lo normal</h2><p>Muchos países piden declarar a partir de 10.000 dólares o euros. Estos son más estrictos:</p>${vjTips(W(['CU','EG','KI','MG','MZ','SD','TJ','VN']))}
+<h2>Al entrar o salir de la Unión Europea</h2><p>Si llevas <strong>10.000 euros o más</strong>, o su equivalente en otra moneda, tienes que declararlo en la aduana. Cuentan los billetes, los cheques de viaje y también algunas monedas y lingotes de oro. El límite es <strong>por persona</strong>, y por los menores declaran sus padres. Si no lo haces, pueden retener el dinero y multarte.</p>
+<h2>Tres costumbres que ahorran disgustos</h2><ul><li>Guarda los recibos de cambio: en países como India, Etiopía, Nepal o Sri Lanka te los pueden pedir.</li><li>Cambia en bancos u oficinas autorizadas, nunca en la calle.</li><li>Lleva dos tarjetas distintas y guárdalas separadas.</li></ul>`},
+  s:[S_EXT,['Comisión Europea, control de efectivo en las fronteras de la UE','https://taxation-customs.ec.europa.eu/customs/customs-controls/prohibitions-restrictions/eu-cash-controls_en']]},
+
+ {id:'cuanto-dinero-piden-estudiar-extranjero',cat:'datos',img:'graduacion',f:'2026-12-23',t:'Cuánto dinero te piden para estudiar en el extranjero, país por país',
+  d:'Los fondos que exige el visado de estudiante, cuántas horas puedes trabajar y dónde te dejan quedarte al terminar.',
+  r:['MX-ES','CO-ES','ES-US','AR-DE'],
+  b:()=>{const T=k=>`<ul>${EST_C.filter(c=>EST[c][k]).map(c=>`<li><a href="#estudiar-${c.toLowerCase()}"><strong>${esc(nm(c))}</strong></a>: ${esc(EST[c][k])}</li>`).join('')}</ul>`;return `<p>Para dar un visado de estudiante, casi todos los países quieren ver que puedes mantenerte. La cifra y la forma de demostrarla cambian mucho de uno a otro.</p>
+<h2>Cuánto dinero debes demostrar</h2><p>Es dinero para vivir. La matrícula suele ir aparte.</p>${T('f')}
+<h2>Cuántas horas puedes trabajar</h2>${T('w')}
+<h2>Qué pasa al terminar</h2><p>Muchos países te dejan quedarte un tiempo para buscar empleo.</p>${T('p')}
+<h2>Cómo se demuestra el dinero</h2><details class="acc2" open><summary>Cuenta bloqueada</summary><p>Ingresas el dinero antes de viajar y te lo liberan mes a mes. Es lo habitual en Alemania.</p></details><details class="acc2"><summary>Extractos bancarios</summary><p>Tuyos o de quien te mantiene, con una carta que lo explique si el consulado la pide.</p></details><details class="acc2"><summary>Beca</summary><p>La carta de concesión suele valer como prueba. Mira las <a href="#becas">becas abiertas</a> antes de tocar tus ahorros.</p></details>
+<p>Tienes la comparación completa en <a href="#estudiar">Estudiar fuera</a>.</p>`},
+  get s(){return EST_C.filter(c=>EST[c].f).map(c=>[`${nm(c)}: web oficial`,EST[c].u])}},
+
  {id:'tailandia-30-dias-visado',cat:'novedades',img:'th',f:'2026-12-21',t:'Tailandia recorta a 30 días la entrada sin visado y México y Colombia ya necesitan visado',
   d:'Desde el 15 de septiembre de 2026 se acabaron los 60 días sin visado. Quién sigue entrando libre y quién tiene que pedir el visado electrónico.',
   r:['ES-TH','MX-TH','CO-TH','AR-TH'],

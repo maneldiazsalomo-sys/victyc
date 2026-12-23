@@ -66,9 +66,15 @@
    [
     "Fuente consultada",
     "https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500"
+   ],
+   [
+    "Home Affairs: Temporary Graduate (485)",
+    "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work"
    ]
   ],
-  "rev": "2026-12-22"
+  "rev": "2026-12-23",
+  "f": "29.710 AUD para 12 meses, más el viaje y un año de matrícula",
+  "p": "Visado Temporary Graduate: 2 años con grado o máster, 3 con máster de investigación o doctorado y hasta 18 meses con formación profesional"
  },
  "DE": {
   "n": "Visum zu Studienzwecken (visado nacional de estudios)",
@@ -104,9 +110,14 @@
    [
     "Fuente consultada",
     "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-france_en"
+   ],
+   [
+    "Service-Public: permiso para buscar empleo",
+    "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319?lang=en"
    ]
   ],
-  "rev": "2026-12-22"
+  "rev": "2026-12-23",
+  "p": "1 año para buscar empleo o crear una empresa, con licencia profesional o máster"
  },
  "IT": {
   "n": "Visto per studio + permesso di soggiorno (visado y permiso de residencia por estudios)",
@@ -142,9 +153,14 @@
    [
     "Reglamento de Extranjería (RD 1155/2024), art. 57",
     "https://www.boe.es/boe/dias/2024/11/20/pdfs/BOE-A-2024-24099.pdf"
+   ],
+   [
+    "Migraciones: búsqueda de empleo",
+    "https://ciudadaniaexterior.inclusion.gob.es/web/migraciones/w/20.-autorizacion-de-residencia-para-busqueda-de-empleo-o-inicio-de-proyecto-empresarial"
    ]
   ],
-  "rev": "2026-12-22"
+  "rev": "2026-12-23",
+  "p": "Hasta 24 meses para buscar empleo o emprender, si tienes un título superior. No permite trabajar mientras buscas"
  },
  "PT": {
   "n": "Visto de residência para estudo + autorização de residência temporária",
@@ -156,9 +172,16 @@
    [
     "Fuente consultada",
     "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-portugal_en"
+   ],
+   [
+    "AIMA: estudiantes de enseñanza superior",
+    "https://aima.gov.pt/pt/estudar/autorizacao-de-residencia-emitida-a-estudantes-do-ensino-superior-art-o-91"
    ]
   ],
-  "rev": "2026-12-22"
+  "rev": "2026-12-23",
+  "w": "Puedes trabajar por cuenta ajena o propia además de estudiar",
+  "hl": "Permitido",
+  "p": "Puedes cambiar a un permiso de trabajo"
  },
  "JP": {
   "n": "Ryūgaku (estatus de residencia «Student»)",
@@ -171,9 +194,15 @@
    [
     "Fuente consultada",
     "https://www.studyinjapan.go.jp/en/planning/immigration-procedures/"
+   ],
+   [
+    "Study in Japan: trabajar al terminar",
+    "https://www.studyinjapan.go.jp/en/work-in-japan/employment/"
    ]
   ],
-  "rev": "2026-12-22"
+  "rev": "2026-12-23",
+  "fee": "Unos 15.000 yenes una entrada o 30.000 múltiple (desde el 01/07/2026)",
+  "p": "6 meses para buscar empleo, ampliables otros 6"
  },
  "IE": {
   "n": "Student permission – Stamp 2 (permiso de estudiante)",
@@ -191,20 +220,39 @@
    [
     "Fuente consultada",
     "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-ireland_en"
+   ],
+   [
+    "Inmigración de Irlanda: tasas de visado",
+    "https://www.irishimmigration.ie/preclearance-and-entry-visas-fees/"
    ]
   ],
-  "rev": "2026-12-22"
+  "rev": "2026-12-23",
+  "fee": "60 € una entrada o 100 € múltiple si necesitas visado, más hasta 300 € de registro al llegar"
  },
  "NL": {
   "n": "MVV + verblijfsvergunning studie (visado de larga estancia + permiso de residencia por estudios)",
-  "fee": "La tramita tu universidad",
-  "f": "Cifra en la web del IND",
+  "fee": "254 €. La solicitud la hace tu universidad",
+  "f": "1.130,77 € al mes (2026)",
   "w": "16 h/semana, o jornada completa de junio a agosto. La empresa necesita permiso TWV",
   "h": 16,
   "tip": "No pides el visado tú: lo solicita la universidad que te admite.",
   "u": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-netherlands_en",
-  "s": [],
-  "rev": "2026-12-22"
+  "s": [
+   [
+    "IND: tasas",
+    "https://ind.nl/en/fees-costs-of-an-application"
+   ],
+   [
+    "IND: importes exigidos",
+    "https://ind.nl/en/required-amounts-income-requirements"
+   ],
+   [
+    "IND: año de orientación",
+    "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"
+   ]
+  ],
+  "rev": "2026-12-23",
+  "p": "1 año para buscar trabajo o emprender, con permiso para trabajar. Se pide en los 3 años siguientes"
  },
  "NZ": {
   "n": "Fee Paying Student Visa (visado de estudiante con matrícula)",
@@ -221,14 +269,14 @@
  },
  "KR": {
   "n": "D-2 Student Visa (visado de estudiante)",
-  "fee": "Unos 60 $ (más de 90 días)",
+  "fee": "Unos 60 $ una entrada (más de 90 días) o 90 $ múltiple",
   "w": "Hasta 30 h/semana en grado y 35 en posgrado, con permiso y nivel de coreano (TOPIK)",
   "h": 30,
   "p": "D-10 (búsqueda de empleo) para graduados en Corea",
   "tip": "Sacar el TOPIK 3 (grado) o 4 (posgrado) te deja trabajar desde el principio.",
   "u": "https://www.studyinkorea.go.kr/ko/plan/visaAndStay.do",
   "s": [],
-  "rev": "2026-12-22"
+  "rev": "2026-12-23"
  },
  "BE": {
   "n": "Visa D + permiso de residencia (tarjeta A)",
@@ -237,8 +285,20 @@
   "p": "Hasta 12 meses para buscar empleo o emprender",
   "tip": "Si tu beca es de autoridades belgas o de la UE, no pagas la tasa administrativa.",
   "u": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-belgium_en",
-  "s": [],
-  "rev": "2026-12-22"
+  "s": [
+   [
+    "Bélgica: tasa administrativa 2026",
+    "https://japan.diplomatie.belgium.be/sites/default/files/2026-01/Administrative%20fee.pdf"
+   ],
+   [
+    "Bélgica: visado de estudiante",
+    "https://republicofkorea.diplomatie.belgium.be/en/travel-belgium/visa-belgium/visa-long-stays-over-90-days/student-visa"
+   ]
+  ],
+  "rev": "2026-12-23",
+  "fee": "251 € en universidad pública o 242 € en centro privado (2026), más la tasa del visado",
+  "f": "1.062 € al mes si usas cuenta bloqueada",
+  "t": "Sin plazo fijo. Puedes pedirlo hasta 6 meses antes"
  },
  "SE": {
   "n": "Uppehållstillstånd för studier (permiso de residencia por estudios)",
@@ -260,8 +320,14 @@
   "p": "6 meses para buscar empleo",
   "tip": "Los primeros 6 meses no puedes trabajar: lleva ahorros para ese periodo.",
   "u": "https://www.sem.admin.ch/en/faq-working",
-  "s": [],
-  "rev": "2026-12-22"
+  "s": [
+   [
+    "Embajada de Suiza en España: visados nacionales",
+    "https://www.schweiz-spanien.eda.admin.ch/es/documentos-visado-nacional"
+   ]
+  ],
+  "rev": "2026-12-23",
+  "t": "De 8 a 12 semanas"
  },
  "AT": {
   "n": "Aufenthaltsbewilligung – Student (permiso de residencia temporal de estudiante)",
@@ -270,8 +336,16 @@
   "p": "12 meses para buscar empleo",
   "tip": "Pide la prórroga de búsqueda de empleo antes de que caduque tu permiso de estudiante.",
   "u": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-austria_en",
-  "s": [],
-  "rev": "2026-12-22"
+  "s": [
+   [
+    "OeAD: permiso de estudiante",
+    "https://oead.at/en/to-austria/entry-and-residence/residence-permit-student-no-mobility-programme"
+   ]
+  ],
+  "rev": "2026-12-23",
+  "fee": "218 €",
+  "f": "722,58 € al mes si tienes menos de 24 años; 1.308,39 € desde los 24 (2026)",
+  "t": "Hasta 90 días. Pídelo entre 3 y 6 meses antes"
  },
  "MX": {
   "n": "Visa de residente temporal estudiante",
@@ -281,8 +355,14 @@
   "t": "Hasta 10 días hábiles con la documentación completa",
   "tip": "Al llegar, tienes 30 días para tramitar la tarjeta de residente temporal en el INM.",
   "u": "https://embamex.sre.gob.mx/espana/index.php/documentacion-a-mexicanos/509-visa-de-residente-temporal-estudiante",
-  "s": [],
-  "rev": "2026-12-22"
+  "s": [
+   [
+    "SRE: visa de residencia temporal",
+    "https://www.miconsulado.sre.gob.mx/visasmexicanas/visa/visa-de-residencia-temporal/"
+   ]
+  ],
+  "rev": "2026-12-23",
+  "fee": "56 $"
  },
  "CL": {
   "n": "Permiso de Residencia Temporal para Estudiante",
@@ -291,7 +371,18 @@
   "h": 30,
   "tip": "Solo se solicita desde fuera de Chile, en el Portal de Trámites Digitales.",
   "u": "https://serviciomigraciones.cl/residencia-temporal/subcategorias/estudiantes",
-  "s": [],
-  "rev": "2026-12-22"
+  "s": [
+   [
+    "Migraciones: aranceles",
+    "https://serviciomigraciones.cl/en/immigration-fees/"
+   ],
+   [
+    "Migraciones: cambio de subcategoría",
+    "https://serviciomigraciones.cl/en/residencia-temporal-permit/change-of-subcategory-or-status/"
+   ]
+  ],
+  "rev": "2026-12-23",
+  "fee": "Depende de tu nacionalidad: consulta la tabla oficial",
+  "p": "Puedes pedir otro permiso temporal desde Chile en los 90 días antes de que caduque el tuyo, si cumples sus requisitos"
  }
 }

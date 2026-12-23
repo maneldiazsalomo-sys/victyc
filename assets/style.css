@@ -775,3 +775,8 @@ nav.main>a,.dd>a{white-space:nowrap}
 .vj small{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}.vj b{display:block;font-size:16px;line-height:1.3}.vj b.t{font-weight:500;font-size:15px}
 .vj span{display:block;font-size:14px;color:var(--mute);line-height:1.35;margin-top:3px}
 .vjs{margin-top:12px}
+
+/* Visado dentro de la ficha de beca */
+.bvi{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px}.bvi li{margin:0;font-size:16px;line-height:1.4}.bvi small{display:block;font-size:13px;color:var(--mute)}
+.chipl a{border:1px solid var(--line);border-left:3px solid var(--red);padding:9px 12px;font-size:15px;font-weight:500;border-radius:4px;text-decoration:none;color:var(--ink)}.chipl a:hover{background:var(--soft)}
+.post table.dt tbody tr:not(.L){cursor:default}

@@ -174,6 +174,7 @@ const POSTS=[
   d:'Pasaporte, autorizaciones, seguro, copias y teléfonos de emergencia. Repásala dos semanas antes de salir.',
   r:['ES-US','MX-ES','CO-ES'],
   b:`<p>La mayoría de problemas en la frontera se evitan con una revisión tranquila unas semanas antes. Esta es la nuestra. Puedes ir marcando cada punto.</p>
+<h2>Cuatro errores que te dejan en tierra</h2><div class="ytsh"><iframe src="https://www.youtube-nocookie.com/embed/q5FVgsxBrPM?rel=0" title="4 errores que te dejan en tierra" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 <ol class="check">
 <li><label><input type="checkbox"> <span><strong>Validez del pasaporte.</strong> Mira cuántos meses te pide el destino. En Europa, 3 meses tras la salida y expedido hace menos de 10 años. <a href="#blog-pasaporte-validez-europa">Más</a></span></label></li>
 <li><label><input type="checkbox"> <span><strong>Visado o autorización.</strong> Busca tu ruta en Victyc y pide el trámite solo en la web oficial.</span></label></li>

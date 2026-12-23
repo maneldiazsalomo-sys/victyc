@@ -686,6 +686,29 @@ const STEPS={
 };
 
 const GUIDES=[
+ {id:"cuanto-cuesta-visa-americana",rev:"23/12/2026",t:"Cuánto cuesta la visa americana en 2026: tasa, cita y otros pagos",d:"La tasa oficial es de 185 dólares por persona. La cita no se paga aparte. Tabla de precios por tipo de visa y los cobros extra que pueden sumarse.",r:["MX-US","CO-US","PE-US","EC-US","AR-US"],
+  b:`<p>El trámite de la visa americana de turismo o negocios (B1/B2) cuesta <strong>185 dólares por persona</strong>. Es la tasa de solicitud, que el sistema oficial llama arancel MRV, y la pagan todos los solicitantes, <strong>niños incluidos</strong>.</p>
+<div class="note"><b>En resumen</b>Agendar la cita <strong>no tiene un costo aparte</strong>: va incluida en los 185 dólares. Quien te cobre «por la cita» es un intermediario, no el consulado.</div>
+<h2>Precio según el tipo de visa</h2>
+<table class="tbl"><thead><tr><th>Tasa</th><th>Tipos de visa</th></tr></thead><tbody>
+<tr><td><strong>185 USD</strong></td><td>B (turismo, negocios, tratamiento médico), C (tránsito), D (tripulación), F y M (estudiantes), I (periodistas), J (intercambio)</td></tr>
+<tr><td><strong>205 USD</strong></td><td>H (trabajo temporal), L (traslado dentro de la empresa), O, P, Q y R</td></tr>
+<tr><td><strong>265 USD</strong></td><td>K (prometido o cónyuge de ciudadano estadounidense)</td></tr>
+<tr><td><strong>315 USD</strong></td><td>E1, E2 y E3 (tratados e inversión)</td></tr>
+</tbody></table>
+<h2>Lo que tienes que saber antes de pagar</h2><ul><li><strong>No se devuelve</strong>, tampoco si te niegan la visa, y no se puede pasar a otra persona.</li><li>Sirve para <strong>una sola solicitud</strong> y vence a los <strong>365 días</strong> del pago.</li><li>Solo vale en el país donde la pagaste.</li><li>Puedes cancelar o reprogramar la cita en el mismo país sin pagar de nuevo.</li><li>Si pagas en efectivo, el pago tarda unos días hábiles en registrarse antes de poder agendar.</li></ul>
+<h2>Pagos que pueden sumarse</h2>
+<details class="acc2" open><summary>Cita prioritaria de pago: 750 dólares</summary><p>Es opcional y solo existe en ciertos países: adelanta la entrevista de una visa B a los siguientes 10 días laborables. No garantiza la visa. Está explicada en la <a href="#guia-cita-visa-americana">guía de la cita</a>.</p></details>
+<details class="acc2"><summary>Arancel de reciprocidad</summary><p>Según tu nacionalidad y el tipo de visa, puede cobrarse un arancel adicional al emitir la visa. Se consulta por país en la <a href="https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country.html" rel="noopener">tabla de reciprocidad</a> del Departamento de Estado.</p></details>
+<details class="acc2"><summary>Arancel SEVIS, solo estudiantes e intercambio</summary><p>Quien pide una visa F, M o J paga además el arancel SEVIS, por separado, y debe presentar el comprobante antes de que le emitan la visa.</p></details>
+<details class="acc2"><summary>«Visa integrity fee»: 250 dólares</summary><p>Una ley de EE. UU. de 2025 prevé esta tasa adicional. A 23/12/2026 la página oficial de tasas del Departamento de Estado no la incluye, pero la Universidad de Boston avisa a sus estudiantes de que <a href="https://www.bu.edu/isso/2026/05/19/visa-integrity-fee/" rel="noopener">algunos consulados ya la cobran</a> al aprobar la visa. Cuenta con ella en tu presupuesto y confírmala en la web de tu embajada.</p></details>
+<h2>¿Y el formulario DS-160?</h2><p>Llenar el <a href="#guia-ds-160">DS-160</a> es gratis. Se paga solo la tasa de solicitud.</p>
+<h2>Por país</h2><p>Cómo y dónde se paga cambia según el país: <a href="#guia-visa-americana-mexico">México</a>, <a href="#guia-visa-americana-colombia">Colombia</a>, <a href="#guia-visa-americana-peru">Perú</a> y <a href="#guia-visa-americana-ecuador">Ecuador</a>.</p>
+<h2>Preguntas frecuentes</h2>
+<details class="acc2"><summary>¿Cuánto cuesta la cita para la visa?</summary><p>Nada aparte. La cita se agenda después de pagar la tasa de 185 dólares, sin otro cobro.</p></details>
+<details class="acc2"><summary>¿Los niños pagan lo mismo?</summary><p>Sí. Todos los solicitantes pagan la tasa, incluidos los niños.</p></details>
+<details class="acc2"><summary>Me negaron la visa. ¿Me devuelven el dinero?</summary><p>No. La tasa se paga por tramitar la solicitud, se emita o no la visa.</p></details>`,
+  s:[["Departamento de Estado de EE. UU., aranceles de visa (sistema oficial de citas, México)","https://ais.usvisa-info.com/es-mx/niv/information/fee"],["Aranceles de visa en Perú","https://ais.usvisa-info.com/es-pe/niv/information/fee"],["Departamento de Estado de EE. UU., tasas de visado","https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"]]},
  {id:"visa-americana-peru",rev:"22/12/2026",t:"Visa americana desde Perú: pasos, costo y cita en Lima",d:"Cuánto cuesta, cómo pagar, las dos citas (CAS y entrevista) y qué llevar si solicitas la visa de EE. UU. en Perú.",r:["PE-US"],
   b:`<p>Los peruanos necesitan la <strong>visa de visitante B1/B2</strong> para viajar a Estados Unidos por turismo o negocios. La tasa es de <strong>185 dólares</strong> por persona, niños incluidos, y no es reembolsable ni transferible.</p>
 <h2>Los pasos, en orden</h2><ol><li>Llena el formulario <strong>DS-160</strong> en <a href="https://ceac.state.gov/genniv/">ceac.state.gov</a> y guarda el número de confirmación. Te lo explicamos en la <a href="#guia-ds-160">guía del DS-160</a>.</li><li>Crea una cuenta en <a href="https://ais.usvisa-info.com/es-pe/niv">ais.usvisa-info.com</a>, el sistema oficial de citas para Perú.</li><li>Paga la tasa: en efectivo, con la hoja de pago que te da el sistema (tarda hasta <strong>2 días hábiles</strong> en registrarse), o con tarjeta de crédito.</li><li>Programa la cita del <strong>CAS</strong> (huellas y foto) al menos un día antes de la entrevista consular.</li><li>Acude a las dos citas. La Sección Consular está en la Embajada en Lima.</li></ol>
@@ -1377,7 +1400,7 @@ const VW=o=>o==='ES'||o==='GQ'?'visado':'visa';
 const IMG={US:'us',FR:'fr',GB:'gb',JP:'jp',IT:'it',ES:'es',MX:'mx',PE:'pe',BR:'br',AU:'au',TH:'th',CA:'ca',PT:'pt',DE:'de',CN:'cn',AR:'ar',CO:'co'};
 for(const c of 'tr ma eg id vn in lk jo ae kr cu do ke tz tn nz mv sg my ph kh np sn za qa cv pa cl ec cr uy py bo gt gr nl ch at be bg hr cy cz dk ee fi hu ie is lv lt lu mt no pl ro sk si se ad al me rs ba ge am om mc hn sv ni uz tw mu sc et'.split(' '))IMG[c.toUpperCase()]=c;
 const img=c=>IMG[c]?`img/${IMG[c]}.jpg`:null;
-const GIMG={'visa-americana-peru':'us','visa-americana-ecuador':'us','cita-visa-americana':'us','eta-canada-mexico':'ca','visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion'};
+const GIMG={'cuanto-cuesta-visa-americana':'us','visa-americana-peru':'us','visa-americana-ecuador':'us','cita-visa-americana':'us','eta-canada-mexico':'ca','visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion'};
 const counts=o=>{const c={};let t=0;for(const d of DESTS){if(d===o)continue;const k=st(REQ[o][d])[1];c[k]=(c[k]||0)+1;t++}return [c,t]};
 const label=(o,d)=>{const s=st(REQ[o][d]);return `<span class="tag"><i class="sq s-${s[1]}"></i>${esc(s[0])}</span>`};
 

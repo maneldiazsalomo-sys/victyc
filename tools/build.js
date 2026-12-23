@@ -64,7 +64,7 @@ function page(tpl, { h, title, desc, url, main, noindex, date }) {
     .replaceAll('{{URL}}', url)
     .replaceAll('{{ORIGIN}}', ORIGIN)
     .replaceAll('{{BASE}}', BASE)
-    .replace('{{MAIN}}', () => main);
+    .replace('{{MAIN}}', () => main.replace(/(<section class="phead[^>]*>\s*)<img /, '$1<img fetchpriority="high" '));  // la foto de cabecera es lo primero que se pinta
 }
 
 (async () => {

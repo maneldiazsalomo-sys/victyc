@@ -278,6 +278,133 @@ REQ.EC.CN='30';PAIR['EC-CN']={rev:'22/12/2026',name:'Exención de visado',full:'
 /* Chipre: aplica la lista común de la UE, aunque no esté en Schengen */
 addV('CY',['Reglamento (UE) 2018/1806, anexo I, versión consolidada del 30/12/2025','https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02018R1806-20251230'],[],L('BO CU DO EC GQ'));
 
+/* España, tercera tanda (23/12/2026). Misma fuente: recomendaciones de viaje del Ministerio de Asuntos Exteriores */
+const SEG='Antes de decidir el viaje, lee el apartado de seguridad de Exteriores.';
+const VAN=['Visado','Antes de viajar'];
+const ESR3={
+ PW:['90','Entrada sin visado','Sin visado: hasta 90 días',[d90(),PV('6 meses')],['Te pedirán el billete de salida.','Al salir se paga en efectivo un impuesto en el aeropuerto.'],'Palaos','04/07/2024'],
+ KI:['90','Entrada sin visado','Sin visado: hasta 90 días en 12 meses',[d90('Máximo en 12 meses'),PV('6 meses')],['Lleva dos páginas libres en el pasaporte, billete de salida y prueba de fondos.'],'Kiribati','27/11/2026'],
+ SB:['90','Entrada sin visado','Sin visado: hasta 90 días',[d90('Como turista'),PV('6 meses')],[],'Islas Salomón','15/04/2026'],
+ TL:['90','Entrada sin visado','Sin visado: hasta 90 días en 180',[d90('Límite en un periodo de 180 días'),PV('6 meses')],['La exención no permite trabajar.'],'Timor Oriental','18/06/2025'],
+ KN:['90','Entrada sin visado','Sin visado: hasta 90 días',[d90('Como turista'),PV('6 meses')],['Se pide billete de ida y vuelta.'],'San Cristóbal y Nieves','27/10/2026'],
+ AG:['90','Entrada sin visado','Sin visado: estancia inicial de 3 meses',[['3 meses','Estancia inicial'],PV('6 meses')],['Si tu billete de vuelta es anterior, te dan permiso solo hasta esa fecha.'],'Antigua y Barbuda','27/10/2026'],
+ GD:['90','Entrada sin visado','Sin visado: menos de 3 meses',[['3 meses','Límite de la estancia'],PV('6 meses')],['Lleva una hoja libre en el pasaporte y el billete de vuelta.'],'Granada','14/12/2026'],
+ VC:['90','Entrada sin visado','Sin visado: menos de 3 meses',[['3 meses','Límite de la estancia'],PV('6 meses')],[],'San Vicente y las Granadinas','14/12/2026'],
+ TO:['30','Entrada sin visado','Sin visado: hasta 30 días',[['30 días','Estancia máxima'],PV('6 meses')],['Necesitas billete de salida del país.'],'Tonga','03/06/2026'],
+ TV:['30','Entrada sin visado','Sin visado: hasta 30 días',[['30 días','Estancia máxima como turista'],PV('6 meses')],['Lleva billete de salida y prueba de fondos.'],'Tuvalu','22/12/2026'],
+ FM:['30','Entrada sin visado','Sin visado: hasta 30 días',[['30 días','Estancia máxima'],PV('180 días')],['Necesitas billete de salida a otro país.'],'Micronesia','08/04/2026'],
+ MH:['30','Entrada sin visado','Sin visado: menos de 30 días',[['30 días','Límite de la estancia'],PV('6 meses')],['Se pide billete de salida.'],'Islas Marshall','04/07/2024'],
+ VU:['30','Entrada sin visado','Sin visado: menos de 30 días',[['30 días','Límite como turista'],PV('6 meses')],[],'Vanuatu','22/12/2026'],
+ KG:['30','Entrada sin visado','Sin visado: menos de 30 días en 60',[['30 días','Límite en un periodo de 60 días'],PV('6 meses')],[],'Kirguistán','22/06/2026'],
+ KZ:['30','Entrada sin visado','Sin visado: hasta 30 días',[['30 días','Por entrada, 90 en 180 días'],['Julio de 2027','QazETA obligatoria en todo el país']],['La autorización electrónica QazETA es gratuita y se pide al menos 72 horas antes.','Ya se exige en algunos pasos fronterizos. En los aeropuertos de Astaná y Almaty, desde el 1 de enero de 2027, y en el resto, desde el 1 de marzo de 2027.','La exención no vale para trabajo ni negocios.'],'Kazajstán','18/11/2026'],
+ MN:['30','Exención de visado','Sin visado: hasta 30 días',[['30 días','Estancia máxima por turismo'],PV('6 meses')],['La exención publicada llega hasta el 31/12/2026. Para viajar en 2027, confirma antes si la han prorrogado.'],'Mongolia','20/01/2026'],
+ BY:['30','Exención de visado','Sin visado: hasta 30 días',[['30 días','Estancia máxima'],PV('6 meses')],['La exención publicada llega hasta el 31/12/2026. Para viajar en 2027, confirma antes si la han prorrogado.','Si te quedas 5 días o más, hay que registrarse. En los hoteles lo hace el propio hotel.'],'Bielorrusia','29/10/2026'],
+ GM:['28','Entrada sin visado','Sin visado de pago: menos de 28 días',[['28 días','Límite por turismo, por el aeropuerto de Banjul'],['20 €','Tasa al entrar y otra al salir']],['El pasaporte debe valer más de 6 meses.'],'Gambia','04/03/2025'],
+ LS:['14','Entrada sin visado','Sin visado: hasta 14 días',[['14 días','Estancia máxima por turismo'],PV('30 días tras la salida')],['El pasaporte necesita 2 páginas libres.'],'Lesoto','09/12/2026'],
+ SZ:['f','Entrada sin visado','Sin visado para turismo',[['Sin visado','Para ciudadanos de la UE'],PV('3 meses')],['El pasaporte necesita 2 páginas libres.','La página de Exteriores no indica el máximo de días: confírmalo antes de viajar.'],'Esuatini','14/12/2026'],
+ ZM:['f','Entrada sin visado','Sin visado para turismo',[['Sin visado','Para viajeros españoles'],PV('6 meses')],['El pasaporte necesita 3 páginas libres.','La página de Exteriores no indica el máximo de días: confírmalo antes de viajar.'],'Zambia','09/06/2026'],
+ HT:['f','Entrada sin visado','Sin visado, con tasa de entrada',[['10 $','Tasa turística al entrar'],PV('6 meses')],['Exteriores desaconseja todo viaje a Haití.'],'Haití','13/05/2026'],
+ MD:['f','Entrada sin visado','Entrada con DNI o pasaporte',[['DNI o pasaporte','Válidos para entrar'],['Viñeta','Si entras con coche matriculado fuera']],['La página de Exteriores no indica el máximo de días: confírmalo antes de viajar.'],'Moldavia','24/06/2025'],
+ LB:['o','Sello de entrada a la llegada','Sello gratuito en el aeropuerto de Beirut',[['1 mes','Validez del sello'],['0 €','Precio en el aeropuerto']],['También puedes pedir el visado en la Embajada.','Un sello de Israel en el pasaporte impide la entrada.','Exteriores desaconseja el viaje salvo extrema necesidad.'],'Líbano','14/12/2026'],
+ KM:['o','Visado a la llegada','Visado en el aeropuerto',[['30 €','Precio del visado'],['45 días','Duración, una entrada']],['El pasaporte debe valer más de 6 meses.'],'Comoras','18/05/2026'],
+ SO:['o','Visado a la llegada','Visado en embajada o a la llegada',[['60 $','En efectivo, una entrada'],['1 mes','Validez del visado']],['El pasaporte debe valer 6 meses.',SEG],'Somalia','28/05/2026'],
+ BI:['e','Visado obligatorio','Visado en línea o en el aeropuerto',[['90 $','Precio del visado'],['1 mes','Estancia que permite']],['En línea, pídelo al menos 15 días antes.','La vacuna de la fiebre amarilla es obligatoria.'],'Burundi','06/05/2026'],
+ SY:['e','Visado obligatorio','Visado en línea o a la llegada',[['Visado','En línea, en el aeropuerto de Damasco o en la frontera'],['15 días','Si te quedas más, hay que presentarse a la policía']],['Un sello de Israel en el pasaporte impide la entrada.',SEG],'Siria','14/12/2026'],
+ SL:['e','Visado obligatorio','Visado antes de viajar, también en línea',[['30 días','Duración habitual'],PV('6 meses')],[],'Sierra Leona','25/11/2026'],
+ BF:['e','e-Visa','Visado electrónico antes de viajar',[['e-Visa','Se lleva impresa'],['A la llegada','No se expiden visados']],[SEG],'Burkina Faso','19/05/2025'],
+ PG:['e','Visado obligatorio','Visado en línea antes de viajar',[['Visado','Se pide en línea'],PV('6 meses')],['Lleva billete de salida y prueba de fondos.',SEG],'Papúa Nueva Guinea','15/04/2026'],
+ GA:['e','Visado obligatorio','Visado en embajada o en línea',[['e-Visa','Autorización previa, se recoge en Libreville'],PV('6 meses')],['Con la vía en línea se paga en efectivo al llegar.'],'Gabón','01/06/2026'],
+ TD:['e','Visado obligatorio','Visado en línea antes de viajar',[['En línea','Única vía con pasaporte ordinario'],PV('6 meses')],['Desde el 21/05/2026 no se acepta otro visado que el tramitado en línea.',SEG],'Chad','18/12/2026'],
+ SS:['e','Visado obligatorio','Visado en embajada o en línea',[VAN,PV('6 meses')],['El pasaporte necesita 2 hojas libres.',SEG],'Sudán del Sur','28/03/2025'],
+ IQ:['e','Visado obligatorio','Visado en línea antes de viajar',[['160 $','Precio aproximado'],PV('6 meses')],['Es para el Irak federal. El Kurdistán iraquí tiene su propio visado, que no vale para el resto del país.',SEG],'Irak','10/12/2026'],
+ GN:['e','Visado obligatorio','Visado antes de viajar, se pide en línea',[['En línea','Plataforma de la policía de fronteras'],['Embajada','Conviene contactar antes, en Madrid']],[],'Guinea','25/11/2026'],
+ IR:['v','Visado obligatorio','Visado con presolicitud en línea',[['Presolicitud','En la web oficial, con tiempo'],PV('6 meses')],['Un sello o visado de Israel en el pasaporte impide la entrada.',SEG],'Irán','10/12/2026'],
+ YE:['v','Visado obligatorio','Visado antes de viajar',[VAN,PV('6 meses')],['No se expide en el aeropuerto.','Un sello o visado de Israel en el pasaporte impide la entrada.',SEG],'Yemen','05/02/2026'],
+ CF:['v','Visado obligatorio','Visado antes de viajar, en la Embajada en París',[VAN,PV('6 meses')],['La vacuna de la fiebre amarilla es obligatoria.','Exteriores desaconseja viajar al país.'],'República Centroafricana','18/12/2026'],
+ LY:['v','Visado obligatorio','No se emiten visados de turismo',[['Turismo','Sin visados por ahora'],PV('6 meses')],['Solo hay visados de trabajo, misión, visita o reagrupación, con invitación.',SEG],'Libia','16/11/2026'],
+ CD:['v','Visado obligatorio','Visado antes de viajar, en la Embajada en Madrid',[VAN,['Fiebre amarilla','Vacuna obligatoria']],[SEG],'República Democrática del Congo','18/08/2026'],
+ CG:['v','Visado obligatorio','Visado antes de viajar, en la Embajada en París',[VAN,['París','Embajada que lo tramita']],[],'República del Congo','04/07/2024'],
+ ML:['v','Visado obligatorio','Visado antes de viajar',[VAN,PV('6 meses')],['No se expide en la frontera.',SEG],'Mali','30/04/2026'],
+ LR:['v','Visado obligatorio','Visado antes de viajar',[VAN,PV('6 meses')],['No se puede obtener en el aeropuerto.'],'Liberia','25/03/2024'],
+ NR:['v','Visado obligatorio','Visado antes de viajar',[VAN,PV('6 meses')],['Lleva billete de salida y reserva de alojamiento.'],'Nauru','15/04/2026'],
+ ER:['v','Visado obligatorio','Visado antes de viajar',[VAN,PV('6 meses')],[],'Eritrea','28/02/2025'],
+ NE:['v','Visado obligatorio','Visado antes de viajar, en la Embajada en Bruselas',[VAN,PV('6 meses')],['No se expide en el aeropuerto ni en la frontera.',SEG],'Níger','09/02/2026'],
+ SD:['v','Visado obligatorio','Visado antes de viajar',[VAN,PV('6 meses')],['Hay que registrarse en los 3 días siguientes a la llegada.',SEG],'Sudán','28/02/2025'],
+ GW:['v','Visado obligatorio','Visado antes de viajar, en la Embajada en Madrid',[VAN,PV('6 meses')],[],'Guinea-Bissau','19/03/2026'],
+ AF:['v','Visado obligatorio','Visado antes de viajar',[VAN,['Frontera','No se expiden visados']],['El visado debe valer hasta el día de salida.',SEG],'Afganistán','24/04/2026'],
+ KP:['v','Visado obligatorio','Visado antes de viajar',[VAN,PV('6 meses')],['Se entra desde China o Rusia: cumple también sus requisitos.'],'Corea del Norte','02/12/2026']
+};
+for(const d in ESR3){const [c,name,full,facts,notes,slug,f]=ESR3[d];if(!REQ.ES[d])continue;REQ.ES[d]=c;PAIR['ES-'+d]={...esExt(d,slug,f),rev:'23/12/2026',name,full,facts,notes}}
+
+/* Latinoamérica, segunda tanda (23/12/2026). Cada bloque lleva su fuente oficial */
+const addR=(d,src,code,list,name,full,facts,notes)=>{for(const o of list){REQ[o][d]=code;PAIR[o+'-'+d]={rev:'23/12/2026',url:src[1],urlName:new URL(src[1]).hostname.replace(/^www\./,''),src:[src],guide:null,name,full,facts,notes:notes||[]}}};
+const LAT=L('AR BO CL CO CR CU DO EC SV GT GQ HN MX NI PA PY PE UY VE');
+const sin=(...x)=>LAT.filter(o=>!x.includes(o));
+/* Nueva Zelanda */
+const NZS=['Inmigración de Nueva Zelanda, países con exención de visado (en inglés)','https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/visa-waiver-countries-and-territories/'];
+addR('NZ',NZS,'a',L('AR CL MX UY'),'NZeTA','Autorización electrónica NZeTA, sin visa',[['3 meses','Límite de la estancia'],['NZeTA','Se pide antes de viajar']],['Lleva billete de salida y prueba de fondos.']);
+addR('NZ',NZS,'v',sin('AR','CL','MX','UY'),'Visa de visitante','Visa de visitante antes de viajar',[['Visa','Antes de viajar'],['NZeTA','No disponible con este pasaporte']]);
+/* Filipinas */
+const PHS=['Gobierno de Filipinas, eVisaPH: entrada sin visado (en inglés)','https://evisa.gov.ph/page/policy?l1=Non-Immigrant+Visas&amp=&l2=Free+to+enter+the+Philippines+without+Visa'];
+addR('PH',PHS,'30',sin('CU'),'Entrada sin visa','Sin visa: hasta 30 días',[['30 días','Estancia inicial'],['6 meses','Vigencia del pasaporte tras la estancia']],['Necesitas billete de vuelta o de salida a otro país.']);
+addR('PH',PHS,'v',['CU'],'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['Consulado','Dónde se pide']]);
+/* Singapur */
+addR('SG',['Autoridad de Inmigración de Singapur, países que necesitan visado (25/11/2026, en inglés)','https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines'],'f',LAT,'Entrada sin visa','Sin visa para turismo',[['Sin visa','Tu país no está en la lista que la exige'],['3 días antes','Plazo para enviar la SG Arrival Card']],['En la frontera te asignan los días y te los envían por correo electrónico.']);
+/* Vietnam. CL, CU y PA quedan fuera: pueden tener exención propia sin comprobar */
+addR('VN',['Departamento de Inmigración de Vietnam, portal de la e-Visa (en inglés)','https://evisa.gov.vn/'],'e',sin('CL','CU','PA'),'e-Visa','Visa electrónica antes de viajar',[['25 $','Una entrada (50 $ entradas múltiples)'],['90 días','Validez máxima']],['La tasa no se devuelve si la deniegan.','Solo vale para los puestos fronterizos de la lista oficial.']);
+/* Corea del Sur */
+const KRS=['K-ETA, web oficial de Corea: países que pueden pedirla (en inglés)','https://www.k-eta.go.kr/portal/guide/viewetaalification.do'];
+const KRX=['La K-ETA cuesta 10.000 wones.','Corea exime de la K-ETA a algunos países hasta el 31/12/2027. Al elegir tu nacionalidad, la web oficial avisa si el tuyo está exento.'];
+addR('KR',KRS,'a',L('AR CL CR DO EC SV GT NI PA PE UY VE'),'K-ETA','Sin visa, con autorización K-ETA',[['90 días','Estancia máxima'],['K-ETA','Se pide antes de volar']],KRX);
+addR('KR',KRS,'a',L('HN PY'),'K-ETA','Sin visa, con autorización K-ETA',[['30 días','Estancia máxima'],['K-ETA','Se pide antes de volar']],KRX);
+addR('KR',KRS,'v',L('BO CU GQ'),'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['K-ETA','No disponible con este pasaporte']]);
+/* Malasia: páginas de sus embajadas */
+const kln=(c,n)=>[`Embajada de Malasia en ${n}, requisitos para extranjeros (en inglés)`,`https://www.kln.gov.my/web/${c}/requirement_foreigner`];
+const MYN=['Rellena la tarjeta de llegada digital (MDAC) en los 3 días anteriores.'];
+const my=(src,code,list,n,cap)=>addR('MY',src,code,list,'Entrada sin visa','Sin visa: '+n,[[cap,'Límite de la estancia'],['MDAC','Tarjeta de llegada digital']],MYN);
+my(kln('per_lima','Lima'),'90',['PE'],'menos de 90 días','90 días');
+my(kln('per_lima','Lima'),'30',['BO','PA'],'menos de 30 días','30 días');
+my(kln('chl_santiago','Santiago'),'30',['CL','EC'],'hasta 30 días','30 días');
+my(kln('mex_mexico-city','Ciudad de México'),'30',['MX'],'hasta 30 días','30 días');
+my(kln('mex_mexico-city','Ciudad de México'),'30',L('CR SV GT HN'),'hasta 1 mes','1 mes');
+addR('MY',kln('arg_buenos-aires','Buenos Aires'),'90',['AR','UY'],'Permiso a la llegada','Permiso de entrada a la llegada: hasta 3 meses',[['3 meses','Estancia máxima'],['6 meses','Vigencia mínima del pasaporte']],MYN);
+addR('MY',kln('arg_buenos-aires','Buenos Aires'),'30',['PY'],'Permiso a la llegada','Permiso de entrada a la llegada: hasta 1 mes',[['1 mes','Estancia máxima'],['6 meses','Vigencia mínima del pasaporte']],[...MYN,'La vacuna de la fiebre amarilla es obligatoria.']);
+PAIR['AR-MY'].notes=[...MYN,'La vacuna de la fiebre amarilla es obligatoria.'];
+addR('MY',kln('zaf_pretoria','Pretoria'),'v',['CO','GQ'],'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['MDAC','Tarjeta de llegada digital']],MYN);
+/* Emiratos Árabes Unidos (GQ sin comprobar) */
+const AES=['Ministerio de Asuntos Exteriores de los Emiratos, exención de visado por nacionalidad (en árabe)','https://www.mofa.gov.ae/ar-AE/Visa-Exemptions-For-Non-Citizen'];
+addR('AE',AES,'f',L('AR CL CO CR EC SV HN MX PY PE UY'),'Entrada sin visa','Sin visa previa para turismo',[['Sin visa','Con pasaporte ordinario'],['En la frontera','Te confirman los días de estancia']]);
+addR('AE',AES,'v',L('BO CU DO GT NI PA VE'),'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['Sin exención','Para este pasaporte']]);
+/* Bolivia (DO sin comprobar: las embajadas no coinciden) */
+const BOS=['Embajada de Bolivia en Ecuador, visas de turismo por grupos de países','https://www.embajadabolivia.ec/tramites/visas.html'];
+addR('BO',BOS,'90',L('AR CL CO EC MX PE'),'Entrada sin visa','Sin visa: hasta 90 días al año',[['90 días','Máximo por año natural'],['Fiebre amarilla','Certificado para zonas tropicales']]);
+addR('BO',BOS,'v',L('CU SV GT GQ HN NI'),'Visa de turismo','Visa de turismo antes de viajar',[['30 días','Por entrada, prorrogables hasta 90 al año'],['0 $','Trámite gratuito en el consulado']],['Tu país está en el Grupo II: visa sin consulta previa a Bolivia.']);
+addR('BO',['Embajada de Bolivia en Londres, visas por grupos de países','https://bolivianembassy.co.uk/visa-grupos-1-2-3/'],'f',L('CR PA PY UY VE'),'Entrada sin visa','Sin visa para turismo',[['Sin visa','Tu país está en el Grupo I'],['6 meses','Vigencia mínima del pasaporte']],['En zonas tropicales piden el certificado de la fiebre amarilla.']);
+/* República Dominicana */
+const DOS=['Consulado General de la República Dominicana (EE. UU.), listado de países y condiciones de visado','https://consulatedrwest.gob.do/en/listado-de-paises-y-condiciones-de-visado'];
+addR('DO',DOS,'f',L('AR CL EC PE UY'),'Entrada sin visa','Sin visa ni tarjeta de turista',[['Sin visa','Para turismo'],['En la frontera','Te confirman los días de estancia']]);
+addR('DO',DOS,'f',L('BO CO CR SV GT HN NI PA PY'),'Entrada sin visa','Sin visa, con tarjeta de turista',[['Sin visa','Para turismo'],['Tarjeta de turista','Suele ir incluida en el billete de avión']]);
+addR('DO',DOS,'v',L('CU GQ VE'),'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['Consulado','Dónde se pide']]);
+/* Cuba: consulados que publican el trámite */
+const cub=(o,p,facts,notes)=>addR('CU',[`Consulado de Cuba en ${nm(o)}, servicios consulares`,`https://misiones.cubaminrex.cu/es/${p}/servicios-consulares`],'e',[o],'e-Visa de turista','Visa de turista electrónica',facts,notes);
+const CU90=['90 días','Prorrogables otros 90'],CUD='Completa también el formulario D’Viajeros antes de viajar.';
+cub('PE','peru',[CU90,['1 año','Plazo para usar la visa']],[CUD,'Vale para una sola entrada.']);
+cub('SV','el-salvador',[CU90,['Una entrada','Por cada visa']],[]);
+cub('HN','honduras',[['e-Visa','Se solicita en línea'],['Con cita','Se paga en el consulado']],['Al consulado hay que llevar copia del pasaporte y del billete.']);
+cub('UY','uruguay',[['e-Visa','Se solicita en línea'],['Antes de viajar','Debe estar concedida']],[]);
+cub('MX','mexico',[['En línea','Visa de turista'],['Antes de viajar','Debe estar concedida']],[]);
+addR('CU',['Consulado de Cuba en República Dominicana, requisitos para viajar como turista','https://misiones.cubaminrex.cu/es/republica-dominicana/servicios-consulares'],'v',['DO'],'Visa de turista','Visa de turista antes de viajar',[['Visa','Antes de viajar'],['6 meses','Vigencia mínima del pasaporte']],['Piden billete de vuelta y seguro médico que cubra Cuba.']);
+/* Indonesia: solo los países de la lista de la e-VOA */
+addR('ID',['Inmigración de Indonesia, países con visado electrónico a la llegada (en inglés)','https://www.imigrasi.go.id/faq/visa?lang=en-US'],'o',L('AR CL EC GT MX VE'),'e-VOA','Visa a la llegada, también en línea',[['e-VOA','Se puede pedir antes de volar'],['6 meses','Vigencia mínima del pasaporte']],['Necesitas billete de vuelta o de salida a otro país.']);
+/* Japón */
+addR('JP',['Embajada de Japón en Colombia, preguntas frecuentes sobre visas','https://www.colombia.emb-japan.go.jp/itpr_es/preguntasvisas.html'],'v',['CO'],'Visa de corta estadía','Visa de corta estadía antes de viajar',[['0 $','Gratis para colombianos'],['13 días hábiles','Tiempo de estudio']],['Se pide con cita, desde 3 meses antes del viaje. Permite hasta 90 días.']);
+addR('JP',['Embajada de Japón en Ecuador, trámite de visa (25/09/2026)','https://www.ec.emb-japan.go.jp/itpr_es/consular_es_Visas.html'],'v',['EC'],'Visa obligatoria','Visa antes de viajar',[['101 $','Visa de una entrada'],['1 o 2 semanas','Tiempo de trámite']],['Pide la cita unos 4 meses antes: los cupos son limitados.','El pasaporte debe valer 6 meses desde la fecha del viaje.']);
+addR('JP',['Embajada de Japón en Venezuela, solicitud de visa (01/07/2026)','https://www.ve.emb-japan.go.jp/itpr_es/05_visa.html'],'v',['VE'],'Visa obligatoria','Visa antes de viajar',[['90 días','Estancia máxima'],['2 o 3 días hábiles','Tiempo de trámite habitual']],['La visa vale 3 meses desde su emisión.']);
+addR('JP',['Ministerio de Asuntos Exteriores de Japón, exención de visado (en inglés)','https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html'],'v',L('BO CU GQ NI'),'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['Sin exención','Para este pasaporte']]);
+/* Turquía */
+addR('TR',TRS,'e',['DO'],'e-Visa','Visa electrónica o a la llegada',[['3 meses','Validez, entradas múltiples'],['En línea','También a la llegada o en consulado']],['La web oficial es evisa.gov.tr.']);
+addR('TR',TRS,'v',['GQ'],'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['30 días','e-Visa si cumples las condiciones']],['La e-Visa solo es posible con visa o residencia vigente de Schengen, EE. UU., Reino Unido o Irlanda.']);
+
 const ICO={
  pas:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>',
  web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',

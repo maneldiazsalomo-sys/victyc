@@ -3,234 +3,384 @@
   "v": 2,
   "hash": "5f3bbe7cd38285c7d9be2cd250ee604fc034cbd503e592b11358ed4a7e1613cd",
   "len": 460,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://ais.usvisa-info.com/es-co/niv": {
   "v": 2,
   "hash": "186f0be73f1796c5408bb0af5d89d13004fdc4b5521e8868893400dd05b8e6cf",
   "len": 3591,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://ais.usvisa-info.com/es-co/niv/information/asc": {
   "v": 2,
   "hash": "eb848c9f1f43084126b4d206dac09d1bf9c3c8927e9cc68a3bc7409b2fca33b3",
   "len": 3236,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://ais.usvisa-info.com/es-co/niv/information/fee": {
   "v": 2,
   "hash": "4a0e9c61307a12103e6f3125769dfca5b0b14bfcad2db295de64fddd7c88d91c",
   "len": 6267,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://ais.usvisa-info.com/es-co/niv/information/niv": {
   "v": 2,
   "hash": "455793b77dabdf25227740b7569ede10f68499c8d16c7023fb65180d3a1c04dd",
   "len": 10649,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://ais.usvisa-info.com/es-mx/niv": {
   "v": 2,
   "hash": "19e1167d7a6f7a7de92b4e1cd4a218fc080fd235adc9ff592aeacc5a4169f86d",
   "len": 3478,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://ais.usvisa-info.com/es-mx/niv/information/asc": {
   "v": 2,
   "hash": "42b11ba7b91c0577335309b5a358d13ef3cee3b22be21447a0096392f537f2cf",
   "len": 4986,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://ais.usvisa-info.com/es-mx/niv/information/fee": {
   "v": 2,
   "hash": "46c7031e2ae0f4c590ee74f93fbd647b380b5748f539b38938273ccd4c35e89f",
   "len": 7233,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://ais.usvisa-info.com/es-mx/niv/information/niv": {
   "v": 2,
   "hash": "b69c97c3e4aaf9e97c4fcdf1c9133e48c2c6c439ace8089ada286f9e456176a7",
   "len": 11215,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://ais.usvisa-info.com/es-mx/niv/information/required_docs": {
   "v": 2,
   "hash": "fea66d83fe9a8d48da8e989b4fb01bd143b93dceae6de846eb50c9a0c89a51fb",
   "len": 27316,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://esta.cbp.dhs.gov/": {
   "v": 2,
   "hash": "a0cbcc1a9b5656f2610634d4f6079247be7b244c92d1259453789dc94cf8f172",
   "len": 69,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://home-affairs.ec.europa.eu/news/schengen-visa-fee-increased-11-june-2024-2024-06-13_en": {
   "v": 2,
   "hash": "20bc28ac9148d0f475faeb8543be1e6dde2e8730f80e062b35c3436b76f7b87b",
   "len": 8134,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en": {
   "v": 2,
   "hash": "575d68e203d24c64b009b7897f5e82fad58f261998081d441dce40be7099afad",
   "len": 10284,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas_en": {
   "v": 2,
   "hash": "a9edd76cd9abb506f7d37c9c2a2c695bae579698441c222f6fbe55c7f9806e1c",
   "len": 8759,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en": {
   "v": 2,
   "hash": "65e5650506400f546443bcbb7b0e905a4c34bc73a1047056d069f6e7bf9be0f5",
   "len": 9442,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651": {
   "v": 2,
   "hash": "e906a8ae12bb0bf7799ea6c3355add8045734a01edcb43bc0c66a6327d1e22b0",
   "len": 1885,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas": {
   "v": 2,
   "hash": "cf415be790653436a455f36cb5772adc081db7e891a37c363aae04c31cecae95",
   "len": 2534,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/apply.html": {
   "v": 2,
   "hash": "605b1da011eb4e838eed9039e53bb0cb2acd3d4317e60769ca95b1c393874d4c",
   "len": 4350,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/facts.html": {
   "v": 2,
   "hash": "6765e9bb2afdeea984a7ef059130e2077f68389b1d1082a9c04ac3119e50d68b",
   "len": 6126,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/visitor-visa.html": {
   "v": 2,
   "hash": "c434ee6aa79e593d1aa50d7e8efa18f1bf74b1d4d822b150ddd82b156961679e",
   "len": 3258,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://www.exteriores.gob.es/Consulados/londres/en/Information-consular-services/Documents/Reglamento%202018-1806%20_%20anexos.pdf": {
   "v": 2,
   "hash": "ae6d6443179ac9d0e6d3ec354211788088670179f1a71ca612724f29103c0ad1",
   "len": 61906,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://www.exteriores.gob.es/Consulados/pekin/es/Comunicacion/Noticias/Paginas/Articulos/China-prorroga-hasta-el-31-de-diciembre-de-2028-la-pol%C3%ADtica-de-exenci%C3%B3n-unilateral-de-visados-para-ciudadanos-espa%C3%B1oles.aspx": {
   "v": 2,
   "hash": "813ad7332b1b90bacd86138f4842bad41c745dd76e97a9b5a5432dbd41861a56",
   "len": 3335,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Estados-Unidos": {
   "v": 2,
   "hash": "e8ff331786a8b559306ead3917c46923a614e8a29bbbf526eeaa3ee37ff77997",
   "len": 47696,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Reino-Unido": {
   "v": 2,
   "hash": "86bd1bad2b6010b9a1241801a4a099413e7b55ca65ab37b4fb6b958ccba9f7d6",
   "len": 30972,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://www.federalregister.gov/documents/2026/10/01/2026-20185/certain-dhs-immigration-related-fees-required-by-hr-1-fiscal-year-2027-adjustments-for-inflation": {
   "v": 2,
   "hash": "3236f53629cbec0fe0ead61a965be00a8f955325150add61e5f23652fef5cdaa",
   "len": 18089,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://www.gov.uk/eta": {
   "v": 2,
   "hash": "a39a8a424878193580207381625e03e7f9418d233d49bd8ea6730e8e9802823f",
   "len": 5071,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-eta-national-list": {
   "v": 2,
   "hash": "b736778b3aa60b659cabb25b9fe8181f445d2d819032ac5d41635c3b2589d94c",
   "len": 4774,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list": {
   "v": 2,
   "hash": "7fd3e6a5566d60e7ac8778a386ddf74a825562c3c1fe41b1ac95f62184678d6d",
   "len": 8689,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://www.gov.uk/standard-visitor": {
   "v": 2,
   "hash": "a3f2cd502a148a59be5e0dc7d01067db62761f59f387768df69710ff9ddce420",
   "len": 7546,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html": {
   "v": 2,
   "hash": "da37e65361937dc9264fd94c064fe7a814011e8ffc37d680ab8b1fb550d899e7",
   "len": 6733,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://ircc.canada.ca/english/information/fees/result.asp?lob=trv": {
   "v": 2,
   "hash": "732675f67d5fed21ae6ca778e66918bb4b1afd67bcfcc19867571d43b979249e",
   "len": 17562,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://image.mfa.go.th/mfa/0/zE6021nSnu/0303/%E0%B8%9C.30.pdf": {
   "v": 2,
   "hash": "0e387751caebd96c417088cc3bbc536922e5e5dc3b0d8900fadb11dfca154179",
   "len": 62074,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility/eta-x.html": {
   "v": 2,
   "hash": "e27a5a7d02d7fd42bc53134bb1026b7bcb4cb1f1cbb44cba8f61194e1d6f4969",
   "len": 7104,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/": {
   "v": 2,
-  "hash": "5f5357d3a04e07cc82ad542b8638372f7355ce29b6359e36ea633dec12c815dd",
-  "len": 9007,
-  "checked": "2026-12-22"
+  "hash": "d992d42534db8508459d7b59a56e3ef586597b2897cd0ac43fd1453eaaa95c6c",
+  "len": 8975,
+  "checked": "2026-12-23"
  },
  "https://ais.usvisa-info.com/es-mx/niv/information/faqs": {
   "v": 2,
   "hash": "c493ead62ed081584e14c6281a364605bc116b02a4af7acba64948875ce5aa1a",
   "len": 62187,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://cs.mfa.gov.cn/zyxx/202612/t20261201_12070696.html": {
   "v": 2,
   "hash": "4c4458caf509a873cfa9a6730ea4639dfe9330e01757b0ec3bb63d81c209481f",
   "len": 497,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_es.htm": {
   "v": 2,
-  "hash": "b0842e380e2700198a078b0e8bbad902f3bd58947a4b2b10402dd97598ade15f",
+  "hash": "e46cd8b467e083197d4e44bf7d1a598b5c9e07aa52ba32587a2ed94fe9ada083",
   "len": 22479,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://www.bu.edu/isso/2026/05/19/visa-integrity-fee/": {
   "v": 2,
   "hash": "78ff03631b8a3f10c268d44668018f5b5d726641ff41de14c66b8631a8469f83",
   "len": 5932,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship/campaigns/eta-work-visa-mexico-es.html": {
   "v": 2,
   "hash": "035c3b91904d2892c05b8154f1a4e7d852ff8e590818ce2a0c1646cd00903e38",
   "len": 14369,
-  "checked": "2026-12-22"
+  "checked": "2026-12-23"
+ },
+ "https://ais.usvisa-info.com/es-ec/niv": {
+  "v": 2,
+  "hash": "afae68cbcd5a10779a416d538441bd7b160b402e1271e6649ea64fb171387f76",
+  "len": 5912,
+  "checked": "2026-12-23"
+ },
+ "https://ais.usvisa-info.com/es-ec/niv/information/asc": {
+  "v": 2,
+  "hash": "d0ebd63564d7e4e42b7b726aa8637ea5c68a46c165be2f815d4e09bf151447af",
+  "len": 2786,
+  "checked": "2026-12-23"
+ },
+ "https://ais.usvisa-info.com/es-ec/niv/information/fee": {
+  "v": 2,
+  "hash": "2b64f41c70a8c5f612cdb6a446a29f30b02a83b84789458c18eb39fc5c7a1cd4",
+  "len": 6086,
+  "checked": "2026-12-23"
+ },
+ "https://ais.usvisa-info.com/es-ec/niv/information/niv": {
+  "v": 2,
+  "hash": "2f69258c0be34a1ba82706e6a3f0259660919fde5d15728f303c9584e822c1d2",
+  "len": 10638,
+  "checked": "2026-12-23"
+ },
+ "https://ais.usvisa-info.com/es-pe/niv": {
+  "v": 2,
+  "hash": "21b5d136251d0e033ea95cbca386ab24cb2f3727b2c4a2b1713ad8db1d8d2a6c",
+  "len": 5571,
+  "checked": "2026-12-23"
+ },
+ "https://ais.usvisa-info.com/es-pe/niv/information/asc": {
+  "v": 2,
+  "hash": "0b32362e0b07c63cfd68fdf9dc32be6cb0d01ceb647e861a34e0b2920edaae97",
+  "len": 2861,
+  "checked": "2026-12-23"
+ },
+ "https://ais.usvisa-info.com/es-pe/niv/information/fee": {
+  "v": 2,
+  "hash": "2c3dcdc5cb1b237a82ef98f12e5fe7a1a07c85fa316701b9f7bfbac349a2923c",
+  "len": 6193,
+  "checked": "2026-12-23"
+ },
+ "https://ais.usvisa-info.com/es-pe/niv/information/niv": {
+  "v": 2,
+  "hash": "9115a496c64499b2722254cbecaabe4fd8636cd7060b59b7cd5345513901191d",
+  "len": 10665,
+  "checked": "2026-12-23"
+ },
+ "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5488_2022.htm": {
+  "v": 2,
+  "hash": "bbad0513d6d3bec3abb2a6d5f06da73d42584f386449a43fcc8631cb4da36ccd",
+  "len": 16121,
+  "checked": "2026-12-23"
+ },
+ "https://cs.mfa.gov.cn/lh/lhqz_149493/list/202607/t20260713_11981384.html": {
+  "v": 2,
+  "hash": "c7b2846418a59b04e69084b6e5368faf4c4c9df079eef44f606695e06efcf33e",
+  "len": 28356,
+  "checked": "2026-12-23"
+ },
+ "https://embamex.sre.gob.mx/corea/servicios-a-mexicanos/avisos/119-keta-corea": {
+  "v": 2,
+  "hash": "ee766da37e5ad6a2a6088dacb5c6b3a8e7d6f1916efc84e454299f6bf8b6686d",
+  "len": 102,
+  "checked": "2026-12-23"
+ },
+ "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02018R1806-20251230": {
+  "v": 2,
+  "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "len": 0,
+  "checked": "2026-12-23"
+ },
+ "https://mex.mirex.gob.do/preguntas-frecuentes/": {
+  "v": 2,
+  "hash": "ccf9f22544f1891b4748a56dfd6ea9c7b261ecab328f5ef14f64adbe9b18e6c0",
+  "len": 52403,
+  "checked": "2026-12-23"
+ },
+ "https://migraciones.gov.py/informacion-sobre-visas/": {
+  "v": 2,
+  "hash": "5ade46aa70db20e150acda55b619e0ba8ae7df3b2a36956a4e69786256c86f66",
+  "len": 47318,
+  "checked": "2026-12-23"
+ },
+ "https://migraciones.gov.py/wp-content/uploads/2026/01/ACUERDOS-DE-SUPRESION-DE-VISAS-2026.pdf": {
+  "v": 2,
+  "hash": "83c2f2ec5f9ce38d5b3439b48b8b6136c53f29489792063e4fdd4a68e32b1d2e",
+  "len": 97115,
+  "checked": "2026-12-23"
+ },
+ "https://www.chile.gob.cl/buenos-aires/visas/visas": {
+  "v": 2,
+  "hash": "f51a977054a586243e9712a956ebe5cb04843146bbad7e60b8e9efbe0469ca84",
+  "len": 3020,
+  "checked": "2026-12-23"
+ },
+ "https://www.diariooficial.interior.gob.cl/publicaciones/2025/09/17/44253/01/2702355.pdf": {
+  "v": 2,
+  "hash": "ffdca23f84d0bb09f756fed87a0ff74c97a3bdf9b0b7522269a62faf972fa8b4",
+  "len": 73289,
+  "checked": "2026-12-23"
+ },
+ "https://www.embajadadecostarica.org/wp-content/uploads/2025/12/Directrices-Generales-de-Visas-Noviembre-2025-Alcance-148-Gaceta-N%C2%B0-216-17-11-2025.pdf": {
+  "v": 2,
+  "hash": "b439006f301c491686733f9ea876a59c0a88e3e527f83a52e2b672cd69d66767",
+  "len": 183099,
+  "checked": "2026-12-23"
+ },
+ "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=": {
+  "v": 2,
+  "hash": "96cc2ff1b9fc0b7643e4e6c7867e512d67afcb7b73666458051667fb09595a69",
+  "len": 3712,
+  "checked": "2026-12-23"
+ },
+ "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision": {
+  "v": 2,
+  "hash": "101bb7fc02e4f088e3e023a66526702b8f8b1824c4173f716fee1638f372f808",
+  "len": 17405,
+  "checked": "2026-12-23"
+ },
+ "https://www.inm.gob.mx/gobmx/word/index.php/paises-no-requieren-visa-para-mexico/": {
+  "v": 2,
+  "hash": "3259e5f90d9ed1277c6927e7f4f6877a17430b9422d2aad46920d7fd06432d47",
+  "len": 4026,
+  "checked": "2026-12-23"
+ },
+ "https://www.inm.gob.mx/gobmx/word/index.php/paises-requieren-visa-para-mexico/": {
+  "v": 2,
+  "hash": "7752e95b5cf7ced989363c0fbfeae1433d9064457535455126f1ef13e3a8aa0d",
+  "len": 7396,
+  "checked": "2026-12-23"
+ },
+ "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa": {
+  "v": 2,
+  "hash": "7d493640cbbe1eb71c3da63b3a8484ddddd4e0e8344a83878a8b9bd2325804ab",
+  "len": 51078,
+  "checked": "2026-12-23"
+ },
+ "https://www.migracion.gob.pa/wp-content/uploads/2026/10/NacionalesquerequierenVisadeAcuerdoaPasaporteordinario.pdf": {
+  "v": 2,
+  "hash": "c01dab6b47ee1b62411dee55bcb3658791ad7a06c713aeb5ea75fd01fb4e64cb",
+  "len": 227851,
+  "checked": "2026-12-23"
+ },
+ "https://www.migraciones.gob.ar/accesible/indexdnm.php?visas=": {
+  "v": 2,
+  "hash": "6e5dba114088e28018f7895cc98815cc7113f29131f210898ae2a7079ef32225",
+  "len": 6164,
+  "checked": "2026-12-23"
  }
 }

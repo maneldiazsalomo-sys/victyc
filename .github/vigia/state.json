@@ -145,8 +145,8 @@
  },
  "https://www.federalregister.gov/documents/2026/10/01/2026-20185/certain-dhs-immigration-related-fees-required-by-hr-1-fiscal-year-2027-adjustments-for-inflation": {
   "v": 2,
-  "hash": "3236f53629cbec0fe0ead61a965be00a8f955325150add61e5f23652fef5cdaa",
-  "len": 18089,
+  "hash": "fc128f65ca713c60b0362b2c1b2deb9e6e84343ad4b67088eb779e92b53381fc",
+  "len": 1180,
   "checked": "2026-12-23"
  },
  "https://www.gov.uk/eta": {
@@ -199,8 +199,8 @@
  },
  "https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/": {
   "v": 2,
-  "hash": "d992d42534db8508459d7b59a56e3ef586597b2897cd0ac43fd1453eaaa95c6c",
-  "len": 8975,
+  "hash": "054030476205f184c11d8c1493e802f3b11218d64ccf9eff6bab4547846a5259",
+  "len": 10132,
   "checked": "2026-12-23"
  },
  "https://ais.usvisa-info.com/es-mx/niv/information/faqs": {
@@ -295,7 +295,7 @@
  },
  "https://embamex.sre.gob.mx/corea/servicios-a-mexicanos/avisos/119-keta-corea": {
   "v": 2,
-  "hash": "ee766da37e5ad6a2a6088dacb5c6b3a8e7d6f1916efc84e454299f6bf8b6686d",
+  "hash": "ed72a0c5089f15fa5cf5c857fd4f97e2de67e6153bab2c73441dda7b7373a772",
   "len": 102,
   "checked": "2026-12-23"
  },
@@ -381,6 +381,78 @@
   "v": 2,
   "hash": "6e5dba114088e28018f7895cc98815cc7113f29131f210898ae2a7079ef32225",
   "len": 6164,
+  "checked": "2026-12-23"
+ },
+ "https://bolivianembassy.co.uk/visa-grupos-1-2-3/": {
+  "v": 2,
+  "hash": "35e7f774389db94d1245bd501759d3bcfead86711a7e173636e566c3e3a44955",
+  "len": 7532,
+  "checked": "2026-12-23"
+ },
+ "https://consulatedrwest.gob.do/en/listado-de-paises-y-condiciones-de-visado": {
+  "v": 2,
+  "hash": "4e6a2bf1a046e494bec85bbe979be746d7d463dc7d5b73895b98e6a6934a584e",
+  "len": 7500,
+  "checked": "2026-12-23"
+ },
+ "https://evisa.gov.ph/page/policy?l1=Non-Immigrant+Visas&amp=&l2=Free+to+enter+the+Philippines+without+Visa": {
+  "v": 2,
+  "hash": "d702a7884e3c51c82c369425aa67820482072d58fca14ea93142c5f2189cb4f0",
+  "len": 8173,
+  "checked": "2026-12-23"
+ },
+ "https://evisa.gov.vn/": {
+  "v": 2,
+  "hash": "46d01eae51a112242de056e4e826e3a9f7b5ee131588fc4dd3f81d5ec6fe2a00",
+  "len": 47,
+  "checked": "2026-12-23"
+ },
+ "https://www.colombia.emb-japan.go.jp/itpr_es/preguntasvisas.html": {
+  "v": 2,
+  "hash": "cd6244dc2d3788cc85925cb4d6fc3224eff48df2298349ed079566377615bd95",
+  "len": 14155,
+  "checked": "2026-12-23"
+ },
+ "https://www.ec.emb-japan.go.jp/itpr_es/consular_es_Visas.html": {
+  "v": 2,
+  "hash": "29af7cb3d84e02801f35557cdd36b4f2022a5042eb9bf74577aa2b9f0c93414c",
+  "len": 16590,
+  "checked": "2026-12-23"
+ },
+ "https://www.embajadabolivia.ec/tramites/visas.html": {
+  "v": 2,
+  "hash": "d51e7dcb10f97a6a76e2c7e214a07904f2c1a93339fa2ec6e28e3ed9da08a91d",
+  "len": 8514,
+  "checked": "2026-12-23"
+ },
+ "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines": {
+  "v": 2,
+  "hash": "d4562386da968eee0a2337d0efa030de366d19cbe95e0fe0cdc8175daa047f62",
+  "len": 14159,
+  "checked": "2026-12-23"
+ },
+ "https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/visa-waiver-countries-and-territories/": {
+  "v": 2,
+  "hash": "17a633a71efc0766a3fb60cc0ceb9683cb660c11b9463bd8415b7dba654be4c7",
+  "len": 12151,
+  "checked": "2026-12-23"
+ },
+ "https://www.k-eta.go.kr/portal/guide/viewetaalification.do": {
+  "v": 2,
+  "hash": "49ba9c78598e3b447faf94805723ccd914c31c224cf09a2d47fee5ef29a58951",
+  "len": 7141,
+  "checked": "2026-12-23"
+ },
+ "https://www.mofa.gov.ae/ar-AE/Visa-Exemptions-For-Non-Citizen": {
+  "v": 2,
+  "hash": "df90cd1b5728f64dd23cd8b99f563d131c940899e2d7f516b96649771a46ae11",
+  "len": 17041,
+  "checked": "2026-12-23"
+ },
+ "https://www.ve.emb-japan.go.jp/itpr_es/05_visa.html": {
+  "v": 2,
+  "hash": "b63ac3b82dec283631c4f892d4a41566db6dbc10c2b5b306c84e81a2db4398ce",
+  "len": 10968,
   "checked": "2026-12-23"
  }
 }

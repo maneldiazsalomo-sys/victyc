@@ -20,8 +20,15 @@ function writeAssets() {
   const dir = path.join(ROOT, 'assets');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'style.css'), read('style.css'));
-  const app = `window.VICTYC_DATA=${read('data.json').trim()};\nwindow.VICTYC_LARGAS=${read('largas.json').trim()};\nwindow.VICTYC_BECAS=${read('becas.json').trim()};\nwindow.VICTYC_ESTUDIAR=${read('estudiar.json').trim()};\n{\n${read('logic.js')}\n${read('blog.js')}\n${read('becas.js')}\n${read('views.js')}\n${read('fun.js')}\n}\n`;
+  const data = k => `window.VICTYC_${k[0]}=${read(k[1]).trim()};\n`;
+  const code = `{\n${read('logic.js')}\n${read('blog.js')}\n${read('becas.js')}\n${read('views.js')}\n${read('fun.js')}\n}\n`;
+  const D = ['DATA', 'data.json'], L = ['LARGAS', 'largas.json'], B = ['BECAS', 'becas.json'], E = ['ESTUDIAR', 'estudiar.json'];
+  const app = [D, L, B, E].map(data).join('') + code;
   fs.writeFileSync(path.join(dir, 'app.js'), app);
+  // Paquetes ligeros: el mismo código sin los datos que la página no usa (becas y estudios; visados de larga estancia).
+  // El build decide qué paquete lleva cada página comparando lo que pinta cada uno con el completo.
+  fs.writeFileSync(path.join(dir, 'app-b.js'), [D, L].map(data).join('') + code);
+  fs.writeFileSync(path.join(dir, 'app-c.js'), data(D) + code);
   return path.join(dir, 'app.js');
 }
 
@@ -100,6 +107,29 @@ function page(tpl, { h, title, desc, url, main, noindex, date }) {
     return out;
   });
 
+  // Qué paquete necesita cada página: el más ligero que pinta exactamente lo mismo que el completo.
+  const pack = {};
+  {
+    const full = {};
+    for (let i = 0; i < hashes.length; i += 300) Object.assign(full, await p.evaluate(hs => Object.fromEntries(hs.map(h => [h, window.__V.viewFor(h)])), hashes.slice(i, i + 300)));
+    for (const v of ['app-c.js', 'app-b.js']) {
+      const tmpv = path.join(ROOT, '.build-v.html');
+      fs.writeFileSync(tmpv, fs.readFileSync(tmp, 'utf8').replace(`file://${appFile}`, 'file://' + path.join(ROOT, 'assets', v)));
+      const pv = await browser.newPage();
+      pv.on('pageerror', () => {});
+      await pv.goto('file://' + tmpv);
+      const ok = await pv.waitForFunction(() => window.__V, null, { timeout: 15000 }).then(() => true, () => false);
+      if (ok) for (let i = 0; i < hashes.length; i += 300) {
+        const out = await pv.evaluate(hs => Object.fromEntries(hs.map(h => { try { return [h, window.__V.viewFor(h)]; } catch (e) { return [h, null]; } })), hashes.slice(i, i + 300));
+        for (const h in out) if (!pack[h] && h !== 'inicio' && out[h] === full[h]) pack[h] = v;
+      }
+      await pv.close();
+      fs.unlinkSync(tmpv);
+    }
+    const n = Object.values(pack).reduce((a, v) => (a[v] = (a[v] || 0) + 1, a), {});
+    console.log('Paquetes ligeros:', JSON.stringify(n), 'de', hashes.length, 'páginas');
+  }
+
   // Cabecera y pie: enlaces reales en el HTML (antes eran «#ancla» y solo funcionaban con JavaScript).
   const chrome = [...new Set([...tpl.matchAll(/href="#([a-z0-9-]+)"/g)].map(m => m[1]))];
   const real = await p.evaluate(hs => Object.fromEntries(hs.map(h => [h, window.__V.H2P(h)])), chrome);
@@ -118,7 +148,8 @@ function page(tpl, { h, title, desc, url, main, noindex, date }) {
       fs.mkdirSync(dir, { recursive: true });
       const url = ORIGIN + r.path;
       const noindex = !indexable(r.h, r.main);
-      fs.writeFileSync(path.join(dir, 'index.html'), page(tplOut, { ...r, url, noindex }));
+      const html = page(tplOut, { ...r, url, noindex });
+      fs.writeFileSync(path.join(dir, 'index.html'), pack[r.h] ? html.replace(/assets\/app\.js\?v=[0-9a-f]+/, `assets/${pack[r.h]}?v=${ver(pack[r.h])}`) : html);
       if (r.h === 'inicio') fs.writeFileSync(path.join(ROOT, '404.html'), page(tplOut, { ...r, url, noindex: true }).replace('<head>', '<head>\n<script>if(location.pathname.indexOf("/victyc/")===0)location.replace(location.pathname.slice(7)+location.search+location.hash)</script>'));
       if (noindex) hidden++; else urls.push(url);
     }

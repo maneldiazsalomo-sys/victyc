@@ -1,0 +1,1958 @@
+window.VICTYC_DATA={"dests":["AD","AE","AF","AG","AL","AM","AO","AR","AT","AU","AZ","BA","BB","BD","BE","BF","BG","BH","BI","BJ","BN","BO","BR","BS","BT","BW","BY","BZ","CA","CD","CF","CG","CH","CI","CL","CM","CN","CO","CR","CU","CV","CY","CZ","DE","DJ","DK","DM","DO","DZ","EC","EE","EG","ER","ES","ET","FI","FJ","FM","FR","GA","GB","GD","GE","GH","GM","GN","GQ","GR","GT","GW","GY","HK","HN","HR","HT","HU","ID","IE","IL","IN","IQ","IR","IS","IT","JM","JO","JP","KE","KG","KH","KI","KM","KN","KP","KR","KW","KZ","LA","LB","LC","LI","LK","LR","LS","LT","LU","LV","LY","MA","MC","MD","ME","MG","MH","MK","ML","MM","MN","MO","MR","MT","MU","MV","MW","MX","MY","MZ","NA","NE","NG","NI","NL","NO","NP","NR","NZ","OM","PA","PE","PG","PH","PK","PL","PS","PT","PW","PY","QA","RO","RS","RU","RW","SA","SB","SC","SD","SE","SG","SI","SK","SL","SM","SN","SO","SR","SS","ST","SV","SY","SZ","TD","TG","TH","TJ","TL","TM","TN","TO","TR","TT","TV","TW","TZ","UA","UG","US","UY","UZ","VA","VC","VE","VN","VU","WS","XK","YE","ZA","ZM","ZW"],"o":{"ES":"AD:f,AE:90,AF:v,AG:180,AL:90,AM:180,AO:30,AR:90,AT:f,AU:a,AZ:e,BA:90,BB:90,BD:o,BE:f,BF:e,BG:f,BH:o,BI:o,BJ:e,BN:90,BO:90,BR:90,BS:90,BT:e,BW:90,BY:30,BZ:f,CA:a,CD:e,CF:v,CG:v,CH:f,CI:a,CL:90,CM:e,CN:30,CO:90,CR:180,CU:e,CV:30,CY:f,CZ:f,DE:f,DJ:o,DK:f,DM:180,DO:30,DZ:v,EC:90,EE:f,EG:o,ER:v,ES:x,ET:o,FI:f,FJ:120,FM:90,FR:f,GA:e,GB:a,GD:90,GE:360,GH:v,GM:90,GN:e,GQ:e,GR:f,GT:90,GW:o,GY:90,HK:90,HN:90,HR:f,HT:90,HU:f,ID:o,IE:f,IL:a,IN:e,IQ:e,IR:o,IS:f,IT:f,JM:90,JO:o,JP:90,KE:a,KG:60,KH:o,KI:90,KM:o,KN:a,KP:v,KR:90,KW:o,KZ:30,LA:o,LB:o,LC:90,LI:f,LK:o,LR:e,LS:14,LT:f,LU:f,LV:f,LY:e,MA:90,MC:f,MD:90,ME:90,MG:o,MH:90,MK:90,ML:v,MM:e,MN:30,MO:90,MR:e,MT:f,MU:90,MV:o,MW:o,MX:180,MY:90,MZ:30,NA:o,NE:v,NG:e,NI:90,NL:f,NO:f,NP:o,NR:90,NZ:a,OM:o,PA:90,PE:90,PG:a,PH:30,PK:e,PL:f,PS:f,PT:f,PW:90,PY:90,QA:o,RO:f,RS:90,RU:e,RW:o,SA:o,SB:90,SC:90,SD:v,SE:f,SG:90,SI:f,SK:f,SL:o,SM:f,SN:90,SO:e,SR:a,SS:e,ST:15,SV:180,SY:e,SZ:30,TD:e,TG:e,TH:60,TJ:30,TL:90,TM:v,TN:90,TO:90,TR:90,TT:90,TV:90,TW:90,TZ:o,UA:90,UG:e,US:a,UY:90,UZ:30,VA:f,VC:90,VE:90,VN:45,VU:120,WS:90,XK:90,YE:v,ZA:90,ZM:90,ZW:o","MX":"AD:90,AE:180,AF:v,AG:180,AL:90,AM:o,AO:30,AR:90,AT:90,AU:e,AZ:e,BA:90,BB:28,BD:v,BE:90,BF:e,BG:90,BH:o,BI:o,BJ:e,BN:v,BO:90,BR:90,BS:90,BT:e,BW:90,BY:30,BZ:30,CA:v,CD:e,CF:v,CG:v,CH:90,CI:a,CL:90,CM:e,CN:v,CO:90,CR:180,CU:e,CV:o,CY:90,CZ:90,DE:90,DJ:o,DK:90,DM:180,DO:30,DZ:v,EC:90,EE:90,EG:o,ER:v,ES:90,ET:o,FI:90,FJ:120,FM:30,FR:90,GA:e,GB:a,GD:90,GE:360,GH:v,GM:v,GN:e,GQ:e,GR:90,GT:90,GW:o,GY:e,HK:90,HN:90,HR:90,HT:90,HU:90,ID:o,IE:90,IL:a,IN:e,IQ:e,IR:15,IS:90,IT:90,JM:90,JO:o,JP:90,KE:a,KG:60,KH:o,KI:90,KM:o,KN:a,KP:v,KR:a,KW:v,KZ:30,LA:o,LB:o,LC:42,LI:90,LK:o,LR:e,LS:v,LT:90,LU:90,LV:90,LY:e,MA:90,MC:90,MD:90,ME:90,MG:o,MH:o,MK:90,ML:v,MM:e,MN:e,MO:90,MR:e,MT:90,MU:90,MV:o,MW:o,MX:x,MY:30,MZ:o,NA:o,NE:v,NG:e,NI:90,NL:90,NO:90,NP:o,NR:v,NZ:a,OM:e,PA:90,PE:180,PG:a,PH:30,PK:e,PL:90,PS:f,PT:90,PW:o,PY:90,QA:o,RO:90,RS:90,RU:e,RW:o,SA:e,SB:v,SC:90,SD:v,SE:90,SG:30,SI:90,SK:90,SL:e,SM:90,SN:v,SO:e,SR:a,SS:e,ST:e,SV:180,SY:e,SZ:v,TD:e,TG:e,TH:60,TJ:30,TL:o,TM:v,TN:90,TO:v,TR:e,TT:90,TV:o,TW:v,TZ:o,UA:e,UG:e,US:v,UY:90,UZ:30,VA:90,VC:90,VE:90,VN:e,VU:120,WS:o,XK:90,YE:v,ZA:e,ZM:o,ZW:o","CO":"AD:90,AE:90,AF:v,AG:f,AL:90,AM:e,AO:v,AR:90,AT:90,AU:e,AZ:e,BA:90,BB:90,BD:o,BE:90,BF:e,BG:90,BH:o,BI:o,BJ:e,BN:v,BO:90,BR:90,BS:90,BT:e,BW:e,BY:90,BZ:30,CA:v,CD:e,CF:v,CG:v,CH:90,CI:a,CL:90,CM:e,CN:v,CO:x,CR:v,CU:e,CV:o,CY:90,CZ:90,DE:90,DJ:o,DK:90,DM:21,DO:30,DZ:v,EC:90,EE:90,EG:o,ER:v,ES:90,ET:e,FI:90,FJ:120,FM:30,FR:90,GA:e,GB:v,GD:v,GE:360,GH:v,GM:v,GN:e,GQ:e,GR:90,GT:90,GW:o,GY:90,HK:90,HN:90,HR:90,HT:v,HU:90,ID:30,IE:v,IL:e,IN:e,IQ:e,IR:v,IS:90,IT:90,JM:30,JO:o,JP:v,KE:a,KG:e,KH:o,KI:90,KM:o,KN:a,KP:v,KR:90,KW:v,KZ:30,LA:o,LB:v,LC:v,LI:90,LK:o,LR:e,LS:v,LT:90,LU:90,LV:90,LY:e,MA:90,MC:90,MD:90,ME:90,MG:o,MH:o,MK:90,ML:v,MM:e,MN:e,MO:o,MR:e,MT:90,MU:o,MV:o,MW:e,MX:180,MY:e,MZ:o,NA:e,NE:v,NG:e,NI:o,NL:90,NO:90,NP:o,NR:v,NZ:v,OM:o,PA:90,PE:180,PG:e,PH:30,PK:e,PL:90,PS:f,PT:90,PW:o,PY:90,QA:o,RO:90,RS:30,RU:90,RW:o,SA:e,SB:v,SC:90,SD:v,SE:90,SG:30,SI:90,SK:90,SL:e,SM:90,SN:v,SO:e,SR:a,SS:e,ST:e,SV:180,SY:e,SZ:v,TD:e,TG:e,TH:60,TJ:e,TL:o,TM:v,TN:v,TO:v,TR:90,TT:90,TV:o,TW:e,TZ:o,UA:90,UG:e,US:v,UY:90,UZ:e,VA:90,VC:90,VE:90,VN:e,VU:e,WS:o,XK:90,YE:v,ZA:v,ZM:o,ZW:e","AR":"AD:90,AE:90,AF:v,AG:180,AL:90,AM:180,AO:30,AR:x,AT:90,AU:e,AZ:e,BA:90,BB:90,BD:o,BE:90,BF:e,BG:90,BH:o,BI:o,BJ:e,BN:v,BO:90,BR:90,BS:90,BT:e,BW:90,BY:90,BZ:90,CA:v,CD:e,CF:v,CG:v,CH:90,CI:a,CL:90,CM:e,CN:30,CO:90,CR:180,CU:e,CV:o,CY:90,CZ:90,DE:90,DJ:o,DK:90,DM:180,DO:30,DZ:v,EC:90,EE:90,EG:o,ER:v,ES:90,ET:o,FI:90,FJ:120,FM:30,FR:90,GA:e,GB:a,GD:30,GE:360,GH:v,GM:v,GN:e,GQ:e,GR:90,GT:90,GW:o,GY:90,HK:90,HN:90,HR:90,HT:90,HU:90,ID:o,IE:90,IL:a,IN:e,IQ:e,IR:o,IS:90,IT:90,JM:30,JO:o,JP:90,KE:a,KG:60,KH:o,KI:90,KM:o,KN:a,KP:v,KR:a,KW:v,KZ:30,LA:o,LB:o,LC:42,LI:90,LK:o,LR:e,LS:v,LT:90,LU:90,LV:90,LY:e,MA:90,MC:90,MD:90,ME:90,MG:o,MH:o,MK:90,ML:v,MM:e,MN:90,MO:30,MR:e,MT:90,MU:90,MV:o,MW:o,MX:180,MY:90,MZ:o,NA:o,NE:v,NG:e,NI:90,NL:90,NO:90,NP:o,NR:v,NZ:a,OM:o,PA:90,PE:180,PG:a,PH:30,PK:e,PL:90,PS:f,PT:90,PW:o,PY:90,QA:o,RO:90,RS:90,RU:90,RW:o,SA:e,SB:o,SC:90,SD:v,SE:90,SG:30,SI:90,SK:90,SL:e,SM:90,SN:o,SO:e,SR:180,SS:e,ST:e,SV:180,SY:e,SZ:30,TD:e,TG:e,TH:90,TJ:30,TL:o,TM:v,TN:90,TO:v,TR:90,TT:90,TV:o,TW:v,TZ:o,UA:90,UG:e,US:v,UY:90,UZ:30,VA:90,VC:90,VE:90,VN:e,VU:120,WS:o,XK:90,YE:v,ZA:90,ZM:90,ZW:o","PE":"AD:90,AE:90,AF:v,AG:180,AL:90,AM:o,AO:v,AR:90,AT:90,AU:e,AZ:e,BA:90,BB:28,BD:o,BE:90,BF:e,BG:90,BH:o,BI:o,BJ:e,BN:14,BO:90,BR:90,BS:90,BT:e,BW:90,BY:30,BZ:30,CA:v,CD:e,CF:v,CG:v,CH:90,CI:a,CL:90,CM:e,CN:30,CO:90,CR:180,CU:e,CV:o,CY:90,CZ:90,DE:90,DJ:o,DK:90,DM:21,DO:30,DZ:v,EC:180,EE:90,EG:o,ER:v,ES:90,ET:e,FI:90,FJ:120,FM:30,FR:90,GA:e,GB:a,GD:90,GE:90,GH:v,GM:v,GN:e,GQ:e,GR:90,GT:90,GW:o,GY:90,HK:30,HN:30,HR:90,HT:90,HU:90,ID:30,IE:v,IL:a,IN:e,IQ:e,IR:15,IS:90,IT:90,JM:30,JO:o,JP:90,KE:a,KG:e,KH:o,KI:90,KM:o,KN:a,KP:v,KR:a,KW:v,KZ:e,LA:o,LB:o,LC:o,LI:90,LK:o,LR:e,LS:v,LT:90,LU:90,LV:90,LY:e,MA:90,MC:90,MD:90,ME:30,MG:o,MH:o,MK:90,ML:v,MM:e,MN:90,MO:o,MR:e,MT:90,MU:o,MV:o,MW:o,MX:v,MY:90,MZ:o,NA:o,NE:v,NG:e,NI:o,NL:90,NO:90,NP:o,NR:v,NZ:v,OM:e,PA:90,PE:x,PG:a,PH:30,PK:e,PL:90,PS:f,PT:90,PW:o,PY:90,QA:o,RO:90,RS:90,RU:90,RW:o,SA:e,SB:v,SC:90,SD:v,SE:90,SG:30,SI:90,SK:90,SL:e,SM:90,SN:v,SO:e,SR:a,SS:e,ST:e,SV:180,SY:e,SZ:v,TD:e,TG:e,TH:60,TJ:e,TL:o,TM:v,TN:v,TO:v,TR:90,TT:90,TV:o,TW:e,TZ:o,UA:90,UG:e,US:v,UY:90,UZ:e,VA:90,VC:90,VE:v,VN:e,VU:120,WS:o,XK:v,YE:v,ZA:30,ZM:o,ZW:o","VE":"AD:90,AE:e,AF:v,AG:180,AL:90,AM:e,AO:v,AR:90,AT:90,AU:e,AZ:v,BA:90,BB:28,BD:o,BE:90,BF:e,BG:90,BH:o,BI:o,BJ:e,BN:v,BO:90,BR:60,BS:90,BT:e,BW:90,BY:90,BZ:v,CA:v,CD:e,CF:v,CG:v,CH:90,CI:a,CL:v,CM:e,CN:v,CO:90,CR:v,CU:e,CV:o,CY:90,CZ:90,DE:90,DJ:o,DK:90,DM:180,DO:v,DZ:v,EC:e,EE:90,EG:o,ER:v,ES:90,ET:e,FI:90,FJ:120,FM:30,FR:90,GA:e,GB:v,GD:90,GE:v,GH:v,GM:v,GN:e,GQ:e,GR:90,GT:v,GW:o,GY:e,HK:90,HN:v,HR:90,HT:90,HU:90,ID:o,IE:v,IL:e,IN:e,IQ:e,IR:15,IS:90,IT:90,JM:30,JO:o,JP:v,KE:a,KG:o,KH:o,KI:90,KM:o,KN:a,KP:v,KR:a,KW:v,KZ:e,LA:o,LB:o,LC:v,LI:90,LK:o,LR:e,LS:v,LT:90,LU:90,LV:90,LY:e,MA:v,MC:90,MD:90,ME:90,MG:o,MH:v,MK:90,ML:v,MM:e,MN:e,MO:o,MR:e,MT:90,MU:o,MV:o,MW:o,MX:v,MY:30,MZ:o,NA:o,NE:v,NG:e,NI:v,NL:90,NO:90,NP:o,NR:v,NZ:v,OM:o,PA:v,PE:v,PG:e,PH:30,PK:e,PL:90,PS:f,PT:90,PW:o,PY:90,QA:o,RO:90,RS:90,RU:90,RW:o,SA:e,SB:v,SC:90,SD:v,SE:90,SG:30,SI:90,SK:90,SL:e,SM:90,SN:v,SO:e,SR:e,SS:e,ST:e,SV:e,SY:e,SZ:v,TD:e,TG:e,TH:o,TJ:o,TL:o,TM:v,TN:v,TO:v,TR:90,TT:v,TV:o,TW:v,TZ:o,UA:v,UG:e,US:v,UY:90,UZ:e,VA:90,VC:90,VE:x,VN:e,VU:e,WS:o,XK:90,YE:v,ZA:90,ZM:o,ZW:o","CL":"AD:90,AE:90,AF:v,AG:180,AL:90,AM:o,AO:30,AR:90,AT:90,AU:e,AZ:e,BA:90,BB:90,BD:o,BE:90,BF:e,BG:90,BH:o,BI:o,BJ:e,BN:v,BO:90,BR:90,BS:90,BT:e,BW:90,BY:30,BZ:90,CA:a,CD:e,CF:v,CG:v,CH:90,CI:a,CL:x,CM:e,CN:30,CO:90,CR:180,CU:e,CV:o,CY:90,CZ:90,DE:90,DJ:o,DK:90,DM:21,DO:30,DZ:v,EC:90,EE:90,EG:o,ER:v,ES:90,ET:e,FI:90,FJ:120,FM:30,FR:90,GA:e,GB:a,GD:90,GE:90,GH:v,GM:v,GN:e,GQ:e,GR:90,GT:90,GW:o,GY:90,HK:90,HN:90,HR:90,HT:90,HU:90,ID:o,IE:90,IL:a,IN:e,IQ:e,IR:o,IS:90,IT:90,JM:90,JO:o,JP:90,KE:a,KG:60,KH:o,KI:90,KM:o,KN:a,KP:v,KR:a,KW:v,KZ:30,LA:o,LB:o,LC:42,LI:90,LK:o,LR:e,LS:v,LT:90,LU:90,LV:90,LY:e,MA:90,MC:90,MD:90,ME:90,MG:o,MH:o,MK:90,ML:v,MM:e,MN:90,MO:30,MR:e,MT:90,MU:90,MV:o,MW:o,MX:180,MY:30,MZ:o,NA:o,NE:v,NG:e,NI:90,NL:90,NO:90,NP:o,NR:v,NZ:a,OM:o,PA:90,PE:180,PG:a,PH:30,PK:e,PL:90,PS:f,PT:90,PW:o,PY:90,QA:o,RO:90,RS:90,RU:90,RW:o,SA:e,SB:v,SC:90,SD:v,SE:90,SG:30,SI:90,SK:90,SL:e,SM:90,SN:v,SO:e,SR:90,SS:e,ST:e,SV:180,SY:e,SZ:30,TD:e,TG:e,TH:90,TJ:30,TL:o,TM:v,TN:90,TO:v,TR:90,TT:90,TV:o,TW:90,TZ:o,UA:90,UG:e,US:a,UY:90,UZ:30,VA:90,VC:90,VE:v,VN:90,VU:120,WS:o,XK:90,YE:v,ZA:90,ZM:o,ZW:o","EC":"AD:v,AE:90,AF:v,AG:90,AL:e,AM:180,AO:v,AR:90,AT:v,AU:e,AZ:e,BA:v,BB:90,BD:o,BE:v,BF:e,BG:v,BH:o,BI:o,BJ:e,BN:v,BO:90,BR:90,BS:90,BT:e,BW:e,BY:30,BZ:v,CA:v,CD:e,CF:v,CG:v,CH:v,CI:a,CL:90,CM:e,CN:30,CO:90,CR:v,CU:e,CV:o,CY:v,CZ:v,DE:v,DJ:o,DK:v,DM:21,DO:30,DZ:v,EC:x,EE:v,EG:o,ER:v,ES:v,ET:e,FI:v,FJ:v,FM:30,FR:v,GA:e,GB:v,GD:90,GE:360,GH:v,GM:v,GN:e,GQ:e,GR:v,GT:v,GW:o,GY:90,HK:90,HN:90,HR:v,HT:90,HU:v,ID:o,IE:v,IL:a,IN:e,IQ:e,IR:o,IS:v,IT:v,JM:30,JO:o,JP:v,KE:a,KG:e,KH:o,KI:v,KM:o,KN:a,KP:v,KR:a,KW:v,KZ:30,LA:o,LB:v,LC:o,LI:v,LK:o,LR:e,LS:v,LT:v,LU:v,LV:v,LY:e,MA:v,MC:v,MD:e,ME:v,MG:o,MH:o,MK:v,ML:v,MM:e,MN:30,MO:30,MR:e,MT:v,MU:o,MV:o,MW:o,MX:v,MY:30,MZ:o,NA:o,NE:v,NG:e,NI:90,NL:v,NO:v,NP:o,NR:v,NZ:v,OM:o,PA:90,PE:180,PG:a,PH:30,PK:e,PL:v,PS:f,PT:v,PW:o,PY:90,QA:o,RO:v,RS:v,RU:90,RW:o,SA:e,SB:v,SC:90,SD:v,SE:v,SG:30,SI:v,SK:v,SL:e,SM:v,SN:v,SO:e,SR:a,SS:e,ST:e,SV:180,SY:e,SZ:v,TD:e,TG:e,TH:60,TJ:30,TL:o,TM:v,TN:v,TO:v,TR:90,TT:90,TV:o,TW:e,TZ:o,UA:90,UG:e,US:v,UY:90,UZ:e,VA:v,VC:90,VE:90,VN:e,VU:e,WS:o,XK:v,YE:v,ZA:90,ZM:o,ZW:o","GT":"AD:90,AE:e,AF:v,AG:e,AL:90,AM:e,AO:v,AR:90,AT:90,AU:e,AZ:e,BA:90,BB:90,BD:o,BE:90,BF:e,BG:90,BH:e,BI:o,BJ:e,BN:v,BO:e,BR:90,BS:90,BT:e,BW:e,BY:v,BZ:30,CA:v,CD:e,CF:v,CG:v,CH:90,CI:a,CL:90,CM:e,CN:v,CO:90,CR:30,CU:e,CV:o,CY:90,CZ:90,DE:90,DJ:o,DK:90,DM:21,DO:30,DZ:v,EC:90,EE:90,EG:v,ER:v,ES:90,ET:e,FI:90,FJ:v,FM:30,FR:90,GA:e,GB:a,GD:v,GE:e,GH:v,GM:v,GN:e,GQ:e,GR:90,GT:x,GW:o,GY:e,HK:30,HN:90,HR:90,HT:90,HU:90,ID:o,IE:90,IL:a,IN:e,IQ:e,IR:o,IS:90,IT:90,JM:30,JO:o,JP:90,KE:a,KG:e,KH:o,KI:90,KM:o,KN:a,KP:v,KR:a,KW:v,KZ:e,LA:o,LB:v,LC:o,LI:90,LK:o,LR:e,LS:v,LT:90,LU:90,LV:90,LY:e,MA:e,MC:90,MD:90,ME:90,MG:o,MH:o,MK:90,ML:v,MM:e,MN:e,MO:o,MR:e,MT:90,MU:o,MV:o,MW:o,MX:v,MY:30,MZ:o,NA:e,NE:v,NG:e,NI:90,NL:90,NO:90,NP:o,NR:v,NZ:v,OM:e,PA:90,PE:90,PG:e,PH:30,PK:e,PL:90,PS:f,PT:90,PW:o,PY:90,QA:e,RO:90,RS:v,RU:90,RW:o,SA:e,SB:v,SC:90,SD:v,SE:90,SG:30,SI:90,SK:90,SL:e,SM:90,SN:o,SO:e,SR:a,SS:e,ST:e,SV:180,SY:e,SZ:v,TD:e,TG:e,TH:60,TJ:e,TL:o,TM:v,TN:v,TO:v,TR:90,TT:90,TV:o,TW:90,TZ:o,UA:e,UG:e,US:v,UY:90,UZ:30,VA:90,VC:90,VE:v,VN:e,VU:e,WS:o,XK:90,YE:v,ZA:v,ZM:90,ZW:o","CU":"AD:v,AE:e,AF:v,AG:30,AL:e,AM:e,AO:v,AR:v,AT:v,AU:e,AZ:e,BA:v,BB:28,BD:o,BE:v,BF:e,BG:v,BH:e,BI:o,BJ:e,BN:v,BO:e,BR:v,BS:e,BT:e,BW:90,BY:30,BZ:v,CA:v,CD:e,CF:v,CG:v,CH:v,CI:a,CL:v,CM:e,CN:v,CO:e,CR:v,CU:x,CV:o,CY:v,CZ:v,DE:v,DJ:o,DK:v,DM:28,DO:v,DZ:v,EC:e,EE:v,EG:o,ER:v,ES:v,ET:e,FI:v,FJ:120,FM:30,FR:v,GA:e,GB:v,GD:60,GE:e,GH:v,GM:v,GN:e,GQ:e,GR:v,GT:v,GW:o,GY:90,HK:e,HN:v,HR:v,HT:v,HU:v,ID:e,IE:v,IL:e,IN:e,IQ:e,IR:15,IS:v,IT:v,JM:v,JO:v,JP:v,KE:a,KG:f,KH:o,KI:90,KM:o,KN:a,KP:v,KR:e,KW:v,KZ:e,LA:o,LB:v,LC:42,LI:v,LK:o,LR:e,LS:v,LT:v,LU:v,LV:v,LY:e,MA:v,MC:v,MD:e,ME:v,MG:o,MH:o,MK:v,ML:v,MM:v,MN:30,MO:o,MR:e,MT:v,MU:o,MV:o,MW:e,MX:v,MY:90,MZ:o,NA:90,NE:v,NG:e,NI:90,NL:v,NO:v,NP:o,NR:v,NZ:v,OM:e,PA:v,PE:v,PG:e,PH:v,PK:e,PL:v,PS:f,PT:v,PW:o,PY:v,QA:o,RO:v,RS:v,RU:90,RW:o,SA:e,SB:v,SC:90,SD:v,SE:v,SG:30,SI:v,SK:v,SL:e,SM:v,SN:v,SO:e,SR:e,SS:e,ST:e,SV:e,SY:e,SZ:v,TD:e,TG:e,TH:60,TJ:30,TL:o,TM:v,TN:v,TO:v,TR:v,TT:90,TV:o,TW:v,TZ:o,UA:v,UG:e,US:v,UY:v,UZ:30,VA:v,VC:90,VE:v,VN:e,VU:120,WS:o,XK:v,YE:v,ZA:e,ZM:o,ZW:o","BO":"AD:v,AE:e,AF:v,AG:90,AL:e,AM:e,AO:v,AR:90,AT:v,AU:e,AZ:e,BA:v,BB:90,BD:o,BE:v,BF:e,BG:v,BH:o,BI:o,BJ:e,BN:v,BO:x,BR:90,BS:90,BT:e,BW:e,BY:v,BZ:30,CA:v,CD:e,CF:v,CG:v,CH:v,CI:a,CL:90,CM:e,CN:v,CO:90,CR:30,CU:e,CV:o,CY:v,CZ:v,DE:v,DJ:o,DK:v,DM:21,DO:30,DZ:v,EC:90,EE:v,EG:o,ER:v,ES:v,ET:e,FI:v,FJ:v,FM:30,FR:v,GA:e,GB:v,GD:v,GE:e,GH:v,GM:v,GN:e,GQ:e,GR:v,GT:v,GW:o,GY:e,HK:30,HN:v,HR:v,HT:90,HU:v,ID:e,IE:v,IL:e,IN:e,IQ:e,IR:o,IS:v,IT:v,JM:30,JO:o,JP:v,KE:a,KG:e,KH:o,KI:90,KM:o,KN:a,KP:v,KR:e,KW:v,KZ:e,LA:o,LB:v,LC:o,LI:v,LK:o,LR:e,LS:v,LT:v,LU:v,LV:v,LY:e,MA:v,MC:v,MD:e,ME:v,MG:o,MH:v,MK:v,ML:v,MM:e,MN:e,MO:o,MR:e,MT:v,MU:o,MV:o,MW:o,MX:180,MY:30,MZ:o,NA:o,NE:v,NG:e,NI:o,NL:v,NO:v,NP:o,NR:v,NZ:v,OM:o,PA:90,PE:180,PG:e,PH:30,PK:e,PL:v,PS:f,PT:v,PW:o,PY:90,QA:o,RO:v,RS:v,RU:90,RW:o,SA:e,SB:v,SC:90,SD:v,SE:v,SG:30,SI:v,SK:v,SL:o,SM:v,SN:v,SO:e,SR:a,SS:e,ST:e,SV:90,SY:e,SZ:v,TD:e,TG:e,TH:o,TJ:e,TL:o,TM:v,TN:v,TO:v,TR:90,TT:v,TV:o,TW:v,TZ:o,UA:e,UG:e,US:v,UY:90,UZ:e,VA:v,VC:90,VE:90,VN:e,VU:e,WS:o,XK:v,YE:v,ZA:30,ZM:o,ZW:e","DO":"AD:v,AE:e,AF:v,AG:e,AL:e,AM:o,AO:30,AR:v,AT:v,AU:e,AZ:v,BA:v,BB:v,BD:o,BE:v,BF:e,BG:v,BH:e,BI:o,BJ:e,BN:v,BO:e,BR:60,BS:e,BT:e,BW:90,BY:v,BZ:v,CA:v,CD:e,CF:v,CG:v,CH:v,CI:a,CL:v,CM:e,CN:v,CO:90,CR:v,CU:e,CV:o,CY:v,CZ:v,DE:v,DJ:o,DK:v,DM:v,DO:x,DZ:v,EC:90,EE:v,EG:o,ER:v,ES:v,ET:e,FI:v,FJ:v,FM:30,FR:v,GA:e,GB:v,GD:90,GE:360,GH:v,GM:v,GN:e,GQ:e,GR:v,GT:v,GW:o,GY:30,HK:30,HN:60,HR:v,HT:v,HU:v,ID:e,IE:v,IL:a,IN:e,IQ:e,IR:o,IS:v,IT:v,JM:180,JO:o,JP:90,KE:a,KG:e,KH:o,KI:90,KM:o,KN:e,KP:v,KR:a,KW:v,KZ:e,LA:o,LB:o,LC:v,LI:v,LK:o,LR:e,LS:v,LT:v,LU:v,LV:v,LY:e,MA:60,MC:v,MD:e,ME:v,MG:o,MH:o,MK:v,ML:v,MM:v,MN:v,MO:o,MR:e,MT:v,MU:o,MV:o,MW:o,MX:v,MY:30,MZ:o,NA:e,NE:v,NG:e,NI:o,NL:v,NO:v,NP:o,NR:v,NZ:v,OM:e,PA:v,PE:60,PG:e,PH:30,PK:e,PL:v,PS:f,PT:v,PW:o,PY:60,QA:o,RO:v,RS:v,RU:60,RW:o,SA:e,SB:o,SC:90,SD:v,SE:v,SG:30,SI:v,SK:v,SL:e,SM:v,SN:o,SO:e,SR:e,SS:e,ST:e,SV:180,SY:e,SZ:v,TD:e,TG:e,TH:60,TJ:30,TL:o,TM:v,TN:v,TO:v,TR:e,TT:90,TV:o,TW:30,TZ:o,UA:e,UG:e,US:v,UY:v,UZ:30,VA:v,VC:v,VE:v,VN:e,VU:e,WS:o,XK:v,YE:v,ZA:v,ZM:90,ZW:o","HN":"AD:90,AE:90,AF:v,AG:e,AL:90,AM:e,AO:v,AR:90,AT:90,AU:e,AZ:e,BA:90,BB:90,BD:o,BE:90,BF:e,BG:90,BH:e,BI:o,BJ:e,BN:v,BO:30,BR:90,BS:90,BT:e,BW:e,BY:v,BZ:30,CA:v,CD:e,CF:v,CG:v,CH:90,CI:a,CL:90,CM:e,CN:v,CO:90,CR:180,CU:e,CV:o,CY:90,CZ:90,DE:90,DJ:o,DK:90,DM:21,DO:30,DZ:v,EC:90,EE:90,EG:o,ER:v,ES:90,ET:e,FI:90,FJ:v,FM:30,FR:90,GA:e,GB:v,GD:v,GE:360,GH:v,GM:v,GN:e,GQ:e,GR:90,GT:90,GW:o,GY:e,HK:30,HN:x,HR:90,HT:90,HU:90,ID:e,IE:v,IL:a,IN:e,IQ:e,IR:o,IS:90,IT:90,JM:v,JO:o,JP:90,KE:a,KG:e,KH:o,KI:90,KM:o,KN:a,KP:v,KR:a,KW:v,KZ:e,LA:o,LB:v,LC:o,LI:90,LK:o,LR:e,LS:v,LT:90,LU:90,LV:90,LY:e,MA:v,MC:90,MD:90,ME:90,MG:o,MH:o,MK:90,ML:v,MM:v,MN:e,MO:o,MR:e,MT:90,MU:o,MV:o,MW:o,MX:v,MY:30,MZ:o,NA:e,NE:v,NG:e,NI:90,NL:90,NO:90,NP:o,NR:v,NZ:v,OM:e,PA:90,PE:180,PG:e,PH:30,PK:e,PL:90,PS:f,PT:90,PW:o,PY:90,QA:e,RO:90,RS:v,RU:90,RW:o,SA:e,SB:v,SC:90,SD:v,SE:90,SG:30,SI:90,SK:90,SL:e,SM:90,SN:o,SO:e,SR:a,SS:e,ST:e,SV:180,SY:e,SZ:v,TD:e,TG:e,TH:e,TJ:e,TL:o,TM:v,TN:90,TO:v,TR:90,TT:90,TV:o,TW:90,TZ:o,UA:e,UG:e,US:v,UY:90,UZ:30,VA:f,VC:90,VE:v,VN:e,VU:e,WS:o,XK:90,YE:v,ZA:v,ZM:o,ZW:o","PY":"AD:90,AE:90,AF:v,AG:e,AL:90,AM:e,AO:v,AR:90,AT:90,AU:e,AZ:e,BA:90,BB:90,BD:v,BE:90,BF:e,BG:90,BH:o,BI:o,BJ:e,BN:v,BO:90,BR:90,BS:90,BT:e,BW:90,BY:e,BZ:30,CA:v,CD:e,CF:v,CG:v,CH:90,CI:a,CL:90,CM:e,CN:v,CO:90,CR:180,CU:e,CV:o,CY:90,CZ:90,DE:90,DJ:o,DK:90,DM:21,DO:30,DZ:v,EC:90,EE:90,EG:o,ER:v,ES:90,ET:e,FI:90,FJ:120,FM:30,FR:90,GA:e,GB:a,GD:v,GE:90,GH:v,GM:v,GN:e,GQ:e,GR:90,GT:90,GW:o,GY:e,HK:30,HN:90,HR:90,HT:90,HU:90,ID:e,IE:90,IL:a,IN:e,IQ:e,IR:o,IS:90,IT:90,JM:30,JO:o,JP:90,KE:a,KG:e,KH:o,KI:90,KM:o,KN:a,KP:v,KR:a,KW:v,KZ:e,LA:o,LB:o,LC:o,LI:90,LK:o,LR:e,LS:v,LT:90,LU:90,LV:90,LY:e,MA:v,MC:90,MD:90,ME:90,MG:o,MH:o,MK:90,ML:v,MM:v,MN:90,MO:o,MR:e,MT:90,MU:90,MV:o,MW:o,MX:180,MY:30,MZ:o,NA:o,NE:v,NG:e,NI:90,NL:90,NO:90,NP:o,NR:v,NZ:v,OM:o,PA:90,PE:180,PG:e,PH:30,PK:e,PL:90,PS:f,PT:90,PW:o,PY:x,QA:o,RO:90,RS:30,RU:90,RW:o,SA:e,SB:v,SC:90,SD:v,SE:90,SG:30,SI:90,SK:90,SL:e,SM:90,SN:v,SO:e,SR:a,SS:e,ST:e,SV:180,SY:e,SZ:v,TD:e,TG:e,TH:o,TJ:e,TL:o,TM:v,TN:v,TO:v,TR:90,TT:o,TV:o,TW:90,TZ:o,UA:90,UG:e,US:v,UY:90,UZ:e,VA:90,VC:90,VE:90,VN:e,VU:e,WS:o,XK:90,YE:v,ZA:90,ZM:o,ZW:o","SV":"AD:90,AE:90,AF:v,AG:e,AL:90,AM:e,AO:v,AR:90,AT:90,AU:e,AZ:v,BA:90,BB:90,BD:o,BE:90,BF:e,BG:90,BH:e,BI:o,BJ:e,BN:v,BO:e,BR:90,BS:90,BT:e,BW:e,BY:30,BZ:30,CA:v,CD:e,CF:v,CG:v,CH:90,CI:a,CL:90,CM:e,CN:v,CO:90,CR:30,CU:e,CV:o,CY:90,CZ:90,DE:90,DJ:o,DK:90,DM:21,DO:30,DZ:v,EC:90,EE:90,EG:o,ER:v,ES:90,ET:e,FI:90,FJ:v,FM:30,FR:90,GA:e,GB:v,GD:90,GE:360,GH:v,GM:v,GN:e,GQ:e,GR:90,GT:90,GW:o,GY:e,HK:30,HN:90,HR:90,HT:90,HU:90,ID:e,IE:90,IL:a,IN:e,IQ:e,IR:o,IS:90,IT:90,JM:30,JO:o,JP:90,KE:a,KG:e,KH:o,KI:90,KM:o,KN:a,KP:v,KR:a,KW:v,KZ:e,LA:o,LB:v,LC:o,LI:90,LK:o,LR:e,LS:v,LT:90,LU:90,LV:90,LY:e,MA:v,MC:90,MD:90,ME:90,MG:o,MH:o,MK:90,ML:v,MM:v,MN:e,MO:o,MR:e,MT:90,MU:o,MV:o,MW:o,MX:v,MY:30,MZ:o,NA:e,NE:v,NG:e,NI:90,NL:90,NO:90,NP:o,NR:v,NZ:v,OM:e,PA:90,PE:180,PG:e,PH:30,PK:e,PL:90,PS:f,PT:90,PW:o,PY:90,QA:e,RO:90,RS:v,RU:90,RW:o,SA:e,SB:v,SC:90,SD:v,SE:90,SG:30,SI:90,SK:90,SL:e,SM:90,SN:o,SO:e,SR:a,SS:e,ST:e,SV:x,SY:e,SZ:v,TD:e,TG:e,TH:o,TJ:e,TL:o,TM:v,TN:v,TO:v,TR:90,TT:90,TV:o,TW:v,TZ:o,UA:e,UG:e,US:v,UY:90,UZ:30,VA:90,VC:90,VE:v,VN:e,VU:e,WS:o,XK:90,YE:v,ZA:v,ZM:o,ZW:o","NI":"AD:90,AE:e,AF:v,AG:e,AL:90,AM:e,AO:v,AR:90,AT:90,AU:e,AZ:v,BA:90,BB:28,BD:o,BE:90,BF:e,BG:90,BH:e,BI:o,BJ:e,BN:v,BO:e,BR:90,BS:90,BT:e,BW:e,BY:30,BZ:30,CA:v,CD:e,CF:v,CG:v,CH:90,CI:a,CL:90,CM:e,CN:v,CO:e,CR:v,CU:e,CV:o,CY:90,CZ:90,DE:90,DJ:o,DK:90,DM:21,DO:30,DZ:v,EC:90,EE:90,EG:o,ER:v,ES:90,ET:e,FI:90,FJ:v,FM:30,FR:90,GA:e,GB:a,GD:90,GE:v,GH:v,GM:v,GN:e,GQ:e,GR:90,GT:90,GW:o,GY:e,HK:e,HN:90,HR:90,HT:90,HU:90,ID:e,IE:90,IL:e,IN:e,IQ:e,IR:o,IS:90,IT:90,JM:v,JO:o,JP:v,KE:a,KG:e,KH:o,KI:v,KM:o,KN:a,KP:v,KR:a,KW:v,KZ:30,LA:o,LB:v,LC:o,LI:90,LK:o,LR:e,LS:v,LT:90,LU:90,LV:90,LY:e,MA:v,MC:90,MD:90,ME:90,MG:o,MH:o,MK:90,ML:v,MM:v,MN:e,MO:o,MR:e,MT:90,MU:o,MV:o,MW:o,MX:v,MY:30,MZ:o,NA:o,NE:v,NG:e,NI:x,NL:90,NO:90,NP:o,NR:v,NZ:v,OM:e,PA:90,PE:v,PG:e,PH:30,PK:e,PL:90,PS:f,PT:90,PW:o,PY:90,QA:30,RO:90,RS:v,RU:90,RW:o,SA:e,SB:v,SC:90,SD:v,SE:90,SG:30,SI:90,SK:90,SL:e,SM:90,SN:v,SO:e,SR:a,SS:e,ST:e,SV:180,SY:e,SZ:v,TD:e,TG:e,TH:e,TJ:e,TL:o,TM:v,TN:v,TO:v,TR:90,TT:90,TV:o,TW:90,TZ:o,UA:e,UG:e,US:v,UY:90,UZ:30,VA:90,VC:90,VE:90,VN:e,VU:e,WS:o,XK:90,YE:v,ZA:v,ZM:o,ZW:o","CR":"AD:90,AE:90,AF:v,AG:e,AL:90,AM:e,AO:v,AR:90,AT:90,AU:e,AZ:e,BA:90,BB:30,BD:o,BE:90,BF:e,BG:90,BH:e,BI:o,BJ:e,BN:14,BO:90,BR:90,BS:90,BT:e,BW:90,BY:v,BZ:30,CA:v,CD:e,CF:v,CG:v,CH:90,CI:a,CL:90,CM:e,CN:v,CO:90,CR:x,CU:e,CV:o,CY:90,CZ:90,DE:90,DJ:o,DK:90,DM:180,DO:30,DZ:v,EC:90,EE:90,EG:o,ER:v,ES:90,ET:e,FI:90,FJ:v,FM:30,FR:90,GA:e,GB:a,GD:90,GE:360,GH:v,GM:v,GN:e,GQ:e,GR:90,GT:90,GW:o,GY:90,HK:30,HN:90,HR:90,HT:90,HU:90,ID:e,IE:90,IL:a,IN:e,IQ:e,IR:o,IS:90,IT:90,JM:30,JO:o,JP:90,KE:a,KG:e,KH:o,KI:90,KM:o,KN:a,KP:v,KR:a,KW:v,KZ:e,LA:o,LB:o,LC:42,LI:90,LK:o,LR:e,LS:v,LT:90,LU:90,LV:90,LY:e,MA:v,MC:90,MD:90,ME:90,MG:o,MH:o,MK:90,ML:v,MM:e,MN:e,MO:o,MR:e,MT:90,MU:o,MV:o,MW:o,MX:180,MY:30,MZ:o,NA:e,NE:v,NG:e,NI:90,NL:90,NO:90,NP:o,NR:v,NZ:v,OM:e,PA:90,PE:90,PG:e,PH:30,PK:e,PL:90,PS:f,PT:90,PW:o,PY:90,QA:o,RO:90,RS:90,RU:90,RW:o,SA:e,SB:v,SC:90,SD:v,SE:90,SG:30,SI:90,SK:90,SL:e,SM:90,SN:o,SO:e,SR:a,SS:e,ST:e,SV:180,SY:e,SZ:v,TD:e,TG:e,TH:o,TJ:30,TL:o,TM:v,TN:90,TO:v,TR:30,TT:90,TV:o,TW:v,TZ:o,UA:e,UG:e,US:v,UY:90,UZ:30,VA:90,VC:90,VE:90,VN:e,VU:e,WS:o,XK:90,YE:v,ZA:30,ZM:90,ZW:o","PA":"AD:90,AE:e,AF:v,AG:180,AL:90,AM:o,AO:30,AR:90,AT:90,AU:e,AZ:e,BA:90,BB:28,BD:o,BE:90,BF:e,BG:90,BH:e,BI:o,BJ:e,BN:v,BO:90,BR:90,BS:90,BT:e,BW:e,BY:30,BZ:30,CA:v,CD:e,CF:v,CG:v,CH:90,CI:a,CL:90,CM:e,CN:v,CO:90,CR:180,CU:e,CV:o,CY:90,CZ:90,DE:90,DJ:o,DK:90,DM:21,DO:30,DZ:v,EC:90,EE:90,EG:o,ER:v,ES:90,ET:e,FI:90,FJ:v,FM:30,FR:90,GA:e,GB:a,GD:v,GE:360,GH:v,GM:v,GN:e,GQ:e,GR:90,GT:90,GW:o,GY:90,HK:30,HN:90,HR:90,HT:v,HU:90,ID:e,IE:90,IL:a,IN:e,IQ:e,IR:o,IS:90,IT:90,JM:30,JO:o,JP:90,KE:a,KG:e,KH:o,KI:90,KM:o,KN:a,KP:v,KR:a,KW:v,KZ:e,LA:o,LB:o,LC:42,LI:90,LK:o,LR:e,LS:v,LT:90,LU:90,LV:90,LY:e,MA:v,MC:90,MD:90,ME:90,MG:o,MH:v,MK:90,ML:v,MM:e,MN:e,MO:o,MR:e,MT:90,MU:o,MV:o,MW:o,MX:180,MY:30,MZ:o,NA:o,NE:v,NG:e,NI:90,NL:90,NO:90,NP:o,NR:v,NZ:v,OM:e,PA:x,PE:180,PG:e,PH:30,PK:e,PL:90,PS:f,PT:90,PW:o,PY:90,QA:o,RO:90,RS:90,RU:90,RW:o,SA:o,SB:v,SC:90,SD:v,SE:90,SG:30,SI:90,SK:90,SL:e,SM:90,SN:v,SO:e,SR:a,SS:e,ST:e,SV:180,SY:e,SZ:v,TD:e,TG:e,TH:60,TJ:e,TL:o,TM:v,TN:v,TO:v,TR:90,TT:90,TV:o,TW:e,TZ:o,UA:90,UG:e,US:v,UY:90,UZ:30,VA:90,VC:90,VE:v,VN:90,VU:e,WS:o,XK:90,YE:v,ZA:90,ZM:90,ZW:o","UY":"AD:90,AE:90,AF:v,AG:e,AL:90,AM:180,AO:30,AR:90,AT:90,AU:e,AZ:v,BA:90,BB:90,BD:o,BE:90,BF:e,BG:90,BH:o,BI:o,BJ:e,BN:v,BO:90,BR:90,BS:90,BT:e,BW:90,BY:30,BZ:f,CA:v,CD:e,CF:v,CG:v,CH:90,CI:a,CL:90,CM:e,CN:30,CO:90,CR:180,CU:e,CV:o,CY:90,CZ:90,DE:90,DJ:o,DK:90,DM:21,DO:30,DZ:v,EC:90,EE:90,EG:o,ER:v,ES:90,ET:e,FI:90,FJ:120,FM:30,FR:90,GA:e,GB:a,GD:90,GE:90,GH:v,GM:v,GN:e,GQ:e,GR:90,GT:90,GW:o,GY:90,HK:90,HN:90,HR:90,HT:90,HU:90,ID:e,IE:90,IL:a,IN:e,IQ:e,IR:o,IS:90,IT:90,JM:30,JO:o,JP:90,KE:a,KG:e,KH:o,KI:90,KM:o,KN:a,KP:v,KR:a,KW:v,KZ:e,LA:o,LB:o,LC:42,LI:90,LK:o,LR:e,LS:v,LT:90,LU:90,LV:90,LY:e,MA:v,MC:90,MD:90,ME:90,MG:o,MH:o,MK:90,ML:v,MM:e,MN:30,MO:90,MR:e,MT:90,MU:o,MV:o,MW:o,MX:180,MY:90,MZ:o,NA:o,NE:v,NG:e,NI:90,NL:90,NO:90,NP:o,NR:v,NZ:a,OM:o,PA:90,PE:180,PG:a,PH:30,PK:e,PL:90,PS:f,PT:90,PW:o,PY:90,QA:o,RO:90,RS:90,RU:90,RW:o,SA:e,SB:v,SC:90,SD:v,SE:90,SG:30,SI:90,SK:90,SL:e,SM:90,SN:v,SO:e,SR:a,SS:e,ST:e,SV:180,SY:e,SZ:30,TD:e,TG:e,TH:60,TJ:e,TL:o,TM:v,TN:v,TO:v,TR:90,TT:90,TV:o,TW:v,TZ:o,UA:90,UG:e,US:v,UY:x,UZ:e,VA:90,VC:90,VE:90,VN:e,VU:120,WS:o,XK:90,YE:v,ZA:90,ZM:o,ZW:o","GQ":"AD:v,AE:e,AF:v,AG:e,AL:e,AM:v,AO:30,AR:v,AT:v,AU:e,AZ:v,BA:v,BB:90,BD:o,BE:v,BF:e,BG:v,BH:e,BI:o,BJ:90,BN:v,BO:e,BR:v,BS:e,BT:e,BW:e,BY:v,BZ:v,CA:v,CD:e,CF:90,CG:90,CH:v,CI:a,CL:v,CM:90,CN:v,CO:e,CR:v,CU:e,CV:o,CY:v,CZ:v,DE:v,DJ:o,DK:v,DM:21,DO:v,DZ:v,EC:90,EE:v,EG:v,ER:v,ES:v,ET:o,FI:v,FJ:v,FM:30,FR:v,GA:90,GB:v,GD:v,GE:e,GH:o,GM:90,GN:e,GQ:x,GR:v,GT:v,GW:o,GY:e,HK:14,HN:v,HR:v,HT:90,HU:v,ID:e,IE:v,IL:e,IN:e,IQ:e,IR:o,IS:v,IT:v,JM:v,JO:v,JP:v,KE:60,KG:e,KH:o,KI:v,KM:o,KN:e,KP:v,KR:e,KW:v,KZ:e,LA:o,LB:v,LC:o,LI:v,LK:o,LR:e,LS:v,LT:v,LU:v,LV:v,LY:e,MA:v,MC:v,MD:e,ME:v,MG:o,MH:v,MK:v,ML:v,MM:v,MN:e,MO:o,MR:e,MT:v,MU:o,MV:o,MW:o,MX:v,MY:e,MZ:o,NA:o,NE:v,NG:e,NI:o,NL:v,NO:v,NP:o,NR:v,NZ:v,OM:e,PA:v,PE:v,PG:e,PH:30,PK:e,PL:v,PS:f,PT:v,PW:o,PY:v,QA:e,RO:v,RS:v,RU:v,RW:30,SA:v,SB:v,SC:90,SD:v,SE:v,SG:30,SI:v,SK:v,SL:e,SM:v,SN:o,SO:e,SR:a,SS:e,ST:15,SV:e,SY:e,SZ:v,TD:90,TG:e,TH:e,TJ:e,TL:o,TM:v,TN:90,TO:v,TR:v,TT:v,TV:o,TW:v,TZ:90,UA:v,UG:e,US:n,UY:v,UZ:v,VA:v,VC:90,VE:v,VN:e,VU:e,WS:o,XK:v,YE:v,ZA:v,ZM:e,ZW:o"}};
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RAW=window.VICTYC_DATA;
+const ORIG=Object.keys(RAW.o);
+const REQ={};for(const o of ORIG){REQ[o]={};for(const p of RAW.o[o].split(',')){const [k,v]=p.split(':');REQ[o][k]=v}}
+/* Correcciones verificadas en fuente oficial: Nicaragua pasó a necesitar visado para el Reino Unido (gov.uk, lista de visa nationals, 10/12/2026) */
+/* Tailandia (15/09/2026): fin de la exención de 60 días; 30 días solo para 60 países (España sí; ningún país latinoamericano). Sin acuerdo bilateral, hace falta visado, que se pide en thaievisa.go.th (TAT News y lista del Ministerio de Asuntos Exteriores de Tailandia) */
+/* Perú-Tailandia: acuerdo bilateral, 90 días (lista de acuerdos bilaterales del Ministerio de Asuntos Exteriores de Tailandia) */
+const OVR={'NI-GB':'v','ES-TH':'30','PE-TH':'90'};for(const o of 'MX CO EC GT CU DO PA UY VE BO PY SV CR'.split(' '))OVR[o+'-TH']='e';for(const k in OVR){const [o,d]=k.split('-');if(REQ[o])REQ[o][d]=OVR[k]}
+let dn;try{dn=new Intl.DisplayNames(['es'],{type:'region'})}catch(e){dn=null}
+const NM={XK:'Kosovo',PS:'Palestina',TW:'Taiwán',MO:'Macao',HK:'Hong Kong',CI:'Costa de Marfil'};
+const nm=c=>NM[c]||(dn?(dn.of(c)||c):c);
+const coll=new Intl.Collator('es');
+const DESTS=RAW.dests.filter(c=>c.length===2).sort((a,b)=>coll.compare(nm(a),nm(b)));
+/* Chipre no está aún en Schengen (ingreso previsto en 2027, a falta de la decisión del Consejo) */
+const SCH=new Set('AT BE BG HR CZ DK EE FI FR DE GR HU IS IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH'.split(' '));
+const EU=new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' '));
+const REV='20/12/2026';
+const DATASET='Passport Index (conjunto de datos público, actualizado el 17/02/2026)';
+const DATASET_URL='https://github.com/imorte/passport-index-data';
+
+const ST={f:['Sin visado','f'],a:['Autorización electrónica de viaje','a'],e:['Visado electrónico (e-Visa)','e'],o:['Visado a la llegada','o'],v:['Visado obligatorio','v'],n:['Entrada no admitida','n'],x:['Es tu propio país','x']};
+const st=code=>{if(!code)return['Sin datos','x',null];if(/^\d+$/.test(code))return['Sin visado hasta '+code+' días','f',+code];const s=ST[code]||['Sin datos','x'];return[s[0],s[1],null]};
+const short={f:'Sin visado',a:'Autorización',e:'e-Visa',o:'A la llegada',v:'Visado',n:'No admitida',x:'—'};
+
+/* Datos verificados en fuentes oficiales (revisión 20/12/2026) */
+const PROG={
+ US:{when:'a',name:'ESTA',full:'ESTA (Sistema Electrónico de Autorización de Viaje)',
+  facts:[['40,62 $','Tasa oficial desde el 16/10/2026'],['90 días','Estancia máxima por viaje'],['2 años','Validez, o hasta que caduque el pasaporte']],
+  url:'https://esta.cbp.dhs.gov/',urlName:'esta.cbp.dhs.gov',
+  src:[['Federal Register, aviso 2026-20185 (tasas año fiscal 2027)','https://www.federalregister.gov/documents/2026/10/01/2026-20185/certain-dhs-immigration-related-fees-required-by-hr-1-fiscal-year-2027-adjustments-for-inflation'],['Ministerio de Asuntos Exteriores de España, recomendaciones de viaje a EE. UU.','https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Estados-Unidos']],
+  guide:'esta-precio'},
+ CA:{when:'a',name:'eTA',full:'eTA (Autorización Electrónica de Viaje de Canadá)',
+  facts:[['7 CAD','Tasa oficial por persona'],['Hasta 5 años','Validez, o hasta que caduque el pasaporte'],['Hasta 6 meses','Estancia habitual por visita']],
+  url:'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/apply.html',urlName:'canada.ca',
+  src:[['Gobierno de Canadá, datos sobre la eTA','https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/facts.html']],
+  extra:'Para pedirla necesitas el pasaporte, una tarjeta de crédito y un correo electrónico. La mayoría de solicitudes se aprueban en minutos, aunque algunas tardan varios días si piden documentos.',
+  guide:'canada-eta'},
+ GB:{when:'a',name:'ETA',full:'ETA (Autorización Electrónica de Viaje del Reino Unido)',
+  facts:[['20 £','Tasa oficial'],['Hasta 6 meses','Estancia permitida por visita']],
+  url:'https://www.gov.uk/eta',urlName:'gov.uk/eta',
+  src:[['GOV.UK, Get an electronic travel authorisation (ETA)','https://www.gov.uk/eta'],['GOV.UK, Immigration Rules, lista de nacionalidades con ETA (actualizada el 10/12/2026)','https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-eta-national-list']],
+  extra:'La ETA también sirve para Jersey, Guernsey y la Isla de Man.',
+  guide:'reino-unido-eta'}
+};
+const PAIR={
+ 'ES-US':{notes:['El pasaporte debe tener chip biométrico. Los pasaportes provisionales no sirven para viajar sin visado.','Se recomienda pedir el ESTA al menos 72 horas antes del viaje.','Necesitas visado (no ESTA) para estudiar, trabajar, hacer de au pair o entrar en barco o avión privado, entre otros casos, y si has viajado a Irán, Irak, Corea del Norte, Sudán, Siria, Libia, Somalia, Yemen o Cuba en las fechas que indica el Ministerio.']},
+ 'ES-GB':{notes:['El DNI ya no sirve para entrar en el Reino Unido: necesitas pasaporte válido. Hay una excepción para quien tiene estatus del EU Settlement Scheme vinculado a su DNI.','Desde el 25/02/2026 no se permite embarcar sin una ETA aprobada, también para menores.'],src:[['Ministerio de Asuntos Exteriores de España, recomendaciones de viaje al Reino Unido','https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Reino-Unido']]},
+ 'ES-TH':{name:'Exención de visado',full:'Entrada sin visado hasta 30 días (turismo)',
+  facts:[['30 días','Estancia máxima sin visado desde el 15/09/2026'],['2 al año','Entradas por frontera terrestre con la exención'],['0 €','No hay trámite previo']],
+  notes:['Hasta el 14/09/2026 la estancia sin visado era de 60 días. Quien entró antes de esa fecha conserva los 60 días.','Para estudiar, trabajar o quedarte más tiempo necesitas visado, que se pide en thaievisa.go.th.'],
+  url:'https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/',urlName:'Autoridad de Turismo de Tailandia',
+  src:[['Autoridad de Turismo de Tailandia (TAT News), nuevas exenciones de 30 y 15 días desde el 15/09/2026','https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/'],['Ministerio de Asuntos Exteriores de Tailandia, lista de países con exención de 30 días (15/09/2026)','https://image.mfa.go.th/mfa/0/zE6021nSnu/0303/%E0%B8%9C.30.pdf']],
+  guide:null},
+ 'ES-CN':{name:'Exención de visado',full:'Entrada sin visado hasta 30 días',
+  facts:[['30 días','Estancia máxima sin visado'],['31/12/2028','Fecha hasta la que se amplía la medida'],['0 €','No hay trámite previo']],
+  notes:['Vale para negocios, turismo, visitas a familiares o amigos, intercambios y tránsito. Para trabajar o estudiar hace falta visado.','Necesitas un pasaporte ordinario español válido.'],
+  url:'https://www.exteriores.gob.es/Consulados/pekin/es/Comunicacion/Noticias/Paginas/Articulos/China-prorroga-hasta-el-31-de-diciembre-de-2028-la-pol%C3%ADtica-de-exenci%C3%B3n-unilateral-de-visados-para-ciudadanos-espa%C3%B1oles.aspx',urlName:'Consulado General de España en Pekín',
+  src:[['Consulado General de España en Pekín, aviso del 03/12/2026','https://www.exteriores.gob.es/Consulados/pekin/es/Comunicacion/Noticias/Paginas/Articulos/China-prorroga-hasta-el-31-de-diciembre-de-2028-la-pol%C3%ADtica-de-exenci%C3%B3n-unilateral-de-visados-para-ciudadanos-espa%C3%B1oles.aspx']],
+  guide:'china-sin-visado'}
+};
+/* China: AR, CL, PE y UY están en la lista oficial de 49 países (Ministerio de Asuntos Exteriores de China, 01/12/2026) */
+for(const o of ['AR','CL','PE','UY'])PAIR[o+'-CN']={rev:'22/12/2026',name:'Exención de visado',full:'Entrada sin visado hasta 30 días',
+ facts:[['30 días','Estancia máxima sin visado'],['31/12/2028','Fecha hasta la que se amplía la medida'],['0 €','No hay trámite previo']],
+ notes:['Vale para negocios, turismo, visitas a familiares o amigos, intercambios y tránsito. Para trabajar o estudiar hace falta visado.','Necesitas un pasaporte ordinario válido.'],
+ url:'https://cs.mfa.gov.cn/zyxx/202612/t20261201_12070696.html',urlName:'Ministerio de Asuntos Exteriores de China',
+ src:[['Ministerio de Asuntos Exteriores de China, prórroga de la exención de visado y lista de 49 países (01/12/2026, en chino)','https://cs.mfa.gov.cn/zyxx/202612/t20261201_12070696.html']],guide:'china-sin-visado'};
+/* Estados Unidos: suspensiones (Proclamación 10998, desde el 01/01/2026) y fianza de visado B1/B2 */
+const US_BAN=['Departamento de Estado de EE. UU., suspensión de la emisión de visados (Proclamación 10998)','https://travel.state.gov/en/newsroom/visas/2026/suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-security-of-the-united-states.html'];
+const US_BOND=['Departamento de Estado de EE. UU., países sujetos a fianza de visado (02/10/2026)','https://travel.state.gov/en/newsroom/visas/2026/countries-subject-to-visa-bonds.html'];
+const US_FEES=['Departamento de Estado de EE. UU., tasas de visado','https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html'];
+const US_EXC='Hay excepciones, por ejemplo para residentes permanentes de EE. UU. y para quien tiene otra nacionalidad y viaja con ese otro pasaporte.';
+const US_STOP=['no|Emisión suspendida|No pagues la tasa sin confirmarlo','doc|Mira las excepciones|Otra nacionalidad o residencia','web|Consulta la embajada|La medida puede cambiar'];
+for(const o of ['CU','VE'])PAIR[o+'-US']={rev:'22/12/2026',name:'Visado de turista suspendido',full:'Visado B1/B2: emisión suspendida, salvo excepciones',steps:US_STOP,
+ facts:[['Suspendido','Emisión de visados de turista B1/B2'],['01/01/2026','Fecha desde la que se aplica']],
+ notes:['Estados Unidos ha suspendido la emisión de visados de turismo y negocios (B1/B2), de estudios e intercambio (F, M y J) y de inmigrante para esta nacionalidad.',US_EXC,'Si te aplican una excepción, el país también está en la lista de fianza: pueden pedirte un depósito de 10.000, 15.000 o 20.000 dólares.'],
+ url:US_BAN[1],urlName:'travel.state.gov',src:[US_BAN,US_BOND],guide:null};
+PAIR['GQ-US']={rev:'22/12/2026',name:'Visados suspendidos',full:'Emisión de visados suspendida, salvo excepciones',steps:US_STOP,
+ facts:[['Suspendido','Emisión de visados de todo tipo'],['01/01/2026','Fecha desde la que se aplica']],
+ notes:['Estados Unidos ha suspendido la emisión de visados de no inmigrante y de inmigrante para los ciudadanos de Guinea Ecuatorial.',US_EXC],
+ url:US_BAN[1],urlName:'travel.state.gov',src:[US_BAN],guide:null};
+PAIR['NI-US']={rev:'22/12/2026',name:'Visado B1/B2 con fianza',full:'Visado de visitante B1/B2, con posible fianza',
+ facts:[['185 $','Tasa de solicitud, no reembolsable'],['10.000 a 20.000 $','Fianza que pueden pedirte si te aprueban el visado']],
+ notes:['Desde el 02/04/2026, Nicaragua está en la lista de países sujetos a fianza para el visado B1/B2. El importe (10.000, 15.000 o 20.000 dólares) se fija en la entrevista.','Paga la fianza solo si te lo indica el funcionario consular, y solo en Pay.gov, la web oficial de pagos.'],
+ url:'https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html',urlName:'travel.state.gov',src:[US_FEES,US_BOND],guide:null};
+const ETIAS_SRC=['Comisión Europea, Asuntos de Interior: ETIAS','https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en'];
+
+/* Rutas verificadas el 22/12/2026.
+   España: recomendaciones de viaje del Ministerio de Asuntos Exteriores. Clave: [código, nombre, título, datos, notas, slug, fecha de la página] */
+const EXT='https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=';
+const PP6=['6 meses','Validez mínima del pasaporte'];
+const FREE=['0 €','Sin visado previo'];
+const ESR={
+ MX:['180','Entrada sin visado','Sin visado: hasta 180 días',[['Hasta 180 días','Los fija el agente a la entrada'],FREE],['Mira cuántos días te conceden: pueden ser menos de 180.','Lleva pruebas del motivo del viaje, reserva de alojamiento y billete de vuelta: ha habido españoles inadmitidos por no acreditarlo.'],'M%C3%A9xico','18/11/2026'],
+ EG:['o','Visado a la llegada','Visado a la llegada o electrónico, 30 días',[['36 $','Tasa: 30 de visado y 6 de gestión'],['30 días','Una sola entrada'],PP6],['También puedes pedirlo por internet antes de viajar.','Si entras directamente por el Sinaí y no sales de allí, no necesitas visado para menos de 15 días, pero pagas una tasa de 30 $.'],'Egipto','19/10/2026'],
+ ID:['o','Visado a la llegada','Visado a la llegada (VoA) o electrónico (e-VoA)',[['500.000 IDR','Tasa del visado'],['30 días','Prorrogables otros 30'],PP6],['El pasaporte debe valer 6 meses desde la salida de Indonesia y tener una página en blanco por entrada.','El e-VoA se pide en evisa.imigrasi.go.id.','No admiten pasaportes provisionales sin visado previo.'],'Indonesia','27/05/2026'],
+ VN:['45','Exención de visado','Sin visado: hasta 45 días',[['45 días','Estancia máxima sin visado'],['14/03/2028','Fecha hasta la que vale la exención'],PP6],['Para quedarte entre 45 y 90 días puedes pedir el visado electrónico.'],'Vietnam','09/07/2025'],
+ IN:['e','e-Tourist Visa','Visado electrónico de turismo (e-Tourist Visa)',[['30 días','Desde la llegada, sin prórroga'],['2','Entradas permitidas'],PP6],['Pídelo antes de volar: sin visado te devuelven al origen.','El pasaporte necesita 2 páginas en blanco.'],'India','04/09/2026'],
+ LK:['a','ETA gratuita','ETA de Sri Lanka, gratuita para españoles',[['Gratis','Tasa de la ETA desde el 25/05/2026'],['30 días','Estancia máxima, doble entrada'],PP6],['Es obligatoria: pídela antes de viajar.','El pasaporte necesita 2 páginas en blanco.'],'Sri%20Lanka','18/06/2026'],
+ JO:['o','Visado a la llegada','Visado a la llegada o en línea',[['40 JOD','Tasa del visado de una entrada'],['70 a 80 JOD','Jordan Pass, con Petra incluida'],['30 días','Duración habitual']],['El Jordan Pass sirve como visado si pasas al menos 3 noches en Jordania.','Si te quedas más de 14 días con el visado normal, debes registrarte en una comisaría.','Pasaporte con 6 meses de validez.'],'Jordania','11/12/2026'],
+ AE:['90','Exención de visado','Sin visado: hasta 90 días en 180',[['90 días','Máximo en un periodo de 180 días'],FREE,PP6],[],'Emiratos%20%C3%81rabes%20Unidos','09/12/2026'],
+ KR:['90','Exención de visado','Sin visado ni K-ETA: hasta 90 días',[['90 días','Estancia máxima'],['31/12/2027','Fecha hasta la que no piden K-ETA'],PP6],['Rellena la tarjeta de llegada electrónica (e-Arrival Card) en los 3 días antes de llegar.'],'Corea','14/12/2026'],
+ BR:['90','Entrada sin visado','Sin visado: menos de 90 días',[['90 días','Estancia por turismo o negocios'],FREE,PP6],['El DNI no sirve.','Pueden pedirte billete de vuelta, reserva de alojamiento y tarjeta de crédito con su última factura.'],'Brasil','17/12/2026'],
+ CU:['e','e-Visa de turismo','Visado electrónico de turismo (e-Visa)',[['90 días','Estancia máxima, prorrogable una vez'],['1','Entrada permitida'],PP6],['Se pide en evisacuba.cu.','También necesitas el código QR del formulario D’Viajeros, seguro médico y billete de ida y vuelta.'],'Cuba','16/10/2026'],
+ DO:['30','Entrada sin visado','Sin visado: hasta 30 días',[['30 días','Estancia máxima como turista'],FREE,PP6],['Si te quedas más tiempo sin visado, pagas una tasa a la salida que puede superar los 1.400 €.'],'Rep%C3%BAblica%20Dominicana','21/05/2026'],
+ MA:['90','Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Máximo en cada periodo de 6 meses'],FREE,PP6],['El DNI español no permite entrar en Marruecos.'],'Marruecos','03/12/2026'],
+ TR:['90','Exención de visado','Sin visado: hasta 90 días en 180',[['90 días','Máximo en un periodo de 180 días'],FREE,['6 meses','Validez mínima del pasaporte o DNI']],['Puedes entrar con DNI por algunos aeropuertos y pasos, pero el Ministerio recomienda el pasaporte.'],'Turqu%C3%ADa','17/04/2026'],
+ KE:['a','eTA de Kenia','Autorización electrónica de viaje (eTA)',[['3 días','Hábiles, tiempo mínimo de tramitación'],['3 meses','Antelación máxima para pedirla'],PP6],['La necesitan todos los viajeros, también los menores.','Hay webs fraudulentas: usa solo la oficial.'],'Kenia','14/10/2026'],
+ TZ:['o','Visado de turismo','Visado de turismo, en línea o a la llegada',[['50 $','Tasa del visado de turismo'],['90 días','Validez máxima']],['Los menores también necesitan visado.','Para ir a Zanzíbar lleva el pasaporte: hay control de inmigración.'],'Tanzania','20/10/2026'],
+ TN:['90','Entrada sin visado','Sin visado: menos de 90 días',[['90 días','Estancia máxima'],FREE,['3 meses','Validez del pasaporte tras la salida']],['El DNI no sirve.'],'T%C3%BAnez','22/04/2026'],
+ NZ:['a','NZeTA','Autorización electrónica de Nueva Zelanda (NZeTA)',[['3 meses','Estancia máxima por visita'],['2 años','Validez de la NZeTA']],['También tienes que rellenar la declaración de viajero y llevar billete de salida.','Pueden pedirte pruebas de fondos: 1.000 NZD al mes, o 400 NZD si ya tienes alojamiento.'],'Nueva%20Zelanda','17/03/2026'],
+ MV:['o','Visado gratuito a la llegada','Visado de turista gratuito a la llegada',[['Gratis','Visado a la llegada'],['30 días','Estancia inicial'],PP6],['Rellena la Traveller Declaration en las 96 horas antes del viaje.','Lleva billete de salida y reserva de hotel o prueba de fondos.'],'Maldivas','18/06/2026'],
+ SG:['90','Entrada sin visado','Sin visado: menos de 90 días',[['90 días','Límite de la estancia'],['Gratis','SG Arrival Card'],PP6],['Rellena la SG Arrival Card en los 3 días antes de llegar.'],'Singapur','25/11/2026'],
+ MY:['90','Exención de visado','Sin visado: hasta 3 meses',[['3 meses','Estancia máxima'],FREE,PP6],['Rellena la Malaysia Digital Arrival Card (MDAC) en los 3 días antes de llegar.','Comprueba los días que te conceden a la entrada.'],'Malasia','21/04/2026'],
+ PH:['30','Entrada sin visado','Sin visado: hasta 30 días',[['30 días','Prorrogables en Inmigración'],FREE,PP6],['Lleva impreso el billete de salida de Filipinas.'],'Filipinas','24/09/2025'],
+ KH:['o','Visado a la llegada','Visado electrónico o a la llegada',[['1 mes','Validez, prorrogable una vez'],PP6],['El Ministerio recomienda pedir la e-Visa antes, en evisa.gov.kh.','Si lo pides a la llegada, lleva una foto y dólares en efectivo.'],'Camboya','22/07/2026'],
+ LA:['e','e-Visa','Visado electrónico (e-Visa)',[['30 días','Estancia con la e-Visa'],PP6],['La e-Visa solo vale en algunos aeropuertos y pasos: compruébalo antes.','Hay visado a la llegada en ciertos puestos, pero el Ministerio recomienda la e-Visa.'],'Laos','22/07/2026'],
+ NP:['o','Visado a la llegada','Visado a la llegada o en la embajada',[PP6,['2','Páginas en blanco en el pasaporte']],['Lleva dólares en efectivo para la tasa.','En los pasos terrestres piden dos fotos de carnet.'],'Nepal','07/09/2026'],
+ SN:['90','Entrada sin visado','Sin visado: menos de 90 días',[['90 días','Estancia máxima'],FREE,PP6],['El DNI no sirve.','La vacuna de la fiebre amarilla es obligatoria si llegas desde un país con riesgo.'],'Senegal','03/12/2026'],
+ ZA:['90','Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Estancia máxima por turismo'],FREE,['30 días','Validez del pasaporte tras la salida']],['El pasaporte necesita 2 páginas en blanco.','Desde el 01/07/2026 debes presentar una declaración aduanera electrónica antes de viajar.'],'Sud%C3%A1frica','09/12/2026'],
+ QA:['o','Permiso a la llegada','Permiso de entrada múltiple a la llegada, sin visado previo',[['50 QAR','Seguro mínimo, si te quedas más de 30 días'],PP6],['Lleva la reserva o el billete de vuelta.','No aceptan pasaportes provisionales sin visado.'],'Catar','09/12/2026'],
+ CV:['30','Entrada sin visado','Sin visado: hasta 30 días',[['30 días','Estancia máxima'],PP6],['Es obligatorio el registro previo en línea y pagar la Tasa de Seguridad Aeroportuaria (TSA).'],'Cabo%20Verde','17/12/2026'],
+ GE:['360','Entrada sin visado','Sin visado: hasta un año',[['1 año','Estancia máxima'],FREE],['Puedes entrar con DNI. Sal del país con el mismo documento con el que entraste.'],'Georgia','23/11/2026'],
+ AL:['90','Entrada sin visado','Sin visado: menos de 3 meses',[['3 meses','Estancia por turismo'],FREE],['Puedes entrar con DNI con 3 meses de validez, aunque la embajada recomienda llevar también el pasaporte.'],'Albania','01/12/2026'],
+ SA:['o','Visado de turismo','Visado de turismo, en línea o a la llegada',[['380 SAR','Tasa del visado a la llegada'],PP6],['Si sales de la zona internacional en una escala, también necesitas visado.'],'Arabia%20Saud%C3%AD','04/12/2026'],
+ UZ:['30','Exención de visado','Sin visado: hasta 30 días',[['30 días','Estancia máxima por turismo'],FREE,['3 meses','Validez del pasaporte tras la estancia']],['Si te quedas más de 3 días, hay que registrarse. El hotel lo hace por ti.'],'Uzbekist%C3%A1n','29/10/2026'],
+ AR:['90','Entrada sin visado','Sin visado: menos de 90 días',[['90 días','Prorrogables otros 90'],FREE,['3 meses','Validez mínima del pasaporte']],['El DNI español no sirve.','A la entrada rellenas una declaración jurada.'],'Argentina','12/05/2026'],
+ CL:['90','Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Estancia máxima por turismo'],FREE],['El DNI no sirve.','Pueden pedirte billete de regreso y pruebas de fondos (46 $ al día).'],'Chile','04/09/2026'],
+ CO:['90','Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Permiso inicial de turista'],['180 días','Máximo al año, con prórroga'],FREE],['Necesitas billete de ida y vuelta.'],'Colombia','15/08/2026'],
+ PE:['90','Entrada sin visado','Sin visado: normalmente 90 días',[['90 días','Lo habitual; se fija a la entrada'],['183 días','Máximo con prórrogas'],PP6],[],'Per%C3%BA','28/08/2026'],
+ EC:['90','Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Estancia máxima'],FREE,PP6],[],'Ecuador','29/07/2026'],
+ BO:['90','Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Estancia máxima'],FREE,PP6],['Si te quedas más de un mes, pide un sello en la Dirección General de Migración.'],'Bolivia','16/10/2026'],
+ PY:['90','Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Con una sola prórroga posible'],FREE,['3 meses','Validez mínima del pasaporte']],['Pide el comprobante de entrada y guárdalo.'],'Paraguay','07/05/2026'],
+ UY:['90','Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Prorrogables'],FREE],['El pasaporte debe cubrir toda la estancia.'],'Uruguay','21/12/2026'],
+ VE:['90','Entrada sin visado','Sin visado: hasta 3 meses',[['3 meses','Estancia por turismo'],PP6],['Te pueden pedir billete de retorno, medios económicos y reserva de hotel o carta de invitación notariada.'],'Venezuela','17/09/2026'],
+ PA:['90','Entrada sin visado','Sin visado: menos de 90 días',[['90 días','Estancia máxima por turismo'],FREE,['3 meses','Validez mínima del pasaporte']],[],'Panam%C3%A1','19/08/2026'],
+ CR:['180','Entrada sin visado','Sin visado: menos de 180 días',[['180 días','Estancia máxima'],FREE],['Necesitas billete de vuelta.','Si haces escala en Estados Unidos, necesitas ESTA.'],'Costa%20Rica','30/04/2026'],
+ SV:['180','Entrada sin visado','Sin visado: hasta 180 días',[['180 días','Estancia máxima por turismo'],FREE,PP6],['Lleva billete de vuelta, reserva de hotel y medios económicos.'],'El%20Salvador','02/06/2026'],
+ GT:['90','Entrada sin visado','Entrada sin visado por turismo',[['Gratis','Entrada, sin tasas'],PP6],['Comprueba que te sellan el pasaporte, sobre todo en los pasos terrestres.','Lleva billete de vuelta y reserva de alojamiento.'],'Guatemala','08/05/2026'],
+ NI:['90','Entrada sin visado','Sin visado: menos de 90 días',[['90 días','Estancia máxima'],['10 $','Tasa de entrada'],PP6],[],'Nicaragua','26/05/2026']
+};
+for(const d in ESR){const [c,name,full,facts,notes,slug,f]=ESR[d];REQ.ES[d]=c;PAIR['ES-'+d]={rev:'22/12/2026',name,full,facts,notes,url:EXT+slug,urlName:'Exteriores · viajar a '+nm(d),src:[[`Ministerio de Asuntos Exteriores de España, recomendaciones de viaje a ${nm(d)} (actualizado el ${f})`,EXT+slug]],guide:null}}
+
+/* México como destino (Instituto Nacional de Migración, lista de países que requieren visa, archivo del 26/05/2026) */
+const MXV=['Instituto Nacional de Migración de México, países que requieren visa','https://www.inm.gob.mx/gobmx/word/index.php/paises-requieren-visa-para-mexico/'];
+const MXN=['Instituto Nacional de Migración de México, países que no requieren visa','https://www.inm.gob.mx/gobmx/word/index.php/paises-no-requieren-visa-para-mexico/'];
+for(const o of 'CU EC SV GT HN NI PE DO VE GQ'.split(' ')){REQ[o].MX='v';PAIR[o+'-MX']={rev:'22/12/2026',name:'Visa de visitante',full:'Visa de visitante, salvo si tienes visa o residencia de ciertos países',
+ facts:[['180 días','Estancia máxima como visitante'],['No hace falta','Si tienes visa vigente de EE. UU., Canadá, Japón, Reino Unido o Schengen']],
+ notes:['Tampoco necesitas visa con residencia permanente en Canadá, EE. UU., Japón, Reino Unido, un país Schengen, Chile, Colombia o Perú.','Se pide en un consulado de México. Lleva reserva de hotel y billete de regreso: pueden pedírtelos al entrar.'],
+ url:MXV[1],urlName:'inm.gob.mx',src:[MXV],guide:null}}
+for(const o of 'AR BO CL CO CR PA PY UY'.split(' ')){REQ[o].MX='180';PAIR[o+'-MX']={rev:'22/12/2026',name:'Entrada sin visa',full:'Sin visa: hasta 180 días',
+ facts:[['Hasta 180 días','Los fija el agente a la entrada'],['0','Trámites previos']],
+ notes:['Lleva reserva de hotel, billete de regreso e itinerario: pueden pedírtelos en el filtro migratorio.'],url:MXN[1],urlName:'inm.gob.mx',src:[MXN,MXV],guide:null}}
+
+/* Turquía (Ministerio de Asuntos Exteriores de Turquía) */
+const TRS=['Ministerio de Asuntos Exteriores de Turquía, información de visados para extranjeros (en inglés)','https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa'];
+const TRB={rev:'22/12/2026',url:TRS[1],urlName:'mfa.gov.tr',src:[TRS],guide:null};
+const TR_X={EC:'en cualquier periodo de 180 días',PA:'en 180 días desde la primera entrada',PE:'en 180 días',PY:'en 6 meses desde la primera entrada',VE:'en cada periodo de 6 meses'};
+for(const o of 'AR BO CL CO CR EC SV GT HN NI PA PY PE UY VE'.split(' ')){const n=o==='CR'?30:90;REQ[o].TR=String(n);PAIR[o+'-TR']={...TRB,name:'Exención de visado',full:`Sin visado: hasta ${n} días`,facts:[[n+' días',TR_X[o]?'Máximo '+TR_X[o]:'Estancia máxima'],['0','Trámites previos']],notes:[]}}
+PAIR['MX-TR']={...TRB,name:'e-Visa de Turquía',full:'Visado electrónico (e-Visa) o visado en el consulado',facts:[['30 días','Con la e-Visa, una entrada'],['90 días','Con visado del consulado, varias entradas']],notes:['La e-Visa se pide en evisa.gov.tr.']};
+PAIR['CU-TR']={...TRB,name:'Visado obligatorio',full:'Visado obligatorio para pasaporte ordinario',facts:[['Visado','Antes de viajar'],['Consulado','Dónde se pide']],notes:[]};
+
+/* Colombia (Resolución 12189 de 2026, lista vigente de países exentos) */
+const COS=['Cancillería de Colombia, Resolución 12189 de 2026: países exentos de visa (31/08/2026)','https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_12189_2026.htm'];
+const COR=['Cancillería de Colombia, Resolución 5488 de 2022, exención de visas','https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5488_2022.htm'];
+const COB={rev:'22/12/2026',url:COR[1],urlName:'cancilleria.gov.co',src:[COS,COR],guide:null};
+for(const o of 'AR BO CL CR DO EC SV GT HN MX PA PY PE UY VE'.split(' ')){REQ[o].CO='90';PAIR[o+'-CO']={...COB,name:'Entrada sin visa',full:'Sin visa para estancias cortas',facts:[['90 días','Límite habitual de la estancia corta'],['180 días','Máximo, si te lo amplían']],notes:[]}}
+REQ.NI.CO='v';PAIR['NI-CO']={...COB,name:'Visa, con excepciones',full:'Visa, salvo si tienes visa o residencia de EE. UU. o Schengen',facts:[['180 días','Vigencia mínima de tu visa de EE. UU. o Schengen para no necesitar la colombiana'],['90 días','Límite habitual de la estancia corta']],notes:['Con residencia vigente en Estados Unidos o en un país Schengen tampoco necesitas visa.','La exención también cubre a los naturales de las regiones autónomas de la Costa Caribe Norte y Sur.']};
+
+/* México → Corea del Sur (Embajada de México en Corea) */
+REQ.MX.KR='90';PAIR['MX-KR']={rev:'22/12/2026',name:'Exención de visado',full:'Sin visa ni K-ETA: hasta 90 días',facts:[['90 días','Estancia máxima'],['31/12/2027','Fecha hasta la que no piden K-ETA']],notes:['Vale para turismo, negocios, estancias cortas y tránsito. Trabajar sin permiso puede acabar en deportación.'],
+ url:'https://embamex.sre.gob.mx/corea/servicios-a-mexicanos/avisos/119-keta-corea',urlName:'Embajada de México en Corea',src:[['Embajada de México en Corea, aviso sobre la K-ETA','https://embamex.sre.gob.mx/corea/servicios-a-mexicanos/avisos/119-keta-corea']],guide:null};
+
+/* España, segunda tanda (22/12/2026). Misma fuente: recomendaciones de viaje del Ministerio de Asuntos Exteriores.
+   Unión Europea, Schengen y microestados: basta el DNI. Clave: [slug, fecha de la página, nota] */
+const DNI3='El documento debe valer al menos 3 meses.';
+const ESU={DE:['Alemania','23/06/2026','El DNI digital no sirve: lleva el físico.'],AD:['Andorra','04/12/2026'],AT:['Austria','29/04/2025'],BE:['Bélgica','14/07/2026'],BG:['Bulgaria','21/12/2026',DNI3],CY:['Chipre','05/10/2026','Si haces escala fuera de la UE, pueden pedirte el pasaporte.'],HR:['Croacia','01/06/2026'],DK:['Dinamarca','18/05/2026','Para Groenlandia y las islas Feroe necesitas pasaporte.'],SK:['Eslovaquia','30/01/2024'],SI:['Eslovenia','30/11/2026'],EE:['Estonia','07/05/2026'],FI:['Finlandia','08/06/2026'],FR:['Francia','29/10/2026'],GR:['Grecia','29/07/2026'],HU:['Hungría','11/12/2026'],IE:['Irlanda','10/06/2026'],IS:['Islandia','10/07/2026',DNI3+' Si haces escala en el Reino Unido, necesitas pasaporte.'],IT:['Italia','09/08/2026','Si llegas en vuelo desde un país de fuera de la UE, necesitas pasaporte.'],LV:['Letonia','14/09/2026'],LI:['Liechtenstein','09/07/2025'],LT:['Lituania','15/12/2025'],LU:['Luxemburgo','15/04/2026'],MT:['Malta','25/11/2026'],MC:['Mónaco','04/06/2026'],NO:['Noruega','09/12/2026','Si haces escala en el Reino Unido, necesitas pasaporte.'],NL:['Países Bajos','27/11/2026'],PL:['Polonia','10/11/2026'],PT:['Portugal','26/11/2026','También lo necesitas si viajas por carretera.'],CZ:['República Checa','21/10/2025',DNI3],RO:['Rumanía','01/09/2026'],SM:['San Marino','07/03/2025'],SE:['Suecia','04/12/2026'],CH:['Suiza','10/09/2025'],VA:['Santa Sede','04/06/2025']};
+const esExt=(d,slug,f)=>({rev:'22/12/2026',url:EXT+encodeURIComponent(slug),urlName:'Exteriores · viajar a '+nm(d),src:[[`Ministerio de Asuntos Exteriores de España, recomendaciones de viaje a ${nm(d)} (actualizado el ${f})`,EXT+encodeURIComponent(slug)]],guide:null});
+for(const d in ESU){const [slug,f,n]=ESU[d];if(!REQ.ES[d])continue;REQ.ES[d]='f';PAIR['ES-'+d]={...esExt(d,slug,f),name:'Entrada con DNI',full:'Sin visado: con DNI o pasaporte en vigor',facts:[['DNI','O pasaporte, en vigor todo el viaje'],['0 €','Sin visado ni trámite previo']],notes:n?[n]:[]}}
+const PV=n=>[n,'Validez mínima del pasaporte'];
+const DN=['DNI','O pasaporte en vigor'];
+const d90=x=>['90 días',x||'Estancia máxima'];
+const ESR2={
+ AL:['90','Entrada sin visado','Sin visado: menos de 3 meses',[['3 meses','Límite de la estancia'],DN],['El DNI debe valer al menos 3 meses.'],'Albania','01/12/2026'],
+ BA:['90','Entrada sin visado','Sin visado: hasta 90 días',[d90(),DN],['El documento debe valer más de 90 días desde la salida prevista.','Si te quedas dos días o más, inscríbete en la policía local en las primeras 24 horas.'],'Bosnia y Herzegovina','21/07/2026'],
+ ME:['90','Entrada sin visado','Sin visado: hasta 90 días',[d90('Máximo en 6 meses'),DN],[],'Montenegro','10/05/2024'],
+ MK:['90','Exención de visado','Sin visado: menos de 90 días en 180',[d90('Límite en un periodo de 180 días'),DN],['Si viajas con pasaporte, debe valer más de 3 meses.'],'Macedonia del Norte','26/11/2026'],
+ RS:['90','Entrada sin visado','Sin visado: hasta 90 días',[d90('Máximo en 6 meses'),DN],['Mejor con al menos 3 meses de validez desde la salida.'],'Serbia','10/05/2024'],
+ GE:['360','Entrada sin visado','Sin visado: hasta un año',[['1 año','Estancia máxima'],DN],['Sal del país con el mismo documento con el que entraste.'],'Georgia','23/11/2026'],
+ AM:['180','Entrada sin visado','Sin visado: hasta 180 días al año',[['180 días','Máximo en un año'],['0','Trámites previos']],['El pasaporte debe estar vigente toda la estancia.'],'Armenia','29/10/2026'],
+ AZ:['e','Visado electrónico','Visado obligatorio, se puede pedir en línea',[['En línea','O en la embajada, antes de viajar'],PV('3 meses')],['El DNI no sirve.','Viaja con el visado electrónico impreso.'],'Azerbaiyán','12/06/2026'],
+ UA:['90','Exención de visado','Sin visado: menos de 90 días en 180',[d90('Límite en un periodo de 180 días'),['Pasaporte','El DNI no sirve']],['Consulta los avisos de seguridad del Ministerio antes de plantearte el viaje.'],'Ucrania','04/12/2026'],
+ RU:['e','e-Visa','Visado obligatorio, disponible en formato electrónico (e-Visa)',[PV('6 meses'),['2','Páginas contiguas en blanco']],['Sal antes de que caduque el visado: ni unas horas de margen.','Consulta los avisos de seguridad del Ministerio antes de plantearte el viaje.'],'Rusia','08/06/2026'],
+ IL:['a','ETA-IL','Autorización electrónica ETA-IL',[['90 días','Estancia máxima'],['2 años','Validez, o hasta que caduque el pasaporte'],PV('6 meses')],['Pídela antes de viajar.','Consulta los avisos de seguridad del Ministerio antes de plantearte el viaje.'],'Israel','11/12/2026'],
+ OM:['14','Exención de visado','Sin visado: hasta 14 días',[['14 días','Estancia máxima sin visado'],PV('6 meses')],['Para más tiempo hay visado a la llegada o en línea.','El DNI no sirve y no aceptan pasaportes provisionales.'],'Omán','16/11/2026'],
+ KW:['o','Visado a la llegada','Visado en línea o a la llegada',[['3 KD','Precio del visado, unos 9,50 €'],['90 días','Máximo con el visado en línea'],PV('6 meses')],['No aceptan pasaportes provisionales.','Se han dado casos de entrada denegada por llevar sellos de Israel.'],'Kuwait','15/12/2026'],
+ BH:['o','Visado a la llegada','Visado en línea o a la llegada',[['2 semanas','Renovables por otras dos'],PV('6 meses')],['El DNI no sirve y no aceptan pasaportes provisionales.'],'Bahréin','04/12/2026'],
+ KG:['30','Entrada sin visado','Sin visado: menos de 30 días',[['30 días','Límite en un periodo de 60 días'],PV('6 meses')],[],'Kirguistán','22/06/2026'],
+ UZ:['30','Entrada sin visado','Sin visado: hasta 30 días',[['30 días','Estancia por turismo'],PV('3 meses')],['Si te quedas más de 3 días, hay que registrarse ante las autoridades locales.'],'Uzbekistán','29/10/2026'],
+ TW:['90','Exención de visado','Sin visado: hasta 90 días',[d90(),PV('6 meses')],['Pueden pedirte el billete de salida.'],'Taiwán','17/03/2026'],
+ PK:['e','Visado electrónico','Visado electrónico obligatorio',[['En línea','Única forma de pedirlo'],PV('6 meses')],[],'Pakistán','27/11/2026'],
+ BD:['v','Visado obligatorio','Visado en la embajada, antes de viajar',[['Embajada','Dónde se pide'],PV('6 meses')],['El visado a la llegada es para quien viene de un país sin embajada de Bangladés: a los españoles a veces se lo niegan.','El pasaporte necesita 2 páginas en blanco.'],'Bangladesh','27/06/2025'],
+ BT:['v','Visado obligatorio','Visado antes de viajar, más tasa diaria',[['40 $','Tasa aproximada del visado'],['100 $','Al día por adulto, aproximadamente'],PV('6 meses')],['No hay visado a la llegada.','De 6 a 12 años se pagan unos 50 $ al día; los menores de 6 no pagan.'],'Bután','08/04/2026'],
+ BN:['90','Exención de visado','Sin visado: hasta 90 días',[d90(),PV('6 meses')],[],'Brunéi','21/04/2026'],
+ HN:['90','Entrada sin visado','Sin visado: hasta 90 días',[d90(),PV('6 meses')],['Comprueba en la entrada los días que te conceden.'],'Honduras','30/11/2026'],
+ BZ:['30','Entrada sin visado','Sin visado: menos de 30 días',[['30 días','Se puede prorrogar hasta 6 meses, pagando'],PV('3 meses')],['El DNI no sirve.'],'Belice','19/05/2026'],
+ JM:['90','Entrada sin visado','Sin visado: hasta 90 días',[d90('Máximo por entrada'),['180 días','Máximo al año']],['A la llegada pueden concederte menos días, a menudo un mes.'],'Jamaica','27/10/2026'],
+ BS:['90','Entrada sin visado','Sin visado: hasta 90 días',[d90(),PV('6 meses')],['Hay una tasa de salida en el aeropuerto.'],'Bahamas ','27/10/2026'],
+ BB:['90','Entrada sin visado','Sin visado: menos de 90 días en 180',[d90('Límite en un periodo de 180 días'),['Pasaporte','Válido toda la estancia']],[],'Barbados','14/12/2026'],
+ TT:['90','Entrada sin visado','Sin visado: menos de 3 meses',[['3 meses','Límite de la estancia'],PV('6 meses')],[],'Trinidad y Tobago','01/10/2026'],
+ LC:['90','Entrada sin visado','Sin visado: menos de 3 meses',[['3 meses','Límite de la estancia'],PV('6 meses')],['Hay una tasa de salida.'],'Santa Lucía','14/12/2026'],
+ DM:['90','Entrada sin visado','Sin visado: hasta 3 meses',[['3 meses','Estancia máxima'],['33 $','Tasa de salida'],PV('6 meses')],[],'Dominica','27/10/2026'],
+ GY:['30','Entrada sin visado','Sin visado: menos de un mes',[['1 mes','Límite de la estancia'],PV('6 meses')],['Son muy estrictos con quien se pasa del plazo.'],'Guyana','14/12/2026'],
+ SR:['90','Tasa de entrada','Sin visado previo, con tasa de entrada',[['50 €','O 50 $, más 8 de gestión'],d90(),PV('6 meses')],['Se paga en línea o a la llegada. Si sales y vuelves a entrar, se paga otra vez.'],'Surinam','14/12/2026'],
+ DZ:['v','Visado obligatorio','Visado antes de viajar',[['Consulado','Dónde se pide'],PV('6 meses')],['Solo hay visado en frontera para viajes organizados al sur con agencias autorizadas.'],'Argelia','02/12/2026'],
+ ET:['e','Visado de turismo','Visado en línea o en la embajada',[['1','Entrada permitida'],PV('6 meses')],['Aunque existe visado en el aeropuerto, suelen pedirlo antes de embarcar.'],'Etiopía','23/11/2026'],
+ UG:['e','e-Visa','Visado electrónico obligatorio',[['3 meses','Máximo con visado de turismo'],['1','Entrada permitida'],PV('6 meses')],['Ya no se dan visados en la frontera.'],'Uganda','01/09/2026'],
+ RW:['o','Visado de turismo','Visado de turismo obligatorio',[['50 $','Una entrada, 30 días'],['70 $','Varias entradas, 90 días'],PV('6 meses')],['Lleva efectivo si entras por tierra: no siempre aceptan tarjeta.'],'Ruanda','06/05/2026'],
+ GH:['e','Visado de Ghana','Visado en línea o en la embajada',[['60 €','Tasa ordinaria en la embajada'],['260 $','Tasa en línea'],PV('6 meses')],[],'Ghana','11/12/2026'],
+ NG:['e','Visado de Nigeria','Visado en línea o en la embajada',[['Visado','Antes de viajar'],PV('6 meses')],['Pídelo con antelación: pueden citarte a una entrevista.'],'Nigeria','17/12/2026'],
+ GM:['28','Entrada sin visado','Sin visado: turismo de menos de 28 días',[['28 días','Límite, con una sola entrada'],['20 €','Tasa a la llegada, y otros 20 a la salida'],PV('6 meses')],['Vale si llegas al aeropuerto de Banjul.'],'Gambia','04/03/2025'],
+ CI:['e','Visado obligatorio','Visado en línea o en la embajada',[['3 meses','Máximo del visado corto'],PV('6 meses')],['Piden el certificado de vacunación de la fiebre amarilla.'],'Costa de Marfil','09/06/2025'],
+ CM:['e','e-Visa','Visado electrónico obligatorio',[['En línea','Única forma de pedirlo'],PV('6 meses')],['Debe estar aprobado antes de empezar el viaje.'],'Camerún','18/12/2026'],
+ GQ:['e','Visado obligatorio','Visado obligatorio, se pide en línea',[['105 €','Visado de menos de 90 días'],PV('6 meses')],['Lleva siempre el pasaporte original con el visado.'],'Guinea Ecuatorial','14/12/2026'],
+ AO:['30','Exención de visado','Sin visado: hasta 30 días por entrada',[['30 días','Seguidos, por entrada'],['90 días','Máximo al año']],['Solo para turismo.','Pueden comprobar la vacuna de la fiebre amarilla.'],'Angola','27/11/2026'],
+ MZ:['a','Permiso de entrada','Sin visado hasta 30 días, con permiso en línea',[['30 días','Turismo o negocios'],['5 días','Antelación mínima recomendada'],PV('6 meses')],['Guarda el recibo del pago: te lo piden al entrar y al salir.'],'Mozambique','14/12/2026'],
+ NA:['o','Visado a la llegada','Visado en línea o a la llegada',[['1.600 NAD','Precio del visado'],['90 días','Límite de la estancia'],PV('6 meses')],['Mejor en línea, antes de viajar.','El pasaporte necesita 3 páginas en blanco.'],'Namibia','02/12/2026'],
+ BW:['90','Entrada sin visado','Sin visado: menos de 90 días',[d90('Límite por turismo'),PV('6 meses')],['Comprueba en la frontera los días que te conceden.'],'Botsuana','26/05/2026'],
+ ZW:['o','Visado de turista','Visado de turista obligatorio',[['30 $','Una entrada'],['30 días','Prorrogables dos veces'],PV('6 meses')],['Dos entradas cuestan 45 $; varias, 55 $.','El pasaporte necesita 3 páginas libres.'],'Zimbabue','09/06/2026'],
+ MG:['o','Visado a la llegada','Visado a la llegada',[['10 €','Gastos, si te quedas menos de 15 días'],['35 €','Menos de 30 días'],['50 €','3 meses']],['Lleva billete de ida y vuelta.'],'Madagascar','09/12/2026'],
+ MU:['90','Entrada sin visado','Sin visado: hasta 90 días',[d90(),PV('6 meses')],['Rellena la tarjeta de inmigración antes de llegar o en el aeropuerto.'],'Mauricio','18/05/2026'],
+ SC:['a','Autorización de viaje','Autorización de viaje en línea, sin visado previo',[['Antes','De embarcar, en línea'],['3 meses','Máximo con prórrogas']],[],'Seychelles','28/07/2026'],
+ ST:['15','Entrada sin visado','Sin visado: hasta 15 días',[['15 días','Estancia máxima sin visado'],PV('6 meses')],['Para más tiempo hace falta visado, que puedes pedir en línea.'],'Santo Tomé y Príncipe','05/10/2026'],
+ FJ:['120','Permiso a la llegada','Sin visado: permiso de hasta 4 meses',[['4 meses','Máximo del permiso de entrada'],PV('6 meses')],['Tienes que enseñar el billete de salida.'],'Fiyi','03/06/2026'],
+ WS:['90','Entrada sin visado','Sin visado: hasta 90 días',[d90('Ampliables otros 90'),PV('6 meses')],['Tienes que enseñar el billete de salida.'],'Samoa','05/03/2025'],
+ MR:['e','e-Visa','Visado electrónico obligatorio',[['e-Visa','Antes de embarcar'],PV('6 meses')],[],'Mauritania','19/11/2025'],
+ MM:['e','Visado obligatorio','Visado en línea o en la embajada',[['Visado','Antes de viajar'],PV('6 meses')],['Consulta los avisos de seguridad del Ministerio antes de plantearte el viaje.'],'Myanmar','18/12/2026'],
+ TL:['90','Entrada sin visado','Sin visado: hasta 90 días en 180',[d90('Máximo en un periodo de 180 días'),PV('6 meses')],[],'Timor Oriental','18/06/2025'],
+ BJ:['e','e-Visa','Visado electrónico obligatorio',[['48 horas','Plazo habitual de respuesta'],PV('6 meses')],['Los consulados honorarios de España no lo tramitan.'],'Benín','12/05/2026'],
+ TG:['e','Visado en línea','Visado en línea obligatorio',[['5 días','Antelación mínima para pedirlo'],['90 días','Máximo del visado corto'],PV('6 meses')],['Ya no hay visado en la frontera.'],'Togo','11/12/2026'],
+ MW:['o','Visado a la llegada','Visado en línea o a la llegada',[['50 $','Una entrada'],PV('6 meses')],['En el aeropuerto se paga en efectivo.','El pasaporte necesita 3 páginas libres.'],'Malawi','09/06/2026'],
+ DJ:['e','e-Visa','Visado antes de viajar, también en línea',[['e-Visa','Para estancias cortas y tránsito'],PV('6 meses')],[],'Yibuti','06/05/2026']
+};
+for(const d in ESR2){const [c,name,full,facts,notes,slug,f]=ESR2[d];if(!REQ.ES[d])continue;REQ.ES[d]=c;PAIR['ES-'+d]={...esExt(d,slug,f),name,full,facts,notes}}
+
+/* Destinos latinoamericanos, China y Chipre desde Latinoamérica (22/12/2026). 'f' = sin visado, sin plazo oficial comprobado */
+const addV=(d,src,free,visa,note,extra)=>{const b={rev:'22/12/2026',url:src[1],urlName:new URL(src[1]).hostname.replace(/^www\./,''),src:[src],guide:null};
+ for(const o of free){REQ[o][d]='f';PAIR[o+'-'+d]={...b,name:'Entrada sin visa',full:'Sin visa para turismo',facts:[['Sin visa','Con pasaporte ordinario'],['En la frontera','Te confirman los días de estancia']],notes:note?[note]:[]}}
+ for(const o of visa){REQ[o][d]='v';PAIR[o+'-'+d]={...b,name:'Visa obligatoria',full:'Visa obligatoria para turismo',facts:[['Visa','Antes de viajar'],['Consulado','Dónde se pide']],notes:(extra&&extra[o])||[]}}};
+const L=s=>s.split(' ');
+addV('AR',['Dirección Nacional de Migraciones de Argentina, régimen de visas','https://www.migraciones.gob.ar/accesible/indexdnm.php?visas='],L('BO CL CO CR EC SV GT HN MX NI PA PY PE UY VE'),L('CU DO GQ'),'',{DO:['Con visa o Green Card de Estados Unidos puedes optar a la vía simplificada que indica Migraciones.'],CU:['Migraciones te habilita para pedir la autorización electrónica (AVE).'],GQ:['Migraciones te habilita para pedir la autorización electrónica (AVE).']});
+const CLS=['Diario Oficial de Chile, Decreto 359: países que necesitan visa o autorización previa (17/09/2025)','https://www.diariooficial.interior.gob.cl/publicaciones/2025/09/17/44253/01/2702355.pdf'];
+addV('CL',CLS,L('AR BO CO CR EC SV GT HN MX NI PA PY PE UY'),L('CU DO GQ VE'));
+const CLID=['Consulado de Chile en Buenos Aires, preguntas sobre turismo','https://www.chile.gob.cl/buenos-aires/visas/visas'];
+for(const o of L('AR BO CO EC PY PE UY')){const p=PAIR[o+'-CL'];p.src=[CLS,CLID];p.notes=['Puedes entrar con tu documento de identidad si le quedan al menos 6 meses de vigencia.']}
+addV('EC',['Cancillería del Ecuador, países que deben presentar visa','https://www.cancilleria.gob.ec/2020/06/30/lista-de-paises-que-deben-presentar-visa-al-ingresar-al-ecuador/'],L('AR BO CL CO CR DO SV GT HN MX NI PA PY PE UY GQ'),L('CU VE'));
+addV('PE',['Consulados del Perú, requerimientos de visa para extranjeros','https://www.consulado.pe/Documents/visas/Requerimientos_de_visa_para_ciudadanos_extranjeros.pdf'],L('AR BO CL CO CR DO EC SV GT HN MX PA PY UY'),L('CU GQ NI VE'));
+addV('PA',['Servicio Nacional de Migración de Panamá, clasificación de visas (octubre de 2026)','https://www.migracion.gob.pa/wp-content/uploads/2026/10/NacionalesquerequierenVisadeAcuerdoaPasaporteordinario.pdf'],L('AR BO CL CO CR DO EC SV GT HN MX NI PY PE UY'),L('CU GQ VE'));
+const PYS=['Dirección Nacional de Migraciones de Paraguay, supresión de visas (enero de 2026)','https://migraciones.gov.py/wp-content/uploads/2026/01/ACUERDOS-DE-SUPRESION-DE-VISAS-2026.pdf'];
+addV('PY',PYS,L('AR BO CL CO EC PE UY CR SV GT HN MX NI PA DO'),['CU']);
+addV('PY',['Dirección Nacional de Migraciones de Paraguay, información sobre visas','https://migraciones.gov.py/informacion-sobre-visas/'],[],['GQ']);
+for(const o of L('CR SV GT HN MX NI PA DO')){const n=o==='DO'?60:90;REQ[o].PY=String(n);Object.assign(PAIR[o+'-PY'],{full:`Sin visa: hasta ${n} días`,facts:[[n+' días','Estancia máxima por turismo'],['0','Trámites previos']],notes:['Para alargar la estancia o trabajar sí hace falta visa.']})}
+addV('UY',['Ministerio del Interior de Uruguay, régimen de visas de admisión (19/08/2025)','https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision'],L('AR BO CL CO CR EC SV GT HN MX NI PA PY PE VE'),L('CU DO GQ'),'',{CU:['Necesita autorización previa.'],GQ:['Necesita autorización previa.'],DO:['No la necesitas si tienes visa de EE. UU. o Reino Unido vigente al menos 6 meses más.','Necesita autorización previa.']});
+/* Costa Rica: directrices del 17/11/2025, por grupos */
+const CRS=['Directrices generales de visas de Costa Rica (La Gaceta, 17/11/2025), copia de la Embajada','https://www.embajadadecostarica.org/wp-content/uploads/2025/12/Directrices-Generales-de-Visas-Noviembre-2025-Alcance-148-Gaceta-N%C2%B0-216-17-11-2025.pdf'];
+addV('CR',CRS,L('AR CL MX PA PY PE UY BO GT HN SV'),L('CO EC DO GQ NI VE CU'));
+for(const o of L('AR CL MX PA PY PE UY')){REQ[o].CR='180';Object.assign(PAIR[o+'-CR'],{full:'Sin visa: hasta 180 días',facts:[['180 días','Estancia máxima'],['1 día','Vigencia mínima del pasaporte']]})}
+for(const o of L('BO GT HN')){REQ[o].CR='30';Object.assign(PAIR[o+'-CR'],{full:'Sin visa: hasta 30 días',facts:[['30 días','Prorrogables hasta 90'],['90 días','Vigencia mínima del pasaporte']]})}
+PAIR['HN-CR'].notes=['Desde los 18 años piden certificado de antecedentes policiales.'];
+for(const o of L('CO EC DO GQ NI VE CU'))Object.assign(PAIR[o+'-CR'],{name:'Visa, con excepciones',full:'Visa, salvo si tienes visa de EE. UU., Canadá o Schengen',facts:[['No hace falta','Con visa de entradas múltiples de EE. UU., Canadá o Schengen'],[o==='CO'||o==='NI'?'90 días':'180 días','Vigencia mínima del pasaporte']],notes:['También sirve la residencia en Estados Unidos, Canadá, la Unión Europea o el Reino Unido, con condiciones.',...(o==='VE'?['La visa de turismo se pide en un consulado de un tercer país.']:o==='CU'?['Es una visa restringida: la decide una comisión.']:[])]});
+/* República Dominicana: solo México tiene una fuente oficial comprobada */
+REQ.MX.DO='30';PAIR['MX-DO']={rev:'22/12/2026',name:'Entrada sin visa',full:'Sin visa: hasta 30 días',facts:[['30 días','Estancia máxima como turista'],['6 meses','Vigencia mínima del pasaporte']],notes:['La tarjeta de turista ya va incluida en el billete de avión.','Rellena el E-Ticket unas 72 horas antes y lleva el código QR.'],url:'https://mex.mirex.gob.do/preguntas-frecuentes/',urlName:'mex.mirex.gob.do',src:[['Embajada de la República Dominicana en México, preguntas frecuentes','https://mex.mirex.gob.do/preguntas-frecuentes/']],guide:null};
+/* China: fuera de la lista unilateral (AR CL PE UY) y de los acuerdos para pasaporte ordinario, hace falta visado */
+const CNM=['Ministerio de Asuntos Exteriores de China, acuerdos de exención mutua de visado (13/07/2026)','https://cs.mfa.gov.cn/lh/lhqz_149493/list/202607/t20260713_11981384.html'];
+addV('CN',CNM,[],L('BO CO CR CU DO GT HN MX NI PA PY SV VE GQ'));
+for(const o of L('BO CO CR CU DO GT HN MX NI PA PY SV VE GQ'))PAIR[o+'-CN'].src=[CNM,...PAIR['AR-CN'].src];
+REQ.EC.CN='30';PAIR['EC-CN']={rev:'22/12/2026',name:'Exención de visado',full:'Sin visado: hasta 30 días',facts:[['30 días','Límite habitual de la estancia'],['0','Trámites previos']],notes:['Es un acuerdo entre los dos países para pasaporte ordinario, en vigor desde 2016.'],url:CNM[1],urlName:'cs.mfa.gov.cn',src:[CNM],guide:null};
+/* Chipre: aplica la lista común de la UE, aunque no esté en Schengen */
+addV('CY',['Reglamento (UE) 2018/1806, anexo I, versión consolidada del 30/12/2025','https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02018R1806-20251230'],[],L('BO CU DO EC GQ'));
+
+/* España, tercera tanda (23/12/2026). Misma fuente: recomendaciones de viaje del Ministerio de Asuntos Exteriores */
+const SEG='Antes de decidir el viaje, lee el apartado de seguridad de Exteriores.';
+const VAN=['Visado','Antes de viajar'];
+const ESR3={
+ PW:['90','Entrada sin visado','Sin visado: hasta 90 días',[d90(),PV('6 meses')],['Te pedirán el billete de salida.','Al salir se paga en efectivo un impuesto en el aeropuerto.'],'Palaos','04/07/2024'],
+ KI:['90','Entrada sin visado','Sin visado: hasta 90 días en 12 meses',[d90('Máximo en 12 meses'),PV('6 meses')],['Lleva dos páginas libres en el pasaporte, billete de salida y prueba de fondos.'],'Kiribati','27/11/2026'],
+ SB:['90','Entrada sin visado','Sin visado: hasta 90 días',[d90('Como turista'),PV('6 meses')],[],'Islas Salomón','15/04/2026'],
+ TL:['90','Entrada sin visado','Sin visado: hasta 90 días en 180',[d90('Límite en un periodo de 180 días'),PV('6 meses')],['La exención no permite trabajar.'],'Timor Oriental','18/06/2025'],
+ KN:['90','Entrada sin visado','Sin visado: hasta 90 días',[d90('Como turista'),PV('6 meses')],['Se pide billete de ida y vuelta.'],'San Cristóbal y Nieves','27/10/2026'],
+ AG:['90','Entrada sin visado','Sin visado: estancia inicial de 3 meses',[['3 meses','Estancia inicial'],PV('6 meses')],['Si tu billete de vuelta es anterior, te dan permiso solo hasta esa fecha.'],'Antigua y Barbuda','27/10/2026'],
+ GD:['90','Entrada sin visado','Sin visado: menos de 3 meses',[['3 meses','Límite de la estancia'],PV('6 meses')],['Lleva una hoja libre en el pasaporte y el billete de vuelta.'],'Granada','14/12/2026'],
+ VC:['90','Entrada sin visado','Sin visado: menos de 3 meses',[['3 meses','Límite de la estancia'],PV('6 meses')],[],'San Vicente y las Granadinas','14/12/2026'],
+ TO:['30','Entrada sin visado','Sin visado: hasta 30 días',[['30 días','Estancia máxima'],PV('6 meses')],['Necesitas billete de salida del país.'],'Tonga','03/06/2026'],
+ TV:['30','Entrada sin visado','Sin visado: hasta 30 días',[['30 días','Estancia máxima como turista'],PV('6 meses')],['Lleva billete de salida y prueba de fondos.'],'Tuvalu','22/12/2026'],
+ FM:['30','Entrada sin visado','Sin visado: hasta 30 días',[['30 días','Estancia máxima'],PV('180 días')],['Necesitas billete de salida a otro país.'],'Micronesia','08/04/2026'],
+ MH:['30','Entrada sin visado','Sin visado: menos de 30 días',[['30 días','Límite de la estancia'],PV('6 meses')],['Se pide billete de salida.'],'Islas Marshall','04/07/2024'],
+ VU:['30','Entrada sin visado','Sin visado: menos de 30 días',[['30 días','Límite como turista'],PV('6 meses')],[],'Vanuatu','22/12/2026'],
+ KG:['30','Entrada sin visado','Sin visado: menos de 30 días en 60',[['30 días','Límite en un periodo de 60 días'],PV('6 meses')],[],'Kirguistán','22/06/2026'],
+ KZ:['30','Entrada sin visado','Sin visado: hasta 30 días',[['30 días','Por entrada, 90 en 180 días'],['Julio de 2027','QazETA obligatoria en todo el país']],['La autorización electrónica QazETA es gratuita y se pide al menos 72 horas antes.','Ya se exige en algunos pasos fronterizos. En los aeropuertos de Astaná y Almaty, desde el 1 de enero de 2027, y en el resto, desde el 1 de marzo de 2027.','La exención no vale para trabajo ni negocios.'],'Kazajstán','18/11/2026'],
+ MN:['30','Exención de visado','Sin visado: hasta 30 días',[['30 días','Estancia máxima por turismo'],PV('6 meses')],['La exención publicada llega hasta el 31/12/2026. Para viajar en 2027, confirma antes si la han prorrogado.'],'Mongolia','20/01/2026'],
+ BY:['30','Exención de visado','Sin visado: hasta 30 días',[['30 días','Estancia máxima'],PV('6 meses')],['La exención publicada llega hasta el 31/12/2026. Para viajar en 2027, confirma antes si la han prorrogado.','Si te quedas 5 días o más, hay que registrarse. En los hoteles lo hace el propio hotel.'],'Bielorrusia','29/10/2026'],
+ GM:['28','Entrada sin visado','Sin visado de pago: menos de 28 días',[['28 días','Límite por turismo, por el aeropuerto de Banjul'],['20 €','Tasa al entrar y otra al salir']],['El pasaporte debe valer más de 6 meses.'],'Gambia','04/03/2025'],
+ LS:['14','Entrada sin visado','Sin visado: hasta 14 días',[['14 días','Estancia máxima por turismo'],PV('30 días tras la salida')],['El pasaporte necesita 2 páginas libres.'],'Lesoto','09/12/2026'],
+ SZ:['f','Entrada sin visado','Sin visado para turismo',[['Sin visado','Para ciudadanos de la UE'],PV('3 meses')],['El pasaporte necesita 2 páginas libres.','La página de Exteriores no indica el máximo de días: confírmalo antes de viajar.'],'Esuatini','14/12/2026'],
+ ZM:['f','Entrada sin visado','Sin visado para turismo',[['Sin visado','Para viajeros españoles'],PV('6 meses')],['El pasaporte necesita 3 páginas libres.','La página de Exteriores no indica el máximo de días: confírmalo antes de viajar.'],'Zambia','09/06/2026'],
+ HT:['f','Entrada sin visado','Sin visado, con tasa de entrada',[['10 $','Tasa turística al entrar'],PV('6 meses')],['Exteriores desaconseja todo viaje a Haití.'],'Haití','13/05/2026'],
+ MD:['f','Entrada sin visado','Entrada con DNI o pasaporte',[['DNI o pasaporte','Válidos para entrar'],['Viñeta','Si entras con coche matriculado fuera']],['La página de Exteriores no indica el máximo de días: confírmalo antes de viajar.'],'Moldavia','24/06/2025'],
+ LB:['o','Sello de entrada a la llegada','Sello gratuito en el aeropuerto de Beirut',[['1 mes','Validez del sello'],['0 €','Precio en el aeropuerto']],['También puedes pedir el visado en la Embajada.','Un sello de Israel en el pasaporte impide la entrada.','Exteriores desaconseja el viaje salvo extrema necesidad.'],'Líbano','14/12/2026'],
+ KM:['o','Visado a la llegada','Visado en el aeropuerto',[['30 €','Precio del visado'],['45 días','Duración, una entrada']],['El pasaporte debe valer más de 6 meses.'],'Comoras','18/05/2026'],
+ SO:['o','Visado a la llegada','Visado en embajada o a la llegada',[['60 $','En efectivo, una entrada'],['1 mes','Validez del visado']],['El pasaporte debe valer 6 meses.',SEG],'Somalia','28/05/2026'],
+ BI:['e','Visado obligatorio','Visado en línea o en el aeropuerto',[['90 $','Precio del visado'],['1 mes','Estancia que permite']],['En línea, pídelo al menos 15 días antes.','La vacuna de la fiebre amarilla es obligatoria.'],'Burundi','06/05/2026'],
+ SY:['e','Visado obligatorio','Visado en línea o a la llegada',[['Visado','En línea, en el aeropuerto de Damasco o en la frontera'],['15 días','Si te quedas más, hay que presentarse a la policía']],['Un sello de Israel en el pasaporte impide la entrada.',SEG],'Siria','14/12/2026'],
+ SL:['e','Visado obligatorio','Visado antes de viajar, también en línea',[['30 días','Duración habitual'],PV('6 meses')],[],'Sierra Leona','25/11/2026'],
+ BF:['e','e-Visa','Visado electrónico antes de viajar',[['e-Visa','Se lleva impresa'],['A la llegada','No se expiden visados']],[SEG],'Burkina Faso','19/05/2025'],
+ PG:['e','Visado obligatorio','Visado en línea antes de viajar',[['Visado','Se pide en línea'],PV('6 meses')],['Lleva billete de salida y prueba de fondos.',SEG],'Papúa Nueva Guinea','15/04/2026'],
+ GA:['e','Visado obligatorio','Visado en embajada o en línea',[['e-Visa','Autorización previa, se recoge en Libreville'],PV('6 meses')],['Con la vía en línea se paga en efectivo al llegar.'],'Gabón','01/06/2026'],
+ TD:['e','Visado obligatorio','Visado en línea antes de viajar',[['En línea','Única vía con pasaporte ordinario'],PV('6 meses')],['Desde el 21/05/2026 no se acepta otro visado que el tramitado en línea.',SEG],'Chad','18/12/2026'],
+ SS:['e','Visado obligatorio','Visado en embajada o en línea',[VAN,PV('6 meses')],['El pasaporte necesita 2 hojas libres.',SEG],'Sudán del Sur','28/03/2025'],
+ IQ:['e','Visado obligatorio','Visado en línea antes de viajar',[['160 $','Precio aproximado'],PV('6 meses')],['Es para el Irak federal. El Kurdistán iraquí tiene su propio visado, que no vale para el resto del país.',SEG],'Irak','10/12/2026'],
+ GN:['e','Visado obligatorio','Visado antes de viajar, se pide en línea',[['En línea','Plataforma de la policía de fronteras'],['Embajada','Conviene contactar antes, en Madrid']],[],'Guinea','25/11/2026'],
+ IR:['v','Visado obligatorio','Visado con presolicitud en línea',[['Presolicitud','En la web oficial, con tiempo'],PV('6 meses')],['Un sello o visado de Israel en el pasaporte impide la entrada.',SEG],'Irán','10/12/2026'],
+ YE:['v','Visado obligatorio','Visado antes de viajar',[VAN,PV('6 meses')],['No se expide en el aeropuerto.','Un sello o visado de Israel en el pasaporte impide la entrada.',SEG],'Yemen','05/02/2026'],
+ CF:['v','Visado obligatorio','Visado antes de viajar, en la Embajada en París',[VAN,PV('6 meses')],['La vacuna de la fiebre amarilla es obligatoria.','Exteriores desaconseja viajar al país.'],'República Centroafricana','18/12/2026'],
+ LY:['v','Visado obligatorio','No se emiten visados de turismo',[['Turismo','Sin visados por ahora'],PV('6 meses')],['Solo hay visados de trabajo, misión, visita o reagrupación, con invitación.',SEG],'Libia','16/11/2026'],
+ CD:['v','Visado obligatorio','Visado antes de viajar, en la Embajada en Madrid',[VAN,['Fiebre amarilla','Vacuna obligatoria']],[SEG],'República Democrática del Congo','18/08/2026'],
+ CG:['v','Visado obligatorio','Visado antes de viajar, en la Embajada en París',[VAN,['París','Embajada que lo tramita']],[],'República del Congo','04/07/2024'],
+ ML:['v','Visado obligatorio','Visado antes de viajar',[VAN,PV('6 meses')],['No se expide en la frontera.',SEG],'Mali','30/04/2026'],
+ LR:['v','Visado obligatorio','Visado antes de viajar',[VAN,PV('6 meses')],['No se puede obtener en el aeropuerto.'],'Liberia','25/03/2024'],
+ NR:['v','Visado obligatorio','Visado antes de viajar',[VAN,PV('6 meses')],['Lleva billete de salida y reserva de alojamiento.'],'Nauru','15/04/2026'],
+ ER:['v','Visado obligatorio','Visado antes de viajar',[VAN,PV('6 meses')],[],'Eritrea','28/02/2025'],
+ NE:['v','Visado obligatorio','Visado antes de viajar, en la Embajada en Bruselas',[VAN,PV('6 meses')],['No se expide en el aeropuerto ni en la frontera.',SEG],'Níger','09/02/2026'],
+ SD:['v','Visado obligatorio','Visado antes de viajar',[VAN,PV('6 meses')],['Hay que registrarse en los 3 días siguientes a la llegada.',SEG],'Sudán','28/02/2025'],
+ GW:['v','Visado obligatorio','Visado antes de viajar, en la Embajada en Madrid',[VAN,PV('6 meses')],[],'Guinea-Bissau','19/03/2026'],
+ AF:['v','Visado obligatorio','Visado antes de viajar',[VAN,['Frontera','No se expiden visados']],['El visado debe valer hasta el día de salida.',SEG],'Afganistán','24/04/2026'],
+ KP:['v','Visado obligatorio','Visado antes de viajar',[VAN,PV('6 meses')],['Se entra desde China o Rusia: cumple también sus requisitos.'],'Corea del Norte','02/12/2026']
+};
+for(const d in ESR3){const [c,name,full,facts,notes,slug,f]=ESR3[d];if(!REQ.ES[d])continue;REQ.ES[d]=c;PAIR['ES-'+d]={...esExt(d,slug,f),rev:'23/12/2026',name,full,facts,notes}}
+
+/* Latinoamérica, segunda tanda (23/12/2026). Cada bloque lleva su fuente oficial */
+const addR=(d,src,code,list,name,full,facts,notes)=>{for(const o of list){REQ[o][d]=code;PAIR[o+'-'+d]={rev:'23/12/2026',url:src[1],urlName:new URL(src[1]).hostname.replace(/^www\./,''),src:[src],guide:null,name,full,facts,notes:notes||[]}}};
+const LAT=L('AR BO CL CO CR CU DO EC SV GT GQ HN MX NI PA PY PE UY VE');
+const sin=(...x)=>LAT.filter(o=>!x.includes(o));
+/* Nueva Zelanda */
+const NZS=['Inmigración de Nueva Zelanda, países con exención de visado (en inglés)','https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/visa-waiver-countries-and-territories/'];
+addR('NZ',NZS,'a',L('AR CL MX UY'),'NZeTA','Autorización electrónica NZeTA, sin visa',[['3 meses','Límite de la estancia'],['NZeTA','Se pide antes de viajar']],['Lleva billete de salida y prueba de fondos.']);
+addR('NZ',NZS,'v',sin('AR','CL','MX','UY'),'Visa de visitante','Visa de visitante antes de viajar',[['Visa','Antes de viajar'],['NZeTA','No disponible con este pasaporte']]);
+/* Filipinas */
+const PHS=['Gobierno de Filipinas, eVisaPH: entrada sin visado (en inglés)','https://evisa.gov.ph/page/policy?l1=Non-Immigrant+Visas&amp=&l2=Free+to+enter+the+Philippines+without+Visa'];
+addR('PH',PHS,'30',sin('CU'),'Entrada sin visa','Sin visa: hasta 30 días',[['30 días','Estancia inicial'],['6 meses','Vigencia del pasaporte tras la estancia']],['Necesitas billete de vuelta o de salida a otro país.']);
+addR('PH',PHS,'v',['CU'],'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['Consulado','Dónde se pide']]);
+/* Singapur */
+addR('SG',['Autoridad de Inmigración de Singapur, países que necesitan visado (25/11/2026, en inglés)','https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines'],'f',LAT,'Entrada sin visa','Sin visa para turismo',[['Sin visa','Tu país no está en la lista que la exige'],['3 días antes','Plazo para enviar la SG Arrival Card']],['En la frontera te asignan los días y te los envían por correo electrónico.']);
+/* Vietnam. CL, CU y PA quedan fuera: pueden tener exención propia sin comprobar */
+addR('VN',['Departamento de Inmigración de Vietnam, portal de la e-Visa (en inglés)','https://evisa.gov.vn/'],'e',sin('CL','CU','PA'),'e-Visa','Visa electrónica antes de viajar',[['25 $','Una entrada (50 $ entradas múltiples)'],['90 días','Validez máxima']],['La tasa no se devuelve si la deniegan.','Solo vale para los puestos fronterizos de la lista oficial.']);
+/* Corea del Sur */
+const KRS=['K-ETA, web oficial de Corea: países que pueden pedirla (en inglés)','https://www.k-eta.go.kr/portal/guide/viewetaalification.do'];
+const KRX=['La K-ETA cuesta 10.000 wones.','Corea exime de la K-ETA a algunos países hasta el 31/12/2027. Al elegir tu nacionalidad, la web oficial avisa si el tuyo está exento.'];
+addR('KR',KRS,'a',L('AR CL CR DO EC SV GT NI PA PE UY VE'),'K-ETA','Sin visa, con autorización K-ETA',[['90 días','Estancia máxima'],['K-ETA','Se pide antes de volar']],KRX);
+addR('KR',KRS,'a',L('HN PY'),'K-ETA','Sin visa, con autorización K-ETA',[['30 días','Estancia máxima'],['K-ETA','Se pide antes de volar']],KRX);
+addR('KR',KRS,'v',L('BO CU GQ'),'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['K-ETA','No disponible con este pasaporte']]);
+/* Malasia: páginas de sus embajadas */
+const kln=(c,n)=>[`Embajada de Malasia en ${n}, requisitos para extranjeros (en inglés)`,`https://www.kln.gov.my/web/${c}/requirement_foreigner`];
+const MYN=['Rellena la tarjeta de llegada digital (MDAC) en los 3 días anteriores.'];
+const my=(src,code,list,n,cap)=>addR('MY',src,code,list,'Entrada sin visa','Sin visa: '+n,[[cap,'Límite de la estancia'],['MDAC','Tarjeta de llegada digital']],MYN);
+my(kln('per_lima','Lima'),'90',['PE'],'menos de 90 días','90 días');
+my(kln('per_lima','Lima'),'30',['BO','PA'],'menos de 30 días','30 días');
+my(kln('chl_santiago','Santiago'),'30',['CL','EC'],'hasta 30 días','30 días');
+my(kln('mex_mexico-city','Ciudad de México'),'30',['MX'],'hasta 30 días','30 días');
+my(kln('mex_mexico-city','Ciudad de México'),'30',L('CR SV GT HN'),'hasta 1 mes','1 mes');
+addR('MY',kln('arg_buenos-aires','Buenos Aires'),'90',['AR','UY'],'Permiso a la llegada','Permiso de entrada a la llegada: hasta 3 meses',[['3 meses','Estancia máxima'],['6 meses','Vigencia mínima del pasaporte']],MYN);
+addR('MY',kln('arg_buenos-aires','Buenos Aires'),'30',['PY'],'Permiso a la llegada','Permiso de entrada a la llegada: hasta 1 mes',[['1 mes','Estancia máxima'],['6 meses','Vigencia mínima del pasaporte']],[...MYN,'La vacuna de la fiebre amarilla es obligatoria.']);
+PAIR['AR-MY'].notes=[...MYN,'La vacuna de la fiebre amarilla es obligatoria.'];
+addR('MY',kln('zaf_pretoria','Pretoria'),'v',['CO','GQ'],'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['MDAC','Tarjeta de llegada digital']],MYN);
+/* Emiratos Árabes Unidos (GQ sin comprobar) */
+const AES=['Ministerio de Asuntos Exteriores de los Emiratos, exención de visado por nacionalidad (en árabe)','https://www.mofa.gov.ae/ar-AE/Visa-Exemptions-For-Non-Citizen'];
+addR('AE',AES,'f',L('AR CL CO CR EC SV HN MX PY PE UY'),'Entrada sin visa','Sin visa previa para turismo',[['Sin visa','Con pasaporte ordinario'],['En la frontera','Te confirman los días de estancia']]);
+addR('AE',AES,'v',L('BO CU DO GT NI PA VE'),'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['Sin exención','Para este pasaporte']]);
+/* Bolivia (DO sin comprobar: las embajadas no coinciden) */
+const BOS=['Embajada de Bolivia en Ecuador, visas de turismo por grupos de países','https://www.embajadabolivia.ec/tramites/visas.html'];
+addR('BO',BOS,'90',L('AR CL CO EC MX PE'),'Entrada sin visa','Sin visa: hasta 90 días al año',[['90 días','Máximo por año natural'],['Fiebre amarilla','Certificado para zonas tropicales']]);
+addR('BO',BOS,'v',L('CU SV GT GQ HN NI'),'Visa de turismo','Visa de turismo antes de viajar',[['30 días','Por entrada, prorrogables hasta 90 al año'],['0 $','Trámite gratuito en el consulado']],['Tu país está en el Grupo II: visa sin consulta previa a Bolivia.']);
+addR('BO',['Embajada de Bolivia en Londres, visas por grupos de países','https://bolivianembassy.co.uk/visa-grupos-1-2-3/'],'f',L('CR PA PY UY VE'),'Entrada sin visa','Sin visa para turismo',[['Sin visa','Tu país está en el Grupo I'],['6 meses','Vigencia mínima del pasaporte']],['En zonas tropicales piden el certificado de la fiebre amarilla.']);
+/* República Dominicana */
+const DOS=['Consulado General de la República Dominicana (EE. UU.), listado de países y condiciones de visado','https://consulatedrwest.gob.do/en/listado-de-paises-y-condiciones-de-visado'];
+addR('DO',DOS,'f',L('AR CL EC PE UY'),'Entrada sin visa','Sin visa ni tarjeta de turista',[['Sin visa','Para turismo'],['En la frontera','Te confirman los días de estancia']]);
+addR('DO',DOS,'f',L('BO CO CR SV GT HN NI PA PY'),'Entrada sin visa','Sin visa, con tarjeta de turista',[['Sin visa','Para turismo'],['Tarjeta de turista','Suele ir incluida en el billete de avión']]);
+addR('DO',DOS,'v',L('CU GQ VE'),'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['Consulado','Dónde se pide']]);
+/* Cuba: consulados que publican el trámite */
+const cub=(o,p,facts,notes)=>addR('CU',[`Consulado de Cuba en ${nm(o)}, servicios consulares`,`https://misiones.cubaminrex.cu/es/${p}/servicios-consulares`],'e',[o],'e-Visa de turista','Visa de turista electrónica',facts,notes);
+const CU90=['90 días','Prorrogables otros 90'],CUD='Completa también el formulario D’Viajeros antes de viajar.';
+cub('PE','peru',[CU90,['1 año','Plazo para usar la visa']],[CUD,'Vale para una sola entrada.']);
+cub('SV','el-salvador',[CU90,['Una entrada','Por cada visa']],[]);
+cub('HN','honduras',[['e-Visa','Se solicita en línea'],['Con cita','Se paga en el consulado']],['Al consulado hay que llevar copia del pasaporte y del billete.']);
+cub('UY','uruguay',[['e-Visa','Se solicita en línea'],['Antes de viajar','Debe estar concedida']],[]);
+cub('MX','mexico',[['En línea','Visa de turista'],['Antes de viajar','Debe estar concedida']],[]);
+addR('CU',['Consulado de Cuba en República Dominicana, requisitos para viajar como turista','https://misiones.cubaminrex.cu/es/republica-dominicana/servicios-consulares'],'v',['DO'],'Visa de turista','Visa de turista antes de viajar',[['Visa','Antes de viajar'],['6 meses','Vigencia mínima del pasaporte']],['Piden billete de vuelta y seguro médico que cubra Cuba.']);
+/* Indonesia: solo los países de la lista de la e-VOA */
+addR('ID',['Inmigración de Indonesia, países con visado electrónico a la llegada (en inglés)','https://www.imigrasi.go.id/faq/visa?lang=en-US'],'o',L('AR CL EC GT MX VE'),'e-VOA','Visa a la llegada, también en línea',[['e-VOA','Se puede pedir antes de volar'],['6 meses','Vigencia mínima del pasaporte']],['Necesitas billete de vuelta o de salida a otro país.']);
+/* Japón */
+addR('JP',['Embajada de Japón en Colombia, preguntas frecuentes sobre visas','https://www.colombia.emb-japan.go.jp/itpr_es/preguntasvisas.html'],'v',['CO'],'Visa de corta estadía','Visa de corta estadía antes de viajar',[['0 $','Gratis para colombianos'],['13 días hábiles','Tiempo de estudio']],['Se pide con cita, desde 3 meses antes del viaje. Permite hasta 90 días.']);
+addR('JP',['Embajada de Japón en Ecuador, trámite de visa (25/09/2026)','https://www.ec.emb-japan.go.jp/itpr_es/consular_es_Visas.html'],'v',['EC'],'Visa obligatoria','Visa antes de viajar',[['101 $','Visa de una entrada'],['1 o 2 semanas','Tiempo de trámite']],['Pide la cita unos 4 meses antes: los cupos son limitados.','El pasaporte debe valer 6 meses desde la fecha del viaje.']);
+addR('JP',['Embajada de Japón en Venezuela, solicitud de visa (01/07/2026)','https://www.ve.emb-japan.go.jp/itpr_es/05_visa.html'],'v',['VE'],'Visa obligatoria','Visa antes de viajar',[['90 días','Estancia máxima'],['2 o 3 días hábiles','Tiempo de trámite habitual']],['La visa vale 3 meses desde su emisión.']);
+addR('JP',['Ministerio de Asuntos Exteriores de Japón, exención de visado (en inglés)','https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html'],'v',L('BO CU GQ NI'),'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['Sin exención','Para este pasaporte']]);
+/* Turquía */
+addR('TR',TRS,'e',['DO'],'e-Visa','Visa electrónica o a la llegada',[['3 meses','Validez, entradas múltiples'],['En línea','También a la llegada o en consulado']],['La web oficial es evisa.gov.tr.']);
+addR('TR',TRS,'v',['GQ'],'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['30 días','e-Visa si cumples las condiciones']],['La e-Visa solo es posible con visa o residencia vigente de Schengen, EE. UU., Reino Unido o Irlanda.']);
+
+const ICO={
+ pas:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>',
+ web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
+ pay:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18M7 15h4"/>',
+ ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5.5-6.5"/>',
+ go:'<path d="M3 13l18-8-6 16-3.5-6.5z"/><path d="M11.5 14.5L21 5"/>',
+ doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h6M10 16h6"/>',
+ cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ no:'<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7-.8"/>',
+ wifi:'<path d="M3 9.5c5-5 13-5 18 0M6.5 13c3-3 8-3 11 0M10 16.5c1.2-1.2 2.8-1.2 4 0"/><circle cx="12" cy="19.5" r=".6"/>',
+ sim:'<path d="M7 3h7l4 4v14H7z"/><rect x="10" y="12" width="5" height="6" rx="1"/>',
+ calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h1.5M14 12h1.5M8.5 16.5h1.5M14 16.5h1.5"/>',
+ cmp:'<path d="M12 4v16M4 8h6M14 8h6M5 8l-2 6h6zM17 8l-2 6h6z" transform="translate(1 0)"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'
+};
+const ico=k=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]||''}</svg>`;
+const stepCards=list=>`<ol class="stepc">${list.map(x=>{const [k,t,d]=x.split('|');return `<li class="rv"><i>${ico(k)}</i><b>${esc(t)}</b><span>${esc(d)}</span></li>`}).join('')}</ol>`;
+const STEPS={
+ a:['pas|Pasaporte en vigor|Válido todo el viaje','web|Solo en la web oficial|Las intermediarias cobran más','pay|Paga la tasa|Guarda el justificante','ok|Espera el sí|Antes de comprar nada','go|Viaja con ese pasaporte|El mismo de la solicitud'],
+ e:['web|Portal oficial|Desconfía de otras webs','doc|Pasaporte, foto y datos|Lo que pida el formulario','pay|Paga la tasa|Guarda el justificante','ok|Llévalo contigo|Impreso o en el móvil'],
+ o:['web|Confirma dónde|Aeropuertos y fronteras','pay|Lleva la tasa|En la forma de pago que acepten','doc|Ten a mano|Vuelta, alojamiento y dinero'],
+ v:['doc|Elige tu visado|Turismo, negocios, estudios…','web|Embajada o consulado|Y su lista de documentos','pay|Cita y tasa|Presenta la solicitud','ok|Espera el visado|Billetes, después'],
+ f:['pas|Pasaporte en vigor|Algunos piden meses extra','cal|Cuenta los días|No te pases del máximo','doc|Ten a mano|Vuelta, alojamiento y dinero','web|Registro previo|Mira si hace falta'],
+ n:['no|Entrada no permitida|Según los datos actuales','web|Consulta antes|Embajada y tu Ministerio de Exteriores']
+};
+
+const GUIDES=[
+ {id:"cuanto-cuesta-visa-americana",rev:"23/12/2026",t:"Cuánto cuesta la visa americana en 2026: tasa y cita",d:"La tasa oficial es de 185 dólares por persona. La cita no se paga aparte. Tabla de precios por tipo de visa y los cobros extra que pueden sumarse.",r:["MX-US","CO-US","PE-US","EC-US","AR-US"],
+  b:`<p>El trámite de la visa americana de turismo o negocios (B1/B2) cuesta <strong>185 dólares por persona</strong>. Es la tasa de solicitud, que el sistema oficial llama arancel MRV, y la pagan todos los solicitantes, <strong>niños incluidos</strong>.</p>
+<div class="note"><b>En resumen</b>Agendar la cita <strong>no tiene un costo aparte</strong>: va incluida en los 185 dólares. Quien te cobre «por la cita» es un intermediario, no el consulado.</div>
+<h2>Precio según el tipo de visa</h2>
+<table class="tbl"><thead><tr><th>Tasa</th><th>Tipos de visa</th></tr></thead><tbody>
+<tr><td><strong>185 USD</strong></td><td>B (turismo, negocios, tratamiento médico), C (tránsito), D (tripulación), F y M (estudiantes), I (periodistas), J (intercambio)</td></tr>
+<tr><td><strong>205 USD</strong></td><td>H (trabajo temporal), L (traslado dentro de la empresa), O, P, Q y R</td></tr>
+<tr><td><strong>265 USD</strong></td><td>K (prometido o cónyuge de ciudadano estadounidense)</td></tr>
+<tr><td><strong>315 USD</strong></td><td>E1, E2 y E3 (tratados e inversión)</td></tr>
+</tbody></table>
+<h2>Lo que tienes que saber antes de pagar</h2><ul><li><strong>No se devuelve</strong>, tampoco si te niegan la visa, y no se puede pasar a otra persona.</li><li>Sirve para <strong>una sola solicitud</strong> y vence a los <strong>365 días</strong> del pago.</li><li>Solo vale en el país donde la pagaste.</li><li>Puedes cancelar o reprogramar la cita en el mismo país sin pagar de nuevo.</li><li>Si pagas en efectivo, el pago tarda unos días hábiles en registrarse antes de poder agendar.</li></ul>
+<h2>Pagos que pueden sumarse</h2>
+<details class="acc2" open><summary>Cita prioritaria de pago: 750 dólares</summary><p>Es opcional y solo existe en ciertos países: adelanta la entrevista de una visa B a los siguientes 10 días laborables. No garantiza la visa. Está explicada en la <a href="#guia-cita-visa-americana">guía de la cita</a>.</p></details>
+<details class="acc2"><summary>Arancel de reciprocidad</summary><p>Según tu nacionalidad y el tipo de visa, puede cobrarse un arancel adicional al emitir la visa. Se consulta por país en la <a href="https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country.html" rel="noopener">tabla de reciprocidad</a> del Departamento de Estado.</p></details>
+<details class="acc2"><summary>Arancel SEVIS, solo estudiantes e intercambio</summary><p>Quien pide una visa F, M o J paga además el arancel SEVIS, por separado, y debe presentar el comprobante antes de que le emitan la visa.</p></details>
+<details class="acc2"><summary>«Visa integrity fee»: 250 dólares</summary><p>Una ley de EE. UU. de 2025 prevé esta tasa adicional. A 23/12/2026 la página oficial de tasas del Departamento de Estado no la incluye, pero la Universidad de Boston avisa a sus estudiantes de que <a href="https://www.bu.edu/isso/2026/05/19/visa-integrity-fee/" rel="noopener">algunos consulados ya la cobran</a> al aprobar la visa. Cuenta con ella en tu presupuesto y confírmala en la web de tu embajada.</p></details>
+<h2>Si tienes pasaporte de España o de Chile</h2><p>No necesitas visa para turismo o negocios, sino la autorización ESTA, que es más barata: mira <a href="#guia-esta-precio">cuánto cuesta el ESTA</a>.</p>
+<h2>¿Y el formulario DS-160?</h2><p>Llenar el <a href="#guia-ds-160">DS-160</a> es gratis. Se paga solo la tasa de solicitud.</p>
+<h2>Por país</h2><p>Cómo y dónde se paga cambia según el país: <a href="#guia-visa-americana-mexico">México</a>, <a href="#guia-visa-americana-colombia">Colombia</a>, <a href="#guia-visa-americana-peru">Perú</a> y <a href="#guia-visa-americana-ecuador">Ecuador</a>.</p>
+<h2>Preguntas frecuentes</h2>
+<details class="acc2"><summary>¿Cuánto cuesta la cita para la visa?</summary><p>Nada aparte. La cita se agenda después de pagar la tasa de 185 dólares, sin otro cobro.</p></details>
+<details class="acc2"><summary>¿Los niños pagan lo mismo?</summary><p>Sí. Todos los solicitantes pagan la tasa, incluidos los niños.</p></details>
+<details class="acc2"><summary>Me negaron la visa. ¿Me devuelven el dinero?</summary><p>No. La tasa se paga por tramitar la solicitud, se emita o no la visa.</p></details>`,
+  s:[["Departamento de Estado de EE. UU., aranceles de visa (sistema oficial de citas, México)","https://ais.usvisa-info.com/es-mx/niv/information/fee"],["Aranceles de visa en Perú","https://ais.usvisa-info.com/es-pe/niv/information/fee"],["Departamento de Estado de EE. UU., tasas de visado","https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"]]},
+ {id:"visa-americana-peru",rev:"22/12/2026",t:"Visa americana desde Perú: pasos, costo y cita en Lima",d:"Cuánto cuesta, cómo pagar, las dos citas (CAS y entrevista) y qué llevar si solicitas la visa de EE. UU. en Perú.",r:["PE-US"],
+  b:`<p>Los peruanos necesitan la <strong>visa de visitante B1/B2</strong> para viajar a Estados Unidos por turismo o negocios. La tasa es de <strong>185 dólares</strong> por persona, niños incluidos, y no es reembolsable ni transferible.</p>
+<h2>Los pasos, en orden</h2><ol><li>Llena el formulario <strong>DS-160</strong> en <a href="https://ceac.state.gov/genniv/">ceac.state.gov</a> y guarda el número de confirmación. Te lo explicamos en la <a href="#guia-ds-160">guía del DS-160</a>.</li><li>Crea una cuenta en <a href="https://ais.usvisa-info.com/es-pe/niv">ais.usvisa-info.com</a>, el sistema oficial de citas para Perú.</li><li>Paga la tasa: en efectivo, con la hoja de pago que te da el sistema (tarda hasta <strong>2 días hábiles</strong> en registrarse), o con tarjeta de crédito.</li><li>Programa la cita del <strong>CAS</strong> (huellas y foto) al menos un día antes de la entrevista consular.</li><li>Acude a las dos citas. La Sección Consular está en la Embajada en Lima.</li></ol>
+<h2>Qué llevar a la cita del CAS</h2><ul><li>Pasaporte vigente, con al menos <strong>seis meses</strong> de validez después de la fecha en que piensas entrar en EE. UU. No hace falta llevar pasaportes anteriores.</li><li>La página de confirmación del DS-160.</li><li>La hoja de confirmación de la cita, impresa.</li></ul>
+<h2>El pago dura un año</h2><p>Vale <strong>365 días</strong> desde la fecha de pago y sirve para una sola solicitud en Perú: no se puede usar en otro país. Puedes cancelar o reprogramar la cita desde tu cuenta sin pagar de nuevo.</p>
+<h2>Si necesitas viajar pronto o faltaste a la cita</h2><p>Lo tienes en la <a href="#guia-cita-visa-americana">guía de la cita para la visa americana</a>: cita de emergencia, cita prioritaria de pago y qué hacer si no te presentaste.</p>
+<h2>Renovar sin entrevista</h2><p>En casos limitados se puede renovar sin entrevista en persona. Entre las condiciones que cita el sistema: que te tomaran las diez huellas con la visa anterior, que esa visa no se perdiera ni fuera revocada y que no te hayan negado una visa después. El sistema te dice si calificas al agendar, y el consulado puede pedirte entrevista igualmente.</p>
+<h2>Si te la niegan</h2><p>El funcionario consular te entrega una carta con el motivo. Si es la sección <strong>214(b)</strong>, para volver a intentarlo hay que hacer una solicitud nueva y pagar otra vez la tasa.</p>
+<h2>Si tu visa llega con un error</h2><p>Si el nombre o una fecha están mal impresos, escribe a LimaNIV@state.gov.</p>`,
+  s:[["Departamento de Estado de EE. UU., cómo solicitar la visa en Perú (ais.usvisa-info.com)","https://ais.usvisa-info.com/es-pe/niv/information/niv"],["Aranceles de visa en Perú","https://ais.usvisa-info.com/es-pe/niv/information/fee"],["Información del CAS en Perú","https://ais.usvisa-info.com/es-pe/niv/information/asc"]]},
+ {id:"visa-americana-ecuador",rev:"22/12/2026",t:"Visa americana desde Ecuador: pasos, costo y cita",d:"Cuánto cuesta, cómo pagar, las dos citas (CAS y entrevista) y qué llevar si solicitas la visa de EE. UU. en Ecuador.",r:["EC-US"],
+  b:`<p>Los ecuatorianos necesitan la <strong>visa de visitante B1/B2</strong> para viajar a Estados Unidos por turismo o negocios. La tasa es de <strong>185 dólares</strong> por persona, niños incluidos, y no es reembolsable ni transferible.</p>
+<h2>Los pasos, en orden</h2><ol><li>Llena el formulario <strong>DS-160</strong> en <a href="https://ceac.state.gov/genniv/">ceac.state.gov</a> y guarda el número de confirmación. Te lo explicamos en la <a href="#guia-ds-160">guía del DS-160</a>.</li><li>Crea una cuenta en <a href="https://ais.usvisa-info.com/es-ec/niv">ais.usvisa-info.com</a>, el sistema oficial de citas para Ecuador.</li><li>Paga la tasa: en efectivo, con la hoja de pago que te da el sistema (tarda hasta <strong>2 días hábiles</strong> en registrarse), o con tarjeta de crédito.</li><li>Programa la cita del <strong>CAS</strong> (huellas y foto) al menos un día antes de la entrevista consular.</li><li>Acude a las dos citas. Hay sección consular en Quito y en Guayaquil.</li></ol>
+<h2>Qué llevar a la cita del CAS</h2><ul><li>Pasaporte vigente, con al menos <strong>seis meses</strong> de validez después de la fecha en que piensas entrar en EE. UU. No hace falta llevar pasaportes anteriores.</li><li>La página de confirmación del DS-160.</li><li>La hoja de confirmación de la cita, impresa.</li></ul>
+<h2>El pago dura un año</h2><p>Vale <strong>365 días</strong> desde la fecha de pago y sirve para una sola solicitud en Ecuador: no se puede usar en otro país. Puedes cancelar o reprogramar la cita desde tu cuenta sin pagar de nuevo.</p>
+<h2>Si necesitas viajar pronto o faltaste a la cita</h2><p>Lo tienes en la <a href="#guia-cita-visa-americana">guía de la cita para la visa americana</a>: cita de emergencia, cita prioritaria de pago y qué hacer si no te presentaste.</p>
+<h2>Renovar sin entrevista</h2><p>En casos limitados se puede renovar sin entrevista en persona. Entre las condiciones que cita el sistema: que te tomaran las diez huellas con la visa anterior, que esa visa no se perdiera ni fuera revocada y que no te hayan negado una visa después. El sistema te dice si calificas al agendar, y el consulado puede pedirte entrevista igualmente.</p>
+<h2>Si te la niegan</h2><p>El funcionario consular te entrega una carta con el motivo. Si es la sección <strong>214(b)</strong>, para volver a intentarlo hay que hacer una solicitud nueva y pagar otra vez la tasa.</p>
+<h2>Si tu visa llega con un error</h2><p>Si el nombre o una fecha están mal impresos, escribe a ConsularQuito@state.gov (Quito) o nivguayaquil@state.gov (Guayaquil).</p>`,
+  s:[["Departamento de Estado de EE. UU., cómo solicitar la visa en Ecuador (ais.usvisa-info.com)","https://ais.usvisa-info.com/es-ec/niv/information/niv"],["Aranceles de visa en Ecuador","https://ais.usvisa-info.com/es-ec/niv/information/fee"],["Información del CAS en Ecuador","https://ais.usvisa-info.com/es-ec/niv/information/asc"]]},
+ {id:"cita-visa-americana",rev:"22/12/2026",t:"Cita para la visa americana: agendar, adelantar o reprogramar",d:"Las dos citas (CAS y consulado), la cita de emergencia, la cita prioritaria de pago de 750 dólares y qué hacer si faltaste a la entrevista. Con las respuestas del sistema oficial.",r:["MX-US","CO-US","AR-US","PE-US","EC-US"],
+  b:`<p>La cita para la visa americana se agenda en un único sitio oficial, <a href="https://ais.usvisa-info.com/es-mx/niv" rel="noopener">ais.usvisa-info.com</a>, después de llenar el <a href="#guia-ds-160">DS-160</a> y pagar la tasa de <strong>185 dólares</strong>. Esta guía resume lo que responde ese sistema en su versión para México; el mismo sistema da las citas en Colombia y en otros países de América Latina, donde algunos detalles pueden cambiar.</p>
+<div class="note"><b>En resumen</b>Nadie consigue citas antes que tú: el Departamento de Estado dice que cualquier tercero que prometa un acceso más rápido <strong>está cometiendo un fraude</strong>. Las únicas vías para adelantar son la cita de emergencia y, donde exista, la cita prioritaria de pago.</div>
+<h2>Son dos citas, no una</h2><p>Primero la del <strong>CAS</strong> (huellas y foto) y después la de la <strong>Sección Consular</strong> (entrevista). La del CAS tiene que ser al menos un día antes. Los pasos completos y las direcciones están en las guías de <a href="#guia-visa-americana-mexico">México</a> y <a href="#guia-visa-americana-colombia">Colombia</a>.</p>
+<h2>Cómo adelantar la cita</h2>
+<details class="acc2" open><summary>Cita de emergencia (sin costo extra)</summary><p>El consulado puede adelantar la entrevista si hay una situación <strong>urgente e imprevista</strong>, como un funeral, una emergencia médica o el inicio del curso escolar. Primero reserva una cita normal; después pídela desde tu cuenta y adjunta una justificación que lo demuestre.</p></details>
+<details class="acc2"><summary>Cita prioritaria de pago (750 dólares)</summary><p>Para visas de turismo o negocios (categoría B). Cada solicitante paga <strong>750 USD</strong>, aparte de la tasa de 185, para agendar una cita dentro de los siguientes <strong>10 días laborables</strong>. El sistema avisa de que solo existe en ciertos países y solo aparece si hay citas disponibles y cumples los criterios. Se pide desde tu cuenta, en «Pedir Entrevista Urgente».</p><ul><li><strong>No garantiza la visa</strong>: solo da una fecha más temprana.</li><li>No es reembolsable ni transferible.</li><li>Se agenda <strong>una sola vez</strong>: no se puede reprogramar. Si la cancelas o no te presentas, pierdes los 750 dólares.</li><li>En un grupo o familia, paga cada persona; el sistema deja separar el grupo.</li><li>No sirve para renovaciones sin entrevista.</li></ul></details>
+<h2>Si faltaste a la entrevista</h2><p>Entra en tu cuenta, pulsa «Continuar» y elige el enlace «Falté a mi cita». Tienes que esperar <strong>24 horas</strong> antes de poder pedir la aprobación para reprogramarla.</p>
+<h2>Errores con el DS-160 que cuestan la cita</h2><p>El número de confirmación del DS-160 que presentas el día de la entrevista tiene que ser <strong>el mismo</strong> que pusiste al agendar. Si llenaste un formulario nuevo o te equivocaste, puedes corregirlo en tu cuenta hasta <strong>3 días hábiles antes</strong> de la cita, sin cancelarla. Si no lo haces, tendrás que reprogramar y puede que pagar otra vez.</p>
+<h2>Citas en grupo o en familia</h2><p>Para añadir o cambiar personas en una cita grupal ya agendada hay que <strong>cancelarla</strong>, modificar el grupo y volver a programarla. A la entrevista solo entran quienes tienen cita; los menores pueden entrar con sus padres o tutores legales.</p>
+<h2>Si renovaste el pasaporte antes de la cita</h2><p>Puedes acudir a la cita con el pasaporte nuevo. Si no lo tienes a tiempo, cancela o reprograma: no se puede solicitar la visa sin un pasaporte válido.</p>
+<h2>La tasa no se devuelve</h2><p>El pago de 185 dólares no es reembolsable ni se puede pasar a otra persona, tampoco si te niegan la visa. Vale <strong>365 días</strong> para agendar.</p>
+<h2>Preguntas frecuentes</h2>
+<details class="acc2"><summary>¿Un gestor puede conseguirme una cita antes?</summary><p>No. Según el sistema oficial, todas las empresas y personas usan el mismo servicio y a nadie se le da preferencia.</p></details>
+<details class="acc2"><summary>¿La cita prioritaria de pago está disponible en mi país?</summary><p>Solo lo sabrás dentro de tu cuenta: la opción «Citas prioritarias de pago» aparece únicamente si existe en el país donde agendas, hay citas y cumples los criterios.</p></details>
+<details class="acc2"><summary>Me negaron la cita de emergencia. ¿Puedo pagar la prioritaria?</summary><p>Sí, si cumples los criterios de la cita prioritaria de pago.</p></details>
+<details class="acc2"><summary>¿Todos tienen que ir a la entrevista?</summary><p>En casos limitados se puede renovar sin entrevista; el sistema lo determina con tus respuestas al agendar, y el consulado puede pedir la entrevista igualmente.</p></details>`,
+  s:[["Departamento de Estado de EE. UU., preguntas frecuentes del sistema de citas en México (ais.usvisa-info.com)","https://ais.usvisa-info.com/es-mx/niv/information/faqs"],["Departamento de Estado de EE. UU., cómo solicitar la visa en México","https://ais.usvisa-info.com/es-mx/niv/information/niv"],["Departamento de Estado de EE. UU., tasas de visado","https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"]]},
+ {id:"eta-canada-mexico",rev:"22/12/2026",t:"eTA de Canadá para mexicanos: quién puede pedirla y cuándo toca visa",d:"Los mexicanos necesitan visa para Canadá desde 2024, salvo que cumplan tres condiciones para la eTA de 7 dólares canadienses. Compruébalo antes de comprar el vuelo.",r:["MX-CA"],
+  b:`<p>Desde el <strong>29 de febrero de 2024</strong>, los ciudadanos mexicanos necesitan <strong>visa de visitante</strong> para entrar en Canadá. Hay una excepción: si cumples tres condiciones, puedes pedir la <strong>eTA</strong>, que cuesta <strong>7 dólares canadienses</strong> y se tramita por internet.</p>
+<div class="note"><b>En resumen</b>eTA si <strong>vuelas</strong>, vas por poco tiempo y tienes una <strong>visa estadounidense de no inmigrante vigente</strong> o tuviste una <strong>visa canadiense de visitante en los últimos 10 años</strong>. En cualquier otro caso, visa.</div>
+<h2>Las tres condiciones de la eTA</h2><p>Tienes que cumplir <strong>las tres a la vez</strong>:</p><ol><li>Viajas con pasaporte mexicano válido y llegas <strong>en avión</strong> a Canadá, o haces escala en un aeropuerto canadiense.</li><li>Vas por una estancia corta, normalmente de <strong>hasta 6 meses</strong>.</li><li>Has tenido una <strong>visa de visitante de Canadá en los últimos 10 años</strong>, o tienes ahora una <strong>visa de no inmigrante de Estados Unidos vigente</strong>.</li></ol><p>La visa de Estados Unidos tiene que estar vigente <strong>el día que pides la eTA</strong>; el Gobierno de Canadá indica que no hace falta que lo esté el día del viaje. Si la visa está en otro pasaporte, pide la eTA con el pasaporte con el que vas a viajar y explícalo en la casilla de preguntas de antecedentes, con el número del otro pasaporte.</p>
+<h2>Cuándo necesitas visa de visitante</h2><ul><li>Si <strong>no cumples</strong> alguna de las tres condiciones.</li><li>Si entras por <strong>tierra o por mar</strong>: en auto desde Estados Unidos, en autobús, en tren o en barco. También en un <strong>crucero</strong>, aunque no bajes del barco.</li><li>Cada persona se evalúa por separado: tus familiares pueden necesitar visa aunque tú puedas pedir la eTA.</li></ul>
+<div class="tblw"><table class="tbl"><thead><tr><th></th><th>eTA</th><th>Visa de visitante</th></tr></thead><tbody>
+<tr><td>Costo oficial</td><td><strong>7 CAD</strong></td><td><strong>100 CAD</strong> más <strong>85 CAD</strong> de datos biométricos</td></tr>
+<tr><td>Cómo se llega</td><td>Solo en avión</td><td>Avión, tierra o mar</td></tr>
+<tr><td>Vigencia</td><td>Hasta 5 años o hasta que caduque el pasaporte</td><td>La mayoría son de entradas múltiples y valen hasta 10 años</td></tr>
+</tbody></table></div>
+<h2>Si tenías una eTA de antes</h2><p>Las eTA de mexicanos emitidas antes de las 23:30 (hora del Este) del 29 de febrero de 2024 quedaron <strong>canceladas</strong>, salvo las de quienes tienen un permiso de trabajo o de estudio canadiense válido. Si la tuya es de antes de esa fecha, tienes que pedir una eTA nueva, si cumples las condiciones, o una visa.</p>
+<h2>Cómo pedir la eTA</h2><p>Se pide solo en la web oficial, <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/apply.html" rel="noopener">canada.ca</a>. Necesitas el pasaporte, una tarjeta y un correo electrónico. La mayoría se aprueban en minutos, pero algunas tardan varios días si piden documentos, así que pídela antes de comprar el vuelo. Hay webs que cobran varias veces el precio: <a href="#guia-webs-oficiales">aprende a distinguir la oficial</a>.</p>
+<h2>Preguntas frecuentes</h2>
+<details class="acc2"><summary>Tengo visa americana de turista vigente. ¿Me sirve?</summary><p>Sí, si es una visa de no inmigrante vigente el día que pides la eTA y vas a llegar a Canadá en avión para una estancia corta.</p></details>
+<details class="acc2"><summary>Voy a cruzar a Canadá en auto desde Estados Unidos. ¿Puedo usar la eTA?</summary><p>No. La eTA solo vale para llegar en avión. Por tierra o por mar necesitas visa de visitante.</p></details>
+<details class="acc2"><summary>Solo hago escala en Toronto o Vancouver. ¿Necesito algo?</summary><p>Sí. Para hacer escala en un aeropuerto canadiense necesitas la eTA, si cumples las condiciones, o una visa.</p></details>
+<p>Si además vas a Estados Unidos, aquí tienes la <a href="#guia-visa-americana-mexico">guía de la visa americana desde México</a>.</p>`,
+  s:[["Gobierno de Canadá, cambios en la eTA y la visa de visitante para los ciudadanos mexicanos","https://www.canada.ca/en/immigration-refugees-citizenship/campaigns/eta-work-visa-mexico-es.html"],["Gobierno de Canadá, eTA para ciudadanos de algunos países que requieren visa (actualizada el 02/12/2026)","https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility/eta-x.html"],["Gobierno de Canadá, datos sobre la eTA","https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/facts.html"]]},
+ {id:"visa-americana-mexico",rev:"22/12/2026",t:"Visa americana desde México: pasos, costo y citas",d:"Cuánto cuesta, cómo pedir la cita en el CAS y en el consulado, qué llevar y cuándo se puede renovar sin entrevista.",r:["MX-US"],
+  b:`<p>Para viajar a Estados Unidos por turismo o negocios, los mexicanos necesitan la <strong>visa de visitante B1/B2</strong>. La tasa de solicitud es de <strong>185 dólares</strong> por persona, también para los niños, y no se devuelve aunque te nieguen la visa.</p>
+<h2>Los pasos, en orden</h2><ol><li>Llena el formulario <strong>DS-160</strong> en <a href="https://ceac.state.gov/genniv/">ceac.state.gov</a>, la única web oficial. Guarda el número de confirmación.</li><li>Crea una cuenta en <a href="https://ais.usvisa-info.com/es-mx/niv">ais.usvisa-info.com</a>, añade tus datos y el número del DS-160.</li><li>Elige dónde quieres recoger el pasaporte.</li><li>Paga la tasa. Si pagas en efectivo, el pago tarda hasta 2 días hábiles en aparecer.</li><li>Programa dos citas: la del <strong>CAS</strong> (huellas y foto) y la de la <strong>Sección Consular</strong> (entrevista). La del CAS tiene que ser al menos un día antes.</li><li>Acude a las dos citas y sigue las instrucciones de entrega.</li></ol>
+<h2>Dónde se tramita</h2><p>Hay Sección Consular en Ciudad de México, Guadalajara, Monterrey, Mérida, Tijuana, Ciudad Juárez, Hermosillo, Nogales, Nuevo Laredo y Matamoros. Desde septiembre de 2025, la cita debe pedirse en el país donde vives o del que eres ciudadano.</p>
+<h2>Qué llevar</h2><ul><li>Pasaporte vigente, con al menos <strong>seis meses</strong> de validez después de la fecha en que piensas entrar.</li><li>El pasaporte con tu última visa, si ya tuviste una.</li><li>La hoja de confirmación del DS-160 y la de la cita, impresas.</li><li>Una foto a color de 5 x 5 cm, de los últimos seis meses.</li></ul><p>Para turismo no hace falta carta de invitación. Aun así, el funcionario puede pedirte pruebas de tu viaje, de tus lazos en México o de cómo lo pagarás.</p>
+<h2>El pago dura un año</h2><p>La tasa pagada vale <strong>365 días</strong>, solo para una solicitud y solo en México. Si cambias la cita dentro del país, no pagas otra vez.</p>
+<h2>Si necesitas viajar pronto</h2><p>Primero reserva una cita normal en la primera fecha libre. Después, desde tu cuenta, pide la <strong>cita urgente</strong> e indica la fecha y el motivo del viaje. Todas las opciones, en la <a href="#guia-cita-visa-americana">guía de la cita para la visa americana</a>.</p><h2>Renovar sin entrevista</h2><p>Algunos solicitantes pueden renovar sin entrevista en persona. En general, el Departamento de Estado lo permite si renuevas una visa B1/B2 que está vigente o caducó en los últimos <strong>12 meses</strong>, tenías al menos <strong>18 años</strong> cuando te la dieron, te tomaron las diez huellas entonces, la visa no se perdió ni fue revocada y no te han negado una visa después. El propio sistema de citas te dice si calificas, y el consulado puede pedirte entrevista igualmente.</p><h2>Si te la niegan</h2><p>El funcionario te entrega una carta con el motivo. Si es la sección <strong>214(b)</strong>, para volver a intentarlo hay que hacer una solicitud nueva, pagar otra vez la tasa y explicar qué ha cambiado en tu situación.</p>
+<h2>Otra tasa que conviene vigilar</h2><p>Una ley de EE. UU. de 2025 prevé una tasa adicional llamada «visa integrity fee». A 22/12/2026, la página oficial de tasas del Departamento de Estado no la incluye, pero la Universidad de Boston avisa a sus estudiantes de que <a href="https://www.bu.edu/isso/2026/05/19/visa-integrity-fee/" rel="noopener">algunos consulados ya la cobran</a>: <strong>250 dólares</strong>, al aprobarte la visa. Cuenta con ella en tu presupuesto y confírmala en la web de la embajada.</p><p>No compres boletos no reembolsables hasta tener la visa en el pasaporte.</p>`,
+  s:[["Departamento de Estado de EE. UU., cómo solicitar la visa en México (ais.usvisa-info.com)", "https://ais.usvisa-info.com/es-mx/niv/information/niv"], ["Pagos de la visa en México", "https://ais.usvisa-info.com/es-mx/niv/information/fee"], ["Información del CAS en México", "https://ais.usvisa-info.com/es-mx/niv/information/asc"], ["Documentación requerida en México", "https://ais.usvisa-info.com/es-mx/niv/information/required_docs"], ["Departamento de Estado de EE. UU., visa de visitante", "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html"], ["Departamento de Estado de EE. UU., tasas de visado", "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"]]},
+ {id:"visa-americana-colombia",rev:"22/12/2026",t:"Visa americana desde Colombia: pasos, costo y cita en Bogotá",d:"Cuánto cuesta, cómo pagar, la cita en el CAS de Bogotá y qué documentos llevar a la entrevista.",r:["CO-US"],
+  b:`<p>Los colombianos necesitan la <strong>visa de visitante B1/B2</strong> para viajar a Estados Unidos por turismo o negocios. La tasa es de <strong>185 dólares</strong> por persona, niños incluidos, y no es reembolsable.</p>
+<h2>Los pasos, en orden</h2><ol><li>Llena el formulario <strong>DS-160</strong> en <a href="https://ceac.state.gov/genniv/">ceac.state.gov</a>. Guarda el número de confirmación.</li><li>Crea una cuenta en <a href="https://ais.usvisa-info.com/es-co/niv">ais.usvisa-info.com</a> y registra el DS-160.</li><li>Paga la tasa: en efectivo (tarda hasta 3 días hábiles en registrarse), con tarjeta de crédito o por ePayco.</li><li>Programa la cita del <strong>CAS</strong> (huellas y foto) al menos un día antes de la entrevista en la Embajada.</li><li>Acude a las dos citas.</li></ol>
+<h2>El CAS de Bogotá</h2><p>Está en la <strong>Calle 26 # 92-32, Connecta, Gold 4</strong>, primer piso, lado occidental. Abre de lunes a viernes de 7:00 a 18:00 y los sábados de 8:00 a 13:00. Lleva el pasaporte vigente, la confirmación del DS-160 y la hoja de la cita impresa.</p>
+<h2>Qué llevar a la entrevista</h2><ul><li>Pasaporte con al menos <strong>seis meses</strong> de validez después de tu llegada prevista.</li><li>El pasaporte con tu última visa, si la tuviste.</li><li>Confirmación del DS-160 y de la cita.</li><li>Pruebas de tu viaje y de tus lazos en Colombia, por si las piden.</li></ul>
+<h2>El pago dura un año</h2><p>Vale <strong>365 días</strong> para una sola solicitud en Colombia. Puedes cambiar la cita sin pagar de nuevo.</p>
+<h2>Si necesitas viajar pronto</h2><p>Reserva una cita normal y, después, pide la <strong>cita urgente</strong> desde tu cuenta con la fecha y el motivo del viaje. Todas las opciones, en la <a href="#guia-cita-visa-americana">guía de la cita para la visa americana</a>.</p><h2>Renovar sin entrevista</h2><p>Algunos solicitantes pueden renovar sin entrevista en persona. En general, el Departamento de Estado lo permite si renuevas una visa B1/B2 que está vigente o caducó en los últimos <strong>12 meses</strong>, tenías al menos <strong>18 años</strong> cuando te la dieron, te tomaron las diez huellas entonces, la visa no se perdió ni fue revocada y no te han negado una visa después. El propio sistema de citas te dice si calificas, y el consulado puede pedirte entrevista igualmente.</p><h2>Si te la niegan</h2><p>El funcionario te entrega una carta con el motivo. Si es la sección <strong>214(b)</strong>, para volver a intentarlo hay que hacer una solicitud nueva, pagar otra vez la tasa y explicar qué ha cambiado en tu situación.</p>
+<h2>Otra tasa que conviene vigilar</h2><p>Una ley de EE. UU. de 2025 prevé una tasa adicional llamada «visa integrity fee». A 22/12/2026, la página oficial de tasas del Departamento de Estado no la incluye, pero la Universidad de Boston avisa a sus estudiantes de que <a href="https://www.bu.edu/isso/2026/05/19/visa-integrity-fee/" rel="noopener">algunos consulados ya la cobran</a>: <strong>250 dólares</strong>, al aprobarte la visa. Cuenta con ella en tu presupuesto y confírmala en la web de la embajada.</p>`,
+  s:[["Departamento de Estado de EE. UU., cómo solicitar la visa en Colombia (ais.usvisa-info.com)", "https://ais.usvisa-info.com/es-co/niv/information/niv"], ["Aranceles de visa en Colombia", "https://ais.usvisa-info.com/es-co/niv/information/fee"], ["Información del CAS en Colombia", "https://ais.usvisa-info.com/es-co/niv/information/asc"], ["Departamento de Estado de EE. UU., visa de visitante", "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html"], ["Departamento de Estado de EE. UU., tasas de visado", "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"]]},
+ {id:"ds-160",t:"Formulario DS-160 paso a paso: cómo llenarlo sin perder lo hecho",d:"Dónde se llena, cómo guardar el avance, qué foto subir y qué hacer cuando lo envías.",r:["MX-US", "CO-US", "AR-US", "PE-US"],
+  b:`<p>El <strong>DS-160</strong> es el formulario de solicitud de visa de no inmigrante de Estados Unidos. Es obligatorio para la visa de turista B1/B2 y se llena antes de pedir cualquier cita. <strong>Es gratis</strong>: la tasa de 185 dólares se paga después, en la web de citas.</p>
+<h2>Dónde se llena</h2><p>Solo en <a href="https://ceac.state.gov/genniv/">ceac.state.gov</a>, la web del Departamento de Estado. Cada persona necesita su propio DS-160, también los niños.</p>
+<h2>Cómo no perder lo que llevas</h2><ul><li>Apunta el <strong>Application ID</strong> que aparece arriba a la derecha. Sin él no puedes volver a abrir la solicitud.</li><li>Guarda a menudo. La sesión se cierra tras <strong>20 minutos</strong> sin actividad y pierdes lo que no hayas guardado.</li></ul>
+<h2>La foto</h2><p>Se sube durante el formulario y debe cumplir los requisitos del Departamento de Estado: a color, reciente y de 5 x 5 cm en papel si tienes que llevarla. Si la subida falla, lleva una foto impresa a la cita.</p>
+<h2>Después de enviarlo</h2><ol><li>Imprime o guarda la <strong>página de confirmación</strong>.</li><li>Entra en la web de citas de tu país (<a href="https://ais.usvisa-info.com/">ais.usvisa-info.com</a> en México y Colombia), registra el número de confirmación y paga la tasa.</li><li>Lleva la confirmación a la cita del CAS y a la entrevista.</li></ol>
+<h2>Errores que más retrasan</h2><ul><li>Llenarlo en una web que no es ceac.state.gov y pagar por ello.</li><li>Perder el Application ID y tener que empezar de cero.</li><li>Pasaporte con menos de seis meses de validez tras la fecha de entrada.</li></ul>`,
+  s:[["Formulario DS-160 (ceac.state.gov)", "https://ceac.state.gov/genniv/"], ["Departamento de Estado de EE. UU., visa de visitante", "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html"], ["Departamento de Estado de EE. UU., cómo solicitar la visa en México (ais.usvisa-info.com)", "https://ais.usvisa-info.com/es-mx/niv/information/niv"]]},
+ {id:'esta-precio',t:'Cuánto cuesta el ESTA en 2026: 40,62 dólares',d:'El costo del ESTA es de 40,62 dólares desde el 16 de octubre de 2026. Cuánto dura, quién lo necesita y cómo evitar pagar de más.',r:['ES-US','CL-US'],
+  b:`<p>Desde el <strong>16 de octubre de 2026</strong>, la autorización ESTA para viajar a Estados Unidos sin visado cuesta <strong>40,62 dólares</strong>. Antes costaba 40,27. El cambio es un ajuste anual por inflación que publicó el Departamento de Seguridad Nacional en el Federal Register.</p>
+<h2>Quién necesita el ESTA</h2><p>Los ciudadanos de países del Programa de Exención de Visados que viajan por turismo o negocios. Entre los países hispanohablantes, según los datos que usamos, es el caso de España y Chile. El resto necesita visado.</p>
+<h2>Cuánto dura y cuánto puedes quedarte</h2><p>El ESTA vale <strong>dos años</strong>, o hasta que caduque el pasaporte si es antes. Cada estancia puede durar hasta <strong>90 días</strong>. Se recomienda pedirlo al menos 72 horas antes del viaje.</p>
+<h2>Dónde pedirlo sin pagar de más</h2><p>La única web oficial es <a href="https://esta.cbp.dhs.gov/">esta.cbp.dhs.gov</a>. Muchas webs con nombres parecidos cobran el ESTA a varias veces su precio. Si te piden más de 40,62 dólares, no estás en la web oficial.</p>`,
+  s:[PROG.US.src[0],PROG.US.src[1]]},
+ {id:'etias',t:'ETIAS: todavía no se puede pedir y costará 20 euros',d:'La autorización para entrar en Europa sin visado aún no funciona. Esto es lo que sí es oficial.',r:['MX-ES','AR-ES','CO-FR'],
+  b:`<p>El ETIAS es la autorización de viaje que tendrán que pedir quienes entran sin visado en 30 países europeos. A día de hoy <strong>no está en funcionamiento</strong> y no se aceptan solicitudes.</p>
+<h2>Cuánto costará</h2><p>La Comisión Europea ha fijado la tasa en <strong>20 euros</strong>, en lugar de los 7 previstos al principio. Se aplicará cuando el sistema empiece a funcionar.</p>
+<h2>Cuándo empieza</h2><p>No hay fecha oficial. La Unión Europea ha dicho que la anunciará varios meses antes del lanzamiento. Desconfía de cualquier web que hoy te cobre por un ETIAS.</p>
+<h2>A quién afecta</h2><p>A los viajeros de países exentos de visado, como México, Argentina, Colombia, Chile o Perú, entre otros. Los ciudadanos de la UE, como los españoles, no lo necesitan para moverse por Europa.</p>`,
+  s:[ETIAS_SRC]},
+ {id:'china-sin-visado',rev:'22/12/2026',t:'China amplía hasta 2028 la entrada sin visado para españoles',d:'Hasta 30 días sin visado para turismo, negocios y visitas. También para argentinos, chilenos, peruanos y uruguayos.',r:['ES-CN','AR-CN','CL-CN','PE-CN','UY-CN'],
+  b:`<p>China ha prorrogado hasta el <strong>31 de diciembre de 2028</strong> la exención unilateral de visado para los ciudadanos españoles. Lo anunció el 1 de diciembre de 2026 y lo recoge el Consulado General de España en Pekín.</p>
+<h2>También para Argentina, Chile, Perú y Uruguay</h2><p>La lista oficial tiene <strong>49 países</strong>. Entre los hispanohablantes están <strong>España, Argentina, Chile, Perú y Uruguay</strong>, con las mismas condiciones y la misma fecha límite.</p>
+<h2>Qué permite</h2><p>Entrar y quedarte hasta <strong>30 días</strong> por negocios, turismo, visitas a familiares o amigos, intercambios o tránsito. Necesitas un pasaporte ordinario válido.</p>
+<h2>Qué no cubre</h2><p>Trabajar, estudiar a largo plazo u otras actividades fuera de esos motivos. Para eso hay que pedir visado en el consulado o centro de visados.</p>`,
+  s:[...PAIR['ES-CN'].src,...PAIR['AR-CN'].src]},
+ {id:'reino-unido-eta',t:'Reino Unido: sin ETA no se embarca y el DNI ya no sirve',d:'Desde febrero de 2026 la ETA es obligatoria para embarcar. Cuesta 20 libras.',r:['ES-GB','MX-GB','AR-GB'],
+  b:`<p>Para viajar al Reino Unido por turismo, negocios o visitas de menos de seis meses, los españoles y muchos latinoamericanos necesitan una <strong>ETA</strong>. Cuesta <strong>20 libras</strong> y se pide en <a href="https://www.gov.uk/eta">gov.uk/eta</a>.</p>
+<h2>Sin ETA no se embarca</h2><p>Desde el <strong>25 de febrero de 2026</strong> las compañías no dejan embarcar sin una ETA aprobada. También la necesitan los menores.</p>
+<h2>Pasaporte, no DNI</h2><p>Los españoles ya no pueden entrar con DNI. Hace falta pasaporte válido, salvo quien tiene estatus del EU Settlement Scheme vinculado al DNI.</p>`,
+  s:[PROG.GB.src[0],PAIR['ES-GB'].src[0]]},
+ {id:'canada-eta',t:'eTA de Canadá: 7 dólares canadienses y hasta cinco años',d:'Cómo funciona la autorización para volar a Canadá sin visado.',r:['ES-CA','CL-CA','MX-CA','AR-CA','CR-CA','PA-CA','UY-CA'],
+  b:`<p>Si viajas en avión a Canadá y eres de un país exento de visado, necesitas una <strong>eTA</strong>. Cuesta <strong>7 dólares canadienses</strong> por persona y vale <strong>hasta cinco años</strong>, o hasta que caduque el pasaporte.</p>
+<h2>Qué necesitas</h2><p>Pasaporte, tarjeta de crédito y correo electrónico. Cada solicitud es para una sola persona.</p>
+<h2>Cuánto tarda</h2><p>La mayoría se aprueban en minutos. Algunas tardan varios días si piden documentos, así que mejor pedirla antes de comprar el vuelo.</p>`,
+  s:PROG.CA.src},
+ {id:'webs-oficiales',t:'Cómo distinguir la web oficial de un intermediario',d:'Cinco comprobaciones rápidas antes de pagar cualquier autorización de viaje.',r:['ES-US','ES-GB','ES-CA'],
+  b:`<p>El Gobierno de Estados Unidos y la Comisión Europea avisan de webs que cobran de más por trámites que se piden directamente. Estas comprobaciones te ayudan a no caer.</p>
+<h2>1. Mira el dominio</h2><p>Las webs oficiales usan dominios del gobierno: <strong>.gov</strong> en EE. UU., <strong>canada.ca</strong>, <strong>gov.uk</strong>, <strong>europa.eu</strong>. Un nombre con «esta», «visa» o «etias» no la hace oficial.</p>
+<h2>2. Compara el precio</h2><p>En cada ficha de Victyc tienes la tasa oficial verificada. Si te piden más, estás pagando un servicio extra.</p>
+<h2>3. Busca quién está detrás</h2><p>Un intermediario legal debe decir que no es oficial y quién es la empresa. Si no lo dice, no sigas.</p>
+<h2>4. Desconfía de las prisas</h2><p>Mensajes como «últimas plazas» o «tramitación urgente» no tienen sentido en un trámite oficial online.</p>
+<h2>5. Usar un gestor puede tener sentido</h2><p>Para visados consulares complejos, un servicio de tramitación puede ahorrarte tiempo. Que sea una elección, no un engaño.</p>`,
+  s:[]}
+];
+
+/* Ampliación de datos verificados (20/12/2026) */
+const EXEMPT_SCH=new Set('AR CL CO CR SV GT HN MX NI PA PY PE UY VE'.split(' '));
+const VISA_SCH=new Set('BO CU DO EC GQ'.split(' '));
+const REG_SRC=['Reglamento (UE) 2018/1806, anexos I y II (Ministerio de Asuntos Exteriores de España)','https://www.exteriores.gob.es/Consulados/londres/en/Information-consular-services/Documents/Reglamento%202018-1806%20_%20anexos.pdf'];
+const PROGV={
+ US:{name:'Visado B1/B2',full:'Visado de visitante B1/B2 (turismo y negocios)',facts:[['185 $','Tasa de solicitud, no reembolsable']],
+  url:'https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html',urlName:'travel.state.gov',
+  src:[['Departamento de Estado de EE. UU., tasas de visado','https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html']],guide:null},
+ CA:{name:'Visado de visitante',full:'Visado de visitante de Canadá (TRV)',facts:[['100 CAD','Tasa por persona'],['85 CAD','Datos biométricos por persona'],['500 CAD','Tasa por familia de 5 o más']],
+  url:'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/visitor-visa.html',urlName:'canada.ca',
+  src:[['IRCC, tabla de tasas del visado de visitante','https://ircc.canada.ca/english/information/fees/result.asp?lob=trv']],guide:null},
+ GB:{name:'Visado de visitante',full:'Visado de visitante estándar del Reino Unido (Standard Visitor)',facts:[['135 £','Tasa para una estancia de hasta 6 meses'],['6 meses','Estancia máxima habitual']],
+  url:'https://www.gov.uk/standard-visitor',urlName:'gov.uk',
+  src:[['GOV.UK, Standard Visitor visa','https://www.gov.uk/standard-visitor'],['GOV.UK, Immigration Rules, lista de nacionalidades que necesitan visado (actualizada el 10/12/2026)','https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list']],guide:null}
+};
+const SCHX={name:'Exención de visado Schengen',full:'Sin visado: hasta 90 días en 180 (espacio Schengen)',facts:[['90 días','Máximo en cualquier periodo de 180 días'],['0 €','Sin trámite previo hoy']],
+ url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en',urlName:'Comisión Europea · calculadora oficial',
+ src:[REG_SRC,['Comisión Europea, calculadora de estancias cortas','https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en']],guide:'etias'};
+/* Chipre: misma lista de países exentos, pero sus días no cuentan en Schengen mientras no ingrese */
+const CYX={rev:'22/12/2026',name:'Exención de visado',full:'Sin visado: hasta 90 días en 180 (Chipre)',facts:[['90 días','Máximo en cualquier periodo de 180 días'],['0 €','Sin trámite previo hoy']],
+ url:'https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_es.htm',urlName:'Tu Europa',
+ extra:'Chipre es de la UE pero todavía no forma parte del espacio Schengen: los días que pasas en Chipre se cuentan aparte de los de Schengen.',
+ src:[REG_SRC,['Tu Europa, documentos de viaje para ciudadanos de fuera de la UE','https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_es.htm']],guide:'etias'};
+const SCHV={name:'Visado Schengen',full:'Visado Schengen de corta duración (tipo C)',facts:[['90 €','Tasa para adultos desde el 11/06/2024'],['45 €','Niños de 6 a 11 años'],['90 días','Estancia máxima en 180 días']],
+ url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas_en',urlName:'Comisión Europea · visados Schengen',
+ src:[REG_SRC,['Comisión Europea, subida de la tasa del visado Schengen (13/06/2024)','https://home-affairs.ec.europa.eu/news/schengen-visa-fee-increased-11-june-2024-2024-06-13_en']],guide:null};
+/* Australia (immi.homeaffairs.gov.au, consultado el 20/12/2026) */
+const AUSRC=[['Departamento del Interior de Australia, eVisitor (subclase 651)','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651'],['Departamento del Interior de Australia, Visitor visa (subclase 600), turismo','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas']];
+PROG.AU={when:'a',name:'eVisitor',full:'eVisitor (subclase 651), autorización electrónica gratuita',facts:[['Gratis','Sin tasa de solicitud'],['3 meses','Estancia máxima por entrada'],['12 meses','Puedes entrar las veces que quieras en ese periodo']],
+ url:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651',urlName:'immi.homeaffairs.gov.au',src:AUSRC,guide:null};
+const PROGE={AU:{name:'Visitor visa (subclase 600)',full:'Visado de visitante de Australia (subclase 600), turismo, se pide en línea',facts:[['Desde 250 AUD','Tasa de solicitud'],['3, 6 o 12 meses','Estancia que pueden concederte']],
+ url:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas',urlName:'immi.homeaffairs.gov.au',src:AUSRC,guide:null}};
+/* Japón: exención de visado (Ministerio de Asuntos Exteriores de Japón, lista del 01/09/2025) */
+const JPSRC=[['Ministerio de Asuntos Exteriores de Japón, exención de visado','https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html']];
+const JPX_SET=new Set('AR CL CR DO SV GT HN MX UY ES PY PE PA'.split(' '));
+const JPNOTE={PY:'Necesitas un pasaporte electrónico (con chip, norma OACI). Con pasaporte sin chip, hace falta visado.',PE:'Necesitas un pasaporte electrónico (con chip, norma OACI). Con pasaporte sin chip, hace falta visado.',PA:'Necesitas un pasaporte electrónico (con chip, norma OACI). Con pasaporte sin chip, hace falta visado.',
+ UY:'Japón no acepta los pasaportes uruguayos emitidos desde el 16/04/2025 sin el campo «lugar de nacimiento»; con ellos hace falta visado.',MX:'Si quieres quedarte más de 90 días, debes pedir una prórroga al Ministerio de Justicia de Japón antes de que termine la estancia.'};
+const jpx=o=>({name:'Exención de visado',full:'Sin visado: hasta 90 días en Japón',facts:[['90 días','Estancia máxima por turismo o negocios'],['0 ¥','Sin trámite previo']],
+ url:'https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html',urlName:'mofa.go.jp',src:JPSRC,guide:null,extra:JPNOTE[o]||null});
+/* Canadá: eTA para algunos países que necesitan visado, solo en avión (canada.ca, eta-x, actualizado el 02/12/2026) */
+const CAX_SET=new Set('AR CR MX PA UY'.split(' '));
+const CAX={name:'Visado o eTA',full:'Visado de visitante, o eTA si vuelas y cumples los requisitos',
+ facts:[['7 CAD','eTA, si tienes visado de EE. UU. vigente o tuviste visado de Canadá en los últimos 10 años'],['100 CAD','Visado de visitante, si no cumples esos requisitos'],['85 CAD','Datos biométricos, solo con el visado']],
+ url:'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility/eta-x.html',urlName:'canada.ca',
+ src:[['IRCC, eTA para ciudadanos de algunos países que necesitan visado (actualizado el 02/12/2026)','https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility/eta-x.html'],['IRCC, tabla de tasas del visado de visitante','https://ircc.canada.ca/english/information/fees/result.asp?lob=trv']],guide:'canada-eta',
+ extra:'Puedes pedir la eTA (7 CAD, online) en vez del visado si llegas en avión, la estancia es corta (normalmente hasta 6 meses) y tienes un visado de no inmigrante de EE. UU. vigente el día que la pides o has tenido un visado de visitante de Canadá en los últimos 10 años. Si llegas por tierra o en barco, incluido un crucero, necesitas el visado. Si ya tienes un visado de Canadá vigente, viaja con él hasta que caduque.'};
+function getProg(o,d,s,code){
+ if(PROG[d]&&PROG[d].when===s[1]&&!/^\d+$/.test(code))return PROG[d];
+ if(d==='CA'&&CAX_SET.has(o)&&s[1]==='v')return CAX;
+ if(PROGV[d]&&s[1]==='v')return PROGV[d];
+ if(PROGE[d]&&s[1]==='e')return PROGE[d];
+ if(d==='JP'&&JPX_SET.has(o)&&s[1]==='f'&&s[2]===90)return jpx(o);
+ if(d==='CY'&&EXEMPT_SCH.has(o)&&s[1]==='f')return CYX;
+ if(SCH.has(d)&&EXEMPT_SCH.has(o)&&s[1]==='f')return SCHX;
+ if(SCH.has(d)&&VISA_SCH.has(o)&&s[1]==='v')return SCHV;
+ return null}
+const isVer=(o,d)=>{const c=REQ[o][d];return !!(getProg(o,d,st(c),c)||(PAIR[o+'-'+d]&&PAIR[o+'-'+d].facts))};
+
+const G=Object.fromEntries(GUIDES.map(g=>[g.id,g]));
+
+let origin='ES';try{const o=localStorage.getItem('vc-origin');if(o&&REQ[o])origin=o}catch(e){}
+const setOrigin=o=>{origin=o;try{localStorage.setItem('vc-origin',o)}catch(e){}};
+
+
+/* Blog de Victyc: artículos de todo tipo (consejos, documentos, Europa, datos, familia, imprevistos).
+   Regla: solo datos comprobados en fuentes oficiales; lo orientativo se marca como tal. */
+const BCATS={novedades:'Novedades',consejos:'Antes de viajar',documentos:'Documentos',europa:'Europa',datos:'Datos',familia:'Familia',imprevistos:'Imprevistos'};
+const UK_ETA=['AR','CL','CR','GT','MX','PA','PY','PE','UY'];
+const latamSet=s=>[...s].filter(c=>c!=='ES').sort((a,b)=>coll.compare(nm(a),nm(b)));
+const chips=l=>`<div class="chipl">${l.map(c=>`<span>${esc(nm(c))}</span>`).join('')}</div>`;
+
+const POSTS=[
+ {id:'tailandia-30-dias-visado',cat:'novedades',img:'th',f:'2026-12-21',t:'Tailandia recorta a 30 días la entrada sin visado y México y Colombia ya necesitan visado',
+  d:'Desde el 15 de septiembre de 2026 se acabaron los 60 días sin visado. Quién sigue entrando libre y quién tiene que pedir el visado electrónico.',
+  r:['ES-TH','MX-TH','CO-TH','AR-TH'],
+  b:`<p>Tailandia cambió sus reglas de entrada el <strong>15 de septiembre de 2026</strong>. La exención de <strong>60 días</strong> que tenían 93 países desapareció y se sustituyó por una nueva lista mucho más corta. Si viajas este invierno, conviene revisarlo antes de comprar el vuelo.</p>
+<h2>Qué ha cambiado</h2><ul><li>La estancia sin visado para turismo baja a <strong>30 días</strong>.</li><li>Solo la tienen <strong>60 países y territorios</strong>. Las nuevas reglas se publicaron en la Gaceta Real el 31 de agosto de 2026.</li><li>Por frontera terrestre, la exención se puede usar <strong>dos veces por año natural</strong>, con algunas excepciones para países vecinos.</li><li>Quien entró hasta el 14 de septiembre conserva los 60 días de entonces.</li></ul>
+<h2>España: sí, 30 días</h2><p>España está en la nueva lista. Con pasaporte español puedes entrar en Tailandia <strong>sin visado hasta 30 días</strong> por turismo. Para más tiempo, estudiar o trabajar necesitas visado.</p>
+<h2>América Latina: ningún país en la lista de 30 días</h2><p>En la lista oficial de 60 países <strong>no aparece ningún país latinoamericano</strong>. Hay dos situaciones:</p>
+<details class="acc2" open><summary>Argentina, Brasil, Chile y Perú</summary><p>Tienen <strong>acuerdos bilaterales</strong> de exención de visado con Tailandia, que siguen vigentes según el Ministerio de Asuntos Exteriores tailandés y permiten estancias de hasta <strong>90 días</strong>. Confírmalo con la embajada antes de viajar.</p></details>
+<details class="acc2"><summary>México, Colombia y el resto</summary><p>Si tu país no está en la lista de 30 días ni tiene acuerdo bilateral, como México, Colombia, Cuba, República Dominicana, Ecuador, Guatemala, Panamá o Uruguay, <strong>necesitas visado</strong>. Se pide por internet en el portal oficial <a href="https://www.thaievisa.go.th/">thaievisa.go.th</a>.</p></details>
+<h2>Cuidado con las webs que cobran de más</h2><p>El visado tailandés se tramita en <strong>thaievisa.go.th</strong>. Desconfía de páginas con nombres parecidos que cobran «gestión» por el mismo formulario.</p>
+<h2>Revisa tu ruta</h2><p>Ya hemos actualizado las fichas de Victyc. Mira la ficha desde <a href="#ruta-es-th">España</a>, <a href="#ruta-mx-th">México</a>, <a href="#ruta-co-th">Colombia</a> o <a href="#ruta-ar-th">Argentina</a>.</p>`,
+  s:[['Autoridad de Turismo de Tailandia (TAT News), nuevas exenciones de 30 y 15 días desde el 15/09/2026','https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/'],['Ministerio de Asuntos Exteriores de Tailandia, lista de países con exención de 30 días (15/09/2026)','https://image.mfa.go.th/mfa/0/zE6021nSnu/0303/%E0%B8%9C.30.pdf'],['Ministerio de Asuntos Exteriores de Tailandia, resumen de la revisión de exenciones de visado de 2026','https://image.mfa.go.th/mfa/0/wdW3FTtVMc/2026-05-22/%E0%B8%95%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B8%9A%E0%B8%97%E0%B8%A7%E0%B8%99%E0%B8%A1%E0%B8%B2%E0%B8%95%E0%B8%A3%E0%B8%81%E0%B8%B2%E0%B8%A3_ver._eng.pdf'],['Gobierno de Tailandia, portal oficial de visados electrónicos','https://www.thaievisa.go.th/']]},
+
+ {id:'vuelos-eeuu-declaracion-congo',cat:'novedades',img:'us',f:'2026-12-21',t:'Vuelos a Estados Unidos: la declaración que te pedirá la aerolínea antes de embarcar',
+  d:'Todos los pasajeros deben declarar que no han estado en la República Democrática del Congo en los últimos 21 días. Quién la firma y qué pasa si no lo haces.',
+  r:['MX-US','ES-US','CO-US','AR-US'],
+  b:`<p>Si vuelas a Estados Unidos, o haces escala allí, la aerolínea te pedirá una <strong>declaración de salud</strong> antes de embarcar. La exige el CDC, la agencia de salud pública de EE. UU., por el brote de ébola en la República Democrática del Congo.</p>
+<h2>Qué declaras</h2><p>Que <strong>no has estado en la República Democrática del Congo en los 21 días anteriores</strong> a tu vuelo. Cuenta también una escala en un aeropuerto del Congo, aunque no salgas del avión.</p>
+<h2>A quién afecta</h2><ul><li>A <strong>todos</strong> los pasajeros de vuelos internacionales a EE. UU., también en conexión.</li><li>Da igual si viajas con visa, con ESTA, con pasaporte estadounidense o con green card.</li><li>Por los menores de 18 años firma uno de los padres, el tutor u otro adulto autorizado.</li></ul>
+<h2>Cómo se hace</h2><p>No hay que pedir nada por internet ni pagar. Lo gestiona <strong>la aerolínea</strong>: con una firma en papel o digital, una casilla en la web al facturar o de palabra en el mostrador. El formulario oficial existe en español.</p>
+<h2>Desde cuándo y hasta cuándo</h2><p>Se aplica desde el <strong>3 de noviembre de 2026</strong> y el CDC la renovó en diciembre de 2026. Revisa la página oficial del CDC antes de volar, porque puede prorrogarse o terminar.</p>
+<h2>Qué pasa si no la firmas</h2><p>La aerolínea <strong>no te dejará embarcar</strong>. Declarar algo falso a sabiendas puede ser un delito federal en EE. UU. Si te equivocas al responder, avisa a tu aerolínea: el CDC no puede corregir declaraciones.</p>
+<h2>Lo demás no cambia</h2><p>Sigues necesitando tu <a href="#guia-visa-americana-mexico">visa americana</a> o tu <a href="#guia-esta-precio">ESTA</a>, como siempre.</p>`,
+  s:[['CDC, orden de declaración para todos los viajeros aéreos a EE. UU.','https://www.cdc.gov/port-health/legal-authorities/attestation-order.html'],['CDC, situación del brote de ébola','https://www.cdc.gov/ebola/situation-summary/']]},
+
+ {id:'regla-90-180',cat:'europa',img:'fr',f:'2026-12-21',t:'La regla de los 90 días en 180, explicada con ejemplos',
+  d:'Cómo se cuentan de verdad los días en el espacio Schengen, por qué no se «reinicia» al salir y cómo evitar pasarte.',
+  r:['MX-ES','AR-FR','CO-IT'],
+  b:`<p>Si viajas a Europa sin visado desde México, Argentina, Colombia, Chile, Perú o la mayoría de países de América Latina, puedes quedarte en el espacio Schengen <strong>hasta 90 días dentro de cualquier periodo de 180 días</strong>. Parece sencillo, pero es la regla que más confusión provoca.</p>
+<h2>La regla, en 20 segundos</h2><div class="ytsh"><iframe src="https://www.youtube-nocookie.com/embed/vE-jM5cuob8?rel=0" title="¿Cuántos días puedes estar en Europa? La regla 90/180" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<h2>No son 90 días por viaje</h2><p>Los 90 días se cuentan sumando <strong>todas</strong> tus estancias en los 29 países que aplican la regla. Salir de Europa unos días no pone el contador a cero.</p>
+<h2>La ventana se mueve contigo</h2><p>Cada día que pasas en Schengen, mira hacia atrás 180 días y suma cuántos estuviste dentro. Si la suma, contando el día de hoy, pasa de 90, te has excedido. El día de entrada y el de salida cuentan como días completos.</p>
+<h2>Tres ejemplos</h2>
+<details class="acc2" open><summary>Un viaje largo de una vez</summary><p>Entras el 1 de marzo y te quedas 90 días seguidos. Has agotado el cupo: no podrás volver hasta que los días de ese viaje vayan quedando fuera de la ventana de 180 días.</p></details>
+<details class="acc2"><summary>Varios viajes cortos</summary><p>Haces tres viajes de 30 días en cinco meses. Al empezar el tercero ya llevas 60 días dentro de la ventana, así que solo te quedan 30. Un cuarto viaje en esas fechas ya te haría superar el límite.</p></details>
+<details class="acc2"><summary>Salir unos días y volver</summary><p>Pasas 80 días en España, vas una semana a Marruecos y vuelves. Los 80 días siguen contando: solo te quedan 10 días hasta que los primeros días del viaje salgan de la ventana.</p></details>
+<h2>Por qué ahora importa más</h2><p>Desde el <strong>10 de abril de 2026</strong> funciona en todas las fronteras el Sistema de Entradas y Salidas (EES), que sustituye los sellos del pasaporte y registra cada entrada y salida. Así se detectan automáticamente las estancias que superan el límite.</p>
+<h2>Calcúlalo antes de comprar el vuelo</h2><p>En nuestra <a href="#calculadora-schengen">calculadora Schengen 90/180</a> puedes añadir tus viajes y ver cuántos días te quedan. La Comisión Europea tiene también su propia calculadora oficial.</p>`,
+  s:[['Comisión Europea, calculadora de estancias cortas','https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en'],['Comisión Europea, Sistema de Entradas y Salidas (EES)','https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/smart-borders/entry-exit-system_en'],['Tu Europa, documentos de viaje para ciudadanos de fuera de la UE','https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm']]},
+
+ {id:'ees-sistema-entradas-salidas',cat:'europa',img:'de',f:'2026-12-21',t:'Sistema de Entradas y Salidas (EES): así funciona en las fronteras de Europa',
+  d:'El Sistema de Entradas y Salidas de la UE sustituye a los sellos del pasaporte por un registro biométrico. Qué datos toma y a quién afecta.',
+  r:['MX-ES','AR-IT','CL-FR'],
+  b:`<p>El <strong>Sistema de Entradas y Salidas (EES)</strong> es el registro automático de las personas de fuera de la UE que viajan a Europa para estancias cortas. Empezó a funcionar de forma progresiva el <strong>12 de octubre de 2025</strong> y está plenamente operativo desde el <strong>10 de abril de 2026</strong>.</p>
+<h2>Qué cambia para ti</h2><ul><li>Ya no te sellan el pasaporte: el EES <strong>sustituye los sellos</strong>.</li><li>La primera vez que cruzas, te toman las <strong>huellas dactilares</strong> y una <strong>foto de la cara</strong>.</li><li>Cada entrada y salida queda registrada con fecha y lugar.</li></ul>
+<h2>Qué datos guarda</h2><p>Tu nombre, los datos del pasaporte, las huellas y la imagen facial, y la fecha y el lugar de cada entrada y salida. También registra las denegaciones de entrada.</p>
+<h2>A quién afecta</h2><p>A los ciudadanos de fuera de la UE que viajan para estancias cortas, tanto si necesitan visado como si no. Se aplica en las fronteras exteriores de 29 países europeos.</p>
+<h2>EES no es ETIAS</h2><p>Son dos sistemas distintos. El EES ya funciona y no hay que pedir nada: se hace en la frontera. El <a href="#guia-etias">ETIAS</a> será una autorización previa que se pedirá por internet, pero todavía no está en marcha.</p>
+<h2>Consejo práctico</h2><p>Como el sistema calcula solo tus días de estancia, conviene llevar la cuenta de la <a href="#blog-regla-90-180">regla de 90 días en 180</a> antes de cada viaje.</p>`,
+  s:[['Comisión Europea, Sistema de Entradas y Salidas (EES)','https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/smart-borders/entry-exit-system_en'],['Comisión Europea, el EES empezó a funcionar el 12 de octubre de 2025','https://home-affairs.ec.europa.eu/news/new-entryexit-system-went-live-12-october-2025-10-13_en']]},
+
+ {id:'pasaporte-validez-europa',cat:'documentos',img:'avion',f:'2026-12-21',t:'Validez del pasaporte para viajar a Europa: la regla de los 3 meses y los 10 años',
+  d:'Cuánta vigencia debe tener tu pasaporte para entrar en el espacio Schengen: 3 meses tras la salida y expedido hace menos de 10 años. Con ejemplos.',
+  r:['MX-ES','PE-ES','CO-ES'],
+  b:`<p>Si no eres ciudadano de la UE, tu pasaporte tiene que cumplir <strong>dos condiciones</strong> el día que entras en el espacio Schengen. No basta con que «no esté caducado».</p>
+<div class="note"><b>En resumen</b>Válido al menos <strong>3 meses después</strong> del día en que sales de la UE y expedido en los <strong>últimos 10 años</strong>. Tienen que cumplirse las dos.</div>
+<h2>1. Validez de 3 meses tras la salida</h2><p>Debe seguir siendo válido al menos <strong>3 meses después del día en que piensas salir</strong> de la UE. Si viajas del 1 al 20 de julio, el pasaporte tiene que valer como mínimo hasta el 20 de octubre.</p>
+<h2>2. Expedido hace menos de 10 años</h2><p>Además, tiene que haberse expedido <strong>en los últimos 10 años</strong> contando desde el día de entrada. Es la condición que más se olvida, sobre todo con pasaportes que tienen la fecha de caducidad prorrogada.</p>
+<h2>Ejemplos</h2><div class="tblw"><table class="tbl"><thead><tr><th>Viaje</th><th>Pasaporte</th><th>¿Cumple?</th></tr></thead><tbody>
+<tr><td>Del 1 al 20 de julio de 2027</td><td>Expedido en 2020, caduca el 15 de diciembre de 2027</td><td><strong>Sí</strong></td></tr>
+<tr><td>Del 1 al 20 de julio de 2027</td><td>Expedido en 2020, caduca el 30 de septiembre de 2027</td><td><strong>No</strong>: le faltan los 3 meses tras la salida</td></tr>
+<tr><td>Entrada el 1 de julio de 2027</td><td>Expedido el 1 de marzo de 2017, vigente hasta 2028</td><td><strong>No</strong>: se expidió hace más de 10 años</td></tr>
+</tbody></table></div>
+<h2>En qué países se aplica</h2><p>En los <strong>29 países del espacio Schengen</strong>: 25 de la UE (entre ellos España, Francia, Italia, Alemania y Portugal) más Islandia, Liechtenstein, Noruega y Suiza. <strong>Irlanda y Chipre</strong> no aplican las normas comunes y tienen reglas propias; el Reino Unido tampoco forma parte de Schengen.</p>
+<h2>¿Y cuánto tiempo puedo quedarme?</h2><p>Como máximo <strong>90 días dentro de cada periodo de 180</strong>, con o sin visado. Calcúlalo con nuestra <a href="#calculadora-schengen">calculadora Schengen</a> o lee <a href="#blog-regla-90-180">cómo funciona la regla 90/180</a>.</p>
+<h2>Qué más pueden pedirte en la frontera</h2><ul><li>Justificar el motivo del viaje.</li><li>Pruebas de que tienes medios económicos suficientes.</li><li>Una carta de invitación o la reserva del alojamiento.</li><li>El billete de vuelta o de salida.</li></ul><p>Los menores necesitan <strong>su propio pasaporte</strong>. Si te deniegan la entrada puedes recurrir según la ley de ese país, pero el recurso no suspende la decisión.</p>
+<h2>Fuera de Europa, cada país pone su regla</h2><p>Muchos países piden <strong>seis meses</strong> de validez, como Estados Unidos para la entrevista de visado. Antes de cada viaje, revisa la ficha de tu ruta en Victyc, por ejemplo <a href="#ruta-mx-es">de México a España</a> o <a href="#ruta-co-es">de Colombia a España</a>.</p>
+<h2>Preguntas frecuentes</h2>
+<details class="acc2"><summary>¿Los 3 meses cuentan desde la entrada o desde la salida?</summary><p>Desde la <strong>fecha prevista de salida</strong> de la UE, no desde la entrada.</p></details>
+<details class="acc2"><summary>Mi pasaporte vale más de 10 años. ¿Sirve?</summary><p>Solo mientras no hayan pasado 10 años desde la fecha de expedición el día que entras. Mira la fecha de expedición, no solo la de caducidad.</p></details>
+<details class="acc2"><summary>¿Esto afecta a los ciudadanos de la UE?</summary><p>No. Estas dos condiciones son para nacionales de países de fuera de la UE.</p></details>`,
+  s:[['Tu Europa, documentos de viaje para ciudadanos de fuera de la UE','https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_es.htm']]},
+
+ {id:'seguro-viaje-schengen',cat:'documentos',img:'it',f:'2026-12-21',t:'Seguro médico para el visado Schengen: 30.000 euros y qué debe cubrir',
+  d:'Si necesitas visado para Europa, el seguro de viaje es obligatorio. Esto es lo que tiene que incluir.',
+  r:['BO-ES','EC-ES','DO-ES','CU-ES'],
+  b:`<p>Para pedir un <strong>visado Schengen</strong> de corta duración tienes que presentar un seguro médico de viaje. Es un requisito común a todos los países de Schengen.</p>
+<h2>Quién lo necesita</h2><p>Entre los países hispanohablantes, necesitan visado Schengen los ciudadanos de ${latamSet(VISA_SCH).map(c=>esc(nm(c))).join(', ')}. El resto de América Latina entra sin visado, aunque llevar seguro sigue siendo muy recomendable.</p>
+<h2>Las condiciones del seguro</h2><ul><li>Cobertura mínima de <strong>30.000 euros</strong>.</li><li>Debe cubrir la <strong>repatriación por motivos médicos</strong>, la atención médica urgente, la hospitalización de urgencia y el fallecimiento.</li><li>Tiene que ser válido en <strong>todos los países de Schengen</strong> y durante <strong>toda la estancia</strong>.</li><li>Se recomienda contratarlo en tu país de residencia, pero las reclamaciones deben poder cobrarse en Europa.</li></ul>
+<h2>Si pides un visado de varias entradas</h2><p>El seguro tiene que cubrir el primer viaje. Al pedirlo firmas una declaración de que contratarás seguro para los siguientes.</p>
+<h2>Lo que cuesta el visado</h2><p>La tasa del visado Schengen es de <strong>90 euros</strong> para adultos y <strong>45 euros</strong> para niños de 6 a 11 años, desde el 11 de junio de 2024. El seguro se paga aparte.</p>`,
+  s:[['Ministerio de Asuntos Exteriores de Croacia, seguro médico de viaje para el visado Schengen','https://mvep.gov.hr/consular-information-130483/visas-180450/travel-medical-insurance-257755/257755'],['Comisión Europea, subida de la tasa del visado Schengen (13/06/2024)','https://home-affairs.ec.europa.eu/news/schengen-visa-fee-increased-11-june-2024-2024-06-13_en'],REG_SRC]},
+
+ {id:'foto-visa-americana',cat:'documentos',img:'us',f:'2026-12-21',t:'La foto para la visa americana: sin gafas y con fondo blanco',
+  d:'Los requisitos oficiales de la foto que subes al DS-160 y los errores que hacen que la rechacen.',
+  r:['MX-US','CO-US','PE-US','AR-US'],
+  b:`<p>La foto es uno de los motivos más habituales de retraso en la <a href="#guia-ds-160">solicitud del DS-160</a>. El Departamento de Estado de EE. UU. publica estos requisitos.</p>
+<h2>Lo básico</h2><ul><li><strong>En color</strong> y tomada en los <strong>últimos 6 meses</strong>.</li><li>Fondo <strong>blanco o blanco roto</strong>, liso.</li><li>Expresión neutra y los dos ojos abiertos.</li><li>La cabeza, de la barbilla a la parte de arriba, debe ocupar entre el <strong>50 % y el 69 %</strong> de la altura de la imagen.</li></ul>
+<h2>Gafas: no</h2><p>Las gafas <strong>ya no se permiten</strong> en las fotos de visado. Solo hay excepciones médicas muy raras, con un certificado firmado.</p>
+<h2>Gorros y velos</h2><p>No se permiten, salvo que los uses a diario por motivos religiosos. Aun así, la cara tiene que verse completa y sin sombras.</p>
+<h2>Foto impresa</h2><p>Si te la piden en papel, mide <strong>5 x 5 cm</strong> (2 x 2 pulgadas) y va en papel fotográfico.</p>
+<p>La decisión final sobre si una foto es válida la toma la embajada o el consulado.</p>`,
+  s:[['Departamento de Estado de EE. UU., requisitos de la foto','https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html']]},
+
+ {id:'menores-viajar-solos-espana',cat:'familia',img:'es-barcelona',f:'2026-12-21',t:'Menores que viajan al extranjero sin sus padres: el permiso de la Policía',
+  d:'Si un menor español viaja sin sus padres, necesita una declaración de permiso de viaje. Dónde se hace y qué llevar.',
+  r:['ES-GB','ES-US','ES-FR'],
+  b:`<p>Un menor español que viaja al extranjero <strong>sin ninguno de sus padres o tutores</strong> necesita, además de su documento de viaje, una <strong>declaración de permiso de viaje</strong> firmada por quien tiene la patria potestad.</p>
+<h2>Dónde se hace</h2><p>En persona, en una <strong>comisaría de la Policía Nacional</strong>, en un <strong>puesto de la Guardia Civil</strong> o ante las policías autonómicas con esa competencia. Los formularios se descargan en la sede electrónica de la Policía y en la web de la Guardia Civil.</p>
+<h2>Quién tiene que ir</h2><p>Basta con uno de los progenitores o tutores, siempre que cuente con el consentimiento del otro.</p>
+<h2>Qué llevar</h2><ul><li>El DNI o pasaporte en vigor del adulto que firma.</li><li>Un documento que acredite la filiación y la patria potestad, como el libro de familia.</li></ul>
+<h2>Y el menor, ¿con qué documento viaja?</h2><ul><li>Con <strong>DNI</strong> en vigor dentro de la UE, el Espacio Económico Europeo y Suiza.</li><li>Con <strong>pasaporte</strong> en vigor para el resto de países, incluido el <a href="#blog-autorizaciones-electronicas">Reino Unido, que ya no acepta el DNI</a>.</li></ul>
+<h2>Menores extranjeros que viven en España</h2><p>Sus padres deben acudir al consulado de su país para preparar la documentación.</p>`,
+  s:[['Ministerio del Interior, autorización para viaje de menores al extranjero','https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/pasaporte/autorizacion-para-viaje-de-menores-al-extranjero/']]},
+
+ {id:'perder-pasaporte-extranjero',cat:'imprevistos',img:'th',f:'2026-12-21',t:'He perdido el pasaporte en el extranjero: qué hacer paso a paso',
+  d:'Pasaporte perdido o robado de viaje: denuncia, consulado, salvoconducto gratuito o pasaporte provisional, y qué pasa con tu ESTA o tu ETA.',
+  r:['ES-TH','ES-JP','ES-US'],
+  b:`<p>Perder el pasaporte lejos de casa, o que te lo roben, tiene solución. Estos son los pasos, con lo que indica la Administración española para sus ciudadanos y lo que vale para cualquier nacionalidad.</p>
+<div class="note"><b>En resumen</b>Denuncia en la policía local, declara la pérdida en tu consulado y pide allí el documento para volver: en el caso de España, un <strong>salvoconducto gratuito</strong> que puede salir el mismo día.</div>
+<h2>1. Denuncia en la policía local</h2><p>Ve a la comisaría más cercana y pon una denuncia. Te protege si alguien usa tu documento de forma fraudulenta. Pide una copia: te servirá en el consulado y con tu seguro de viaje.</p>
+<h2>2. Avisa al consulado</h2><p>Comunica la pérdida o el robo en el consulado de tu país. En el caso de España, la declaración en el consulado <strong>no sustituye a la denuncia</strong>. En cuanto lo comunicas, el pasaporte queda <strong>anulado</strong>: si lo encuentras después, no lo uses para viajar, porque figura como anulado en las bases de datos de las fronteras. El consulado más cercano lo encuentras en el <a href="https://www.exteriores.gob.es/es/EmbajadasConsulados/Paginas/index.aspx" rel="noopener">buscador de embajadas y consulados de España</a>.</p>
+<h2>3. Elige el documento para volver</h2>
+<details class="acc2" open><summary>Salvoconducto</summary><p>Sirve para un solo viaje de vuelta a España. Es <strong>gratuito</strong> y puede expedirse el mismo día si la documentación está en regla. Al llegar, se entrega a la policía en el aeropuerto o en una comisaría en los tres días hábiles siguientes. Se pide <strong>en persona</strong>; los menores van con sus padres o tutores. La lista de documentos que hay que llevar la da cada consulado.</p></details>
+<details class="acc2"><summary>Pasaporte provisional</summary><p>Para cuando necesitas seguir viajando o vas a quedarte fuera. Tienes que justificar que el viaje es urgente y que no puedes esperar al pasaporte ordinario. Vale como máximo <strong>12 meses</strong>, no se prorroga y no lleva chip. Algunos países no lo aceptan o piden visado con él, así que compruébalo antes.</p></details>
+<h2>Si viajas con autorización electrónica</h2><p>El ESTA, la eTA de Canadá y la ETA del Reino Unido van ligados al número de pasaporte. Con un pasaporte nuevo tendrás que pedir otra autorización. Aquí tienes <a href="#blog-autorizaciones-electronicas">las cuatro autorizaciones, con su precio oficial</a>.</p>
+<h2>Si lo pierdes en España antes de salir</h2><p>Puedes pedir un duplicado urgente justificando el viaje. En los aeropuertos de <strong>Madrid y Barcelona</strong> hay un equipo de urgencia que expide pasaportes las 24 horas cuando el viaje es inminente y está justificado. La cita ordinaria se pide en el <strong>060</strong> o en citapreviadnie.es.</p>
+<h2>Si no eres español</h2><p>Los dos primeros pasos son los mismos: denuncia y consulado de tu país. El documento para volver cambia de nombre y de condiciones según el país, así que pregunta en tu consulado cuál te corresponde, cuánto cuesta y si te sirve para hacer escala en otros países. Si necesitabas visado para el país donde estás, pregunta también a las autoridades de inmigración locales cómo acreditar tu entrada.</p>
+<h2>Preguntas frecuentes</h2>
+<details class="acc2"><summary>¿Puedo volar solo con la denuncia?</summary><p>La denuncia no es un documento de viaje. Para cruzar una frontera exterior necesitas un pasaporte o un documento de viaje válido, como el salvoconducto. Además, las aerolíneas pueden pedir su propia documentación.</p></details>
+<details class="acc2"><summary>¿Cuánto tarda el salvoconducto?</summary><p>Según la Administración española, puede expedirse el mismo día si llevas la documentación necesaria y no hay impedimentos.</p></details>
+<details class="acc2"><summary>He encontrado el pasaporte después de denunciarlo. ¿Puedo usarlo?</summary><p>No. Desde que lo declaras perdido o robado queda anulado, y así consta en los controles fronterizos.</p></details>
+<h2>Antes de salir de casa</h2><ul><li>Guarda una foto o copia del pasaporte en el correo o en la nube.</li><li>Apunta el teléfono y la dirección del consulado de tu país en el destino.</li><li>Lleva otro documento con foto y un par de fotos de carné: agilizan el trámite.</li><li>Revisa qué cubre tu seguro de viaje si pierdes documentos.</li></ul>`,
+  s:[['Administración General del Estado, pasaportes perdidos o robados','https://administracion.gob.es/pag_Home/Tu-espacio-europeo/derechos-obligaciones/ciudadanos/viajes/documentos/pasaportes-perdidos.html'],['Real Decreto 116/2013, pasaporte provisional y salvoconducto (BOE)','https://boe.es/buscar/act.php?id=BOE-A-2013-2033']]},
+
+ {id:'autorizaciones-electronicas',cat:'consejos',img:'gb',f:'2026-12-21',t:'ESTA, eTA, ETA y ETIAS: las cuatro autorizaciones, cara a cara',
+  d:'Qué es cada una, cuánto cuesta en la web oficial y qué pasa si no la tienes.',
+  r:['ES-US','ES-CA','ES-GB','CL-US'],
+  b:`<p>Cada vez más países piden una <strong>autorización electrónica</strong> a quien entra sin visado. No es un visado: se pide por internet, es más barata y suele resolverse en poco tiempo. Estas son las cuatro que más afectan a los viajeros hispanohablantes.</p>
+<div class="tblw"><table class="tbl"><thead><tr><th>Destino</th><th>Nombre</th><th>Precio oficial</th><th>Dónde se pide</th></tr></thead><tbody>
+<tr><td>Estados Unidos</td><td>ESTA</td><td><strong>40,62 $</strong></td><td><a href="https://esta.cbp.dhs.gov/">esta.cbp.dhs.gov</a></td></tr>
+<tr><td>Canadá (en avión)</td><td>eTA</td><td><strong>7 CAD</strong></td><td><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html">canada.ca</a></td></tr>
+<tr><td>Reino Unido</td><td>ETA</td><td><strong>20 £</strong></td><td><a href="https://www.gov.uk/eta">gov.uk/eta</a></td></tr>
+<tr><td>Europa (Schengen)</td><td>ETIAS</td><td><strong>20 €</strong> (cuando funcione)</td><td>Aún no se puede pedir</td></tr>
+</tbody></table></div>
+<h2>ESTA, Estados Unidos</h2><p>Vale <strong>dos años</strong> o hasta que caduque el pasaporte, con estancias de hasta 90 días. Lo necesitan los países del Programa de Exención de Visados, como España y Chile. Más detalles en <a href="#guia-esta-precio">nuestra guía del ESTA</a>.</p>
+<h2>eTA, Canadá</h2><p>Vale <strong>hasta cinco años</strong> o hasta que caduque el pasaporte. Solo hace falta si llegas en avión. <a href="#guia-canada-eta">Guía de la eTA</a>.</p>
+<h2>ETA, Reino Unido</h2><p>Permite visitas de hasta 6 meses. Desde el 25 de febrero de 2026, sin ETA aprobada <strong>no te dejan embarcar</strong>. También hace falta si haces escala y pasas el control de pasaportes. La necesitan, entre otros, los ciudadanos de España, ${UK_ETA.map(c=>esc(nm(c))).join(', ')}.</p>
+<h2>ETIAS, Europa</h2><p>Todavía no funciona. La tasa está fijada en 20 euros y la UE anunciará la fecha con meses de antelación. <a href="#guia-etias">Lo que sabemos del ETIAS</a>.</p>
+<h2>Lo que tienen en común</h2><ul><li>Van ligadas al <strong>número de pasaporte</strong>: si lo renuevas, pides otra.</li><li><strong>No garantizan la entrada</strong>: la decisión final es del agente de frontera.</li><li>Hay webs no oficiales que cobran varias veces el precio. <a href="#guia-webs-oficiales">Aprende a distinguirlas</a>.</li></ul>`,
+  s:[PROG.US.src[0],PROG.CA.src[0],['GOV.UK, Electronic travel authorisation (ETA)','https://www.gov.uk/eta'],ETIAS_SRC]},
+
+ {id:'pasaportes-hispanohablantes',cat:'datos',img:'ar',f:'2026-12-21',t:'Qué pasaporte hispanohablante abre más puertas',
+  d:'Comparamos los 20 pasaportes de habla hispana: a cuántos destinos entra cada uno sin visado previo.',
+  r:['ES-JP','CL-US','MX-ES'],dyn:true,
+  b:()=>{const rows=origSorted.map(o=>{const [c]=counts(o);return [o,(c.f||0)+(c.o||0),c.a||0,(c.e||0),c.v||0]}).sort((a,b)=>b[1]-a[1]||coll.compare(nm(a[0]),nm(b[0])));const mx=rows[0][1];
+   return `<p>¿Con qué pasaporte de habla hispana se viaja más fácil? Hemos contado, para cada uno, a cuántos destinos se puede entrar <strong>sin tramitar nada antes</strong>: sin visado o con visado a la llegada.</p>
+<div class="note"><b>Datos orientativos</b>El cálculo sale de ${esc(DATASET)}. Los requisitos cambian: antes de viajar, comprueba siempre la ficha de tu ruta.</div>
+<h2>La clasificación</h2><div class="rank">${rows.map(([o,n,a,e,v],i)=>`<a class="rk" href="#destinos-${o.toLowerCase()}"><span class="pos">${i+1}</span><span class="nm">${esc(nm(o))}</span><span class="barw"><i style="--w:${(n/mx*100).toFixed(1)}%"></i></span><b>${n}</b></a>`).join('')}</div>
+<p class="src">Número de destinos sin visado previo (incluye visado a la llegada). Toca un país para ver su lista completa.</p>
+<h2>Lo que muestran los datos</h2><p>Los pasaportes de <strong>${esc(nm(rows[0][0]))}</strong>, <strong>${esc(nm(rows[1][0]))}</strong> y <strong>${esc(nm(rows[2][0]))}</strong> encabezan la lista. En el otro extremo, <strong>${esc(nm(rows[rows.length-1][0]))}</strong> es el que menos destinos tiene sin trámite previo.</p>
+<p>La diferencia se nota sobre todo en Europa, Estados Unidos y Japón. Puedes ponerlos frente a frente con nuestro <a href="#comparar">comparador de pasaportes</a>.</p>`},
+  s:[[DATASET,DATASET_URL]]},
+
+ {id:'latinoamericanos-europa-uk-japon',cat:'datos',img:'jp',f:'2026-12-21',t:'Europa, Reino Unido y Japón sin visado: qué pasaportes latinoamericanos pueden',
+  d:'Tres destinos muy buscados y tres listas comprobadas en las webs oficiales de cada gobierno.',
+  r:['MX-JP','AR-GB','CO-ES'],
+  b:`<p>Para ir de vacaciones a Europa, al Reino Unido o a Japón, no todos los pasaportes de América Latina tienen las mismas condiciones. Estas listas están <strong>verificadas en las fuentes oficiales</strong> de cada destino.</p>
+<h2>Espacio Schengen: sin visado, hasta 90 días</h2>${chips(latamSet(EXEMPT_SCH))}<p>Necesitan visado Schengen: ${latamSet(VISA_SCH).map(c=>esc(nm(c))).join(', ')}. Recuerda la <a href="#blog-regla-90-180">regla de 90 días en 180</a>.</p>
+<h2>Reino Unido: con ETA de 20 libras</h2>${chips(UK_ETA)}<p>El resto de países hispanohablantes necesita el visado de visitante estándar, que cuesta 135 libras. Nicaragua figura en la lista de países que necesitan visado.</p>
+<h2>Japón: sin visado, hasta 90 días</h2>${chips(latamSet(JPX_SET))}<p>Paraguay, Perú y Panamá necesitan <strong>pasaporte electrónico</strong> con chip. Uruguay tiene un problema con los pasaportes emitidos desde el 16/04/2025 sin el campo «lugar de nacimiento»: con ellos hace falta visado.</p>
+<h2>¿Y tu país no está?</h2><p>Busca tu ruta en el <a href="#inicio">buscador de Victyc</a>: te decimos qué trámite necesitas y te enlazamos a la web oficial.</p>`,
+  s:[REG_SRC,['GOV.UK, lista de nacionalidades que necesitan visado (actualizada el 10/12/2026)','https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list'],JPSRC[0]]},
+
+ {id:'checklist-antes-de-viajar',cat:'consejos',img:'hero',f:'2026-12-21',t:'Antes de viajar: la lista de comprobación de 10 puntos',
+  d:'Pasaporte, autorizaciones, seguro, copias y teléfonos de emergencia. Repásala dos semanas antes de salir.',
+  r:['ES-US','MX-ES','CO-ES'],
+  b:`<p>La mayoría de problemas en la frontera se evitan con una revisión tranquila unas semanas antes. Esta es la nuestra. Puedes ir marcando cada punto.</p>
+<h2>Cuatro errores que te dejan en tierra</h2><div class="ytsh"><iframe src="https://www.youtube-nocookie.com/embed/q5FVgsxBrPM?rel=0" title="4 errores que te dejan en tierra" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<ol class="check">
+<li><label><input type="checkbox"> <span><strong>Validez del pasaporte.</strong> Mira cuántos meses te pide el destino. En Europa, 3 meses tras la salida y expedido hace menos de 10 años. <a href="#blog-pasaporte-validez-europa">Más</a></span></label></li>
+<li><label><input type="checkbox"> <span><strong>Visado o autorización.</strong> Busca tu ruta en Victyc y pide el trámite solo en la web oficial.</span></label></li>
+<li><label><input type="checkbox"> <span><strong>Escalas.</strong> Algunos países, como el Reino Unido, piden autorización aunque solo estés de paso si cruzas el control de pasaportes.</span></label></li>
+<li><label><input type="checkbox"> <span><strong>Seguro de viaje.</strong> Obligatorio para el visado Schengen y muy recomendable siempre. <a href="#blog-seguro-viaje-schengen">Qué debe cubrir</a></span></label></li>
+<li><label><input type="checkbox"> <span><strong>Billete de vuelta y alojamiento.</strong> Ten las reservas a mano: pueden pedírtelas en la frontera.</span></label></li>
+<li><label><input type="checkbox"> <span><strong>Medios económicos.</strong> Lleva cómo demostrar que puedes pagar tu estancia, por ejemplo extractos o tarjetas.</span></label></li>
+<li><label><input type="checkbox"> <span><strong>Menores.</strong> Si viajan sin sus padres, revisa los permisos. <a href="#blog-menores-viajar-solos-espana">El caso de España</a></span></label></li>
+<li><label><input type="checkbox"> <span><strong>Copias.</strong> Guarda una foto del pasaporte y de las autorizaciones en el correo o en la nube.</span></label></li>
+<li><label><input type="checkbox"> <span><strong>Consulado.</strong> Apunta la dirección y el teléfono del consulado de tu país en el destino.</span></label></li>
+<li><label><input type="checkbox"> <span><strong>Días de estancia.</strong> Si vuelves a Europa este año, cuenta los días con la <a href="#calculadora-schengen">calculadora Schengen</a>.</span></label></li>
+</ol>
+<p>¿Algo sale mal en el viaje? Ten a mano nuestra guía sobre <a href="#blog-perder-pasaporte-extranjero">qué hacer si pierdes el pasaporte</a>.</p>`,
+  s:[]},
+
+ {id:'glosario-viajero',cat:'consejos',img:'pt',f:'2026-12-21',t:'Diccionario del viajero: 12 palabras que conviene entender',
+  d:'Visado, exención, e-Visa, tránsito, apostilla… Qué significa cada término sin lenguaje de ventanilla.',
+  r:['MX-US','ES-CN','AR-AU'],
+  b:`<p>Los trámites de viaje tienen su propio idioma. Aquí lo traducimos. Toca cada palabra para ver su significado.</p>
+${[['Visado','Permiso que da un país para entrar en su territorio. Se pide antes de viajar, normalmente en un consulado o por internet, y suele tener tasa y requisitos.'],
+['Exención de visado','Acuerdo o decisión de un país por la que ciertas nacionalidades pueden entrar sin visado durante un tiempo limitado.'],
+['Autorización electrónica de viaje','Permiso previo por internet para quienes no necesitan visado. Ejemplos: ESTA, eTA, ETA y, en el futuro, ETIAS.'],
+['e-Visa','Visado que se pide y se recibe por internet, sin ir al consulado.'],
+['Visado a la llegada','Visado que se obtiene en el aeropuerto o en la frontera al llegar, a veces pagando una tasa.'],
+['Tránsito','Paso por un país para tomar otro vuelo. Según el país y si sales de la zona internacional, puede pedir visado o autorización.'],
+['Espacio Schengen','Grupo de 29 países europeos sin controles en sus fronteras internas, con normas comunes de visado para estancias cortas.'],
+['Regla 90/180','Límite de estancia en Schengen para quien entra sin visado: 90 días dentro de cualquier periodo de 180.'],
+['Tasa consular','Lo que se paga por tramitar un visado. Normalmente no se devuelve aunque te lo nieguen.'],
+['Carta de invitación','Documento de una persona que te recibe en el destino. Algunos países pueden pedirla para demostrar el motivo del viaje.'],
+['Salvoconducto','Documento de emergencia que da un consulado para volver a tu país si pierdes el pasaporte.'],
+['Apostilla','Sello que reconoce un documento público de un país en otro país del Convenio de La Haya. Se usa en trámites de residencia, estudios o matrimonio, no para turismo.']]
+ .map(([k,v])=>`<details class="acc2"><summary>${k}</summary><p>${v}</p></details>`).join('')}
+<p>Si quieres saber cuál de estos trámites necesitas tú, <a href="#inicio">consulta tu ruta</a>.</p>`,
+  s:[]}
+];
+const BP=Object.fromEntries(POSTS.map(p=>[p.id,p]));
+const bBody=p=>typeof p.b==='function'?p.b():p.b;
+const bDate=iso=>{const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})};
+const bMins=p=>Math.max(2,Math.round(bBody(p).replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length/200));
+const bMeta=p=>`<span class="meta"><b class="bcat">${esc(BCATS[p.cat])}</b> · ${bDate(p.f)} · ${bMins(p)} min de lectura</span>`;
+const bCard=p=>`<a class="gcard bcard rv" href="#blog-${p.id}" data-cat="${p.cat}"><div class="im"><img src="img/${p.img}.jpg" alt="" loading="lazy"></div>${bMeta(p)}<h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></a>`;
+const bSide=p=>`<a class="side-story rv" href="#blog-${p.id}"><div class="im"><img src="img/${p.img}.jpg" alt="" loading="lazy"></div><div>${bMeta(p)}<h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div></a>`;
+
+function blogView(cat){
+ const list=cat?POSTS.filter(p=>p.cat===cat):POSTS;const [lead,...rest]=list;
+ return `<section class="phead"><img src="img/pt.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/${cat?`<a href="#blog">Blog</a>/<span>${esc(BCATS[cat])}</span>`:'<span>Blog</span>'}</div><p class="eyebrow" style="color:#ffb3a8">Blog de Victyc</p><h1>${cat?esc(BCATS[cat]):'Historias para viajar sin sorpresas.'}</h1><p class="lead" style="color:#ffffffd0">Consejos, documentos, datos y novedades para viajeros hispanohablantes. Siempre con su fuente.</p></div></section>
+ <section class="wrap band" style="padding-top:28px">
+  <nav class="tabs btabs" aria-label="Categorías del blog"><a href="#blog"${cat?'':' aria-current="page"'}>Todo <em>${POSTS.length}</em></a>${Object.entries(BCATS).map(([k,v])=>`<a href="#blog-tema-${k}"${cat===k?' aria-current="page"':''}>${esc(v)} <em>${POSTS.filter(p=>p.cat===k).length}</em></a>`).join('')}</nav>
+  ${lead?`<a class="bfeat rv" href="#blog-${lead.id}"><div class="im"><img src="img/${lead.img}.jpg" alt="" loading="lazy"></div><div class="tx">${bMeta(lead)}<h2>${esc(lead.t)}</h2><p>${esc(lead.d)}</p><span class="arrow">Leer artículo ${arrow}</span></div></a>`:''}
+  <div class="gcards" style="margin-top:56px">${rest.map(bCard).join('')}</div>
+ </section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><div><p class="eyebrow">Guías</p><h2>¿Buscas un trámite concreto?</h2></div><a class="arrow" href="#guias">Todas las guías ${arrow}</a></div><div class="ed"><div>${GUIDES.slice(0,2).map(sideStory).join('')}</div><div>${GUIDES.slice(2,4).map(sideStory).join('')}</div></div></div></section>`}
+
+function postView(p){
+ const body=bBody(p);const hs=[...body.matchAll(/<h2>([\s\S]*?)<\/h2>/g)].map(m=>m[1].replace(/<[^>]+>/g,''));
+ let i=0;const bodyA=body.replace(/<h2>/g,()=>`<h2 id="sec_${++i}">`);
+ const same=POSTS.filter(x=>x!==p&&x.cat===p.cat),more=[...same,...POSTS.filter(x=>x!==p&&x.cat!==p.cat)].slice(0,4);
+ const dc=p.r[0].split('-')[1];
+ return `<div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+ <section class="phead"><img src="img/${p.img}.jpg" alt="${esc(p.t)}"><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#blog">Blog</a>/<a href="#blog-tema-${p.cat}">${esc(BCATS[p.cat])}</a></div><p class="eyebrow" style="color:#ffb3a8">${esc(BCATS[p.cat])} · ${bDate(p.f)} · ${bMins(p)} min</p><h1 style="font-size:clamp(34px,5vw,64px);max-width:22ch">${esc(p.t)}</h1></div></section>
+ <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post"><p class="lead">${esc(p.d)}</p>
+ ${hs.length>2?`<details class="toc"><summary>En este artículo</summary><ol>${hs.map((h,k)=>`<li><a href="#sec_${k+1}" data-toc>${esc(h)}</a></li>`).join('')}</ol></details>`:''}
+ ${bodyA}${srcList(p.s)}<p class="src">Por la redacción de Victyc. Información orientativa: verifica siempre en la web oficial antes de viajar.</p></article>
+ <aside class="side"><div class="box"><h3>Fichas relacionadas</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${p.r.map(k=>{const [o,d]=k.split('-');const t=st(REQ[o][d]);return `<a href="${pairLink(o,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(o))} → ${esc(nm(d))}</a>`}).join('')}</div></div><div class="box mini"><h3>Consultar una ruta</h3>${miniSearch(origin,dc)}</div></aside></div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Sigue leyendo.</h2><a class="arrow" href="#blog">Todo el blog ${arrow}</a></div><div class="ed"><div>${more.slice(0,2).map(bSide).join('')}</div><div>${more.slice(2).map(bSide).join('')}</div></div></div></section>`}
+
+/* Becas y visados de estudiante: /becas/, /becas/<id>/, /becas/para/<xx>/, /estudiar/ y /estudiar/<xx>/.
+   Datos en src/becas.json y src/estudiar.json (fuentes oficiales, fecha en «rev»).
+   Campos de una beca: n nombre, d destinos (EU, ALL o países), o nacionalidades («all» o lista), l niveles, big [cifra, etiqueta],
+   cm mes en que cerró la última convocatoria, dl cierre, opens apertura, cap caducidad del estado, s estado, k «credito»,
+   chk la lista de países se confirma en la web oficial. */
+const BC=window.VICTYC_BECAS||[];
+const BCM=Object.fromEntries(BC.map(b=>[b.id,b]));
+const EST=window.VICTYC_ESTUDIAR||{};
+const EST_C=Object.keys(EST).sort((a,b)=>coll.compare(nm(a),nm(b)));
+const BC_L=[['grado','Grado'],['master','Máster'],['doctorado','Doctorado'],['investigacion','Investigar'],['practicas','Prácticas'],['idiomas','Idiomas']];
+const BC_LN={grado:'Grado',master:'Máster',doctorado:'Doctorado',postdoc:'Posdoctorado',investigacion:'Investigación',practicas:'Prácticas',idiomas:'Idiomas'};
+const BC_D=[['','Donde sea'],['UE','Europa'],['ES','España'],['AM','América'],['AS','Asia']];
+const BC_EUR=new Set('EU ES FR HU DE GB IT NL IE CH AT BE PL SE AL PT'.split(' ')),BC_AM=new Set('US CA BR CL'.split(' ')),BC_AS=new Set('CN JP KR TW TR'.split(' '));
+const BC_MES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
+const bcNow=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const bcDiff=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+const bcFecha=s=>`${+s.slice(8)} de ${BC_MES[+s.slice(5,7)-1]} de ${s.slice(0,4)}`;
+const bcCorta=s=>`${s.slice(8)} ${BC_MES[+s.slice(5,7)-1].slice(0,3)}`;
+/* El estado se calcula con la fecha de hoy: una convocatoria vencida se cierra sola */
+function bcSt(b){
+ const t=bcNow(),end=b.dl||b.cap,age=bcDiff(b.rev,t);
+ const cer={k:'x',t:'Cerrada',w:4},con={k:'c',t:'Consulta el plazo',w:3},pro={k:'p',t:'Próximamente',w:2};
+ if(b.s==='cerrada')return cer;
+ if(b.s==='continua')return {k:'f',t:'Plazo según centro',w:1};
+ if(b.s==='consulta')return con;
+ if(b.opens&&t<b.opens)return {...pro,t:`Abre el ${bcCorta(b.opens)}`,open:b.opens,days:bcDiff(t,b.opens)};
+ if(end&&t>end)return b.s==='proxima'&&b.dl&&b.dl<b.rev?(age>150?con:pro):cer;
+ if(b.s==='abierta'||b.opens&&end)return end?{k:'a',t:'Abierta',w:0,days:b.dl?bcDiff(t,b.dl):null,end:b.dl}:(age>60?con:{k:'a',t:'Abierta',w:0});
+ return age>150?con:pro}
+const bcOk=(b,o)=>!o||b.o==='all'||b.o.includes(o);
+const bcIn=(b,z)=>!z||b.d.includes('ALL')||b.d.some(d=>z==='UE'?BC_EUR.has(d):z==='AM'?BC_AM.has(d):z==='AS'?BC_AS.has(d):d===z||(d==='EU'&&z!=='ES'&&EU.has(z)));
+const bcDest=b=>b.d.includes('ALL')?'Cualquier país':b.d.includes('EU')?'Unión Europea':b.d.length>1?b.d.map(nm).join(', '):nm(b.d[0]);
+const bcImg=b=>{const d=b.d[0];return img(d)||({BE:'img/estudiantes.jpg',SE:'img/estudiantes.jpg',EU:'img/estudiantes.jpg',ALL:'img/graduacion.jpg'}[d]||'img/biblioteca.jpg')};
+const bcFind=(o,l,z)=>BC.map((b,i)=>[b,bcSt(b),i]).filter(([b])=>bcOk(b,o)&&(!l||b.l.includes(l)||(l==='investigacion'&&b.l.includes('postdoc')))&&bcIn(b,z)).sort((x,y)=>x[1].w-y[1].w||x[2]-y[2]);
+const bcLeft=s=>s.days==null?'':s.days===0?(s.open?'abre hoy':'cierra hoy'):`${s.open?'faltan':'quedan'} ${s.days} ${s.days===1?'día':'días'}`.replace(/^(faltan|quedan) 1 día/,(m,v)=>v.slice(0,-1)+' 1 día');
+const bcKey='victyc-becas';
+const bcSaved=()=>{try{return JSON.parse(localStorage.getItem(bcKey)||'[]').filter(i=>BCM[i])}catch(e){return []}};
+const bcSave=(id,on)=>{const s=new Set(bcSaved());on?s.add(id):s.delete(id);try{localStorage.setItem(bcKey,JSON.stringify([...s]))}catch(e){}bcPaintSaved()};
+const cap='<svg viewBox="0 0 48 34" aria-hidden="true"><path d="M24 2L2 12l22 10 22-10z" fill="currentColor"/><path d="M11 18v8c0 3 6 6 13 6s13-3 13-6v-8l-13 6z" fill="currentColor" opacity=".72"/><path d="M42 14v12" stroke="#e0a526" stroke-width="2.4"/><path d="M39.500 25h5v7h-5z" fill="#e0a526"/></svg>';
+const bcStar='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.500L6 21z" stroke="currentColor" stroke-width="1.800" fill="var(--bf,none)" stroke-linejoin="round"/></svg>';
+const bcTag=s=>`<span class="bst b-${s.k}"><i></i>${esc(s.t)}</span>`;
+
+function bcCard([b,s],i){
+ return `<article class="bcd b-${s.k}${i>11?' more':''}" style="--i:${i%12}"><a href="#beca-${b.id}"><div class="bt">${bcTag(s)}${s.days!=null&&s.days<100?`<em>${esc(bcLeft(s))}</em>`:''}</div>
+  <p class="bg num">${esc(b.big[0])}<small>${esc(b.big[1])}</small></p><h3>${esc(b.n)}</h3><p class="bd">${esc(bcDest(b))}</p>
+  <p class="bl">${b.k==='credito'?'<b>Crédito</b>':''}${b.l.map(l=>`<span>${BC_LN[l]||l}</span>`).join('')}</p></a>
+  <button type="button" class="bsv" data-save="${b.id}" aria-pressed="false" aria-label="Guardar ${esc(b.n)}">${bcStar}</button></article>`}
+const bcGrid=l=>l.length?`<div class="bcg">${l.map(bcCard).join('')}</div>${l.length>12?`<p class="bmore"><button type="button" class="btn" data-bmore>Ver las ${l.length} becas</button></p>`:''}`:`<p class="lead">No tenemos ninguna beca verificada con esa combinación. Prueba con otro nivel u otro destino.</p>`;
+
+/* Panel de salidas: próximos cierres y aperturas */
+function bcBoard(o,max=8){
+ const t=bcNow();const rows=BC.filter(b=>bcOk(b,o)).map(b=>[b,bcSt(b)]).filter(([,s])=>s.end||s.open).map(([b,s])=>[b,s,s.open||s.end]).filter(r=>r[2]>=t).sort((a,b)=>a[2]<b[2]?-1:1).slice(0,max);
+ if(!rows.length)return '';
+ return `<div class="bbd" role="list"><div class="bbh" aria-hidden="true"><span>Fecha</span><span>Beca</span><span>Destino</span><span>Estado</span></div>${rows.map(([b,s,f])=>{const last=!s.open&&s.days<=14;return `<a role="listitem" class="bbr" href="#beca-${b.id}"><span class="fl num" data-fl>${bcCorta(f).toUpperCase()}</span><span class="bn">${esc(b.n)}</span><span class="bo">${esc(bcDest(b))}</span><span class="be ${s.open?'op':last?'la':'on'}"><b>${s.open?'Abre pronto':last?'Última llamada':'Embarcando'}</b><small>${esc(bcLeft(s))}</small></span></a>`}).join('')}</div>`}
+
+/* El año de las becas: un cuadro por beca en el mes en que cerró su última convocatoria */
+function bcYear(o){
+ const m=+bcNow().slice(5,7);
+ return `<div class="byr">${BC_MES.map((n,i)=>{const l=BC.filter(b=>b.cm===i+1&&bcOk(b,o));return `<div class="bym${i+1===m?' now':''}"><span>${n.slice(0,3)}</span><div>${l.map((b,j)=>`<a href="#beca-${b.id}" class="${b.d.some(d=>BC_EUR.has(d))?'eu':'mu'}" style="--j:${i+j}" data-t="${esc(b.n)}" aria-label="${esc(b.n)}"></a>`).join('')}</div><b class="num">${l.length||''}</b></div>`}).join('')}</div>`}
+
+/* Simulador Erasmus+: ayudas SEPIE 2026/27 por grupo de país */
+const ERA={350:'DE AT BE DK FI FR IE IS IT LI LU NO NL GB SE CH'.split(' '),300:'CZ CY SK SI EE GR LV MT PT'.split(' '),250:'BG HR HU LT PL MK RO RS TR'.split(' ')};
+const eraOf=c=>+Object.keys(ERA).find(k=>ERA[k].includes(c));
+const eraSim=()=>`<div class="era" id="era"><div class="eraL">
+ <label for="eraC">Me voy a<select id="eraC">${Object.values(ERA).flat().sort((a,b)=>coll.compare(nm(a),nm(b))).map(c=>`<option value="${c}"${c==='IT'?' selected':''}>${esc(nm(c))}</option>`).join('')}</select></label>
+ <label for="eraM">Durante <b><span id="eraMo">9</span> meses</b><input type="range" id="eraM" min="2" max="12" value="9"></label>
+ <label class="sw" for="eraX"><input type="checkbox" id="eraX"><i></i><span>Tuve beca del Ministerio o tengo menos oportunidades<small>+250 € al mes</small></span></label></div>
+ <div class="eraR" aria-live="polite"><p>Tu ayuda Erasmus+</p><div class="eraT num"><b id="eraT">3.150</b> €</div><p id="eraP">350 € al mes</p><div class="eraB" id="eraB" aria-hidden="true">${Array(12).fill('<i></i>').join('')}</div></div></div>`;
+function eraCalc(){const c=$('#eraC');if(!c)return;const m=+$('#eraM').value,p=eraOf(c.value),x=$('#eraX').checked?250:0;
+ $('#eraMo').textContent=m;$('#eraP').textContent=`${p+x} € al mes${x?` (${p} + 250)`:''}`;
+ const el=$('#eraT'),to=(p+x)*m,from=+el.dataset.v||0;el.dataset.v=to;const f=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)el.textContent=f(to);else{const t0=performance.now();const st=t=>{if(+el.dataset.v!==to)return;const k=Math.min(1,Math.max(0,(t-t0)/420));el.textContent=f(from+(to-from)*(1-(1-k)**3));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+ $('#eraB').querySelectorAll('i').forEach((b,i)=>{b.className=i<m?(x?'on x':'on'):'';b.style.height=i<m?`${(p+x)/6}%`:'8%'})}
+
+const bcFaq=[
+ ['¿Puedo pedir varias becas a la vez?','Casi siempre puedes solicitar varias, pero muchas no se pueden cobrar a la vez. Lo dicen las bases de cada convocatoria, en el apartado de incompatibilidades.'],
+ ['¿La beca incluye el visado?','Normalmente no lo tramita por ti. Algunas pagan la tasa o te dan una carta que sirve como prueba de medios económicos. El visado de estudiante lo pides tú, con la carta de admisión.'],
+ ['¿Qué diferencia hay entre beca y crédito?','La beca no se devuelve si cumples las condiciones. El crédito sí, aunque algunos, como COLFUTURO, perdonan una parte si vuelves a tu país. Aquí los marcamos con la etiqueta «Crédito».'],
+ ['¿Me pueden cobrar por solicitar una beca?','Desconfía de quien te pida dinero por conseguirte una. Solicítala siempre en la web oficial, que enlazamos en cada ficha.']];
+const bcFaqH=l=>`<div>${l.map(([q,a])=>`<details class="acc"><summary>${esc(q)}<i aria-hidden="true"></i></summary><div class="body"><p>${esc(a)}</p></div></details>`).join('')}</div>`;
+const bcRain=()=>`<div class="caps" aria-hidden="true">${[8,22,38,55,70,84].map((x,i)=>`<i style="--x:${x}%;--d:${i*1.3}s;--s:${26+i%3*12}px">${cap}</i>`).join('')}</div>`;
+let bcF={o:'',l:'',z:''};
+const bcOpts=(o,any)=>`<option value="">${any}</option>${opt(origSorted,o)}`;
+
+function becasHub(){
+ try{if(!window.VICTYC_BUILD&&!bcF.o)bcF.o=localStorage.getItem('vc-origin')||''}catch(e){}
+ if(!ORIG.includes(bcF.o))bcF.o='';
+ const l=bcFind(bcF.o,bcF.l,bcF.z),open=BC.filter(b=>bcSt(b).k==='a').length;
+ return `<section class="hero lvhero bhero"><img class="bg par" data-k=".25" src="img/graduacion.jpg" alt="Estudiantes lanzando sus birretes al aire">${bcRain()}
+  <div class="wrap"><p class="eyebrow" style="color:#ffd27a">Becas para estudiar fuera</p><h1>Estudia fuera. Que lo pague otro.</h1>
+  <p class="lead">Becas de la Unión Europea y de medio mundo, con su plazo y su web oficial.</p>
+  <form class="search" id="bcF" aria-label="Buscar becas"><label for="bcO">Soy de<select id="bcO">${bcOpts(bcF.o,'Cualquier país')}</select></label><label for="bcL">Quiero hacer<select id="bcL"><option value="">Lo que sea</option>${BC_L.map(([k,t])=>`<option value="${k}"${k===bcF.l?' selected':''}>${t}</option>`).join('')}</select></label><button>Buscar becas ${arrow}</button></form>
+  <div class="quick"><span>Lo más buscado:</span><a href="#beca-fundacion-carolina-postgrado">Fundación Carolina</a><a href="#beca-erasmus-mundus-joint-masters">Erasmus Mundus</a><a href="#beca-becas-santander-erasmus">Santander</a><a href="#beca-fulbright-ampliacion-estudios-master-phd">Fulbright</a></div>
+  <div class="hstats"><div><b class="num">${BC.length}</b>becas y ayudas</div><div><b class="num">${open}</b>abiertas ahora</div><div><b class="num">${EST_C.length}</b>visados de estudiante</div><div><b>0 €</b>por consultar</div></div></div></section>
+ <section class="dark band bsal"><div class="wrap"><div class="sh rv"><div><p class="eyebrow">Próximas salidas</p><h2>Que no se te escape el plazo.</h2></div></div><div id="bcBoard">${bcBoard(bcF.o)}</div></div></section>
+ <section class="band" id="bcMatch"><div class="wrap bmt"><div><p class="eyebrow">Beca a beca</p><h2>Desliza y quédate con la tuya.</h2><p class="lead">A la derecha la guardas. A la izquierda, la siguiente.</p>
+   <div class="bsaved" id="bcSaved"></div></div><div class="bdk" id="bcDeck" aria-label="Becas para deslizar"></div></div></section>
+ <section class="band eub"><div class="wrap"><div class="sh rv"><div><p class="eyebrow">Unión Europea</p><h2>¿Cuánto te dan de Erasmus?</h2></div><p class="lead" style="max-width:34ch">Mueve los meses y mira la cifra.</p></div>${eraSim()}
+  <p class="src">Ayuda general para estudios, curso 2026/27, para universidades españolas. Tu comunidad o tu universidad pueden sumar más. Fuente: <a href="${BCM['erasmus-plus-estudios'].src2[1]}" rel="noopener">importes SEPIE publicados por la Universidad de Cádiz</a>.</p>
+  <div class="eul">${['erasmus-mundus-joint-masters','erasmus-plus-estudios','erasmus-plus-icm','msca-doctoral-networks','becas-santander-erasmus','erasmus-plus-practicas'].map(i=>BCM[i]).map(b=>`<a class="rv" href="#beca-${b.id}"><b class="num">${esc(b.big[0])}</b><span>${esc(b.n.replace(/ – .*| \(EMJM\)/,''))}<small>${esc(b.o==='all'?'Cualquier nacionalidad':b.o.length===1?'Desde universidades españolas':'Desde Latinoamérica')}</small></span>${arrow}</a>`).join('')}</div></div></section>
+ <section class="band" id="bcRes"><div class="wrap"><div class="sh"><div><p class="eyebrow">Todas las becas</p><h2 id="bcH">${bcTit(l)}</h2></div></div>
+  <div class="bfl" role="group" aria-label="Destino">${BC_D.map(([k,t])=>`<button type="button" data-bz="${k}" aria-pressed="${k===bcF.z}">${t}</button>`).join('')}</div>
+  <div id="bcGrid">${bcGrid(l)}</div></div></section>
+ <section class="band soft"><div class="wrap"><div class="sh rv"><div><p class="eyebrow">El año de las becas</p><h2>Cada cuadro, una beca que cierra ese mes.</h2></div><p class="bkey"><span class="eu"></span>Europa <span class="mu"></span>Resto del mundo</p></div><div id="bcYear">${bcYear(bcF.o)}</div><p class="byt" id="byT">Toca un cuadro. Meses según la última convocatoria de cada beca.</p></div></section>
+ <section class="band"><div class="wrap"><div class="sh rv"><div><p class="eyebrow">Por nacionalidad</p><h2>¿De dónde eres?</h2></div></div><div class="bna">${origSorted.map(o=>`<a class="rv" href="#becas-${o.toLowerCase()}"><b>${esc(nm(o))}</b><span class="num">${BC.filter(b=>bcOk(b,o)).length}</span></a>`).join('')}</div>
+  ${estBan()}</div></section>
+ <section class="band" style="padding-top:0"><div class="wrap faq"><div><p class="eyebrow">Preguntas frecuentes</p><h2>Antes de pedirla.</h2></div>${bcFaqH(bcFaq)}</div></section>`}
+const bcTit=l=>{const n=l.length;return `${n} ${n===1?'beca':'becas'}${bcF.o?' para '+esc(nm(bcF.o)):''}.`};
+const estBan=()=>`<a class="ebn rv" href="#estudiar"><img src="img/biblioteca.jpg" alt="" loading="lazy"><div><p class="eyebrow">Y después de la beca</p><h3>El visado de estudiante, país por país</h3><p>Cuánto cuesta, cuánto dinero te piden y cuántas horas puedes trabajar.</p></div><span class="go">${arrow}</span></a>`;
+function bcDraw(){const g=$('#bcGrid');if(!g)return;const l=bcFind(bcF.o,bcF.l,bcF.z);g.innerHTML=fix(bcGrid(l));$('#bcH').innerHTML=bcTit(l);
+ document.querySelectorAll('[data-bz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bz===bcF.z));
+ const bd=$('#bcBoard');if(bd){bd.innerHTML=fix(bcBoard(bcF.o));bcFlap();$('#bcYear').innerHTML=fix(bcYear(bcF.o));bcDeckNew()}bcPaintSaved()}
+
+/* Baraja para deslizar */
+let bcQ=[];
+function bcDeckNew(){const d=$('#bcDeck');if(!d)return;const s=new Set(bcSaved());bcQ=bcFind(bcF.o,bcF.l,bcF.z).filter(([b,x])=>x.w<4&&!s.has(b.id));bcDeckDraw()}
+function bcDeckDraw(){const d=$('#bcDeck');if(!d)return;
+ d.innerHTML=fix(bcQ.length?`<div class="dkc">${bcQ.slice(0,3).map(([b,s],i)=>`<div class="dk" data-id="${b.id}" style="--n:${i};z-index:${3-i}"${i?' aria-hidden="true" inert':''}><img src="${bcImg(b)}" alt="" draggable="false"><div class="dkb">${bcTag(s)}<p class="bg num">${esc(b.big[0])}<small>${esc(b.big[1])}</small></p><h3>${esc(b.n)}</h3><p>${esc(b.h||bcDest(b))}</p></div><span class="dy">Guardada</span><span class="dn">Siguiente</span></div>`).join('')}</div><div class="dka"><button type="button" data-dk="0">Siguiente</button><a href="#beca-${bcQ[0][0].id}">Ver ficha</a><button type="button" class="y" data-dk="1">Guardar</button></div>`:`<div class="dkend"><i>${cap}</i><h3>Has visto toda la baraja.</h3><button type="button" class="btn" data-dk="r">Barajar otra vez</button></div>`)}
+function bcSwipe(yes){const c=document.querySelector('#bcDeck .dk');if(!c||c.classList.contains('out'))return;c.classList.add('out',yes?'oy':'on');c.style.transform=`translate(${yes?130:-130}%,-6%) rotate(${yes?18:-18}deg)`;if(yes)bcSave(c.dataset.id,true);setTimeout(()=>{bcQ.shift();bcDeckDraw()},260)}
+function bcPaintSaved(){const s=bcSaved();document.querySelectorAll('[data-save]').forEach(b=>b.setAttribute('aria-pressed',s.includes(b.dataset.save)));
+ const el=$('#bcSaved');if(el)el.innerHTML=fix(s.length?`<p class="bsh"><b class="num">${s.length}</b> en tu maleta</p>${s.map(i=>`<div><a href="#beca-${i}">${esc(BCM[i].n)}</a><button type="button" data-unsave="${i}" aria-label="Quitar ${esc(BCM[i].n)}">×</button></div>`).join('')}<p class="src">Se guarda solo en este navegador.</p>`:'<p class="bsh">Tu maleta está vacía. De momento.</p>')}
+/* Letras del panel que giran al aparecer */
+function bcFlap(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,t=el.textContent;let n=0;const iv=setInterval(()=>{n++;el.textContent=[...t].map((c,i)=>c===' '||n>i*2+4?c:A[Math.random()*36|0]).join('');if(n>t.length*2+4)clearInterval(iv)},45)}),{threshold:.6});
+ document.querySelectorAll('[data-fl]').forEach(e=>io.observe(e))}
+function becasAfter(){bcDeckNew();eraCalc();bcFlap();bcPaintSaved()}
+
+/* Becas por nacionalidad */
+function becasDe(o){
+ const l=bcFind(o,'',''),own=l.filter(([b])=>b.o.length===1),eu=l.filter(([b])=>b.o.length!==1&&b.d.some(d=>BC_EUR.has(d))),rest=l.filter(x=>!own.includes(x)&&!eu.includes(x));
+ const sec=(t,h,a,c='')=>a.length?`<section class="band ${c}" style="padding-block:clamp(44px,6vw,80px)"><div class="wrap"><div class="sh rv"><div><p class="eyebrow">${t}</p><h2>${h}</h2></div></div><div class="bcg">${a.map((x,i)=>bcCard(x,i%12)).join('')}</div></div></section>`:'';
+ const bd=bcBoard(o,6);
+ return `<section class="phead bph"><img class="par" data-k=".2" src="${img(o)||'img/graduacion.jpg'}" alt="">${bcRain()}<div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#becas">Becas</a>/<span>${esc(nm(o))}</span></div><p class="eyebrow" style="color:#ffd27a">Becas para estudiar fuera</p><h1>${l.length} becas para ${esc(nm(o))}.</h1><p class="lead" style="color:#ffffffd0">${own.length?`${own.length} ${own.length===1?'es solo':'son solo'} para tu nacionalidad.`:'Abiertas a tu nacionalidad.'}</p>
+  <div class="bto"><label for="bcTo">Soy de<select id="bcTo">${opt(origSorted,o)}</select></label></div></div></section>
+ ${bd?`<section class="dark band bsal" style="padding-block:clamp(44px,6vw,80px)"><div class="wrap"><div class="sh rv"><div><p class="eyebrow">Próximas salidas</p><h2>Lo que cierra antes.</h2></div></div>${bd}</div></section>`:''}
+ ${sec('Solo para ti',`Con pasaporte de ${esc(nm(o))}.`,own)}${sec('Europa','Destino Europa.',eu,own.length?'soft':'')}${sec('El resto del mundo','Un poco más lejos.',rest)}
+ <section class="band" style="padding-top:0"><div class="wrap">${estBan()}</div></section>`}
+
+/* Ficha de una beca */
+function becaView(b){
+ const s=bcSt(b),im=bcImg(b),reqs=b.r||[];const rel=bcFind('','','').filter(([x])=>x.id!==b.id&&x.l.some(l=>b.l.includes(l))&&(x.d.some(d=>b.d.includes(d))||x.d.some(d=>BC_EUR.has(d))===b.d.some(d=>BC_EUR.has(d)))).slice(0,4);
+ const who=b.o==='all'?origSorted:b.o.filter(o=>ORIG.includes(o)).sort((x,y)=>coll.compare(nm(x),nm(y)));
+ const vis=b.d.filter(d=>EST[d]);
+ return `<section class="phead bph"><img class="par" data-k=".2" src="${im}" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#becas">Becas</a>/<span>${esc(b.n)}</span></div>
+  <p class="eyebrow" style="color:#ffd27a">${esc(bcDest(b))} · ${b.l.map(l=>BC_LN[l]||l).join(', ')}</p><h1 class="bh1">${esc(b.n)}</h1><p class="lead" style="color:#ffffffd0">${esc(b.h||'')}</p>
+  <div class="bchk"><div><small>${b.k==='credito'?'Crédito':'Te da'}</small><b class="num">${esc(b.big[0])}</b><span>${esc(b.big[1])}</span></div><div class="stub b-${s.k}"><small>Estado</small><b>${esc(s.t)}</b><span>${s.days!=null?esc(bcLeft(s)):b.dl&&s.k==='x'?`desde el ${bcCorta(b.dl)}`:'mira el plazo abajo'}</span></div></div></div></section>
+ <section class="band" style="padding-top:56px"><div class="wrap rgrid"><div>
+  <p class="badge ok">${check}Revisado en la fuente oficial el ${isoDate(b.rev)}</p>
+  <div class="bfx"><div class="rv"><i>${ico('pay')}</i><h2>${b.k==='credito'?'Qué te prestan':'Qué te pagan'}</h2><p>${esc(b.cov||'')}</p></div><div class="rv"><i>${ico('cal')}</i><h2>Cuándo</h2><p>${esc(b.dt||'')}</p>${s.end||s.open?`<button type="button" class="btn" data-ics="${b.id}">Añadir al calendario</button>`:''}</div>${b.m?`<div class="rv"><i>${ico('go')}</i><h2>Cuánto dura</h2><p>${esc(b.m)}</p></div>`:''}</div>
+  ${reqs.length?`<div class="bqz rv" id="bqz"><div class="trip-h"><div><p class="eyebrow">Compruébalo en 10 segundos</p><h2 class="h2s" style="margin:0">¿Cumples?</h2></div><div class="trip-n"><b>0</b>/${reqs.length}</div></div><div class="trip-bar"><i></i></div>${reqs.map(r=>`<button type="button" aria-pressed="false" data-rq><span class="tick">${check}</span>${esc(r)}</button>`).join('')}<p class="bqo">Tiene buena pinta. Lee las bases y a por ella.</p></div>`:''}
+  ${b.tip?`<div class="note rv"><b>Truco</b>${esc(b.tip)}</div>`:''}
+  <h2 class="h2s" style="margin-top:44px">Quién puede pedirla</h2><div class="bwho">${who.map(o=>`<a href="#becas-${o.toLowerCase()}">${esc(nm(o))}</a>`).join('')}</div>${b.chk?'<p class="src">Confirma que tu país está en la lista de la convocatoria: cambia de un año a otro.</p>':b.o==='all'?'<p class="src">Abierta a cualquier nacionalidad.</p>':''}
+  <p class="src">Fuentes: <a href="${esc(b.u)}" rel="noopener">${esc(b.org)}</a>${b.src2?` · <a href="${esc(b.src2[1])}" rel="noopener">${esc(b.src2[0])}</a>`:''}. Victyc no gestiona becas ni solicitudes.</p>
+ </div><aside class="side"><a class="official" href="${esc(b.u)}" rel="noopener"><span>Ir a la web oficial<small>${esc(new URL(b.u).hostname.replace(/^www\./,''))}</small></span>${arrow}</a>
+  <button type="button" class="bsvb" data-save="${b.id}" aria-pressed="false">${bcStar}<span>Guardar en mi maleta</span></button>
+  ${vis.length?`<div class="box"><h3>Y el visado</h3>${vis.map(d=>`<p style="margin:0 0 8px"><a class="arrow" style="border:0" href="#estudiar-${d.toLowerCase()}">Estudiar en ${esc(nm(d))} ${arrow}</a></p>`).join('')}</div>`:`<div class="box"><h3>Y el visado</h3><p style="margin:0"><a class="arrow" style="border:0" href="#estudiar">Compara 20 países ${arrow}</a></p></div>`}</aside></div></section>
+ ${rel.length?`<section class="band soft" style="padding-block:clamp(48px,6vw,90px)"><div class="wrap"><div class="sh"><div><p class="eyebrow">Sigue mirando</p><h2>Becas parecidas.</h2></div><a class="arrow" href="#becas">Todas las becas ${arrow}</a></div><div class="bcg">${rel.map(bcCard).join('')}</div></div></section>`:''}`}
+
+/* Visado de estudiante: comparativa y ficha por país */
+const estPic=c=>img(c)||(c==='BE'||c==='SE'?'img/estudiantes.jpg':'img/biblioteca.jpg');
+function estHub(){const o=origin;const hs=EST_C.filter(c=>EST[c].h!=null).sort((a,b)=>EST[b].h-EST[a].h);
+ return `<section class="hero lvhero"><img class="bg par" data-k=".25" src="img/biblioteca.jpg" alt="Pasillo de una biblioteca universitaria"><div class="wrap"><p class="eyebrow" style="color:#ffd27a">Visado de estudiante</p><h1>Elige campus. Te contamos los papeles.</h1><p class="lead">Lo que cuesta, lo que te piden y lo que puedes trabajar en ${EST_C.length} países.</p>
+  <form class="search" id="esF" aria-label="Buscar visado de estudiante"><label for="esO">Soy de<select id="esO">${opt(origSorted,o)}</select></label><label for="esD">Quiero estudiar en<select id="esD">${opt(EST_C,o==='ES'?'US':'ES')}</select></label><button>Ver visado ${arrow}</button></form></div></section>
+ <section class="dark band"><div class="wrap"><div class="sh rv"><div><p class="eyebrow">Trabajar mientras estudias</p><h2>¿Cuántas horas te dejan?</h2></div><p class="lead" style="max-width:32ch">Horas a la semana durante el curso, con visado de estudiante.</p></div>
+  <div class="ehr">${hs.map((c,i)=>`<a href="#estudiar-${c.toLowerCase()}" style="--w:${EST[c].h/30};--i:${i}"><span>${esc(nm(c))}</span><i><u></u></i><b class="num">${EST[c].hl||(EST[c].h?EST[c].h+' h':'No')}</b></a>`).join('')}</div><p class="src" style="color:#9a978f">Con condiciones en cada país: mira la ficha. En Estados Unidos, solo en el campus. Australia permite 48 horas cada dos semanas y Francia, 964 al año.</p></div></section>
+ <section class="band"><div class="wrap"><div class="sh rv"><div><p class="eyebrow">${EST_C.length} países</p><h2>Tu próxima universidad está aquí.</h2></div></div><div class="ecs">${EST_C.map(c=>{const e=EST[c],n=BC.filter(b=>b.d.includes(c)).length;return `<a class="ec rv" href="#estudiar-${c.toLowerCase()}"><div class="im"><img src="${estPic(c)}" alt="" loading="lazy"><h3>${esc(nm(c))}</h3></div><dl>${e.fee?`<div><dt>Tasa</dt><dd>${esc(e.fee)}</dd></div>`:''}${e.f?`<div><dt>Fondos</dt><dd>${esc(e.f)}</dd></div>`:''}${!e.f&&e.p?`<div><dt>Después</dt><dd>${esc(e.p)}</dd></div>`:''}</dl>${n?`<p class="ecn"><b class="num">${n}</b> ${n===1?'beca':'becas'}</p>`:''}</a>`}).join('')}</div></div></section>
+ <section class="band eub"><div class="wrap split"><div><p class="eyebrow">Con pasaporte español</p><h2>En la Unión Europea no necesitas visado.</h2><p class="lead">Matricúlate y vete. Si te quedas más de tres meses, te registras y listo.</p></div><div><p class="eyebrow">Con pasaporte latinoamericano</p><h2>Primero la admisión, luego el visado.</h2><p class="lead">Sin carta de la universidad no hay visado. Empieza por ahí.</p></div></div></section>
+ <section class="band"><div class="wrap"><a class="ebn rv" href="#becas"><img src="img/graduacion.jpg" alt="" loading="lazy"><div><p class="eyebrow">Que lo pague otro</p><h3>${BC.length} becas y ayudas para irte</h3><p>De la Unión Europea, de tu gobierno o del país al que vas.</p></div><span class="go">${arrow}</span></a></div></section>`}
+function estPass(c,o){return o===c?`<p><b>Es tu país.</b> No necesitas visado para estudiar en ${esc(nm(c))}.</p>`:o==='ES'&&(EU.has(c)||c==='CH')?`<p><b>No necesitas visado.</b> ${c==='CH'?'Como ciudadano de la UE solo tienes que registrarte y pedir el permiso de residencia al llegar.':'Como ciudadano de la UE puedes estudiar y trabajar allí. Lo de abajo es para quien viaja con otro pasaporte.'}</p>`:`<p><b>Necesitas visado o permiso de estudios</b> si el curso es largo. Aquí tienes lo que piden.</p>`}
+function estView(c){const e=EST[c],n=nm(c),bl=bcFind('','','').filter(([b])=>b.d.includes(c)),eu=EU.has(c)?bcFind('','','').filter(([b])=>b.d.includes('EU')):[];const all=[...bl,...eu];
+ const f=[['pay','Tasa oficial',e.fee],['doc','Dinero que debes demostrar',e.f],['cal','Cuánto tarda',e.t],['ok','Al terminar',e.p]];
+ const L=LV[c];
+ return `<section class="phead bph"><img class="par" data-k=".2" src="${estPic(c)}" alt="${esc(n)}"><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#estudiar">Estudiar fuera</a>/<span>${esc(n)}</span></div><p class="eyebrow" style="color:#ffd27a">Visado de estudiante</p><h1>Estudiar en ${esc(n)}.</h1><p class="lead" style="color:#ffffffd0">${esc(e.n)}</p>${e.w?`<div class="ewk"><b class="num">${e.hl||(e.h?e.h+' h':'0 h')}</b><span>${esc(e.w)}</span></div>`:''}</div></section>
+ <section class="band" style="padding-top:56px"><div class="wrap rgrid"><div><div class="lvpass"><label for="esPO">Con pasaporte de<select id="esPO" data-c="${c}">${opt(origSorted,origin)}</select></label><div id="esPR">${estPass(c,origin)}</div></div>
+  <div class="bfx">${f.map(([i,t,v])=>`<div class="rv"><i>${ico(i)}</i><h2>${t}</h2><p>${v?esc(v):'<span class="pendv">Pendiente de verificar</span>'}</p></div>`).join('')}</div>
+  ${e.tip?`<div class="note"><b>Truco</b>${esc(e.tip)}</div>`:''}
+  <h2 class="h2s" style="margin-top:44px">En cuatro pasos</h2>${stepCards(['doc|Consigue plaza|La carta de admisión abre la puerta','pay|Junta los fondos|Ahorros, beca o familia','web|Pide el visado|Solo en la web o el consulado oficial','go|Vuela y regístrate|Muchos países piden un permiso al llegar'])}
+  <p class="src">Revisado el ${isoDate(e.rev)}. Fuentes: <a href="${esc(e.u)}" rel="noopener">web oficial</a>${e.s.map(([t,u])=>` · <a href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join('')}. Las cifras cambian: confírmalas antes de pagar.</p>
+ </div><aside class="side"><a class="official" href="${esc(e.u)}" rel="noopener"><span>Ir a la web oficial<small>${esc(new URL(e.u).hostname.replace(/^www\./,''))}</small></span>${arrow}</a>${L?`<div class="box"><h3>¿Y para quedarte?</h3><p style="margin:0"><a class="arrow" style="border:0" href="#visados-${c.toLowerCase()}">Todos los visados de ${esc(n)} ${arrow}</a></p></div>`:''}</aside></div></section>
+ ${all.length?`<section class="band soft" style="padding-block:clamp(48px,6vw,90px)"><div class="wrap"><div class="sh"><div><p class="eyebrow">Becas</p><h2>Becas para estudiar en ${esc(n)}.</h2></div><a class="arrow" href="#becas">Todas las becas ${arrow}</a></div><div class="bcg">${all.map((x,i)=>bcCard(x,i%12)).join('')}</div></div></section>`:`<section class="band" style="padding-top:0"><div class="wrap"><a class="ebn" href="#becas"><img src="img/graduacion.jpg" alt="" loading="lazy"><div><p class="eyebrow">Que lo pague otro</p><h3>Mira todas las becas</h3><p>Muchas valen para cualquier país.</p></div><span class="go">${arrow}</span></a></div></section>`}
+ <section class="band"${all.length?'':' style="padding-top:0"'}><div class="wrap"><div class="sh"><div><p class="eyebrow">Compara</p><h2>Otros países para estudiar.</h2></div><a class="arrow" href="#estudiar">Ver los ${EST_C.length} ${arrow}</a></div><div class="rail">${EST_C.filter(x=>x!==c).map(x=>`<a class="ph" href="#estudiar-${x.toLowerCase()}"><img src="${estPic(x)}" alt="" loading="lazy"><h3>${esc(nm(x))}</h3><span class="tag">${EST[x].h?`${EST[x].hl||EST[x].h+' h/semana'} de trabajo`:'Ver requisitos'}</span></a>`).join('')}</div></div></section>`}
+
+/* Franja de la portada */
+const becasHome=()=>`<section class="band eub"><div class="wrap"><div class="sh rv"><div><p class="eyebrow">Nuevo: becas</p><h2>Estudia fuera. Que lo pague otro.</h2></div><a class="arrow" href="#becas">Ver las ${BC.length} becas ${arrow}</a></div><div class="eul">${['erasmus-mundus-joint-masters','fundacion-carolina-postgrado','eiffel-excellence','fulbright-ampliacion-estudios-master-phd','stipendium-hungaricum','becas-santander-erasmus'].map(i=>BCM[i]).map(b=>`<a class="rv" href="#beca-${b.id}"><b class="num">${esc(b.big[0])}</b><span>${esc(b.n.replace(/ \(EMJM\)/,''))}<small>${esc(b.big[1])}</small></span>${arrow}</a>`).join('')}</div></div></section>`;
+
+function becasMeta(h){const T=' | Victyc',y=+bcNow().slice(0,4)+(+bcNow().slice(5,7)>8?1:0);let m;
+ if(h==='becas')return [`Becas para estudiar en el extranjero ${y}: plazos y cuánto pagan${T}`,`${BC.length} becas de la Unión Europea, España, América y Asia para hispanohablantes: Erasmus, Fundación Carolina, Fulbright, Santander y más, con importe, plazo y web oficial.`];
+ if(h==='estudiar')return [`Visado de estudiante: requisitos, dinero y horas de trabajo en ${EST_C.length} países${T}`,'Compara el visado de estudiante de España, Estados Unidos, Canadá, Alemania y más: tasa oficial, fondos que te piden y cuántas horas puedes trabajar.'];
+ if((m=h.match(/^beca-(.+)$/))&&BCM[m[1]]){const b=BCM[m[1]];return [`${b.n}${/20\d\d/.test(b.n)?'':' '+y}: cuánto paga y plazo${T}`,`${b.h||b.n}. Importe, requisitos, plazo y enlace a la web oficial de ${b.org}.`]}
+ if((m=h.match(/^becas-([a-z]{2})$/))&&ORIG.includes(m[1].toUpperCase())){const o=m[1].toUpperCase();return [`Becas para estudiar en el extranjero desde ${nm(o)} ${y}${T}`,`${BC.filter(b=>bcOk(b,o)).length} becas a las que puedes optar con nacionalidad de ${nm(o)}: importe, plazo, requisitos y web oficial de cada una.`]}
+ if((m=h.match(/^estudiar-([a-z]{2})$/))&&EST[m[1].toUpperCase()]){const c=m[1].toUpperCase(),e=EST[c];return [`Estudiar en ${nm(c)}: visado de estudiante, requisitos y becas${T}`,`Visado de estudiante de ${nm(c)}${e.fee?`: tasa ${e.fee}`:''}${e.f?`, fondos ${e.f}`:''}. Horas de trabajo permitidas, becas y web oficial.`]}
+ return null}
+function becasFor(h){let m;
+ if(h==='becas')return {html:becasHub(),view:'becas',after:becasAfter};
+ if(h==='estudiar')return {html:estHub(),view:'becas',after:null};
+ if((m=h.match(/^beca-(.+)$/))&&BCM[m[1]])return {html:becaView(BCM[m[1]]),view:'becas',after:bcPaintSaved};
+ if((m=h.match(/^becas-([a-z]{2})$/))&&ORIG.includes(m[1].toUpperCase())){const o=m[1].toUpperCase();return {html:becasDe(o),view:'becas',after:()=>{bcFlap();bcPaintSaved()}}}
+ if((m=h.match(/^estudiar-([a-z]{2})$/))&&EST[m[1].toUpperCase()])return {html:estView(m[1].toUpperCase()),view:'becas',after:bcPaintSaved};
+ return null}
+const BC_HASH=()=>['becas',...BC.map(b=>'beca-'+b.id),...ORIG.map(o=>'becas-'+o.toLowerCase()),'estudiar',...EST_C.map(c=>'estudiar-'+c.toLowerCase())];
+
+/* Interacción */
+document.addEventListener('submit',e=>{
+ if(e.target.id==='bcF'){e.preventDefault();$('#bcRes').scrollIntoView({behavior:'smooth'})}
+ if(e.target.id==='esF'){e.preventDefault();setOrigin($('#esO').value);go('estudiar-'+$('#esD').value.toLowerCase())}});
+document.addEventListener('change',e=>{const i=e.target.id;
+ if(i==='bcO'){bcF.o=e.target.value;if(bcF.o)setOrigin(bcF.o);bcDraw()}
+ if(i==='bcL'){bcF.l=e.target.value;bcDraw()}
+ if(i==='bcTo')go('becas-'+e.target.value.toLowerCase());
+ if(i==='esPO'){setOrigin(e.target.value);$('#esPR').innerHTML=estPass(e.target.dataset.c,e.target.value)}});
+document.addEventListener('input',e=>{if(e.target.closest('#era'))eraCalc()});
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-bz]')){bcF.z=b.dataset.bz;bcDraw();return}
+ if(b=q('[data-bmore]')){const g=$('#bcGrid .bcg')||b.closest('section').querySelector('.bcg');g.classList.add('all');b.parentElement.remove();return}
+ if(b=q('[data-save]')){bcSave(b.dataset.save,b.getAttribute('aria-pressed')!=='true');return}
+ if(b=q('[data-unsave]')){bcSave(b.dataset.unsave,false);return}
+ if(b=q('[data-dk]')){b.dataset.dk==='r'?bcDeckNew():bcSwipe(b.dataset.dk==='1');return}
+ if(b=q('[data-rq]')){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');const z=$('#bqz'),l=[...z.querySelectorAll('[data-rq]')],n=l.filter(x=>x.getAttribute('aria-pressed')==='true').length;z.querySelector('.trip-n b').textContent=n;z.querySelector('.trip-bar i').style.transform=`scaleX(${n/l.length})`;z.classList.toggle('done',n===l.length);return}
+ if(b=q('[data-ics]')){const x=BCM[b.dataset.ics],s=bcSt(x),d=(s.open||s.end).replace(/-/g,'');const tx=t=>t.replace(/([,;\\])/g,'\\$1');
+  const f=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Victyc//Becas//ES','BEGIN:VEVENT',`UID:${x.id}-${d}@victyc.com`,`DTSTAMP:${d}T000000Z`,`DTSTART;VALUE=DATE:${d}`,`SUMMARY:${tx((s.open?'Abre: ':'Cierra: ')+x.n)}`,`URL:${x.u}`,'BEGIN:VALARM','TRIGGER:-P7D','ACTION:DISPLAY',`DESCRIPTION:${tx(x.n)}`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([f],{type:'text/calendar'}));a.download=x.id+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return}
+ if((b=q('.byr a'))&&!b.classList.contains('sel')){e.preventDefault();document.querySelectorAll('.byr .sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('#byT').innerHTML=`<a class="arrow" href="${b.getAttribute('href')}">${esc(b.dataset.t)}</a>`}
+});
+{let d=null;
+ document.addEventListener('pointerdown',e=>{const c=e.target.closest('#bcDeck .dk');if(c&&!c.classList.contains('out')&&e.button===0)d={c,x:e.clientX,id:e.pointerId,v:0}});
+ document.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;d.v=e.clientX-d.x;d.c.classList.add('drag');d.c.style.transform=`translateX(${d.v}px) rotate(${d.v/22}deg)`;d.c.classList.toggle('py',d.v>50);d.c.classList.toggle('pn',d.v<-50)});
+ const up=e=>{if(!d||e.pointerId!==d.id)return;const {c,v}=d;d=null;c.classList.remove('drag');if(e.type==='pointerup'&&Math.abs(v)>90)bcSwipe(v>0);else{c.style.transform='';c.classList.remove('py','pn')}};
+ document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)}
+
+const BASE=window.VICTYC_BASE||null;
+const H2P=h=>{let m;if(h==='inicio'||!h)return BASE;
+ if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/))return `${BASE}ruta/${m[1]}-${m[2]}/`;
+ if(h==='destinos')return `${BASE}destinos/`;if(m=h.match(/^destinos-([a-z]{2})$/))return `${BASE}destinos/${m[1]}/`;
+ if(h==='working-holiday')return `${BASE}working-holiday/`;if(m=h.match(/^wh-([a-z]{2})-([a-z]{2})$/))return `${BASE}working-holiday/${m[1]}-${m[2]}/`;
+ if(h==='visados')return `${BASE}visados/`;if(m=h.match(/^visados-([a-z]{2})$/))return `${BASE}visados/${m[1]}/`;
+ if(h==='becas')return `${BASE}becas/`;if(m=h.match(/^becas-([a-z]{2})$/))return `${BASE}becas/para/${m[1]}/`;if(m=h.match(/^beca-(.+)$/))return `${BASE}becas/${m[1]}/`;
+ if(h==='estudiar')return `${BASE}estudiar/`;if(m=h.match(/^estudiar-([a-z]{2})$/))return `${BASE}estudiar/${m[1]}/`;
+ if(h==='guias')return `${BASE}guias/`;if(m=h.match(/^guia-(.+)$/))return `${BASE}guias/${m[1]}/`;
+ if(h==='blog')return `${BASE}blog/`;if(m=h.match(/^blog-tema-(.+)$/))return `${BASE}blog/tema/${m[1]}/`;if(m=h.match(/^blog-(.+)$/))return `${BASE}blog/${m[1]}/`;
+ if(h==='herramientas')return `${BASE}herramientas/`;if(h==='calculadora-schengen'||h==='comparar')return `${BASE}herramientas/${h}/`;
+ return `${BASE}${h}/`};
+const P2H=p=>{let r=p.startsWith(BASE)?p.slice(BASE.length):p.replace(/^\//,'');r=r.replace(/index\.html$/,'').replace(/\/$/,'');let m;if(!r)return 'inicio';
+ if(m=r.match(/^ruta\/([a-z]{2})-([a-z]{2})$/))return `ruta-${m[1]}-${m[2]}`;
+ if(r==='destinos')return 'destinos';if(m=r.match(/^destinos\/([a-z]{2})$/))return 'destinos-'+m[1];
+ if(r==='working-holiday')return 'working-holiday';if(m=r.match(/^working-holiday\/([a-z]{2})-([a-z]{2})$/))return `wh-${m[1]}-${m[2]}`;
+ if(r==='visados')return 'visados';if(m=r.match(/^visados\/([a-z]{2})$/))return 'visados-'+m[1];
+ if(r==='becas')return 'becas';if(m=r.match(/^becas\/para\/([a-z]{2})$/))return 'becas-'+m[1];if(m=r.match(/^becas\/(.+)$/))return 'beca-'+m[1];
+ if(r==='estudiar')return 'estudiar';if(m=r.match(/^estudiar\/([a-z]{2})$/))return 'estudiar-'+m[1];
+ if(r==='guias')return 'guias';if(m=r.match(/^guias\/(.+)$/))return 'guia-'+m[1];
+ if(r==='blog')return 'blog';if(m=r.match(/^blog\/tema\/(.+)$/))return 'blog-tema-'+m[1];if(m=r.match(/^blog\/(.+)$/))return 'blog-'+m[1];
+ if(r==='herramientas')return 'herramientas';if(m=r.match(/^herramientas\/(.+)$/))return m[1];
+ return r};
+const fix=html=>BASE?html.replace(/(href|data-h)="#([a-z0-9-]+)"/g,(x,a,h)=>`${a}="${H2P(h)}"`).replace(/src="img\//g,`src="${BASE}img/`):html;
+const go=h=>{if(BASE&&h.startsWith('/')){location.href=h;return}h=h.replace(/^#/,'');if(BASE)location.href=H2P(h);else location.hash=h};
+const opt=(list,sel)=>list.map(c=>`<option value="${c}"${c===sel?' selected':''}>${esc(nm(c))}</option>`).join('');
+const origSorted=[...ORIG].sort((a,b)=>coll.compare(nm(a),nm(b)));
+const pairLink=(o,d)=>`#ruta-${o.toLowerCase()}-${d.toLowerCase()}`;
+const srcList=s=>s&&s.length?`<p class="src">Fuentes: ${s.map(([t,u])=>`<a href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>`:'';
+const arrow='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>';
+const check='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+const KEYS=['f','a','e','o','v','n'];
+const VW=o=>o==='ES'||o==='GQ'?'visado':'visa';
+const IMG={US:'us',FR:'fr',GB:'gb',JP:'jp',IT:'it',ES:'es',MX:'mx',PE:'pe',BR:'br',AU:'au',TH:'th',CA:'ca',PT:'pt',DE:'de',CN:'cn',AR:'ar',CO:'co'};
+for(const c of 'tr ma eg id vn in lk jo ae kr cu do ke tz tn nz mv sg my ph kh np sn za qa cv pa cl ec cr uy py bo gt gr nl ch at be bg hr cy cz dk ee fi hu ie is lv lt lu mt no pl ro sk si se ad al me rs ba ge am om mc hn sv ni uz tw mu sc et bb bn bw by bz gh il jm kg kz la lb md mg mn na rw ug zw ag az bd bs bt dz fj gm kw lc mz tt ve vu'.split(' '))IMG[c.toUpperCase()]=c;
+const img=c=>IMG[c]?`img/${IMG[c]}.jpg`:null;
+const GIMG={'cuanto-cuesta-visa-americana':'us','visa-americana-peru':'us','visa-americana-ecuador':'us','cita-visa-americana':'us','eta-canada-mexico':'ca','visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion'};
+const counts=o=>{const c={};let t=0;for(const d of DESTS){if(d===o)continue;const k=st(REQ[o][d])[1];c[k]=(c[k]||0)+1;t++}return [c,t]};
+const label=(o,d)=>{const s=st(REQ[o][d]);return `<span class="tag"><i class="sq s-${s[1]}"></i>${esc(s[0])}</span>`};
+
+function heroSearch(o,d){
+ return `<form id="search" class="search" aria-label="Consultar requisitos">
+ <label for="selO">Tu nacionalidad<select id="selO">${opt(origSorted,o)}</select></label>
+ <label for="selD">Tu destino<select id="selD">${opt(DESTS.filter(c=>c!==o),d)}</select></label>
+ <button type="submit">Consultar requisitos ${arrow}</button></form>`}
+function bindPass(){
+ const f=$('#search');if(!f)return;
+ $('#selO').addEventListener('change',()=>{const o=$('#selO').value,d=$('#selD').value;$('#selD').innerHTML=opt(DESTS.filter(c=>c!==o),d===o?'US':d);setOrigin(o);paintHome(o)});
+ f.addEventListener('submit',e=>{e.preventDefault();go(pairLink($('#selO').value,$('#selD').value))});
+}
+
+const MOS=[['US','big'],['JP',''],['FR',''],['PE','wide'],['GB',''],['IT',''],['MX',''],['CN',''],['BR','wide'],['CA',''],['AU','']];
+const mosaic=o=>MOS.filter(([d])=>d!==o).map(([d,c])=>`<a class="ph ${c}" href="${pairLink(o,d)}"><img src="${img(d)}" alt="" loading="lazy"><h3>${esc(nm(d))}</h3>${label(o,d)}</a>`).join('');
+
+function home(){
+ const d0=origin==='US'?'ES':'US';const [c,t]=counts(origin);
+ return `<section class="hero"><img class="bg par" data-k=".25" src="img/hero.jpg" alt="">
+  <div class="wrap">
+   <p class="eyebrow" style="color:#ffb3a8">Requisitos de entrada para viajeros hispanohablantes</p>
+   <h1>Todo lo que te piden para entrar en otro país.</h1>
+   <p class="lead">Visados y tasas oficiales para 20 nacionalidades. Sin intermediarios.</p>
+   ${heroSearch(origin,d0)}
+   <div class="quick"><span>Más consultado:</span><a href="#ruta-es-us">ESTA Estados Unidos</a><a href="#ruta-mx-es">México a España</a><a href="#ruta-es-gb">ETA Reino Unido</a><a href="#guia-etias">ETIAS</a><a href="#ruta-es-cn">China sin visado</a></div>
+   <div class="hstats"><div><b class="num">20</b>nacionalidades</div><div><b class="num">${DESTS.length}</b>destinos</div><div><b class="num">${ORIG.length*(DESTS.length-1)}</b>combinaciones</div><div><b>0 €</b>por consultar</div></div>
+  </div></section>
+
+ <section class="band"><div class="wrap">
+  <div class="sh rv"><div><p class="eyebrow">Destinos populares</p><h2>¿Adónde vas?</h2></div>
+   <label class="inline-sel" for="mosO">Requisitos para pasaporte de<select id="mosO">${opt(origSorted,origin)}</select></label></div>
+  <div class="mosaic" id="mosaic">${mosaic(origin)}</div>
+  <p style="margin-top:28px"><a class="arrow" href="#destinos" id="allLink">Ver los ${DESTS.length} destinos ${arrow}</a></p>
+ </div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap">${kit(null,null,'wide')}</div></section>
+ ${becasHome()}
+
+ <section class="dark band"><div class="wrap">
+  <div class="sh rv"><div><p class="eyebrow">Tasas oficiales verificadas</p><h2>Paga lo que cuesta. Ni un euro más.</h2></div><p class="lead" style="max-width:30ch">Tarifas de los gobiernos, comprobadas el ${REV}.</p></div>
+  <div class="prices">
+   ${[['Estados Unidos','ESTA','40,62 $','2 años · hasta 90 días','#ruta-es-us'],
+     ['Reino Unido','ETA','20 £','Obligatoria para embarcar · hasta 6 meses','#ruta-es-gb'],
+     ['Canadá','eTA','7 CAD','Hasta 5 años','#ruta-es-ca'],
+     ['Unión Europea','ETIAS','20 €','Aún no se puede pedir','#guia-etias'],
+     ['China','Exención para españoles','0 €','30 días sin visado · hasta el 31/12/2028','#ruta-es-cn']]
+     .map(([c,p,pr,d,h])=>`<a class="prow rv" href="${h}"><div class="c">${c}<small>${p}</small></div><div class="d">${d}</div><div class="p num">${pr}</div><span class="go" aria-hidden="true">${arrow}</span></a>`).join('')}
+  </div>
+ </div></section>
+
+ <section class="band"><div class="wrap split">
+  <div class="photo rv"><img class="par2" src="img/avion.jpg" alt="Avión despegando"><div class="over"><b class="num">0</b><span>datos personales que te pedimos. Solo información.</span></div></div>
+  <div><p class="eyebrow">Cómo funciona</p><h2>Tres pasos y sabes qué hacer.</h2><p class="lead">Sin registros. Sin recargos.</p>
+   <div class="how">
+    <div class="howc rv"><i>${ico('pas')}</i><b>1</b><h3>Elige pasaporte y destino</h3></div>
+    <div class="howc rv"><i>${ico('doc')}</i><b>2</b><h3>Lee tu ficha</h3></div>
+    <div class="howc rv"><i>${ico('web')}</i><b>3</b><h3>Hazlo en la web oficial</h3></div>
+   </div></div>
+ </div></section>
+
+ <section class="band" style="background:var(--soft)"><div class="wrap">
+  <div class="sh rv"><div><p class="eyebrow">La fuerza de tu pasaporte</p><h2 id="pwT"></h2></div><label class="inline-sel" for="pwO">Pasaporte de<select id="pwO">${opt(origSorted,origin)}</select></label></div>
+  <div class="power" id="pw"></div>
+  <p class="src" style="margin-top:20px">Datos orientativos. <a href="#destinos" id="pwL">Ver la lista completa</a></p>
+ </div></section>
+
+ <section class="band"><div class="wrap">
+  <div class="sh rv"><div><p class="eyebrow">Guías</p><h2>Lo último en visados.</h2></div><a class="arrow" href="#guias">Todas las guías ${arrow}</a></div>
+  <div class="ed">
+   ${leadStory(GUIDES[0])}
+   <div>${GUIDES.slice(1,5).map(sideStory).join('')}</div>
+  </div></div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sh rv"><div><p class="eyebrow">Blog</p><h2>Para leer antes de hacer la maleta.</h2></div><a class="arrow" href="#blog">Todo el blog ${arrow}</a></div>
+  <div class="gcards">${POSTS.slice(0,3).map(bCard).join('')}</div>
+ </div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sh rv"><div><p class="eyebrow">Herramientas gratuitas</p><h2>Planifica sin sorpresas.</h2></div><a class="arrow" href="#herramientas">Todas las herramientas ${arrow}</a></div>
+  ${toolCards()}
+ </div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap faq">
+  <div><p class="eyebrow">Preguntas frecuentes</p><h2>Sin letra pequeña.</h2></div>
+  <div>${faq([['¿Victyc tramita visados?','No. Somos una web informativa. No pedimos pasaportes, DNI ni datos de viaje, y no hacemos trámites por nadie. Te enlazamos a la web oficial para que lo hagas tú.'],
+  ['¿De dónde salen los datos?','Los precios y condiciones marcados como verificados salen de webs oficiales de gobiernos, con fecha de revisión. El requisito general para cada combinación de países sale de un conjunto de datos público y lo marcamos como orientativo hasta verificarlo.'],
+  ['¿Qué significa «pendiente de verificar»?','Que todavía no hemos comprobado ese dato en una fuente oficial. Úsalo como orientación y confírmalo en la web del gobierno de destino o en tu Ministerio de Exteriores.'],
+  ['¿Cobráis algo?','No. La información es gratuita. La web se mantiene con publicidad y con enlaces de afiliado, siempre con un aviso de que podemos recibir una comisión.'],
+  ['¿Los enlaces de afiliado cambian lo que contáis?','No. Una comisión nunca cambia el contenido de una ficha ni el orden de la información oficial, que siempre va primero.']])}</div>
+ </div></section>`}
+const leadStory=g=>`<a class="lead-story rv" href="#guia-${g.id}"><div class="im"><img src="img/${GIMG[g.id]}.jpg" alt="" loading="lazy"></div><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></a>`;
+const sideStory=g=>`<a class="side-story rv" href="#guia-${g.id}"><div class="im"><img src="img/${GIMG[g.id]}.jpg" alt="" loading="lazy"></div><div><span class="meta">Guía · ${g.rev||REV}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></div></a>`;
+const faq=list=>list.map(([q,a])=>`<details class="acc"><summary>${esc(q)}<i aria-hidden="true"></i></summary><div class="body"><p>${esc(a)}</p></div></details>`).join('');
+
+function paintHome(o){
+ const m=$('#mosaic');if(m)m.innerHTML=fix(mosaic(o));
+ ['#mosO','#pwO','#selO'].forEach(s=>{const e=$(s);if(e&&e.value!==o)e.value=o});
+ const al=$('#allLink');if(al)al.href=BASE?H2P('destinos-'+o.toLowerCase()):'#destinos-'+o.toLowerCase();
+ if(!$('#pw'))return;const [c]=counts(o);
+ const free=(c.f||0)+(c.o||0),easy=(c.a||0)+(c.e||0),visa=(c.v||0)+(c.n||0);
+ $('#pwT').textContent=`Con pasaporte de ${nm(o)}, ${free} países te abren la puerta sin visado previo.`;
+ $('#pw').innerHTML=[[free,'Sin visado o con visado a la llegada','f'],[easy,'Con autorización o e-Visa online','a'],[visa,'Con visado de embajada o sin acceso','v']].map(([n,l,k])=>`<div><b class="num" data-n="${n}">0</b><span><i class="sq s-${k}"></i>${l}</span></div>`).join('');
+ $('#pwL').href=BASE?H2P('destinos-'+o.toLowerCase()):'#destinos-'+o.toLowerCase();
+ document.querySelectorAll('#pw b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1000);b.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+}
+
+function route(o,d){
+ const code=REQ[o]&&REQ[o][d];const s=st(code);const k=o+'-'+d;
+ const pair=PAIR[k];const prog=getProg(o,d,s,code);
+ const ver=pair&&pair.facts?pair:prog;
+ const etias=(SCH.has(d)||d==='CY')&&!EU.has(o)&&s[1]==='f';
+ const euMove=EU.has(o)&&(EU.has(d)||SCH.has(d));
+ const title=ver?ver.full:s[0];
+ const notes=[...(prog&&prog.extra?[prog.extra]:[]),...(pair&&pair.notes?pair.notes:[])];
+ const srcs=[...(ver?ver.src:[]),...(pair&&pair.src&&pair!==ver?pair.src:[])];
+ const steps=(pair&&pair.steps)||STEPS[s[1]]||[];const rev=(ver&&ver.rev)||REV;
+ const others=ORIG.filter(x=>x!==o&&x!==d);
+ const more=Object.keys(IMG).filter(x=>x!==o&&x!==d).slice(0,10);
+ const rel=GUIDES.filter(g=>g.r.includes(k)||(ver&&ver.guide===g.id)||(etias&&g.id==='etias'));
+ const im=img(d);
+ return `<section class="phead${im?'':' plain'}">${im?`<img class="par" data-k=".2" src="${im}" alt="${esc(nm(d))}">`:''}<div class="wrap">
+   <div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#destinos-${o.toLowerCase()}">Desde ${esc(nm(o))}</a>/<span>${esc(nm(d))}</span></div>
+   <p class="eyebrow" style="color:#ffb3a8">De ${esc(nm(o))} a</p><h1>${esc(nm(d))}</h1>
+   <div class="verdict"><i class="sq s-${s[1]}"></i>${esc(title)}</div>
+  </div></section>
+  <section class="band" style="padding-top:56px"><div class="wrap rgrid">
+   <div>
+    ${ver?`<p class="badge ok">${check}Verificado en fuente oficial el ${rev}</p><div class="fstrip">${ver.facts.map(([a,b])=>`<div><b class="num${a.length>8?' lg':''}">${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`
+     :`<p class="badge pend">Pendiente de verificar</p><div class="note w"><b>Dato orientativo</b>Aún sin comprobar en fuente oficial. Confírmalo con la embajada de ${esc(nm(d))} antes de viajar.</div>`}
+    ${euMove?`<div class="note"><b>Libre circulación</b>Como ciudadano de la Unión Europea, viajas a este país con tu documento de identidad o pasaporte en vigor.</div>`:''}
+    ${etias?`<div class="note"><b>ETIAS, cuando llegue</b>Hoy no se puede pedir. Costará 20 € y la UE avisará de la fecha con meses de antelación. <a href="#guia-etias">Leer la guía</a></div>`:''}
+    ${notes.length?`<h2 class="h2s">Lo que tienes que saber</h2><ul style="padding-left:1.2em">${notes.map(n=>`<li style="margin-bottom:10px">${esc(n)}</li>`).join('')}</ul>`:''}
+    ${steps.length?`<h2 class="h2s">Paso a paso</h2>${stepCards(steps)}`:''}
+    ${shortVid(k)}
+    ${s[1]!=='n'&&s[1]!=='x'&&!(pair&&pair.steps)?kit(o,d)+tiq(d):''}
+    <div style="margin-top:36px">
+    <details class="acc"><summary>Documentos que conviene llevar<i aria-hidden="true"></i></summary><div class="body"><ul><li>Pasaporte en vigor${o==='ES'&&(EU.has(d)||SCH.has(d))?' o DNI':''}.</li>${s[1]!=='f'&&s[1]!=='x'?`<li>La autorización o el visado aprobado, impreso o en el móvil.</li>`:''}<li>Billete de vuelta o de salida del país.</li><li>Reserva de alojamiento o carta de invitación.</li><li>Seguro de viaje: no siempre es obligatorio, pero es muy recomendable.</li></ul><p class="src">Lista general orientativa. Los documentos exactos los fija el país de destino.</p></div></details>
+    <details class="acc"${LV[d]?' open':''}><summary>¿Y si viajo por estudios o trabajo?<i aria-hidden="true"></i></summary><div class="body"><p>Esta ficha cubre viajes cortos de turismo o negocios. ${euMove?`Como ciudadano de la UE puedes estudiar, trabajar y vivir en ${esc(nm(d))} sin visado.`:`Para estudiar, trabajar o vivir en ${esc(nm(d))} hace falta un visado específico, que se pide en la embajada o el consulado.`}</p>${LV[d]&&!euMove?`${(()=>{const t=LV[d].types.find(t=>t.id==='vacaciones_trabajo');return t&&(t.eligible||[]).includes(o)?`<p><b>Buena noticia:</b> con pasaporte de ${esc(nm(o))} puedes pedir el visado de vacaciones y trabajo. <a href="${whLink(o,d)}">Ver tu Working Holiday</a></p>`:''})()}<p><a class="arrow" href="#visados-${d.toLowerCase()}">Ver visados de estudios, trabajo y residencia en ${esc(nm(d))} ${arrow}</a></p>`:''}</div></details>
+    <details class="acc"><summary>Fuentes y fecha de revisión<i aria-hidden="true"></i></summary><div class="body">${srcList(srcs)}<p class="src">Requisito general: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. Ficha revisada el ${rev}.</p></div></details>
+    </div>
+    <p class="src" style="margin-top:22px">Información orientativa. Confírmala en la web oficial antes de viajar.</p>
+   </div>
+   <aside class="side">
+    ${ver?`<a class="official" href="${esc(ver.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(ver.urlName)}</small></span>${arrow}</a>`:`<div class="box"><h3>Dónde confirmarlo</h3><p style="font-size:15px;margin:0;color:var(--mute)">En la embajada o el consulado de ${esc(nm(d))} en ${esc(nm(o))}, y en las recomendaciones de viaje del Ministerio de Exteriores de ${esc(nm(o))}.</p></div>`}
+    <div class="box mini"><h3>Consultar otra ruta</h3>${miniSearch(o,d)}</div>
+    ${rel.length?`<div class="box"><h3>Guías relacionadas</h3>${rel.map(g=>`<p style="margin:0 0 12px"><a class="arrow" style="border:0" href="#guia-${g.id}">${esc(g.t)}</a></p>`).join('')}</div>`:''}
+   </aside>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+   <div class="sh"><div><p class="eyebrow">Sigue explorando</p><h2>Más destinos desde ${esc(nm(o))}.</h2></div><a class="arrow" href="#destinos-${o.toLowerCase()}">Ver los ${DESTS.length-1} ${arrow}</a></div>
+   <div class="rail">${more.map(x=>`<a class="ph" href="${pairLink(o,x)}"><img src="${img(x)}" alt="" loading="lazy"><h3>${esc(nm(x))}</h3>${label(o,x)}</a>`).join('')}</div>
+   <h3 style="margin-top:56px;font-size:28px">Viajar a ${esc(nm(d))} desde otros países</h3>
+   <div class="links">${others.map(x=>{const t=st(REQ[x][d]);return `<a href="${pairLink(x,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(x))}<em>${t[2]?t[2]+' días':short[t[1]]}</em></a>`}).join('')}</div>
+  </div></section>`}
+
+/* Visados de larga estancia: estudios, trabajo, residencia (datos en src/largas.json, revisados en fuentes oficiales) */
+const LV=window.VICTYC_LARGAS||{};
+const LV_C=Object.keys(LV).sort((a,b)=>coll.compare(nm(a),nm(b)));
+const LV_T={estudios:'Estudios',trabajo:'Trabajo',trabajo_bluecard:'Tarjeta Azul UE',busqueda_empleo:'Buscar empleo',vacaciones_trabajo:'Vacaciones y trabajo',nomada_digital:'Nómada digital',residencia:'Vivir sin trabajar',familiar:'Familia y pareja',permanente:'Residencia permanente'};
+/* Objetivos del buscador: verbo, tipos que incluye y color (cuadrado de la leyenda) */
+const LV_G=[
+ ['estudios','Estudiar',['estudios'],'#2f5fb3','Universidad, máster o cursos largos.'],
+ ['trabajo','Trabajar',['trabajo','trabajo_bluecard','busqueda_empleo'],'#d6382b','Con contrato, oferta o buscando empleo.'],
+ ['vacaciones_trabajo','Vacaciones y trabajo',['vacaciones_trabajo'],'#d98a1c','Working Holiday: un año para viajar y trabajar.'],
+ ['nomada_digital','Teletrabajar',['nomada_digital'],'#13897a','Visado de nómada digital.'],
+ ['residencia','Vivir sin trabajar',['residencia'],'#6d4bb0','Rentas, ahorros o jubilación.'],
+ ['familiar','Reunirme con mi familia',['familiar'],'#b8436f','Pareja, hijos o padres.'],
+ ['permanente','Quedarme para siempre',['permanente'],'#8c7a5b','Residencia permanente o de larga duración.']];
+const LV_GM=Object.fromEntries(LV_G.map(g=>[g[0],g]));
+const lvGoalOf=id=>LV_G.find(g=>g[2].includes(id))||LV_G[0];
+const lvCol=id=>lvGoalOf(id)[3];
+const isoDate=s=>s?s.split('-').reverse().join('/'):REV;
+const pend='<span class="pendv">Pendiente de verificar</span>';
+const lvShort=s=>{if(!s)return null;let t=s.replace(/\s*\([^)]*\)/g,'').split(/;|\. /)[0].trim().replace(/[.,]$/,'');return t.length>64?t.slice(0,62).replace(/\s\S*$/,'')+'…':t};
+const lvHref=(c,id)=>BASE?`${H2P('visados-'+c.toLowerCase())}${id?'#'+id:''}`:`#visados-${c.toLowerCase()}`;
+const lvWH=c=>LV[c].types.find(t=>t.id==='vacaciones_trabajo');
+const lvEl=(c,o)=>{const t=lvWH(c);return !!(t&&(t.eligible||[]).includes(o))};
+const LV_N=LV_C.reduce((n,c)=>n+LV[c].types.length,0);
+const LV_WHN=LV_C.reduce((n,c)=>{const t=lvWH(c);return n+(t&&t.eligible?t.eligible.length:0)},0);
+const sqc=col=>`<span class="lsq" style="background:${col}"></span>`;
+
+/* Qué significa tu pasaporte para este país */
+function lvPass(c,o){
+ if(o===c)return `<p><b>Es tu país.</b> No necesitas ningún visado para vivir en ${esc(nm(c))}.</p>`;
+ const out=[];
+ if(EU.has(c)&&EU.has(o))out.push(`<p><b>No necesitas visado.</b> Como ciudadano de la Unión Europea puedes estudiar, trabajar y vivir en ${esc(nm(c))}. Si te quedas más de tres meses, solo tienes que registrarte.</p>`);
+ else{
+  out.push(`<p><b>Necesitas un visado o permiso específico</b> para estudiar, trabajar o vivir en ${esc(nm(c))}. Abajo tienes cada opción.</p>`);
+  const t=lvWH(c);
+  if(t)out.push(lvEl(c,o)?`<p class="ok">${check} <span>Con pasaporte de ${esc(nm(o))} <b>sí puedes pedir el visado de vacaciones y trabajo</b>. <a href="${whLink(o,c)}">Embarcar</a></span></p>`:`<p class="no">Con pasaporte de ${esc(nm(o))} no puedes pedir el visado de vacaciones y trabajo: no hay acuerdo confirmado.</p>`);
+ }
+ out.push(`<p><a class="arrow" href="${pairLink(o,c)}">Requisitos para un viaje corto de turismo ${arrow}</a></p>`);
+ return out.join('')}
+
+const icoSm=ico('ok');
+const lvFacts=t=>[[t.fee,'Tasa oficial'],[t.duration,'Duración'],...(t.money?[[t.money,'Medios económicos']]:[])];
+function lvType(c,t){
+ const col=lvCol(t.id);
+ const el=t.eligible&&t.eligible.length?`<div class="lv-el"><p class="eyebrow" style="margin:0 0 10px">Nacionalidades hispanohablantes que pueden pedirlo</p><div class="chips">${t.eligible.map(o=>`<a class="chip" href="${whLink(o,c)}">${esc(nm(o))}</a>`).join('')}</div>${t.ages?`<p style="margin:12px 0 0"><b>Edad:</b> ${esc(t.ages)}</p>`:''}${t.quota?`<p style="margin:6px 0 0"><b>Cupos:</b> ${esc(t.quota)}</p>`:''}</div>`:'';
+ return `<details class="acc lv" id="${t.id}" style="--c:${col}"><summary>${sqc(col)}<span class="lv-h"><b>${esc(LV_T[t.id]||t.id)}</b><small>${esc(t.name)}</small></span><i aria-hidden="true"></i></summary><div class="body">
+  <p class="lead" style="font-size:19px;margin-top:0">${esc(t.what||'')}</p>
+  <div class="fstrip lvf">${lvFacts(t).map(([v,l])=>`<div><b>${v?esc(lvShort(v)):pend}</b><span>${esc(l)}</span></div>`).join('')}</div>
+  ${t.id==='estudios'&&EST[c]?`<p class="lvst">${EST[c].w?`<span><b>Trabajar mientras estudias.</b> ${esc(EST[c].w)}.</span>`:''}<a class="arrow" href="#estudiar-${c.toLowerCase()}">Estudiar en ${esc(nm(c))}: visado y becas ${arrow}</a></p>`:''}
+  ${el}
+  ${t.requirements&&t.requirements.length?`<ul class="lv-req">${t.requirements.map(r=>`<li>${icoSm}<span>${esc(r)}</span></li>`).join('')}</ul>`:''}
+  ${t.url?`<a class="official lvo" href="${esc(t.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(new URL(t.url).hostname.replace(/^www\./,''))}</small></span>${arrow}</a>`:''}
+  <details class="lvm"><summary>Quién, cómo y letra pequeña</summary><div>${t.who?`<p><b>Quién puede pedirlo.</b> ${esc(t.who)}</p>`:''}${t.how?`<p><b>Cómo se pide.</b> ${esc(t.how)}</p>`:''}${lvFacts(t).filter(([v])=>v&&lvShort(v)!==v.replace(/[.,]$/,'')).map(([v,l])=>`<p><b>${esc(l)}.</b> ${esc(v)}</p>`).join('')}${srcList(t.sources)}</div></details>
+ </div></details>`}
+
+function lvView(c){
+ const L=LV[c];const im=img(c);const o=origin;
+ const goals=LV_G.filter(g=>L.types.some(t=>g[2].includes(t.id)));
+ return `<section class="phead lvph${im?'':' plain'}">${im?`<img class="par" data-k=".2" src="${im}" alt="${esc(nm(c))}">`:''}<div class="wrap">
+  <div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#visados">Vivir fuera</a>/<span>${esc(nm(c))}</span></div>
+  <p class="eyebrow" style="color:#ffb3a8">Visados de larga estancia</p><h1>Vivir en ${esc(nm(c))}.</h1>
+  <p class="lead" style="color:#ffffffd0">${esc(L.intro.split(/(?<=\.)\s/)[0])}</p>
+  <div class="lvleg">${goals.map(g=>`<a href="${lvHref(c,L.types.find(t=>g[2].includes(t.id)).id)}" data-a="${L.types.find(t=>g[2].includes(t.id)).id}">${sqc(g[3])}${esc(g[1])}</a>`).join('')}</div></div></section>
+ <section class="band" style="padding-top:56px"><div class="wrap">
+  <div class="sh rv"><div><p class="eyebrow">En resumen</p><h2>${L.types.length} maneras de quedarte en ${esc(nm(c))}.</h2></div><p class="badge ok" style="margin:0">${check}Revisado en fuentes oficiales el ${isoDate(L.checked)}</p></div>
+  <div class="lvtiles">${L.types.map((t,i)=>{const f=lvShort(t.fee),m=lvShort(t.money),d=lvShort(t.duration);return `<a class="lvt rv" style="--c:${lvCol(t.id)}" href="${lvHref(c,t.id)}" data-a="${t.id}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(LV_T[t.id]||t.id)}</h3><p>${esc(t.name)}</p><dl>${f?`<div><dt>Tasa</dt><dd>${esc(f)}</dd></div>`:''}${!f&&d?`<div><dt>Duración</dt><dd>${esc(d)}</dd></div>`:''}${m?`<div><dt>Fondos</dt><dd>${esc(m)}</dd></div>`:''}${!f&&!d&&!m?`<div><dt>Datos</dt><dd>Pendientes de verificar</dd></div>`:''}</dl><span class="go">${arrow}</span></a>`}).join('')}</div>
+ </div></section>
+ <section class="band" style="padding-top:0"><div class="wrap rgrid"><div>
+  <div class="lvpass rv"><label for="lvPO">Con pasaporte de<select id="lvPO" data-c="${c}">${opt(origSorted,o)}</select></label><div id="lvPR">${lvPass(c,o)}</div></div>
+  ${L.special.map(s=>`<div class="note"><b>A tener en cuenta</b>${esc(s.text)}${s.src?` <a href="${esc(s.src[1])}" rel="noopener">Fuente</a>`:''}</div>`).join('')}
+  <h2 class="h2s" style="margin-top:48px">Cada visado, en detalle</h2>
+  <div>${L.types.map(t=>lvType(c,t)).join('')}</div>
+  <p class="src" style="margin-top:22px">Las tasas cambian a menudo: confírmalas en la web oficial. Victyc no tramita visados.</p>
+ </div><aside class="side">
+  <div class="box lvtoc"><h3>En esta página</h3>${L.types.map(t=>`<a href="${lvHref(c,t.id)}" data-a="${t.id}">${sqc(lvCol(t.id))}${esc(LV_T[t.id]||t.id)}</a>`).join('')}</div>
+ </aside></div></section>
+ <section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><p class="eyebrow">Compara</p><h2>Otros países para vivir fuera.</h2></div><a class="arrow" href="#visados">Ver todos ${arrow}</a></div>
+  <div class="rail">${LV_C.filter(x=>x!==c).map(x=>`<a class="ph" href="#visados-${x.toLowerCase()}"><img src="${img(x)}" alt="" loading="lazy"><h3>${esc(nm(x))}</h3><span class="tag lvdots">${LV[x].types.map(t=>sqc(lvCol(t.id))).join('')}</span></a>`).join('')}</div>
+ </div></section>`}
+
+/* Tarjetas del buscador de la portada */
+function lvCards(o,g){
+ const G=LV_GM[g]||LV_G[0];const has=LV_C.filter(c=>LV[c].types.some(t=>G[2].includes(t.id)));
+ const ok=(g==='vacaciones_trabajo'?has.filter(c=>lvEl(c,o)):has).filter(c=>c!==o);
+ const rest=LV_C.filter(c=>!ok.includes(c)&&c!==o);
+ const card=c=>{const t=LV[c].types.find(t=>G[2].includes(t.id));const f=lvShort(t.fee),m=lvShort(t.money),d=lvShort(t.duration);
+  const free=EU.has(c)&&EU.has(o);
+  return `<a class="lvc" href="${lvHref(c,t.id)}" style="--c:${G[3]}"><div class="im"><img src="${img(c)}" alt="" loading="lazy"><span>${esc(nm(c))}</span></div><div class="bd"><p class="nm">${esc(t.name)}</p>
+   ${free?`<p class="flag">${check} Con tu pasaporte no necesitas visado</p>`:''}${g==='vacaciones_trabajo'&&t.ages?`<p class="flag">${check} Tu nacionalidad tiene acuerdo · ${esc(((WH_P[c]||{})[o]||[])[0]||t.ages)}</p>`:''}
+   <dl>${f?`<div><dt>Tasa</dt><dd>${esc(f)}</dd></div>`:''}${d?`<div><dt>Duración</dt><dd>${esc(d)}</dd></div>`:''}${m?`<div><dt>Fondos</dt><dd>${esc(m)}</dd></div>`:''}${!f&&!d&&!m?`<div><dt>Datos</dt><dd>Pendientes de verificar</dd></div>`:''}</dl><span class="arrow">Ver requisitos ${arrow}</span></div></a>`};
+ const eyebrow=`${G[1]} · con pasaporte de ${nm(o)}`;
+ const h=ok.length?(g==='vacaciones_trabajo'?`${ok.length} ${ok.length===1?'país te abre':'países te abren'} la puerta.`:`${ok.length} países con esta vía.`):(g==='vacaciones_trabajo'?'Ningún acuerdo confirmado para tu nacionalidad.':'Ningún país con esta vía.');
+ return {eyebrow,h,html:ok.map(card).join('')||`<p class="lead">De momento no hemos confirmado acuerdos de vacaciones y trabajo para ${esc(nm(o))} en estos ${LV_C.length} países. Mira las otras opciones, como estudiar o trabajar.</p>`,
+  rest:rest.length?`<p class="src" style="margin-top:22px">${g==='vacaciones_trabajo'?'Sin acuerdo para tu nacionalidad':'Sin esta vía o sin datos verificados'}: ${rest.map(c=>`<a href="#visados-${c.toLowerCase()}">${esc(nm(c))}</a>`).join(', ')}.</p>`:''}}
+function drawLv(){
+ const o=$('#lvO'),g=$('#lvG');if(!o||!g)return;const r=lvCards(o.value,g.value);
+ $('#lvEy').textContent=r.eyebrow;$('#lvH').textContent=r.h;$('#lvCards').innerHTML=fix(r.html);$('#lvRest').innerHTML=fix(r.rest);
+ document.querySelectorAll('.lvgoal').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g.value));
+ document.querySelectorAll('.whm tbody tr').forEach(tr=>tr.classList.toggle('me',tr.dataset.o===o.value));if(WH_O.includes(o.value)){document.querySelectorAll('[data-who]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.who===o.value));const el=$('#whxIn');if(el)el.innerHTML=fix(whxInner(o.value))}
+}
+const LV_FAQ=[
+ ['¿Qué diferencia hay entre un visado y un permiso de residencia?','El visado te deja entrar en el país con un propósito concreto. En muchos países, al llegar tienes que pedir además un permiso o tarjeta de residencia, que es lo que te permite quedarte. En cada ficha te decimos cómo funciona en ese país.'],
+ ['¿Puedo pedir un visado de estudios o trabajo ya estando allí como turista?','Depende del país y del tipo de visado. En la mayoría hay que pedirlo desde tu país de residencia, en el consulado o en el portal oficial. Compruébalo en la web oficial antes de viajar.'],
+ ['¿Qué es un Working Holiday?','Un visado para jóvenes, normalmente de 18 a 30 o 35 años, que permite pasar hasta un año en otro país y trabajar para financiar el viaje. Solo existe entre países con acuerdo, y muchos tienen cupos anuales.'],
+ ['¿Las tasas que mostráis son las definitivas?','Son las tasas oficiales publicadas por cada gobierno en la fecha de revisión. Cambian a menudo, así que confírmalas siempre en la web oficial antes de pagar. Si no hemos podido verificar una cifra, lo indicamos.']];
+function lvHub(){
+ const o=origin,g='estudios';const r=lvCards(o,g);
+ const W=LV_C.filter(c=>{const t=lvWH(c);return t&&t.eligible});
+ const whO=origSorted.filter(x=>W.some(c=>lvEl(c,x)));
+ const MZ=[['CA','big'],['JP',''],['FR',''],['ES','wide'],['DE',''],['GB',''],['AU','wide'],['IT',''],['US',''],['PT','wide']].filter(([c])=>LV[c]);
+ return `<section class="hero lvhero"><img class="bg par" data-k=".25" src="img/ca.jpg" alt="">
+  <div class="wrap">
+   <p class="eyebrow" style="color:#ffb3a8">Visados de larga estancia</p>
+   <h1>Tu próxima etapa, en otro país.</h1>
+   <p class="lead">Estudiar, trabajar o empezar de cero en ${LV_C.length} países, según tu pasaporte.</p>
+   <form class="search" id="lvF" aria-label="Buscar visados de larga estancia"><label for="lvO">Soy de<select id="lvO">${opt(origSorted,o)}</select></label><label for="lvG">Quiero<select id="lvG">${LV_G.map(x=>`<option value="${x[0]}"${x[0]===g?' selected':''}>${esc(x[1])}</option>`).join('')}</select></label><button>Ver opciones ${arrow}</button></form>
+   <div class="quick"><span>Lo más buscado:</span><a href="#working-holiday">Working Holiday</a><a href="${lvHref('ES','nomada_digital')}">Nómada digital en España</a><a href="${lvHref('CA','estudios')}">Estudiar en Canadá</a><a href="${lvHref('DE','busqueda_empleo')}">Chancenkarte de Alemania</a></div>
+   <div class="hstats"><div><b class="num">${LV_C.length}</b>países</div><div><b class="num">${LV_N}</b>visados explicados</div><div><b class="num">${LV_WHN}</b>acuerdos Working Holiday</div><div><b>0 €</b>por consultar</div></div>
+  </div></section>
+ <section class="band" id="lvRes"><div class="wrap">
+  <div class="sh"><div><p class="eyebrow" id="lvEy">${esc(r.eyebrow)}</p><h2 id="lvH">${esc(r.h)}</h2></div></div>
+  <div class="lvgoals" role="group" aria-label="Qué quieres hacer">${LV_G.map(x=>`<button type="button" class="lvgoal" data-g="${x[0]}" aria-pressed="${x[0]===g}">${sqc(x[3])}${esc(x[1])}</button>`).join('')}</div>
+  <div class="lvcards" id="lvCards">${r.html}</div><div id="lvRest">${r.rest}</div>
+  <div style="margin-top:44px"><a class="ebn rv" href="#becas"><img src="img/graduacion.jpg" alt="" loading="lazy"><div><p class="eyebrow">¿Vas a estudiar?</p><h3>${BC.length} becas y ayudas para irte</h3><p>De la Unión Europea, de tu gobierno o del país al que vas.</p></div><span class="go">${arrow}</span></a></div>
+ </div></section>
+ <section class="dark band"><div class="wrap">
+  <div class="sh rv"><div><p class="eyebrow">Siete formas de irte</p><h2>¿Qué te lleva fuera?</h2></div></div>
+  <div class="lvways">${LV_G.map((x,i)=>{const n=LV_C.filter(c=>LV[c].types.some(t=>x[2].includes(t.id))).length;return `<a class="lvw rv" href="#visados" data-g="${x[0]}" style="--c:${x[3]}"><span class="k">${String(i+1).padStart(2,'0')}</span><h3>${esc(x[1])}</h3><p>${esc(x[4])}</p><span class="n"><b class="num">${n}</b> ${n===1?'país':'países'}</span></a>`}).join('')}<a class="lvw lvcta rv" href="#visados" data-s="wh"><span class="k">08</span><h3>¿Tienes menos de 35 años?</h3><p>Mira tus acuerdos de Working Holiday.</p><span class="n">Ver la tabla ${arrow}</span></a></div>
+ </div></section>
+ <section class="band"><div class="wrap">
+  <div class="sh rv"><div><p class="eyebrow">${LV_C.length} países, a fondo</p><h2>Elige destino.</h2></div></div>
+  <div class="mosaic lvmz">${MZ.map(([c,k])=>`<a class="ph ${k}" href="#visados-${c.toLowerCase()}"><img src="${img(c)}" alt="" loading="lazy"><h3>${esc(nm(c))}</h3><span class="tag lvdots">${LV[c].types.map(t=>sqc(lvCol(t.id))).join('')}<em>${LV[c].types.length} visados</em></span></a>`).join('')}</div>
+  <div class="lvkey">${LV_G.map(x=>`<span>${sqc(x[3])}${esc(x[1])}</span>`).join('')}</div>
+ </div></section>
+ <section class="band soft" id="wh"><div class="wrap">
+  <div class="sh rv"><div><p class="eyebrow">Working Holiday</p><h2>¿Qué puertas te abre tu pasaporte?</h2></div><p class="lead" style="max-width:44ch">Pulsa tu nacionalidad y embarca. <a href="#working-holiday">Ver la guía</a></p></div>
+  ${whx(o)}${whMatrix(o)}
+ </div></section>
+ <section class="band"><div class="wrap faq">
+  <div><p class="eyebrow">Preguntas frecuentes</p><h2>Antes de hacer las maletas.</h2></div>
+  <div>${LV_FAQ.map(([q,a])=>`<details class="acc"><summary>${esc(q)}<i aria-hidden="true"></i></summary><div class="body"><p>${esc(a)}</p></div></details>`).join('')}</div>
+ </div></section>`}
+document.addEventListener('change',e=>{
+ if(e.target.id==='lvO'||e.target.id==='lvG'){if(e.target.id==='lvO')setOrigin(e.target.value);drawLv()}
+ if(e.target.id==='lvPO'){setOrigin(e.target.value);const r=$('#lvPR');if(r)r.innerHTML=fix(lvPass(e.target.dataset.c,e.target.value))}
+});
+document.addEventListener('click',e=>{
+ const sc=e.target.closest('[data-s]');if(sc&&document.getElementById(sc.dataset.s)){e.preventDefault();document.getElementById(sc.dataset.s).scrollIntoView({behavior:'smooth'});return}
+ const b=e.target.closest('[data-g]');if(b&&$('#lvG')){e.preventDefault();$('#lvG').value=b.dataset.g;drawLv();$('#lvRes').scrollIntoView({behavior:'smooth'});return}
+ if(e.target.closest('#lvF button')){e.preventDefault();drawLv();$('#lvRes').scrollIntoView({behavior:'smooth'})}
+});
+
+/* Working Holiday: explorador por pasaporte, tarjetas de embarque y página por pareja */
+const WH_P={
+ FR:{AR:['18 a 35 años','1.500 al año'],CL:['18 a 30 años','400 al año'],CO:['18 a 30 años','400 al año'],EC:['18 a 30 años','300 al año'],MX:['18 a 30 años','300 al año'],PE:['18 a 30 años','300 al año'],UY:['18 a 30 años','300 al año']},
+ AU:{AR:['18 a 30 años','3.400'],CL:['18 a 30 años','3.400'],ES:['18 a 30 años','3.400'],PE:['18 a 30 años','1.500'],UY:['18 a 30 años','1.500']},
+ CA:{CL:['18 a 35 años','655 plazas en 2027'],CR:['18 a 35 años','80 plazas en 2027'],ES:['18 a 35 años','834 plazas en 2027']},
+ ES:{AR:['18 a 35 años','500 al año']},
+ JP:{ES:['18 a 30 años','700 al año'],AR:['18 a 30 años','400 al año'],CL:['18 a 30 años','200 al año'],UY:['18 a 30 años','100 al año'],PA:['18 a 30 años','100 al año']},
+ DE:{AR:['18 a 30 años',null],CL:['18 a 30 años',null],UY:['18 a 30 años',null]},
+ GB:{UY:['18 a 30 años',null]},
+ PT:{AR:['18 a 30 años','100 al año'],CL:['18 a 30 años',null],PE:['18 a 31 años',null],UY:['18 a 35 años','200 al año']}};
+const WH_D=LV_C.filter(c=>{const t=lvWH(c);return t&&t.eligible&&t.eligible.length});
+const WH_O=origSorted.filter(o=>WH_D.some(c=>lvEl(c,o)));
+const whLink=(o,c)=>`#wh-${o.toLowerCase()}-${c.toLowerCase()}`;
+const whMoney=(o,c)=>{const t=lvWH(c);return c==='DE'&&o!=='AR'?null:t.money};
+const plane='<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate(90 12 12)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="currentColor"/></svg>';
+function pass(o,c,big){
+ const t=lvWH(c);const p=(WH_P[c]||{})[o]||[t.ages,t.quota];const f=lvShort(t.fee),d=lvShort(t.duration)&&lvShort(t.duration).split(',')[0];
+ return `<a class="pass${big?' big':''}" href="${whLink(o,c)}">
+  <div class="pl"><div class="ptop"><span>victyc · working holiday</span><span>Tarjeta de embarque</span></div>
+   <div class="route"><div><small>Desde</small><b>${o}</b><em>${esc(nm(o))}</em></div><span class="pln">${plane}</span><div><small>Hacia</small><b>${c}</b><em>${esc(nm(c))}</em></div></div>
+   <dl class="pf"><div><dt>Edad</dt><dd>${p[0]?esc(p[0]):'Por verificar'}</dd></div><div><dt>Estancia</dt><dd>${d?esc(d):'Por verificar'}</dd></div><div><dt>Cupo</dt><dd>${p[1]?esc(p[1]):'Sin cupo publicado'}</dd></div><div><dt>Tasa</dt><dd>${f?esc(f):'Por verificar'}</dd></div></dl></div>
+  <div class="pr"><img src="${img(c)}" alt="" loading="lazy"><span class="brd">Embarcar ${arrow}</span><i class="bc" aria-hidden="true"></i></div></a>`}
+function whxInner(o){
+ const ok=WH_D.filter(c=>lvEl(c,o)),no=WH_D.filter(c=>!lvEl(c,o)&&c!==o);
+ return `<div class="whx-score"><p><b class="num">${ok.length}</b><span>de ${WH_D.length} puertas abiertas<br>con pasaporte de ${esc(nm(o))}</span></p><div class="bar"><i style="width:${Math.round(ok.length/WH_D.length*100)}%"></i></div></div>
+  <div class="passes">${ok.map(c=>pass(o,c)).join('')}</div>
+  ${no.length?`<div class="closed"><p class="eyebrow" style="margin:0 0 10px;color:var(--mute)">Sin acuerdo para ${esc(nm(o))}</p><div class="chips">${no.map(c=>`<a class="chip off" href="#visados-${c.toLowerCase()}">${esc(nm(c))}<small>otras vías</small></a>`).join('')}</div></div>`:''}`}
+function whx(o){
+ if(!WH_O.includes(o))o=WH_O[0];
+ return `<div class="whx" id="whx"><div class="whx-pick" role="group" aria-label="Elige tu pasaporte"><span>Mi pasaporte es de</span>${WH_O.map(x=>`<button type="button" data-who="${x}" aria-pressed="${x===o}">${esc(nm(x))}</button>`).join('')}</div><div id="whxIn">${whxInner(o)}</div>
+  <p class="src" style="margin-top:20px">Sin acuerdos confirmados en estos ${LV_C.length} países: ${esc(origSorted.filter(x=>!WH_O.includes(x)).map(nm).join(', '))}. Eso no impide ir: mira las vías de <a href="#visados">estudios y trabajo</a>.</p></div>`}
+function whMatrix(o){
+ return `<details class="acc whmx"><summary>Ver todas las combinaciones en una tabla<i aria-hidden="true"></i></summary><div class="body"><div class="whwrap"><table class="whm"><thead><tr><th></th>${WH_D.map(c=>`<th><a href="#visados-${c.toLowerCase()}">${esc(nm(c))}</a></th>`).join('')}</tr></thead><tbody>${WH_O.map(x=>`<tr data-o="${x}"${x===o?' class="me"':''}><th>${esc(nm(x))}</th>${WH_D.map(c=>lvEl(c,x)?`<td><a class="y" href="${whLink(x,c)}" title="Working Holiday en ${esc(nm(c))} con pasaporte de ${esc(nm(x))}"><span>Ver</span></a></td>`:'<td><span class="n" aria-label="no"></span></td>').join('')}</tr>`).join('')}</tbody></table></div></div></details>`}
+function whHub(){
+ return `<section class="hero lvhero whhero"><img class="bg par" data-k=".25" src="img/au.jpg" alt="">
+  <div class="wrap"><div class="crumbs" style="color:#fff"><a href="#inicio">Inicio</a>/<a href="#visados">Vivir fuera</a>/<span>Working Holiday</span></div>
+   <p class="eyebrow" style="color:#ffb3a8">Working Holiday para hispanohablantes</p>
+   <h1>Un año fuera. Trabajando. Con tu pasaporte.</h1>
+   <p class="lead">Edad, cupo y tasa oficial de cada programa.</p>
+   <div class="hstats"><div><b class="num">${WH_D.length}</b>países con programa</div><div><b class="num">${WH_O.length}</b>nacionalidades con acuerdo</div><div><b class="num">${LV_WHN}</b>combinaciones</div></div></div></section>
+ <section class="band"><div class="wrap">${whx(origin)}${whMatrix(origin)}</div></section>`}
+function whPage(o,c){
+ const t=lvWH(c);const p=(WH_P[c]||{})[o]||[t.ages,t.quota];const im=img(c);const m=whMoney(o,c);
+ const reqs=(t.requirements||[]).filter(r=>{const m=r.match(/^([^:]{3,40}):/);const cs=m?(t.eligible||[]).filter(x=>m[1].includes(nm(x))):[];return !cs.length||cs.includes(o)});const others=WH_D.filter(x=>x!==c&&lvEl(x,o));const mates=(t.eligible||[]).filter(x=>x!==o);
+ const key=`wh-${o}-${c}`;
+ return `<section class="phead${im?'':' plain'}">${im?`<img class="par" data-k=".2" src="${im}" alt="${esc(nm(c))}">`:''}<div class="wrap">
+  <div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#working-holiday">Working Holiday</a>/<span>${esc(nm(o))} → ${esc(nm(c))}</span></div>
+  <p class="eyebrow" style="color:#ffb3a8">Working Holiday · ${esc(t.name)}</p><h1>Working Holiday en ${esc(nm(c))} con pasaporte de ${esc(nm(o))}.</h1>
+  <div class="verdict"><span class="lsq" style="background:#d98a1c"></span>Tu nacionalidad tiene acuerdo</div></div></section>
+ <section class="band" style="padding-top:56px"><div class="wrap rgrid"><div>
+  ${pass(o,c,true)}
+  <p class="badge ok" style="margin-top:26px">${check}Revisado en fuentes oficiales el ${isoDate(LV[c].checked)}</p>
+  <p class="lead">${esc(t.what||'')}</p>
+  ${m?`<div class="note"><b>Fondos</b>${esc(m)}</div>`:''}
+  <h2 class="h2s">Tu lista antes de irte</h2>
+  <div class="wchk" data-k="${key}">${reqs.map((r,i)=>`<label><input type="checkbox" data-i="${i}"><span>${esc(r)}</span></label>`).join('')}<p class="wprog"><b id="wDone">0</b> de ${reqs.length} listos<span class="bar"><i id="wBar"></i></span></p></div>
+  <h2 class="h2s">Calcula tu colchón</h2>
+  <div class="wcalc" id="wcalc"><p class="src" style="margin:0 0 14px">Tu estimación, en tu moneda.</p>
+   <div class="wgrid">${[['wv','Vuelo de ida'],['wt','Tasa del visado'],['ws','Seguro médico'],['wa','Primer mes de alojamiento'],['wf','Fondos que debes demostrar'],['we','Ahorro semanal trabajando allí']].map(([id,l])=>`<label for="${id}">${l}<input id="${id}" type="number" min="0" inputmode="decimal" placeholder="0"></label>`).join('')}</div>
+   <div class="wres"><div><span>Necesitas salir con</span><b class="num" id="wTot">0</b></div><div><span>Recuperas el gasto en</span><b class="num" id="wWk">—</b></div></div></div>
+  <h2 class="h2s">Cómo se pide</h2><p>${esc(t.how||'')}</p>
+  ${t.url?`<a class="official lvo" href="${esc(t.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(new URL(t.url).hostname.replace(/^www\./,''))}</small></span>${arrow}</a>`:''}
+  ${srcList(t.sources)}
+  <p class="src" style="margin-top:18px">Los cupos cambian cada año: confírmalos en la web oficial.</p>
+ </div><aside class="side">
+  <div class="box"><h3>Más puertas para ${esc(nm(o))}</h3>${others.length?others.map(x=>`<p style="margin:0 0 10px"><a class="arrow" style="border:0" href="${whLink(o,x)}">Working Holiday en ${esc(nm(x))}</a></p>`).join(''):'<p style="font-size:15px;color:var(--mute);margin:0">Este es tu único acuerdo en los países que cubrimos.</p>'}<p style="margin:14px 0 0"><a class="arrow" href="#working-holiday">Ver todas</a></p></div>
+  <div class="aff"><span class="lbl">Para tu viaje</span><h3 style="font-size:19px">eSIM para tus primeras semanas</h3><p style="font-size:15px;margin:0 0 12px;color:var(--mute)">Datos desde que aterrizas, mientras consigues una línea local.</p><p style="margin:0"><a class="arrow" href="#esim">Cómo elegir una eSIM ${arrow}</a></p></div>
+  <div class="box"><h3>También en ${esc(nm(c))}</h3><p style="margin:0 0 10px"><a class="arrow" style="border:0" href="#visados-${c.toLowerCase()}">Estudiar, trabajar o vivir en ${esc(nm(c))}</a></p><p style="margin:0"><a class="arrow" style="border:0" href="${pairLink(o,c)}">Viaje corto de turismo</a></p></div>
+ </aside></div></section>
+ ${mates.length?`<section class="band" style="padding-top:0"><div class="wrap"><h3 style="font-size:28px">Otros pasaportes con Working Holiday en ${esc(nm(c))}</h3><div class="chips" style="margin-top:16px">${mates.map(x=>`<a class="chip" href="${whLink(x,c)}">${esc(nm(x))}</a>`).join('')}</div></div></section>`:''}`}
+function whAfter(o,c){
+ const box=document.querySelector('.wchk');if(box){const k=box.dataset.k;let s=[];try{s=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){}
+  const upd=()=>{const all=[...box.querySelectorAll('input')];const n=all.filter(i=>i.checked).length;$('#wDone').textContent=n;$('#wBar').style.width=(n/all.length*100)+'%';box.classList.toggle('done',n===all.length)};
+  box.querySelectorAll('input').forEach(i=>{i.checked=s.includes(+i.dataset.i)});upd();
+  box.addEventListener('change',()=>{const v=[...box.querySelectorAll('input')].filter(i=>i.checked).map(i=>+i.dataset.i);try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}upd()})}
+ const cal=$('#wcalc');if(cal){const nf=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0});const v=id=>Math.max(0,parseFloat($('#'+id).value)||0);
+  cal.addEventListener('input',()=>{const cost=v('wv')+v('wt')+v('ws')+v('wa');const tot=cost+v('wf');$('#wTot').textContent=nf.format(tot);const w=v('we');$('#wWk').textContent=w>0?`${Math.ceil(cost/w)} semanas`:'—'})}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;const o=b.dataset.who;setOrigin(o);document.querySelectorAll('[data-who]').forEach(x=>x.setAttribute('aria-pressed',x===b));const el=$('#whxIn');if(el)el.innerHTML=fix(whxInner(o));document.querySelectorAll('.whm tbody tr').forEach(tr=>tr.classList.toggle('me',tr.dataset.o===o))});
+const miniSearch=(o,d)=>`<form id="mini"><label for="mO">Nacionalidad<select id="mO">${opt(origSorted,o)}</select></label><label for="mD">Destino<select id="mD">${opt(DESTS,d)}</select></label><button>Ver ficha ${arrow}</button></form>`;
+
+let filt='all',q='';
+function dirView(o){
+ const [c,t]=counts(o);
+ return `<section class="phead"><img src="img/es-barcelona.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Destinos</span></div><p class="eyebrow" style="color:#ffb3a8">Directorio de destinos</p><h1>Desde ${esc(nm(o))}, al mundo.</h1>
+  <p class="lead" style="color:#ffffffd0">Países sin ${VW(o)} y requisito de entrada para turismo en ${t} destinos con pasaporte de ${esc(nm(o))}.</p></div></section>
+  <section class="wrap band" style="padding-top:48px">
+   <div class="sh"><div><p class="eyebrow">Destacados</p><h2>Los más buscados desde ${esc(nm(o))}.</h2></div></div>
+   <div class="rail" style="margin-bottom:56px">${MOS.map(x=>x[0]).filter(x=>x!==o).map(x=>`<a class="ph" href="${pairLink(o,x)}"><img src="${img(x)}" alt="" loading="lazy"><h3>${esc(nm(x))}</h3>${label(o,x)}</a>`).join('')}</div>
+   <h2 style="font-size:clamp(28px,3vw,40px)">Países sin ${VW(o)} con pasaporte de ${esc(nm(o))}</h2>
+   <p style="max-width:70ch;margin:0 0 26px;color:var(--mute)">Con pasaporte de ${esc(nm(o))} puedes entrar por turismo <strong>sin ${VW(o)} en ${c.f||0} países</strong>${c.o?` y con visado a la llegada en ${c.o}`:''}. ${c.a?`${c.a} piden una autorización electrónica de viaje, `:''}${c.e?`${c.e} un visado electrónico `:''}${c.v?`y ${c.v} un visado tramitado antes de viajar`:''}. Abre la ficha de cada país para ver la estancia permitida, el precio oficial y el enlace a la web del gobierno.</p>
+   <div class="tools"><label for="dO">Nacionalidad<select id="dO">${opt(origSorted,o)}</select></label><label for="dq">Buscar destino<input id="dq" type="search" placeholder="Escribe un país" value="${esc(q)}"></label></div>
+   <div class="tabs" role="tablist" id="ftabs"><button role="tab" data-k="all" aria-selected="${filt==='all'}">Todos <em>${t}</em></button>${KEYS.filter(k=>c[k]).map(k=>`<button role="tab" data-k="${k}" aria-selected="${filt===k}"><i class="sq s-${k}"></i>${ST[k][0]} <em>${c[k]}</em></button>`).join('')}</div>
+   <table class="dt"><thead><tr><th>País</th><th>Requisito</th><th class="hide">Estancia sin visado</th><th class="hide">Ficha</th></tr></thead><tbody id="dir">${dirRows(o)}</tbody></table>
+   <p class="src" style="margin-top:28px">Datos orientativos: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. «Verificado» indica ficha con precio oficial comprobado.</p>
+  </section>`}
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+function dirRows(o){
+ const nq=fold(q.trim());
+ const rows=DESTS.filter(d=>d!==o).filter(d=>{const s=st(REQ[o][d]);return(filt==='all'||s[1]===filt)&&(!nq||fold(nm(d)).includes(nq))});
+ let L='',h='';
+ for(const d of rows){const n=nm(d),l=fold(n)[0].toUpperCase();if(l!==L){L=l;h+=`<tr class="L"><td colspan="4">${esc(l)}</td></tr>`}
+  const s=st(REQ[o][d]);const v=isVer(o,d);
+  h+=`<tr data-h="${pairLink(o,d)}"><td><a href="${pairLink(o,d)}">${esc(n)}</a></td><td><span class="req"><i class="sq s-${s[1]}"></i>${esc(ST[s[1]]?ST[s[1]][0]:s[0])}</span></td><td class="hide num">${s[2]?s[2]+' días':'—'}</td><td class="hide">${v?'<span class="vf">Verificado</span>':'<span class="src">Orientativo</span>'}</td></tr>`}
+ return h}
+function drawDir(o){
+ const el=$('#dir');if(!el)return;
+ el.innerHTML=fix(dirRows(o))||'<tr><td colspan="4">No hay países con ese filtro.</td></tr>';
+}
+
+function guidesView(){return `<section class="phead"><img src="img/avion.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Guías</span></div><p class="eyebrow" style="color:#ffb3a8">Guías Victyc</p><h1>Lo que cambia en visados, explicado.</h1><p class="lead" style="color:#ffffffd0">Novedades sobre autorizaciones y tasas, siempre con su fuente oficial.</p></div></section>
+ <section class="wrap band" style="padding-top:56px"><div class="gcards">${GUIDES.map(g=>`<a class="gcard rv" href="#guia-${g.id}"><div class="im"><img src="img/${GIMG[g.id]}.jpg" alt="" loading="lazy"></div><span class="meta">Guía · revisada el ${g.rev||REV}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></a>`).join('')}</div></section>`}
+function guideView(g){
+ const US=/visa-americana|ds-160|esta-precio/;const clu=US.test(g.id)?GUIDES.filter(x=>x!==g&&US.test(x.id)):[];
+ const others=[...clu,...GUIDES.filter(x=>x!==g&&!clu.includes(x))].slice(0,4);const dc=g.r[0].split('-')[1];
+ return `<section class="phead"><img src="img/${GIMG[g.id]}.jpg" alt="${esc(g.t)}"><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#guias">Guías</a></div><p class="eyebrow" style="color:#ffb3a8">Guía · revisada el ${g.rev||REV}</p><h1 style="font-size:clamp(36px,5vw,68px);max-width:20ch">${esc(g.t)}</h1></div></section>
+ <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post"><p class="lead">${esc(g.d)}</p>${g.b}${srcList(g.s)}<p class="src">Información orientativa. Verifica siempre en la web oficial.</p></article>
+ <aside class="side">${clu.length?`<div class="box"><h3>Todo sobre la visa americana</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${clu.map(x=>`<a href="#guia-${x.id}">${esc(x.t)}</a>`).join('')}</div></div>`:''}<div class="box"><h3>Fichas relacionadas</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${g.r.map(k=>{const [o,d]=k.split('-');const t=st(REQ[o][d]);return `<a href="${pairLink(o,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(o))} → ${esc(nm(d))}</a>`}).join('')}</div></div><div class="box mini"><h3>Consultar una ruta</h3>${miniSearch(origin,dc)}</div></aside></div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Sigue leyendo.</h2><a class="arrow" href="#guias">Todas las guías ${arrow}</a></div><div class="ed"><div>${others.slice(0,2).map(sideStory).join('')}</div><div>${others.slice(2).map(sideStory).join('')}</div></div></div></section>`}
+
+function textView(kind){
+ const T={
+ metodo:['Cómo trabajamos','img/es.jpg',`<p>Cada ficha combina dos tipos de información, y siempre te decimos cuál es cuál.</p><h2>Datos verificados</h2><p>Precios, validez y condiciones que hemos comprobado en la web oficial de un gobierno. Llevan la marca «Verificado», la fecha de revisión y el enlace a la fuente.</p><h2>Datos orientativos</h2><p>El requisito general de entrada para cada combinación de países sale de ${esc(DATASET)}. Lo marcamos como «Pendiente de verificar» hasta comprobarlo en una fuente oficial.</p><h2>Revisión periódica</h2><p>Cada día comprobamos de forma automática si han cambiado las páginas oficiales que citamos en las fichas. Cuando cambia un dato, corregimos la ficha y su fecha de revisión.</p><h2>Qué no hacemos</h2><p>No tramitamos visados, no representamos a nadie y no pedimos ni guardamos pasaportes, DNI ni datos de viaje.</p><h2>Fotografías</h2><p>Las fotografías proceden de Unsplash y se usan bajo la Licencia Unsplash.</p>`],
+ legal:['Aviso legal y privacidad',null,`<div class="note w"><b>Borrador</b>Pendiente de revisión por un abogado.</div><h2>Naturaleza de la web</h2><p>Victyc es una web de información general sobre requisitos de entrada. No es un organismo oficial, no presta servicios de tramitación y no actúa en representación de nadie.</p><h2>Responsabilidad</h2><p>La información es orientativa y puede cambiar sin aviso. Antes de viajar, comprueba siempre los requisitos en la web oficial del país de destino o de tu Ministerio de Exteriores. Victyc no se hace responsable de decisiones tomadas a partir de esta información.</p><h2>Privacidad</h2><p>No pedimos ni guardamos datos personales. Tu nacionalidad y tus listas de viaje se guardan solo en tu navegador para tu comodidad.</p><p>La web carga servicios de terceros, como Google Fonts y la red de afiliación Travelpayouts, que pueden recibir datos técnicos (por ejemplo, tu dirección IP) y usar cookies según sus propias políticas.</p><h2>Titular</h2><p>En cumplimiento de la Ley 34/2002 de servicios de la sociedad de la información, se informa de que el titular de esta web es Manel Díaz Salomó, con NIF 26650190K y domicilio en Carrer de l'Abat Marcet, 39, 08173 Sant Cugat del Vallès (Barcelona).</p><p>Correo de contacto: <a href="mailto:hola.victyc@outlook.com">hola.victyc@outlook.com</a>.</p>`],
+ afiliados:['Publicidad y afiliados',null,`<p>Victyc es gratuita y se mantiene con publicidad y con enlaces de afiliado.</p><h2>Cómo los marcamos</h2><p>Cualquier enlace a un servicio de pago, como seguros de viaje, eSIM o tramitación, aparece en bloques de «Empresas que recomendamos», separados de la información oficial, con un aviso de que podemos recibir una comisión si contratas.</p><h2>Qué no cambia nunca</h2><p>La web oficial y su precio aparecen siempre primero. Una comisión no modifica el contenido de ninguna ficha.</p><h2>Con quién trabajamos</h2><p>Victyc forma parte de la red de afiliación Travelpayouts, que puede añadir enlaces de afiliado a servicios de viaje. Cuando un enlace a un proveedor de eSIM, seguros o actividades es de afiliado, lo indicamos con ese aviso y el enlace lleva la marca rel="sponsored".</p><h2>Cookies</h2><p>Los enlaces de afiliado usan cookies del proveedor para atribuir la compra. Victyc no guarda datos personales.</p>`]};
+ const [t,im,b]=T[kind];
+ return `<section class="phead${im?'':' plain'}">${im?`<img src="${im}" alt="">`:''}<div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>${t}</span></div><h1>${t}</h1></div></section><section class="wrap band" style="padding-top:56px"><article class="post">${b}</article></section>`}
+
+/* eSIM */
+const RLAH=new Set([...EU,'IS','LI','NO','UA','MD']);
+const RLAH_URL='https://digital-strategy.ec.europa.eu/en/faqs/roaming-questions-answers';
+// aff: enlace de afiliado cuando el programa esté aprobado; mientras sea null se enlaza la web normal, sin comisión.
+const ESIM_P=[
+ {id:'airalo',n:'Airalo',url:'https://www.airalo.com/es',aff:'https://airalo.tpx.lu/V6V9t72v',src:'https://www.airalo.com/es',k:'Paquetes por país, región o todo el mundo',pts:['Más de 200 destinos','Paquetes locales, regionales y globales, también ilimitados','App para iOS y Android para comprar y recargar']},
+ {id:'holafly',n:'Holafly',url:'https://esim.holafly.com/es/',aff:null,src:'https://esim.holafly.com/es/',k:'Datos ilimitados por días',pts:['Más de 200 destinos','Plan ilimitado con opción de compartir internet (límite según días)','Soporte por chat las 24 horas']},
+ {id:'saily',n:'Saily',url:'https://saily.com/',aff:'https://saily.tpx.lu/HxCxPGOo',src:'https://saily.com/',k:'De 1 GB a ilimitado, de Nord Security',pts:['Más de 200 destinos','Planes de 1 GB a ilimitado','Bloqueo de webs maliciosas y anuncios; número de EE. UU. opcional']},
+ {id:'simbye',n:'Simbye',url:'https://simbye.com/',aff:'https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3195661&ued=https%3A%2F%2Fsimbye.com%2F',src:'https://simbye.com/',k:'eSIM con datos y, si quieres, número de teléfono',pts:['Más de 190 países','Planes de datos, también ilimitados','eSIM con número para llamadas y SMS, y números virtuales']},
+ {id:'jambosim',n:'JamboSim',url:'https://jambosim.com/',aff:'https://connect.jambosim.com/c/?si=21847&li=1920005&wi=463714&ws=&dl=',src:'https://jambosim.com/',k:'Paquetes de datos por región',pts:['Paquetes para Europa, Norteamérica y todo el mundo','Global+ incluye llamadas y SMS','Web en español; empresa de Países Bajos']},
+ // eSIM FOX: solo en español hasta confirmar en Awin que la comisión es en EUR
+ {id:'esimfox',n:'eSIM FOX',url:'https://esimfox.com/es',aff:'https://www.awin1.com/cread.php?awinmid=66920&awinaffid=3195661&ued=https%3A%2F%2Fesimfox.com%2Fes',src:'https://esimfox.com/es',k:'Planes por país, región o todo el mundo',pts:['Más de 190 destinos','Planes regionales y mundiales, también ilimitados (velocidad reducida tras el límite diario)','Web en español, con planes desde 1,99 €']}];
+const esimA=(p,cls='btn')=>`<a class="${cls}" href="${esc(p.aff||p.url)}" rel="${p.aff?'sponsored ':''}noopener" target="_blank">${esc(p.n)}</a>`;
+const AFL=()=>ESIM_P.some(p=>p.aff)?'Empresas que recomendamos':'Servicios no oficiales';
+const kitBtn=p=>`<a class="kbtn" href="${esc(p.aff||p.url)}" rel="${p.aff?'sponsored ':''}noopener" target="_blank"><b>${esc(p.n)}</b><small>${p.aff?'Ver planes':'web del proveedor'}</small>${arrow}</a>`;
+const bars='<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+const TQ_ES='https://www.awin1.com/cread.php?awinmid=12426&awinaffid=3195661&ued=';
+// Welcome Pickups (Travelpayouts, proyecto Victyc 622915, subID ruta)
+const WP_ES='https://tpx.lu/xhotVhPL';
+// Flibco (Awin, EUR): autobuses al aeropuerto, solo en los países donde opera
+const FLIBCO='https://www.awin1.com/cread.php?awinmid=53945&awinaffid=3195661&ued='+encodeURIComponent('https://www.flibco.com/es');
+const FLIBCO_C=new Set(['GB','IT','BE','NL','LU','FR','DE']);
+// Shorts de YouTube (@victyc) por ruta: clave ORIGEN-DESTINO → [id, título]
+const SHORTS={'ES-GB':['UVB2WRNwDkM','¿Puedo ir a Reino Unido con el DNI?']};
+const shortVid=k=>SHORTS[k]?`<h2 class="h2s">En 20 segundos</h2><div class="ytsh"><iframe src="https://www.youtube-nocookie.com/embed/${SHORTS[k][0]}?rel=0" title="${esc(SHORTS[k][1])}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`:'';
+const tiq=d=>`<div class="tq rv"><div><p class="eyebrow">Al llegar</p><h3>Qué hacer en ${esc(nm(d))}</h3><p>Entradas, actividades y traslados con reserva en línea.</p></div><div><span class="afl">Te recomendamos</span><a class="kbtn" href="${TQ_ES+encodeURIComponent('https://www.tiqets.com/es/search?q='+nm(d))}" rel="sponsored noopener" target="_blank"><b>Tiqets</b><small>Ver actividades</small>${arrow}</a><a class="kbtn" href="${WP_ES}" rel="sponsored noopener" target="_blank"><b>Welcome Pickups</b><small>Traslado del aeropuerto, según ciudad</small>${arrow}</a>${FLIBCO_C.has(d)?`<a class="kbtn" href="${FLIBCO}" rel="sponsored noopener" target="_blank"><b>Flibco</b><small>Autobús al aeropuerto</small>${arrow}</a>`:''}<p class="kn">Podemos recibir una comisión si contratas, sin coste para ti.</p></div></div>`;
+function kit(o,d,cls=''){
+ if(o==='ES'&&d&&RLAH.has(d))return `<div class="kit soft ${cls} rv">${bars}<div class="kt"><p class="eyebrow">Para tu viaje</p><h3>En ${esc(nm(d))} navegas como en casa</h3><p>Con línea española no pagas roaming. ¿Sales de la UE después?</p><a class="arrow" href="#esim">Ver eSIM para otros destinos ${arrow}</a></div></div>`;
+ const pick=ESIM_P.filter(p=>p.aff);
+ return `<div class="kit ${cls} rv">${bars}<div class="kt"><p class="eyebrow">Para tu viaje</p><h3>${d?`Aterriza en ${esc(nm(d))} con internet`:'Internet desde que aterrizas'}</h3><p>Instala la eSIM antes de salir. Sin roaming ni cambiar de número.</p></div>
+ <div class="kb"><span class="afl">${AFL()}</span><div class="kbs">${(pick.length?pick:ESIM_P).map(kitBtn).join('')}</div><a class="kcalc" href="#esim">¿Cuántos datos necesito? ${arrow}</a>${pick.length?`<p class="kn">Podemos recibir una comisión si contratas, sin coste para ti.</p>`:''}</div></div>`}
+function esimBox(o,d){
+ const home=o==='ES'&&RLAH.has(d);
+ return `<div class="aff"><span class="lbl">${ESIM_P.some(p=>p.aff)?'Empresas que recomendamos':'Servicios no oficiales'}</span><h3 style="font-size:19px">Internet en ${esc(nm(d))}</h3><p style="font-size:15px;margin:0 0 12px;color:var(--mute)">${home?`Con una línea española, en ${esc(nm(d))} navegas como en casa (roaming UE). Solo necesitas eSIM si gastas muchos datos.`:`${o==='ES'&&d==='GB'?'La regla de roaming de la UE no cubre el Reino Unido. ':''}Una eSIM de datos suele salir más barata que el roaming de tu operador.`}</p><p style="margin:0"><a class="arrow" href="#esim">Cómo elegir una eSIM ${arrow}</a></p></div>`}
+function esimView(){
+ const lbl=ESIM_P.some(p=>p.aff)?'Empresas que recomendamos':'Servicios no oficiales';
+ const cards=ESIM_P.map(p=>`<div class="pcard rv"><h3>${esc(p.n)}</h3><p class="k">${esc(p.k)}</p><ul>${p.pts.map(x=>`<li>${check}<span>${esc(x)}</span></li>`).join('')}</ul>${esimA(p,'arrow')}</div>`).join('');
+ const yn=(k,t,d,c='')=>`<div class="ync ${c} rv"><i>${ico(k)}</i><b>${t}</b><span>${d}</span></div>`;
+ return `<section class="phead"><img src="img/avion.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#herramientas">Herramientas</a>/<span>eSIM</span></div><p class="eyebrow" style="color:#ffb3a8">Antes de viajar</p><h1>eSIM: internet desde que aterrizas.</h1><p class="lead" style="color:#ffffffd0">Sin cambiar de tarjeta ni de número.</p></div></section>
+ <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post vis">
+ <p class="lead">Una SIM digital: la compras en línea, escaneas un QR y tienes datos al llegar.</p>
+ <h2>¿Te hace falta?</h2>
+ <div class="yn">${yn('no','Línea española en la UE','No. Navegas como en casa en la UE, Islandia, Liechtenstein, Noruega, Ucrania y Moldavia.','n')}${yn('ok','Fuera de esa zona','Sí suele compensar. Incluye el Reino Unido y cualquier línea de Latinoamérica.','y')}</div>
+ <h2>¿Tu móvil es compatible?</h2>
+ <div class="yn t3">${yn('phone','iPhone','Ajustes › General › Información. ¿Ves «EID»? Vale.')}${yn('phone','Android','Marca <b>*#06#</b>. ¿Sale un «EID»? Vale.')}${yn('lock','Móvil libre','Si está bloqueado a un operador, no sirve.')}</div>
+ <h2>Instálala en 4 pasos</h2>
+ ${stepCards(['wifi|Antes de salir|Instálala con wifi','sim|Solo para datos|Tu SIM sigue para llamadas y SMS','go|Itinerancia|Actívala en la eSIM, apágala en tu SIM','ok|No la borres|Hasta volver a casa'])}
+ <h2>Compara</h2>
+ <p class="afl">${lbl}</p>
+ <div class="pcards">${cards}</div>
+ <p class="src">Datos de las webs de cada proveedor, consultadas el 21/12/2026. Los precios cambian: compruébalos en su web.</p>
+ ${srcList([['Comisión Europea: roaming, preguntas y respuestas',RLAH_URL],...ESIM_P.map(p=>[p.n,p.src])])}
+ <p class="src">${ESIM_P.some(p=>p.aff)?'Algunos enlaces son de afiliado: si compras, Victyc recibe una comisión sin coste para ti. ':''}<a href="#afiliados">Cómo se financia Victyc</a>.</p>
+ </article>
+ <aside class="side"><div class="aff"><span class="lbl">${lbl}</span><h3 style="font-size:19px">Ver planes</h3><div style="display:grid;gap:10px">${ESIM_P.map(p=>esimA(p,'arrow')).join('')}</div><p class="kn">Podemos recibir una comisión si contratas, sin coste para ti.</p></div><div class="box mini"><h3>Requisitos de entrada</h3>${miniSearch(origin,'US')}</div></aside></div></section>`}
+
+/* movimiento */
+let pars=[];
+const hdr=$('#top');
+const onScroll=()=>{hdr.classList.toggle('solid',scrollY>40);const y=scrollY;if(y<1100)pars.forEach(p=>p.style.transform=`translateY(${y*p.dataset.k}px) scale(1.04)`)};
+let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{onScroll();tick=false})},{passive:true});
+
+function viewFor(h){
+ let html,view='inicio',after=null,title='',desc='';
+ let m;const bc=becasFor(h);if(bc)return bc;
+ if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&DESTS.includes(d)&&o!==d){setOrigin(o);html=route(o,d);view='';}}
+ else if(m=h.match(/^destinos(?:-([a-z]{2}))?$/)){const o=m[1]?m[1].toUpperCase():origin;if(REQ[o]){setOrigin(o);html=dirView(o);view='destinos';after=()=>drawDir(o)}}
+ else if(h==='working-holiday'){html=whHub();view='visados'}
+ else if(m=h.match(/^wh-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),c=m[2].toUpperCase();if(LV[c]&&lvEl(c,o)){html=whPage(o,c);view='visados';after=()=>whAfter(o,c)}}
+ else if(h==='visados'){html=lvHub();view='visados';after=()=>drawLv()}
+ else if(m=h.match(/^visados-([a-z]{2})$/)){const c=m[1].toUpperCase();if(LV[c]){html=lvView(c);view='visados';after=()=>{const po=$('#lvPO');if(po&&po.value!==origin){po.value=origin;$('#lvPR').innerHTML=fix(lvPass(c,origin))}const a=location.hash.slice(1);const el=BASE&&a&&document.getElementById(a);if(el){el.open=true;setTimeout(()=>el.scrollIntoView({block:'start'}),60)}}}}
+ else if(h==='guias'){html=guidesView();view='guias'}
+ else if(m=h.match(/^guia-([a-z0-9-]+)$/)){if(G[m[1]]){html=guideView(G[m[1]]);view='guias'}}
+ else if(h==='blog'){html=blogView();view='blog'}
+ else if(m=h.match(/^blog-tema-([a-z]+)$/)){if(BCATS[m[1]]){html=blogView(m[1]);view='blog'}}
+ else if(m=h.match(/^blog-([a-z0-9-]+)$/)){if(BP[m[1]]){html=postView(BP[m[1]]);view='blog';after=()=>bindProg()}}
+ else if(['metodo','legal','afiliados'].includes(h)){html=textView(h);view=h==='metodo'?'metodo':''}
+ else if(h==='esim'){html=esimView();view='herramientas'}
+ else if(h==='herramientas'){html=toolsView();view='herramientas'}
+ else if(h==='calculadora-schengen'){html=calcView();view='herramientas';after=()=>{addStay(-40,-30);addStay(-10,-3);calc()}}
+ else if(h==='comparar'){html=cmpView();view='herramientas';after=()=>drawCmp()}
+ if(!html){html=home();view='inicio';after=()=>paintHome(origin)}
+ return {html,view,after};
+}
+function meta(h){let m;const T=' | Victyc';const bm=becasMeta(h);if(bm)return bm;
+ if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c),p=getProg(o,d,s,c),pr=PAIR[o+'-'+d],v=pr&&pr.facts?pr:p;
+  return [`De ${nm(o)} a ${nm(d)}: ${v?v.name:s[0]}${T}`,`Requisitos para viajar de ${nm(o)} a ${nm(d)}: ${v?v.full:s[0]}.${(()=>{const f=v&&v.facts.find(x=>/tasa|precio|coste|gratu/i.test(x[1]));return f?' Precio oficial: '+f[0]+'.':''})()} Pasos, documentos y enlace a la web oficial.`]}}
+ if(m=h.match(/^destinos-([a-z]{2})$/)){const o=m[1].toUpperCase();if(REQ[o]){const c=counts(o)[0];return [`Países sin ${VW(o)} con pasaporte de ${nm(o)}: lista de ${DESTS.length-1} destinos${T}`,`Con pasaporte de ${nm(o)} entras sin ${VW(o)} en ${c.f||0} países. Lista completa de ${DESTS.length-1} destinos: sin ${VW(o)}, autorización electrónica, e-Visa o visado obligatorio.`]}}
+ if(m=h.match(/^guia-(.+)$/)){const g=G[m[1]];if(g)return [g.t+T,g.d]}
+ if(m=h.match(/^blog-tema-(.+)$/)){if(BCATS[m[1]])return [`${BCATS[m[1]]}: artículos del blog${T}`,`Artículos de Victyc sobre ${BCATS[m[1]].toLowerCase()}: consejos y datos para viajeros hispanohablantes, con fuentes oficiales.`]}
+ if(m=h.match(/^blog-(.+)$/)){const p=BP[m[1]];if(p)return [p.t+T,p.d]}
+ if(m=h.match(/^visados-([a-z]{2})$/)){const c=m[1].toUpperCase();if(LV[c])return [`Visados para estudiar, trabajar o vivir en ${nm(c)}${T}`,`${LV[c].types.map(t=>LV_T[t.id]).join(', ')}: requisitos, tasas oficiales y web de cada visado de larga estancia en ${nm(c)}.`]}
+ if(h==='working-holiday')return [`Working Holiday para hispanohablantes: qué países tienen acuerdo con el tuyo${T}`,`Programas de vacaciones y trabajo en ${WH_D.length} países para pasaportes de ${WH_O.map(nm).join(', ')}: edad, cupo y tasa oficial.`];
+ if(m=h.match(/^wh-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),c=m[2].toUpperCase();if(LV[c]&&lvEl(c,o)){const p=(WH_P[c]||{})[o]||[];return [`Working Holiday en ${nm(c)} con pasaporte de ${nm(o)}: requisitos y cupo${T}`,`Visado de vacaciones y trabajo en ${nm(c)} para ${nm(o)}${p[0]?': '+p[0]:''}${p[1]?', cupo '+p[1]:''}. Requisitos, tasa oficial, calculadora y enlace a la web oficial.`]}}
+ if(h==='visados')return [`Visados para estudiar, trabajar o vivir en el extranjero${T}`,`Visados de estudios, trabajo, nómada digital, Working Holiday y residencia en ${LV_C.length} países, con fuentes oficiales.`];
+ const F={esim:['eSIM para viajar: cuándo compensa y cómo elegirla','Qué es una eSIM, cuándo te ahorra dinero frente al roaming, cómo comprobar si tu móvil es compatible y comparativa de Airalo, Holafly y Saily.'],blog:['Blog de viajes y visados','Consejos, documentos, datos y novedades para viajeros hispanohablantes, siempre con su fuente oficial.'],destinos:['Directorio de destinos por pasaporte','Requisitos de entrada en cada país del mundo para viajeros hispanohablantes.'],guias:['Guías de visados y autorizaciones de viaje','Novedades sobre ESTA, ETA, eTA, ETIAS y visados, con fuentes oficiales.'],herramientas:['Herramientas gratuitas para viajeros','Calculadora Schengen 90/180, comparador de pasaportes y directorio de destinos.'],'calculadora-schengen':['Calculadora Schengen 90/180 días','Calcula cuántos días te quedan en el espacio Schengen según la regla de 90 días en 180.'],comparar:['Comparar pasaportes','Compara dos nacionalidades hispanohablantes y mira adónde entra cada una sin visado.'],metodo:['Cómo trabajamos','Fuentes oficiales, datos verificados y datos orientativos en Victyc.'],legal:['Aviso legal y privacidad','Aviso legal y política de privacidad de Victyc.'],afiliados:['Publicidad y afiliados','Cómo se financia Victyc y cómo marcamos los enlaces de afiliado.']};
+ if(F[h])return [F[h][0]+T,F[h][1]];
+ return ['Victyc · Requisitos de entrada y visados para viajeros hispanohablantes','Qué visado o autorización necesitas para viajar desde cualquier país hispanohablante: precios oficiales verificados, pasos y enlace a la web del gobierno.']}
+function render(){
+ if(BASE&&location.hash.length>1&&/^#[a-z0-9-]+$/.test(location.hash)&&P2H(location.pathname)==='inicio'){location.replace(H2P(location.hash.slice(1)));return}
+ const h=BASE?P2H(location.pathname):(location.hash.slice(1)||'inicio');
+ const {html,view,after}=viewFor(h);const [t]=meta(h);document.title=t;
+ const app=$('#app');app.className='view';app.innerHTML=fix(html);
+ document.querySelectorAll('nav.main a[data-v]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===view));
+ hdr.classList.remove('open');$('#burger').setAttribute('aria-expanded','false');closeMenus();
+ bindPass();if(after)after();
+ pars=[...document.querySelectorAll('.par')];
+ window.scrollTo({top:0,behavior:'instant'});onScroll();
+}
+function closeMenus(except){document.querySelectorAll('.dd').forEach(d=>{if(d!==except){d.classList.remove('on');const b=d.querySelector('.ddt');if(b)b.setAttribute('aria-expanded','false')}})}
+
+document.addEventListener('submit',e=>{if(e.target.id==='calcF'){e.preventDefault();return}if(e.target.id==='mini'){e.preventDefault();const o=$('#mO').value,d=$('#mD').value;if(o!==d)go(pairLink(o,d))}});
+document.addEventListener('change',e=>{
+ if(e.target.id==='dO'){go('destinos-'+e.target.value.toLowerCase())}
+ if(e.target.id==='cA'||e.target.id==='cB')drawCmp();
+ if(e.target.closest('#calcF'))calc();
+ if(e.target.id==='mosO'||e.target.id==='pwO'){setOrigin(e.target.value);const s=$('#selO');if(s){s.value=e.target.value;s.dispatchEvent(new Event('change'))}else paintHome(e.target.value)}
+});
+document.addEventListener('input',e=>{if(e.target.id==='dq'){q=e.target.value;drawDir(origin)}if(e.target.closest('#calcF'))calc()});
+document.addEventListener('click',e=>{
+ const ja=e.target.closest('a[data-a]');if(ja){const t=document.getElementById(ja.dataset.a);if(t){e.preventDefault();t.open=true;t.scrollIntoView({behavior:'smooth',block:'start'});if(BASE)history.replaceState(null,'','#'+t.id)}return}
+ const b=e.target.closest('#ftabs button');if(b){filt=b.dataset.k;document.querySelectorAll('#ftabs button').forEach(x=>x.setAttribute('aria-selected',x===b));drawDir(origin)}
+ const tr=e.target.closest('tr[data-h]');if(tr&&!e.target.closest('a'))go(tr.dataset.h);
+ const dd=e.target.closest('.ddt');if(dd){const p=dd.parentElement;const on=!p.classList.contains('on');closeMenus(p);p.classList.toggle('on',on);dd.setAttribute('aria-expanded',on);return}
+ if(e.target.closest('.menu a')){hdr.classList.add('closing');setTimeout(()=>hdr.classList.remove('closing'),400)}
+ const add=e.target.closest('#addStay');if(add){addStay();calc()}
+ const rm=e.target.closest('.stay button');if(rm){rm.closest('.stay').remove();calc()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+let progEl=null;function bindProg(){progEl=$('#rprog');updProg()}
+function updProg(){if(!progEl||!progEl.isConnected)return;const a=document.querySelector('article.post');if(!a)return;const r=a.getBoundingClientRect(),t=r.height-innerHeight*.6;progEl.style.transform=`scaleX(${Math.min(1,Math.max(0,-r.top/(t>0?t:1)))})`}
+addEventListener('scroll',updProg,{passive:true});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-toc]');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+
+$('#burger').addEventListener('click',()=>{const o=hdr.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
+$('#mDest').innerHTML=['US','JP','FR','PE','GB','MX'].map(d=>`<a href="${pairLink(origin==='ES'&&d==='ES'?'MX':origin,d)}" data-d="${d}"><img src="${img(d)}" alt="" loading="lazy"><span>${esc(nm(d))}</span></a>`).join('');
+$('#mOrig').innerHTML=origSorted.map(o=>`<a href="#destinos-${o.toLowerCase()}">Viajar desde ${esc(nm(o))}</a>`).join('');
+$('#mLv').innerHTML=LV_C.map(c=>`<a href="#visados-${c.toLowerCase()}">${esc(nm(c))}</a>`).join('');
+$('#fLv').innerHTML=LV_C.map(c=>`<a href="#visados-${c.toLowerCase()}">${esc(nm(c))}</a>`).join('');
+$('#mGuides').innerHTML=GUIDES.map(g=>`<a href="#guia-${g.id}">${esc(g.t)}</a>`).join('');
+$('#fOrig').innerHTML=origSorted.slice(0,10).map(o=>`<a href="#destinos-${o.toLowerCase()}">${esc(nm(o))}</a>`).join('');
+$('#fOrig2').innerHTML=origSorted.slice(10).map(o=>`<a href="#destinos-${o.toLowerCase()}">${esc(nm(o))}</a>`).join('');
+$('#mBlog').innerHTML=Object.entries(BCATS).map(([k,v])=>`<a href="#blog-tema-${k}">${esc(v)}</a>`).join('');
+$('#mBlogP').innerHTML=POSTS.slice(0,4).map(p=>`<a href="#blog-${p.id}">${esc(p.t)}</a>`).join('');
+$('#fGuides').innerHTML=GUIDES.map(g=>`<a href="#guia-${g.id}">${esc(g.t.split(':')[0])}</a>`).join('');
+
+/* herramientas */
+const toolCards=()=>`<div class="tools2">
+ <a class="tool rv" href="#calculadora-schengen"><div><i class="tico">${ico('calc')}</i><p class="eyebrow">Europa</p><h3>Calculadora Schengen 90/180</h3><p>¿Cuántos días te quedan en Europa?</p></div><span class="arrow">Calcular ${arrow}</span></a>
+ <a class="tool rv" href="#comparar"><div><i class="tico">${ico('cmp')}</i><p class="eyebrow">Pasaportes</p><h3>Comparar pasaportes</h3><p>Dos pasaportes, frente a frente.</p></div><span class="arrow">Comparar ${arrow}</span></a>
+ <a class="tool rv" href="#esim"><div><i class="tico">${ico('sim')}</i><p class="eyebrow">Conectividad</p><h3>eSIM para viajar</h3><p>Internet desde que aterrizas.</p></div><span class="arrow">Ver guía ${arrow}</span></a>
+ <a class="tool rv" href="#destinos"><div><i class="tico">${ico('list')}</i><p class="eyebrow">Directorio</p><h3>${DESTS.length} destinos por pasaporte</h3><p>Busca cualquier país.</p></div><span class="arrow">Ver destinos ${arrow}</span></a>
+</div>`;
+function toolsView(){return `<section class="phead"><img src="img/es.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Herramientas</span></div><p class="eyebrow" style="color:#ffb3a8">Herramientas gratuitas</p><h1>Planifica tu viaje sin sorpresas.</h1></div></section>
+ <section class="wrap band" style="padding-top:56px">${toolCards()}</section>`}
+
+const SCH_URL='https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en';
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pd=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmt=d=>d.toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});
+let sid=0;
+function addStay(a,b){const L=$('#stays');if(!L)return;const t=new Date();const i=sid++;
+ L.insertAdjacentHTML('beforeend',`<div class="stay"><label for="sa${i}">Entrada<input type="date" id="sa${i}" value="${a!=null?ymd(addD(t,a)):''}"></label><label for="sb${i}">Salida<input type="date" id="sb${i}" value="${b!=null?ymd(addD(t,b)):''}"></label><button type="button" aria-label="Quitar estancia">×</button></div>`)}
+function calcView(){return `<section class="phead"><img src="img/fr.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#herramientas">Herramientas</a>/<span>Calculadora Schengen</span></div><p class="eyebrow" style="color:#ffb3a8">Herramienta gratuita</p><h1>Calculadora Schengen 90/180.</h1><p class="lead" style="color:#ffffffd0">Si entras en Europa sin visado, puedes quedarte un máximo de 90 días en cualquier periodo de 180. Calcula cuántos te quedan.</p></div></section>
+ <section class="wrap band" style="padding-top:56px"><div class="calc">
+  <form id="calcF">
+   <label class="field" for="ctrl">Fecha de control (el día que quieres comprobar)<input type="date" id="ctrl" value="${ymd(new Date())}"></label>
+   <h3 style="margin-top:24px">Tus estancias en el espacio Schengen</h3>
+   <div id="stays"></div>
+   <p style="margin-top:16px"><button type="button" class="btn" id="addStay">+ Añadir estancia</button></p>
+   <details class="acc" style="margin-top:30px"><summary>Cómo se calcula<i aria-hidden="true"></i></summary><div class="body"><p>El máximo es de 90 días en cualquier periodo de 180 días. El periodo se cuenta hacia atrás desde la fecha de control, y los días de entrada y de salida cuentan como días de estancia.</p><p>Herramienta orientativa. Para un cálculo oficial usa la <a href="${SCH_URL}" rel="noopener">calculadora de la Comisión Europea</a>.</p></div></details>
+   <h3 style="margin-top:30px">La regla, en 20 segundos</h3><div class="ytsh"><iframe src="https://www.youtube-nocookie.com/embed/vE-jM5cuob8?rel=0" title="¿Cuántos días puedes estar en Europa? La regla 90/180" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+   <p class="src" style="margin-top:16px">Ejemplo precargado con dos viajes recientes: cambia las fechas por las tuyas.</p>
+  </form>
+  <div class="result" aria-live="polite"><p style="margin:0 0 6px">Días disponibles en la fecha de control</p><div class="n num" id="rLeft">90</div><p id="rUsed" style="margin-top:10px"></p>
+   <div class="days" id="rDays" aria-hidden="true"></div><p class="src" style="color:#9a978f;margin:0">Los últimos 180 días hasta la fecha de control. En rojo, días en Schengen.</p>
+   <p id="rMsg" style="margin:18px 0 0;color:#fff;font-weight:600"></p></div>
+ </div></section>`}
+function calc(){
+ const c=pd($('#ctrl')&&$('#ctrl').value);if(!c)return;const start=addD(c,-179);const used=new Set();
+ document.querySelectorAll('.stay').forEach(r=>{const [a,b]=[...r.querySelectorAll('input')].map(i=>pd(i.value));if(!a||!b||b<a)return;for(let d=new Date(a);d<=b;d=addD(d,1)){if(d>=start&&d<=c)used.add(ymd(d))}});
+ const u=used.size,left=Math.max(0,90-u);
+ $('#rLeft').textContent=left;$('#rUsed').textContent=`Has usado ${u} de 90 días entre el ${fmt(start)} y el ${fmt(c)}.`;
+ let h='';for(let i=0;i<180;i++){const d=addD(start,i);h+=`<i class="${used.has(ymd(d))?'u':''}${i===179?' t':''}"></i>`}$('#rDays').innerHTML=h;
+ $('#rMsg').textContent=u>90?`Superas el máximo en ${u-90} días.`:(left===0?'No te quedan días disponibles en esa fecha.':'Puedes estar en Schengen en esa fecha.');
+ $('#rMsg').style.color=u>90?'#ff8f80':'#fff';
+}
+
+function cmpView(){const b=origin==='MX'?'ES':'MX';return `<section class="phead"><img src="img/us-skyline.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#herramientas">Herramientas</a>/<span>Comparar pasaportes</span></div><p class="eyebrow" style="color:#ffb3a8">Herramienta gratuita</p><h1>Comparar pasaportes.</h1><p class="lead" style="color:#ffffffd0">Elige dos nacionalidades y mira adónde puede viajar cada una sin visado previo.</p></div></section>
+ <section class="wrap band" style="padding-top:56px">
+  <div class="tools"><label for="cA">Pasaporte A<select id="cA">${opt(origSorted,origin)}</select></label><label for="cB">Pasaporte B<select id="cB">${opt(origSorted,b)}</select></label></div>
+  <div class="cmpx" id="cmpTop"></div>
+  <h2 style="font-size:clamp(26px,3vw,38px)" id="cmpH"></h2>
+  <table class="dt"><thead><tr><th>Destino</th><th id="thA"></th><th id="thB"></th></tr></thead><tbody id="cmpRows"></tbody></table>
+  <p class="src" style="margin-top:24px">Datos orientativos: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>.</p>
+ </section>`}
+const easy=k=>k==='f'||k==='o';
+function drawCmp(){
+ const a=$('#cA').value,b=$('#cB').value;const ca=counts(a)[0],cb=counts(b)[0];
+ const fa=(ca.f||0)+(ca.o||0),fb=(cb.f||0)+(cb.o||0);
+ $('#cmpTop').innerHTML=[[a,fa],[b,fb]].map(([o,n])=>`<div class="col"><span class="meta">${esc(nm(o))}</span><b class="num">${n}</b><span class="src">destinos sin visado previo</span></div>`).join('');
+ const diff=DESTS.filter(d=>d!==a&&d!==b&&st(REQ[a][d])[1]!==st(REQ[b][d])[1]).sort((x,y)=>coll.compare(nm(x),nm(y)));
+ $('#cmpH').textContent=`${diff.length} destinos con requisitos distintos`;
+ $('#thA').textContent=nm(a);$('#thB').textContent=nm(b);
+ const cell=(o,d)=>{const s=st(REQ[o][d]);return `<td><a href="${pairLink(o,d)}" class="req" style="font-weight:500"><i class="sq s-${s[1]}"></i>${esc(short[s[1]]==='Sin visado'&&s[2]?s[2]+' días sin visado':ST[s[1]]?ST[s[1]][0]:s[0])}</a></td>`};
+ $('#cmpRows').innerHTML=fix(diff.map(d=>`<tr><td><strong>${esc(nm(d))}</strong></td>${cell(a,d)}${cell(b,d)}</tr>`).join(''));
+}
+
+if(BASE)document.querySelectorAll('header a[href^="#"],footer a[href^="#"]').forEach(a=>a.setAttribute('href',H2P(a.getAttribute('href').slice(1))));
+if(BASE)document.querySelectorAll('header img,footer img').forEach(i=>{const s=i.getAttribute('src');if(s&&s.startsWith('img/'))i.setAttribute('src',BASE+s)});
+if(!BASE)addEventListener('hashchange',render);
+window.__V={viewFor:h=>fix(viewFor(h).html),meta,H2P,ORIG,DESTS,GUIDES,dateOf:h=>{const g=h.startsWith('guia-')&&G[h.slice(5)];if(g)return (g.rev||REV).split('/').reverse().join('-');const b=h.startsWith('blog-')&&BP[h.slice(5)];return b?b.f:null},LV_C,WH:WH_D.flatMap(c=>WH_O.filter(o=>lvEl(c,o)).map(o=>`wh-${o.toLowerCase()}-${c.toLowerCase()}`)),POSTS:POSTS.map(p=>({id:p.id,t:p.t,d:p.d,f:p.f,img:p.img})),BCATS,BECAS:BC_HASH()};
+if(!window.VICTYC_BUILD)render();
+
+/* Victyc · capa interactiva: pasaje animado y lista de viaje en las fichas,
+   calculadora de datos en la página de eSIM, cinta de rutas en el inicio
+   y pequeños detalles de movimiento. Todo se añade después de pintar la vista. */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hl=h=>BASE?H2P(h):'#'+h;
+const curHash=()=>BASE?P2H(location.pathname):(location.hash.slice(1)||'inicio');
+const fxPlane='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 15.5v-2l-8-5V3.3a1.5 1.5 0 0 0-3 0v5.2l-8 5v2l8-2.5v5.3l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5v-5.3z"/></svg>';
+
+/* Pasaje de embarque en la cabecera de cada ficha */
+function boardingPass(o,d,s){
+ const ph=document.querySelector('#app .phead .wrap');if(!ph||ph.querySelector('.bpass'))return;
+ const tag={f:'Sin visado',a:'Autorización online',e:'e-Visa',o:'Visado a la llegada',v:'Visado',n:'No admitida',x:'—'}[s[1]]||'';const tg=d==='CA'&&s[1]==='v'&&CAX_SET.has(o)?'Visado o eTA':tag;
+ const el=document.createElement('div');el.className='bpass';el.setAttribute('aria-hidden','true');
+ el.innerHTML=`<div class="bp-c"><small>Desde</small><b>${esc(o)}</b><span>${esc(nm(o))}</span></div>
+ <div class="bp-line"><i class="bp-plane">${fxPlane}</i></div>
+ <div class="bp-c"><small>Hacia</small><b>${esc(d)}</b><span>${esc(nm(d))}</span></div>
+ <div class="bp-stub"><small>Requisito</small><b>${esc(tg)}</b></div>`;
+ ph.appendChild(el);
+}
+
+/* Lista de viaje que se guarda en el navegador */
+function tripList(o,d,s,prog){
+ const anchor=document.querySelector('#app .rgrid > div');if(!anchor||anchor.querySelector('.trip'))return;
+ const key='victyc-lista-'+o+'-'+d;
+ let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+ const req={a:`${prog?prog.name:'Autorización'} aprobada`,e:'e-Visa aprobada',v:'Visado aprobado',o:'Tasa del visado a la llegada'}[s[1]];
+ const items=[
+  ['pas',`Pasaporte en vigor${o==='ES'&&(EU.has(d)||SCH.has(d))?' (o DNI)':''}`,null],
+  ...(req?[['req',req,null]]:[]),
+  ['vue','Billete de vuelta',null],
+  ['alo','Dirección del alojamiento',null],
+  ['net',`Internet al aterrizar`,['esim','Ver eSIM']],
+  ['cop','Foto de tus documentos',null]];
+ const box=document.createElement('div');box.className='trip rv';
+ box.innerHTML=`<div class="trip-h"><div><p class="eyebrow">Tu lista para el viaje</p><h2 class="h2s" style="margin:0">¿Lo tienes todo?</h2></div><div class="trip-n"><b>0</b>/${items.length}</div></div>
+ <div class="trip-bar"><i></i></div>
+ <ul>${items.map(([id,t,l])=>`<li><label><input type="checkbox" data-id="${id}"${saved[id]?' checked':''}><span class="tick">${check}</span><span class="tt">${esc(t)}</span></label>${l?`<a class="trip-l" href="${hl(l[0])}">${esc(l[1])} ${arrow}</a>`:''}</li>`).join('')}</ul>
+ <p class="trip-ok">Listo para volar. Buen viaje a ${esc(nm(d))}.</p>
+ <p class="src" style="margin:10px 0 0">La lista se guarda solo en este navegador.</p>`;
+ const steps=anchor.querySelector('ol.stepc');
+ if(steps)steps.after(box);else anchor.appendChild(box);
+ const upd=(pop)=>{const cb=[...box.querySelectorAll('input')];const n=cb.filter(c=>c.checked).length;
+  box.querySelector('.trip-n b').textContent=n;box.querySelector('.trip-bar i').style.transform=`scaleX(${n/cb.length})`;
+  const done=n===cb.length;box.classList.toggle('done',done);if(done&&pop&&!RM)box.classList.add('cheer');};
+ box.addEventListener('change',e=>{const c=e.target;if(!c.dataset.id)return;saved[c.dataset.id]=c.checked;try{localStorage.setItem(key,JSON.stringify(saved))}catch(err){}box.classList.remove('cheer');upd(true)});
+ upd(false);
+}
+
+/* Calculadora de datos en la página de eSIM */
+const USE=[['ligero','Mapas y mensajes',0.3,'WhatsApp, mapas y alguna consulta'],['medio','Redes y fotos',1,'Instagram, TikTok y subir fotos'],['intenso','Vídeos y llamadas',2.5,'Vídeo, videollamadas y compartir internet']];
+function esimCalc(){
+ const post=document.querySelector('#app article.post');if(!post||post.querySelector('.dcalc'))return;
+ const el=document.createElement('div');el.className='dcalc rv';
+ el.innerHTML=`<p class="eyebrow">Calculadora rápida</p><h2 style="margin-top:4px">¿Cuántos datos vas a gastar?</h2>
+ <div class="dc-row"><label for="dcDays">Días de viaje</label><div class="dc-days"><input id="dcDays" type="range" min="1" max="30" value="10"><output id="dcDaysO">10</output></div></div>
+ <div class="dc-row"><span class="lbl2">Cómo usas el móvil</span><div class="chips" role="radiogroup">${USE.map(([k,t,,sub],i)=>`<button type="button" role="radio" aria-checked="${i===1}" data-k="${k}"><b>${t}</b><small>${sub}</small></button>`).join('')}</div></div>
+ <div class="dc-res" aria-live="polite"><div class="dc-gb"><b id="dcGb">10</b><span>GB aprox.</span></div><p id="dcTxt"></p></div>
+ <div class="dc-pick" id="dcPick"></div>
+ <p class="src" style="margin:12px 0 0">Estimación orientativa de Victyc. Tu gasto real depende de tus apps.</p>`;
+ const lead=post.querySelector('p.lead');(lead||post.firstChild).after(el);
+ let use=USE[1];
+ const calc=()=>{const days=+el.querySelector('#dcDays').value;el.querySelector('#dcDaysO').textContent=days;
+  const gb=Math.max(1,Math.ceil(days*use[2]));const big=gb>15||use[0]==='intenso';
+  const g=el.querySelector('#dcGb');const from=+g.textContent||0;
+  if(RM)g.textContent=gb;else{const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/450);g.textContent=Math.round(from+(gb-from)*(1-(1-k)**3));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+  el.querySelector('#dcTxt').innerHTML=big?`Mejor un <b>plan ilimitado</b>.`:`Te basta un <b>paquete de ${gb<=3?3:gb<=5?5:gb<=10?10:15} GB</b>.`;
+  const pick=ESIM_P.filter(p=>big?/ilimit/i.test(p.k+p.pts.join(' ')):p.id!=='holafly');
+  el.querySelector('#dcPick').innerHTML=`<span class="lbl">${pick.some(p=>p.aff)?'Empresas que recomendamos':'Servicios no oficiales'}</span><p>Opciones que encajan:</p><div class="dc-btns">${pick.map(p=>esimA(p,'arrow')).join('')}</div>${pick.some(p=>p.aff)?'<p class="kn">Podemos recibir una comisión si contratas, sin coste para ti.</p>':''}`;
+ };
+ el.addEventListener('input',e=>{if(e.target.id==='dcDays')calc()});
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;use=USE.find(u=>u[0]===b.dataset.k);el.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-checked',x===b));calc()});
+ calc();
+}
+
+/* Cinta de rutas verificadas en el inicio */
+function routeTicker(){
+ const hero=document.querySelector('#app .hero:not(.lvhero) .wrap');if(!hero||document.querySelector('.ticker'))return;
+ const pairs=[['MX','ES'],['CO','US'],['AR','JP'],['ES','US'],['PE','GB'],['CL','AU'],['ES','CN'],['VE','ES'],['UY','JP'],['ES','GB'],['CO','CA'],['MX','GB'],['EC','FR'],['ES','AU']]
+  .filter(([o,d])=>REQ[o]&&REQ[o][d]&&isVer(o,d));
+ const lab=(o,d)=>{const c=REQ[o][d],s=st(c),p=getProg(o,d,s,c),pr=PAIR[o+'-'+d],v=pr&&pr.facts?pr:p;return v?v.name:s[0]};
+ const one=pairs.map(([o,d])=>`<a href="${hl('ruta-'+o.toLowerCase()+'-'+d.toLowerCase())}"><b>${esc(nm(o))}</b><i>${fxPlane}</i><b>${esc(nm(d))}</b><span>${esc(lab(o,d))}</span></a>`).join('');
+ const t=document.createElement('section');t.className='ticker';t.setAttribute('aria-label','Rutas verificadas');
+ t.innerHTML=`<div class="tk-in">${one}${one}</div>`;
+ hero.closest('.hero').after(t);
+}
+
+/* Detalles: inclinación suave de tarjetas al pasar el ratón */
+function tilt(){
+ if(RM||!matchMedia('(hover:hover)').matches)return;
+ document.querySelectorAll('#app .tool, #app .lead-story, #app .side-story').forEach(c=>{if(c.dataset.tl)return;c.dataset.tl=1;
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${(-y*3).toFixed(2)}deg) rotateY(${(x*4).toFixed(2)}deg) translateY(-3px)`});
+  c.addEventListener('pointerleave',()=>{c.style.transform=''})});
+}
+
+
+/* Títulos que entran palabra a palabra */
+function wordsIn(){
+ if(RM)return;const h=document.querySelector('#app .phead h1, #app .hero h1');if(!h||h.dataset.w)return;h.dataset.w=1;
+ const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const s=document.createElement('span');s.className='wi';s.textContent=w;f.appendChild(s)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};
+ walk(h);h.querySelectorAll('.wi').forEach((s,i)=>s.style.animationDelay=(60+i*55)+'ms');
+}
+/* Rejillas que aparecen en cascada */
+function stagger(){
+ const seen=new Set();document.querySelectorAll('#app .rv').forEach(e=>{const p=e.parentElement;if(seen.has(p))return;seen.add(p);
+  const kids=[...p.children].filter(k=>k.classList.contains('rv'));if(kids.length<3)return;
+  kids.forEach((k,i)=>{const o=(i%4)*5;k.style.animationRange=`entry ${o}% cover ${25+o}%`})});
+}
+
+/* Cifras que cuentan al entrar en pantalla */
+function countUp(){
+ if(RM||!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,m=el.dataset.cu.match(/^(\D*)(\d+)(?:,(\d+))?(.*)$/);if(!m)return;
+  const dec=m[3]?m[3].length:0,end=parseFloat(m[2]+(m[3]?'.'+m[3]:'')),t0=performance.now();
+  const st=t=>{const k=Math.min(1,(t-t0)/900),v=end*(1-(1-k)**3);el.textContent=m[1]+(dec?v.toFixed(dec).replace('.',','):Math.round(v))+m[4];if(k<1)requestAnimationFrame(st);else el.textContent=el.dataset.cu};requestAnimationFrame(st)}),{threshold:.6});
+ document.querySelectorAll('#app .hstats b, #app .prow .p, #app .fstrip b').forEach(el=>{if(el.dataset.cu||el.children.length)return;const t=el.textContent.trim();if(!/\d/.test(t))return;el.dataset.cu=t;io.observe(el)});
+}
+/* Avión que cruza la portada */
+function heroPlane(){
+ const hero=document.querySelector('#app .hero');if(!hero||hero.querySelector('.hfly')||RM)return;
+ const d=document.createElement('div');d.className='hfly';d.setAttribute('aria-hidden','true');d.innerHTML=`<span>${fxPlane}</span>`;hero.appendChild(d);
+}
+
+/* Bloque de viaje dentro de artículos y guías */
+function kitInPost(h){
+ if(h==='esim'||!/^(blog-|guia-)/.test(h))return;const post=document.querySelector('#app article.post');if(!post||post.querySelector('.kit'))return;
+ const hs=post.querySelectorAll('h2');const at=hs[2]||hs[1];if(!at)return;
+ const w=document.createElement('div');w.innerHTML=fix(kit(null,null,'inpost'));at.before(w.firstElementChild);
+}
+/* Aviso discreto en las fichas, al bajar */
+function kitPill(o,d){
+ if(document.querySelector('.kpill'))return;try{if(sessionStorage.getItem('victyc-pill'))return}catch(e){}
+ if(o==='ES'&&RLAH.has(d))return;
+ const el=document.createElement('div');el.className='kpill';
+ el.innerHTML=`<a href="${hl('esim')}">${bars}<span>Internet en ${esc(nm(d))}</span><b>Ver eSIM</b></a><button type="button" aria-label="Cerrar">×</button>`;
+ document.body.appendChild(el);
+ const on=()=>{const k=scrollY/(document.documentElement.scrollHeight-innerHeight);el.classList.toggle('on',k>.28&&k<.9)};
+ addEventListener('scroll',on,{passive:true});
+ el.querySelector('button').addEventListener('click',()=>{el.remove();try{sessionStorage.setItem('victyc-pill','1')}catch(e){}});
+}
+
+function enhance(){
+ const h=curHash();let m;
+ if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c);const susp=PAIR[o+'-'+d]&&PAIR[o+'-'+d].steps;boardingPass(o,d,s);if(!susp)tripList(o,d,s,getProg(o,d,s,c));if(!susp&&s[1]!=='n'&&s[1]!=='x')kitPill(o,d)}}
+ if(h==='esim')esimCalc();
+ kitInPost(h);const kp=document.querySelector('.kpill');if(kp&&!/^ruta-/.test(h))kp.remove();
+ if(h==='inicio')routeTicker();
+ tilt();wordsIn();stagger();countUp();heroPlane();
+}
+if(!window.VICTYC_BUILD){const app=$('#app');if(app){new MutationObserver(()=>enhance()).observe(app,{childList:true});enhance()}}
+
+}

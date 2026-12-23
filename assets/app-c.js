@@ -548,27 +548,85 @@ const GUIDES=[
 <h2>Cuánto dura y cuánto puedes quedarte</h2><p>El ESTA vale <strong>dos años</strong>, o hasta que caduque el pasaporte si es antes. Cada estancia puede durar hasta <strong>90 días</strong>. Se recomienda pedirlo al menos 72 horas antes del viaje.</p>
 <h2>Dónde pedirlo sin pagar de más</h2><p>La única web oficial es <a href="https://esta.cbp.dhs.gov/">esta.cbp.dhs.gov</a>. Muchas webs con nombres parecidos cobran el ESTA a varias veces su precio. Si te piden más de 40,62 dólares, no estás en la web oficial.</p>`,
   s:[PROG.US.src[0],PROG.US.src[1]]},
- {id:'etias',t:'ETIAS: todavía no se puede pedir y costará 20 euros',d:'La autorización para entrar en Europa sin visado aún no funciona. Esto es lo que sí es oficial.',r:['MX-ES','AR-ES','CO-FR'],
+ {id:'etias',rev:'23/12/2026',t:'ETIAS: todavía no se puede pedir y costará 20 euros',d:'La autorización para entrar en Europa sin visado aún no funciona. Esto es lo que sí es oficial.',r:['MX-ES','AR-ES','CO-FR'],
   b:`<p>El ETIAS es la autorización de viaje que tendrán que pedir quienes entran sin visado en 30 países europeos. A día de hoy <strong>no está en funcionamiento</strong> y no se aceptan solicitudes.</p>
-<h2>Cuánto costará</h2><p>La Comisión Europea ha fijado la tasa en <strong>20 euros</strong>, en lugar de los 7 previstos al principio. Se aplicará cuando el sistema empiece a funcionar.</p>
-<h2>Cuándo empieza</h2><p>No hay fecha oficial. La Unión Europea ha dicho que la anunciará varios meses antes del lanzamiento. Desconfía de cualquier web que hoy te cobre por un ETIAS.</p>
-<h2>A quién afecta</h2><p>A los viajeros de países exentos de visado, como México, Argentina, Colombia, Chile o Perú, entre otros. Los ciudadanos de la UE, como los españoles, no lo necesitan para moverse por Europa.</p>`,
+<div class="note"><b>En resumen</b>Si viajas a Europa ahora, <strong>no necesitas ETIAS</strong> y no tienes que pagar nada. Cualquier web que hoy te lo venda no es oficial.</div>
+<h2>Qué se sabe y qué no</h2><div class="tblw"><table class="tbl"><thead><tr><th>Pregunta</th><th>Respuesta oficial</th></tr></thead><tbody>
+<tr><td>¿Se puede pedir ya?</td><td><strong>No.</strong> No se recogen solicitudes</td></tr>
+<tr><td>¿Cuándo empieza?</td><td>Sin fecha. La Unión Europea la anunciará varios meses antes</td></tr>
+<tr><td>¿Cuánto costará?</td><td><strong>20 euros</strong>, en lugar de los 7 previstos al principio</td></tr>
+<tr><td>¿Dónde se pedirá?</td><td>En una web y una aplicación oficiales</td></tr>
+<tr><td>¿Para qué estancias?</td><td>Cortas: hasta 90 días en cualquier periodo de 180</td></tr>
+</tbody></table></div>
+<h2>A quién afecta</h2><p>A los viajeros de países exentos de visado, como México, Argentina, Colombia, Chile o Perú, entre otros. Los ciudadanos de la UE, como los españoles, no lo necesitan para moverse por Europa.</p><p>Si tu país necesita visado Schengen, el ETIAS no es para ti: seguirás pidiendo el visado.</p>
+<h2>Qué necesitas hoy para entrar</h2><ul><li>Un pasaporte válido y los documentos que justifican tu viaje. Los tienes en la ficha de tu ruta.</li><li>No pasar de 90 días en 180. Cuéntalos con la <a href="#calculadora-schengen">calculadora Schengen</a>.</li></ul>
+<h2>Preguntas frecuentes</h2>
+<details class="acc2"><summary>He pagado un ETIAS en una web. ¿Me sirve?</summary><p>No. El sistema no acepta solicitudes, así que nadie puede tramitarlo todavía. <a href="#guia-webs-oficiales">Cómo distinguir la web oficial</a>.</p></details>
+<details class="acc2"><summary>¿El ETIAS será un visado?</summary><p>No. Es una autorización para quienes ya pueden entrar sin visado. No cambia el máximo de 90 días.</p></details>
+<details class="acc2"><summary>Tengo pasaporte español y también de otro país. ¿Lo necesitaré?</summary><p>Los ciudadanos de la UE no lo necesitan. Viaja con tu pasaporte español.</p></details>`,
   s:[ETIAS_SRC]},
- {id:'china-sin-visado',rev:'22/12/2026',t:'China amplía hasta 2028 la entrada sin visado para españoles',d:'Hasta 30 días sin visado para turismo, negocios y visitas. También para argentinos, chilenos, peruanos y uruguayos.',r:['ES-CN','AR-CN','CL-CN','PE-CN','UY-CN'],
+ {id:'china-sin-visado',rev:'23/12/2026',t:'China amplía hasta 2028 la entrada sin visado para españoles',d:'Hasta 30 días sin visado para turismo, negocios y visitas. También para argentinos, chilenos, peruanos y uruguayos.',r:['ES-CN','AR-CN','CL-CN','PE-CN','UY-CN'],
   b:`<p>China ha prorrogado hasta el <strong>31 de diciembre de 2028</strong> la exención unilateral de visado para los ciudadanos españoles. Lo anunció el 1 de diciembre de 2026 y lo recoge el Consulado General de España en Pekín.</p>
-<h2>También para Argentina, Chile, Perú y Uruguay</h2><p>La lista oficial tiene <strong>49 países</strong>. Entre los hispanohablantes están <strong>España, Argentina, Chile, Perú y Uruguay</strong>, con las mismas condiciones y la misma fecha límite.</p>
-<h2>Qué permite</h2><p>Entrar y quedarte hasta <strong>30 días</strong> por negocios, turismo, visitas a familiares o amigos, intercambios o tránsito. Necesitas un pasaporte ordinario válido.</p>
-<h2>Qué no cubre</h2><p>Trabajar, estudiar a largo plazo u otras actividades fuera de esos motivos. Para eso hay que pedir visado en el consulado o centro de visados.</p>`,
+<div class="note"><b>En resumen</b>Con pasaporte ordinario de <strong>España, Argentina, Chile, Perú o Uruguay</strong> puedes estar hasta <strong>30 días</strong> sin pedir visado.</div>
+<h2>Para qué sirve y para qué no</h2><div class="tblw"><table class="tbl"><thead><tr><th>Motivo</th><th>¿Sin visado?</th></tr></thead><tbody>
+<tr><td>Turismo</td><td><strong>Sí</strong>, hasta 30 días</td></tr>
+<tr><td>Negocios</td><td><strong>Sí</strong>, hasta 30 días</td></tr>
+<tr><td>Visitar a familiares o amigos</td><td><strong>Sí</strong>, hasta 30 días</td></tr>
+<tr><td>Intercambios y tránsito</td><td><strong>Sí</strong>, hasta 30 días</td></tr>
+<tr><td>Trabajar</td><td>No, hace falta visado</td></tr>
+<tr><td>Estudios de larga duración</td><td>No, hace falta visado</td></tr>
+</tbody></table></div>
+<h2>Quién entra en la lista</h2><p>La lista oficial tiene <strong>49 países</strong>. Entre los hispanohablantes están España, Argentina, Chile, Perú y Uruguay, con las mismas condiciones y la misma fecha límite.</p><p>México, Colombia y el resto de países hispanohablantes no están en esta lista. Mira tu caso en la ficha de tu ruta: <a href="#ruta-mx-cn">México → China</a>, <a href="#ruta-co-cn">Colombia → China</a>.</p>
+<h2>Preguntas frecuentes</h2>
+<details class="acc2"><summary>¿Y si quiero quedarme más de 30 días?</summary><p>La exención no lo cubre. Pide el visado en el consulado o centro de visados antes de viajar.</p></details>
+<details class="acc2"><summary>¿Vale cualquier pasaporte?</summary><p>Tiene que ser un pasaporte ordinario válido.</p></details>
+<details class="acc2"><summary>¿Qué pasa después del 31 de diciembre de 2028?</summary><p>No se sabe. Es una medida temporal que China ha ido prorrogando, así que comprueba la fecha si viajas más adelante.</p></details>`,
   s:[...PAIR['ES-CN'].src,...PAIR['AR-CN'].src]},
- {id:'reino-unido-eta',t:'Reino Unido: sin ETA no se embarca y el DNI ya no sirve',d:'Desde febrero de 2026 la ETA es obligatoria para embarcar. Cuesta 20 libras.',r:['ES-GB','MX-GB','AR-GB'],
-  b:`<p>Para viajar al Reino Unido por turismo, negocios o visitas de menos de seis meses, los españoles y muchos latinoamericanos necesitan una <strong>ETA</strong>. Cuesta <strong>20 libras</strong> y se pide en <a href="https://www.gov.uk/eta">gov.uk/eta</a>.</p>
-<h2>Sin ETA no se embarca</h2><p>Desde el <strong>25 de febrero de 2026</strong> las compañías no dejan embarcar sin una ETA aprobada. También la necesitan los menores.</p>
-<h2>Pasaporte, no DNI</h2><p>Los españoles ya no pueden entrar con DNI. Hace falta pasaporte válido, salvo quien tiene estatus del EU Settlement Scheme vinculado al DNI.</p>`,
-  s:[PROG.GB.src[0],PAIR['ES-GB'].src[0]]},
- {id:'canada-eta',t:'eTA de Canadá: 7 dólares canadienses y hasta cinco años',d:'Cómo funciona la autorización para volar a Canadá sin visado.',r:['ES-CA','CL-CA','MX-CA','AR-CA','CR-CA','PA-CA','UY-CA'],
-  b:`<p>Si viajas en avión a Canadá y eres de un país exento de visado, necesitas una <strong>eTA</strong>. Cuesta <strong>7 dólares canadienses</strong> por persona y vale <strong>hasta cinco años</strong>, o hasta que caduque el pasaporte.</p>
-<h2>Qué necesitas</h2><p>Pasaporte, tarjeta de crédito y correo electrónico. Cada solicitud es para una sola persona.</p>
-<h2>Cuánto tarda</h2><p>La mayoría se aprueban en minutos. Algunas tardan varios días si piden documentos, así que mejor pedirla antes de comprar el vuelo.</p>`,
+ {id:'reino-unido-eta',rev:'23/12/2026',t:'Reino Unido: sin ETA no se embarca y el DNI ya no sirve',d:'Cuesta 20 libras, dura 2 años y se pide en gov.uk. Quién la necesita, cuánto tarda y qué permite.',r:['ES-GB','MX-GB','AR-GB'],
+  b:`<p>Para viajar al Reino Unido por turismo, negocios o visitas de hasta seis meses, los españoles y muchos latinoamericanos necesitan una <strong>ETA</strong>. Se pide en <a href="https://www.gov.uk/eta" rel="noopener">gov.uk/eta</a> o en la aplicación oficial. Desde el <strong>25 de febrero de 2026</strong> no se puede embarcar sin ella.</p>
+<div class="tblw"><table class="tbl"><thead><tr><th>Lo básico</th><th></th></tr></thead><tbody>
+<tr><td>Precio</td><td><strong>20 libras</strong> por persona, sin devolución</td></tr>
+<tr><td>Validez</td><td><strong>2 años</strong>, o hasta que caduque el pasaporte</td></tr>
+<tr><td>Viajes</td><td>Los que quieras mientras sea válida</td></tr>
+<tr><td>Estancia</td><td>Hasta 6 meses en cada visita</td></tr>
+<tr><td>Respuesta</td><td>Normalmente en un día. Cuenta hasta 3 días laborables</td></tr>
+<tr><td>También sirve para</td><td>Jersey, Guernsey e isla de Man</td></tr>
+</tbody></table></div>
+<h2>Cómo se pide</h2><ol><li>Ten a mano el <strong>pasaporte</strong> con el que vas a viajar, un correo y una tarjeta, Apple Pay o Google Pay.</li><li>Haz una foto del pasaporte y otra de tu cara.</li><li>Responde a las preguntas y paga las 20 libras.</li><li>Repite el proceso <strong>por cada viajero</strong>, también bebés y niños.</li></ol>
+<h2>Pasaporte, no DNI</h2><p>Los españoles ya no pueden entrar con DNI. Hace falta pasaporte válido, salvo quien tiene estatus del EU Settlement Scheme vinculado al DNI.</p>
+<h2>Qué puedes hacer y qué no</h2><div class="tblw"><table class="tbl"><thead><tr><th>Con la ETA sí</th><th>Con la ETA no</th></tr></thead><tbody>
+<tr><td>Turismo y visitas a familia o amigos</td><td>Quedarte más de 6 meses</td></tr>
+<tr><td>Viajes de negocios</td><td>Trabajar para una empresa británica o por tu cuenta, salvo actividades pagadas permitidas</td></tr>
+<tr><td>Estudios de corta duración</td><td>Vivir allí encadenando visitas</td></tr>
+<tr><td>Tránsito pasando el control de pasaportes</td><td>Casarte o registrar una pareja: se pide otro visado</td></tr>
+</tbody></table></div>
+<h2>Preguntas frecuentes</h2>
+<details class="acc2"><summary>Solo hago escala en Londres. ¿La necesito?</summary><p>Sí, si pasas el control de pasaportes. Si te quedas en la zona de tránsito y no lo pasas, no.</p></details>
+<details class="acc2"><summary>Tengo pasaporte británico o irlandés además del español.</summary><p>No puedes pedir la ETA. Viaja con el pasaporte británico o irlandés, o con un certificado del derecho a residir (certificate of entitlement).</p></details>
+<details class="acc2"><summary>Ya tengo visado o permiso de residencia británico.</summary><p>Entonces no necesitas ETA.</p></details>
+<details class="acc2"><summary>He renovado el pasaporte. ¿Me sirve la ETA anterior?</summary><p>No. La ETA termina con el pasaporte con el que la pediste, así que tienes que pedir otra.</p></details>
+<details class="acc2"><summary>¿La ETA garantiza la entrada?</summary><p>No. La decisión final es del control de fronteras. Si tienes antecedentes penales o te han negado la entrada antes, el Gobierno británico aconseja valorar un visado de visitante.</p></details>`,
+  s:[PROG.GB.src[0],['GOV.UK, cómo pedir la ETA','https://www.gov.uk/eta/apply'],['GOV.UK, quién no necesita la ETA','https://www.gov.uk/eta/when-not-need-eta'],['GOV.UK, qué puedes hacer con la ETA','https://www.gov.uk/eta/what-you-can-cannot-do'],PAIR['ES-GB'].src[0]]},
+ {id:'canada-eta',rev:'23/12/2026',t:'eTA de Canadá: 7 dólares canadienses y hasta cinco años',d:'Quién la necesita, cuánto tarda y cuándo no hace falta para entrar en Canadá.',r:['ES-CA','CL-CA','MX-CA','AR-CA','CR-CA','PA-CA','UY-CA'],
+  b:`<p>Si viajas <strong>en avión</strong> a Canadá y eres de un país exento de visado, como España o Chile, necesitas una <strong>eTA</strong>. También la necesitas para hacer escala en un aeropuerto canadiense.</p>
+<div class="tblw"><table class="tbl"><thead><tr><th>Lo básico</th><th></th></tr></thead><tbody>
+<tr><td>Precio</td><td><strong>7 dólares canadienses</strong> por persona</td></tr>
+<tr><td>Validez</td><td>Hasta <strong>5 años</strong>, o hasta que caduque el pasaporte</td></tr>
+<tr><td>Estancia</td><td>Normalmente hasta 6 meses en cada visita</td></tr>
+<tr><td>Respuesta</td><td>Casi siempre en minutos. Algunas tardan varios días</td></tr>
+<tr><td>Qué necesitas</td><td>Pasaporte, tarjeta y correo electrónico</td></tr>
+</tbody></table></div>
+<h2>Depende de cómo llegues</h2><div class="tblw"><table class="tbl"><thead><tr><th>Llegas en</th><th>Exento de visado</th><th>México, Argentina, Costa Rica, Panamá y Uruguay</th></tr></thead><tbody>
+<tr><td>Avión</td><td>eTA</td><td>eTA si cumples las condiciones. Si no, visado</td></tr>
+<tr><td>Coche, autobús, tren o barco</td><td>No hace falta eTA</td><td>Visado</td></tr>
+</tbody></table></div>
+<p>Para los cinco países de la última columna, la eTA solo vale si has tenido un visado de visitante canadiense en los últimos 10 años o tienes un visado de no inmigrante de Estados Unidos vigente. Lo explicamos paso a paso en <a href="#guia-eta-canada-mexico">eTA de Canadá para mexicanos</a>.</p>
+<h2>Tres errores que te dejan en tierra</h2><ol><li><strong>Un número de pasaporte mal escrito.</strong> Si no coincide con el tuyo, la eTA no sirve y hay que pedir otra.</li><li><strong>Cambiar de pasaporte.</strong> La eTA va unida al pasaporte: con uno nuevo necesitas una nueva.</li><li><strong>Pedir una sola para toda la familia.</strong> Cada solicitud es para una persona, también los niños.</li></ol>
+<h2>Preguntas frecuentes</h2>
+<details class="acc2"><summary>Tengo doble nacionalidad y una es la canadiense.</summary><p>No puedes pedir la eTA. Para volar necesitas tu pasaporte canadiense.</p></details>
+<details class="acc2"><summary>Soy residente permanente en Estados Unidos.</summary><p>No necesitas eTA, pero lleva el pasaporte y la prueba de tu residencia.</p></details>
+<details class="acc2"><summary>¿Cuándo la pido?</summary><p>Antes de comprar el vuelo. Aunque la mayoría se aprueban en minutos, algunas necesitan documentos y tardan días.</p></details>
+<details class="acc2"><summary>¿La eTA garantiza la entrada?</summary><p>No. Al llegar decide el agente de fronteras.</p></details>`,
   s:PROG.CA.src},
  {id:'webs-oficiales',t:'Cómo distinguir la web oficial de un intermediario',d:'Cinco comprobaciones rápidas antes de pagar cualquier autorización de viaje.',r:['ES-US','ES-GB','ES-CA'],
   b:`<p>El Gobierno de Estados Unidos y la Comisión Europea avisan de webs que cobran de más por trámites que se piden directamente. Estas comprobaciones te ayudan a no caer.</p>
@@ -1737,14 +1795,21 @@ $('#mBlogP').innerHTML=POSTS.slice(0,4).map(p=>`<a href="#blog-${p.id}">${esc(p.
 $('#fGuides').innerHTML=GUIDES.map(g=>`<a href="#guia-${g.id}">${esc(g.t.split(':')[0])}</a>`).join('');
 
 /* herramientas */
+const acc=(t,b)=>`<details class="acc"><summary>${t}<i aria-hidden="true"></i></summary><div class="body"><p>${b}</p></div></details>`;
 const toolCards=()=>`<div class="tools2">
- <a class="tool rv" href="#calculadora-schengen"><div><i class="tico">${ico('calc')}</i><p class="eyebrow">Europa</p><h3>Calculadora Schengen 90/180</h3><p>¿Cuántos días te quedan en Europa?</p></div><span class="arrow">Calcular ${arrow}</span></a>
- <a class="tool rv" href="#comparar"><div><i class="tico">${ico('cmp')}</i><p class="eyebrow">Pasaportes</p><h3>Comparar pasaportes</h3><p>Dos pasaportes, frente a frente.</p></div><span class="arrow">Comparar ${arrow}</span></a>
- <a class="tool rv" href="#esim"><div><i class="tico">${ico('sim')}</i><p class="eyebrow">Conectividad</p><h3>eSIM para viajar</h3><p>Internet desde que aterrizas.</p></div><span class="arrow">Ver guía ${arrow}</span></a>
- <a class="tool rv" href="#destinos"><div><i class="tico">${ico('list')}</i><p class="eyebrow">Directorio</p><h3>${DESTS.length} destinos por pasaporte</h3><p>Busca cualquier país.</p></div><span class="arrow">Ver destinos ${arrow}</span></a>
+ <a class="tool rv" href="#calculadora-schengen"><div><i class="tico">${ico('calc')}</i><p class="eyebrow">Europa</p><h3>Calculadora Schengen 90/180</h3><p>Cuántos días te quedan en Europa y hasta qué fecha puedes quedarte.</p></div><span class="arrow">Calcular ${arrow}</span></a>
+ <a class="tool rv" href="#comparar"><div><i class="tico">${ico('cmp')}</i><p class="eyebrow">Pasaportes</p><h3>Comparar pasaportes</h3><p>Adónde entra cada uno sin visado y en qué destinos se diferencian.</p></div><span class="arrow">Comparar ${arrow}</span></a>
+ <a class="tool rv" href="#esim"><div><i class="tico">${ico('sim')}</i><p class="eyebrow">Conectividad</p><h3>eSIM para viajar</h3><p>Internet desde que aterrizas, sin cambiar de tarjeta.</p></div><span class="arrow">Ver guía ${arrow}</span></a>
+ <a class="tool rv" href="#destinos"><div><i class="tico">${ico('list')}</i><p class="eyebrow">Directorio</p><h3>${DESTS.length} destinos por pasaporte</h3><p>Qué te piden en cada país: nada, un permiso online o un visado.</p></div><span class="arrow">Ver destinos ${arrow}</span></a>
 </div>`;
 function toolsView(){return `<section class="phead"><img src="img/es.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Herramientas</span></div><p class="eyebrow" style="color:#ffb3a8">Herramientas gratuitas</p><h1>Planifica tu viaje sin sorpresas.</h1></div></section>
- <section class="wrap band" style="padding-top:56px">${toolCards()}</section>`}
+ <section class="wrap band" style="padding-top:56px">${toolCards()}</section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>¿Cuál necesitas?</h2></div><div>
+  ${acc('Voy a Europa y no soy de la UE',`Mira en tu ruta si entras sin visado. Si es así, tienes 90 días en cualquier periodo de 180: cuéntalos con la <a href="#calculadora-schengen">calculadora Schengen</a>.`)}
+  ${acc('Tengo dos nacionalidades',`<a href="#comparar">Compara tus dos pasaportes</a> y verás en qué destinos te conviene más viajar con uno que con otro.`)}
+  ${acc('Todavía no sé adónde ir',`En el <a href="#destinos">directorio de destinos</a> ves todos los países según tu pasaporte, separados por requisito.`)}
+  ${acc('Quiero quedarme a vivir, estudiar o trabajar',`Estas herramientas son para viajes cortos. Para estancias largas, entra en <a href="#visados">Vivir fuera</a>.`)}
+ </div></div></section>`}
 
 const SCH_URL='https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en';
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -1761,14 +1826,24 @@ function calcView(){return `<section class="phead"><img src="img/fr.jpg" alt="">
    <h3 style="margin-top:24px">Tus estancias en el espacio Schengen</h3>
    <div id="stays"></div>
    <p style="margin-top:16px"><button type="button" class="btn" id="addStay">+ Añadir estancia</button></p>
-   <details class="acc" style="margin-top:30px"><summary>Cómo se calcula<i aria-hidden="true"></i></summary><div class="body"><p>El máximo es de 90 días en cualquier periodo de 180 días. El periodo se cuenta hacia atrás desde la fecha de control, y los días de entrada y de salida cuentan como días de estancia.</p><p>Herramienta orientativa. Para un cálculo oficial usa la <a href="${SCH_URL}" rel="noopener">calculadora de la Comisión Europea</a>.</p></div></details>
    <h3 style="margin-top:30px">La regla, en 20 segundos</h3><div class="ytsh"><iframe src="https://www.youtube-nocookie.com/embed/vE-jM5cuob8?rel=0" title="¿Cuántos días puedes estar en Europa? La regla 90/180" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
    <p class="src" style="margin-top:16px">Ejemplo precargado con dos viajes recientes: cambia las fechas por las tuyas.</p>
   </form>
   <div class="result" aria-live="polite"><p style="margin:0 0 6px">Días disponibles en la fecha de control</p><div class="n num" id="rLeft">90</div><p id="rUsed" style="margin-top:10px"></p>
    <div class="days" id="rDays" aria-hidden="true"></div><p class="src" style="color:#9a978f;margin:0">Los últimos 180 días hasta la fecha de control. En rojo, días en Schengen.</p>
    <p id="rMsg" style="margin:18px 0 0;color:#fff;font-weight:600"></p></div>
- </div></section>`}
+ </div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Cómo se cuentan los días.</h2></div>
+  <div class="tools2"><div class="tool"><i class="tico">${ico('calc')}</i><div><h3>90 de 180</h3><p>Cada día se miran los 180 anteriores. En esa ventana no puede haber más de 90 días dentro.</p></div></div>
+  <div class="tool"><i class="tico">${ico('list')}</i><div><h3>Entrada y salida cuentan</h3><p>Llegar un viernes e irte el domingo son 3 días, no 2.</p></div></div>
+  <div class="tool"><i class="tico">${ico('cmp')}</i><div><h3>90 días fuera, a cero</h3><p>Si pasas 90 días seguidos fuera, puedes volver a estar hasta 90.</p></div></div></div>
+  <div style="margin-top:44px">
+  ${acc('Un ejemplo con fechas',`Estuviste en Schengen solo el 1 de enero de 2024 y vuelves el 1 de junio. El último día que puedes estar es el <strong>29 de agosto</strong>: el 1 de enero ya ha salido de la ventana de 180 días y tienes los 90 completos.`)}
+  ${acc('Qué países suman',`Los 29 del espacio Schengen, todos juntos: 25 de la UE más Islandia, Noruega, Suiza y Liechtenstein. Dan igual las fronteras que cruces dentro. <strong>Irlanda y Chipre no cuentan</strong>, porque no son Schengen.`)}
+  ${acc('Qué días no cuentan',`Los que pasas con un permiso de residencia o un visado de larga duración (tipo D) de un país Schengen.`)}
+  ${acc('A quién se aplica',`A quienes no son ciudadanos de la UE y viajan para una estancia corta, con visado Schengen o sin él. Si tienes visado, no puedes pasar tampoco de los días que indica.`)}
+  ${acc('¿El resultado me da derecho a quedarme?',`No. Es una ayuda para planificar y la decisión es de las autoridades de frontera. Compruébalo también en la <a href="${SCH_URL}" rel="noopener">calculadora de la Comisión Europea</a> y mira su <a href="https://ec.europa.eu/assets/home/visa-calculator/docs/short_stay_schengen_calculator_user_manual_en.pdf" rel="noopener">manual oficial</a>, de donde sale el ejemplo.`)}
+  </div></div></section>`}
 function calc(){
  const c=pd($('#ctrl')&&$('#ctrl').value);if(!c)return;const start=addD(c,-179);const used=new Set();
  document.querySelectorAll('.stay').forEach(r=>{const [a,b]=[...r.querySelectorAll('input')].map(i=>pd(i.value));if(!a||!b||b<a)return;for(let d=new Date(a);d<=b;d=addD(d,1)){if(d>=start&&d<=c)used.add(ymd(d))}});
@@ -1777,6 +1852,10 @@ function calc(){
  let h='';for(let i=0;i<180;i++){const d=addD(start,i);h+=`<i class="${used.has(ymd(d))?'u':''}${i===179?' t':''}"></i>`}$('#rDays').innerHTML=h;
  $('#rMsg').textContent=u>90?`Superas el máximo en ${u-90} días.`:(left===0?'No te quedan días disponibles en esa fecha.':'Puedes estar en Schengen en esa fecha.');
  $('#rMsg').style.color=u>90?'#ff8f80':'#fff';
+ // última fecha posible si te quedas seguido desde la fecha de control
+ if(u<=90){const all=new Set();document.querySelectorAll('.stay').forEach(r=>{const [a,b]=[...r.querySelectorAll('input')].map(i=>pd(i.value));if(!a||!b||b<a)return;for(let d=new Date(a);d<=b&&d<c;d=addD(d,1))all.add(ymd(d))});
+  let last=null;for(let d=c,k=0;k<90;d=addD(d,1),k++){all.add(ymd(d));let n=0;for(let i=0;i<180;i++)if(all.has(ymd(addD(d,-i))))n++;if(n>90)break;last=d}
+  if(last)$('#rMsg').textContent=`Si estás en Schengen desde ese día sin salir, puedes quedarte hasta el ${fmt(last)}.`}
 }
 
 function cmpView(){const b=origin==='MX'?'ES':'MX';return `<section class="phead"><img src="img/us-skyline.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#herramientas">Herramientas</a>/<span>Comparar pasaportes</span></div><p class="eyebrow" style="color:#ffb3a8">Herramienta gratuita</p><h1>Comparar pasaportes.</h1><p class="lead" style="color:#ffffffd0">Elige dos nacionalidades y mira adónde puede viajar cada una sin visado previo.</p></div></section>
@@ -1786,7 +1865,12 @@ function cmpView(){const b=origin==='MX'?'ES':'MX';return `<section class="phead
   <h2 style="font-size:clamp(26px,3vw,38px)" id="cmpH"></h2>
   <table class="dt"><thead><tr><th>Destino</th><th id="thA"></th><th id="thB"></th></tr></thead><tbody id="cmpRows"></tbody></table>
   <p class="src" style="margin-top:24px">Datos orientativos: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>.</p>
- </section>`}
+ </section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Cómo leer la comparación.</h2></div><div>
+  ${acc('Qué significa «sin visado previo»',`Suma los destinos donde entras sin visado y los que te lo dan al llegar. No incluye los que piden un permiso online antes de volar, como la ESTA de Estados Unidos o la ETA británica, ni los visados que se piden en un consulado.`)}
+  ${acc('Tengo los dos pasaportes. ¿Con cuál viajo?',`Con el que te pida menos en el destino, pero hay excepciones: algunos países exigen a sus propios ciudadanos entrar con su pasaporte. Canadá, por ejemplo, pide a los canadienses su pasaporte canadiense para volar.`)}
+  ${acc('¿Un pasaporte con más destinos es siempre mejor?',`Depende de adónde vayas. Mira la tabla de diferencias y pulsa en tu destino para ver días, precio y fuente oficial de cada caso.`)}
+ </div></div></section>`}
 const easy=k=>k==='f'||k==='o';
 function drawCmp(){
  const a=$('#cA').value,b=$('#cB').value;const ca=counts(a)[0],cb=counts(b)[0];

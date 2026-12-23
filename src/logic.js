@@ -546,27 +546,85 @@ const GUIDES=[
 <h2>Cuánto dura y cuánto puedes quedarte</h2><p>El ESTA vale <strong>dos años</strong>, o hasta que caduque el pasaporte si es antes. Cada estancia puede durar hasta <strong>90 días</strong>. Se recomienda pedirlo al menos 72 horas antes del viaje.</p>
 <h2>Dónde pedirlo sin pagar de más</h2><p>La única web oficial es <a href="https://esta.cbp.dhs.gov/">esta.cbp.dhs.gov</a>. Muchas webs con nombres parecidos cobran el ESTA a varias veces su precio. Si te piden más de 40,62 dólares, no estás en la web oficial.</p>`,
   s:[PROG.US.src[0],PROG.US.src[1]]},
- {id:'etias',t:'ETIAS: todavía no se puede pedir y costará 20 euros',d:'La autorización para entrar en Europa sin visado aún no funciona. Esto es lo que sí es oficial.',r:['MX-ES','AR-ES','CO-FR'],
+ {id:'etias',rev:'23/12/2026',t:'ETIAS: todavía no se puede pedir y costará 20 euros',d:'La autorización para entrar en Europa sin visado aún no funciona. Esto es lo que sí es oficial.',r:['MX-ES','AR-ES','CO-FR'],
   b:`<p>El ETIAS es la autorización de viaje que tendrán que pedir quienes entran sin visado en 30 países europeos. A día de hoy <strong>no está en funcionamiento</strong> y no se aceptan solicitudes.</p>
-<h2>Cuánto costará</h2><p>La Comisión Europea ha fijado la tasa en <strong>20 euros</strong>, en lugar de los 7 previstos al principio. Se aplicará cuando el sistema empiece a funcionar.</p>
-<h2>Cuándo empieza</h2><p>No hay fecha oficial. La Unión Europea ha dicho que la anunciará varios meses antes del lanzamiento. Desconfía de cualquier web que hoy te cobre por un ETIAS.</p>
-<h2>A quién afecta</h2><p>A los viajeros de países exentos de visado, como México, Argentina, Colombia, Chile o Perú, entre otros. Los ciudadanos de la UE, como los españoles, no lo necesitan para moverse por Europa.</p>`,
+<div class="note"><b>En resumen</b>Si viajas a Europa ahora, <strong>no necesitas ETIAS</strong> y no tienes que pagar nada. Cualquier web que hoy te lo venda no es oficial.</div>
+<h2>Qué se sabe y qué no</h2><div class="tblw"><table class="tbl"><thead><tr><th>Pregunta</th><th>Respuesta oficial</th></tr></thead><tbody>
+<tr><td>¿Se puede pedir ya?</td><td><strong>No.</strong> No se recogen solicitudes</td></tr>
+<tr><td>¿Cuándo empieza?</td><td>Sin fecha. La Unión Europea la anunciará varios meses antes</td></tr>
+<tr><td>¿Cuánto costará?</td><td><strong>20 euros</strong>, en lugar de los 7 previstos al principio</td></tr>
+<tr><td>¿Dónde se pedirá?</td><td>En una web y una aplicación oficiales</td></tr>
+<tr><td>¿Para qué estancias?</td><td>Cortas: hasta 90 días en cualquier periodo de 180</td></tr>
+</tbody></table></div>
+<h2>A quién afecta</h2><p>A los viajeros de países exentos de visado, como México, Argentina, Colombia, Chile o Perú, entre otros. Los ciudadanos de la UE, como los españoles, no lo necesitan para moverse por Europa.</p><p>Si tu país necesita visado Schengen, el ETIAS no es para ti: seguirás pidiendo el visado.</p>
+<h2>Qué necesitas hoy para entrar</h2><ul><li>Un pasaporte válido y los documentos que justifican tu viaje. Los tienes en la ficha de tu ruta.</li><li>No pasar de 90 días en 180. Cuéntalos con la <a href="#calculadora-schengen">calculadora Schengen</a>.</li></ul>
+<h2>Preguntas frecuentes</h2>
+<details class="acc2"><summary>He pagado un ETIAS en una web. ¿Me sirve?</summary><p>No. El sistema no acepta solicitudes, así que nadie puede tramitarlo todavía. <a href="#guia-webs-oficiales">Cómo distinguir la web oficial</a>.</p></details>
+<details class="acc2"><summary>¿El ETIAS será un visado?</summary><p>No. Es una autorización para quienes ya pueden entrar sin visado. No cambia el máximo de 90 días.</p></details>
+<details class="acc2"><summary>Tengo pasaporte español y también de otro país. ¿Lo necesitaré?</summary><p>Los ciudadanos de la UE no lo necesitan. Viaja con tu pasaporte español.</p></details>`,
   s:[ETIAS_SRC]},
- {id:'china-sin-visado',rev:'22/12/2026',t:'China amplía hasta 2028 la entrada sin visado para españoles',d:'Hasta 30 días sin visado para turismo, negocios y visitas. También para argentinos, chilenos, peruanos y uruguayos.',r:['ES-CN','AR-CN','CL-CN','PE-CN','UY-CN'],
+ {id:'china-sin-visado',rev:'23/12/2026',t:'China amplía hasta 2028 la entrada sin visado para españoles',d:'Hasta 30 días sin visado para turismo, negocios y visitas. También para argentinos, chilenos, peruanos y uruguayos.',r:['ES-CN','AR-CN','CL-CN','PE-CN','UY-CN'],
   b:`<p>China ha prorrogado hasta el <strong>31 de diciembre de 2028</strong> la exención unilateral de visado para los ciudadanos españoles. Lo anunció el 1 de diciembre de 2026 y lo recoge el Consulado General de España en Pekín.</p>
-<h2>También para Argentina, Chile, Perú y Uruguay</h2><p>La lista oficial tiene <strong>49 países</strong>. Entre los hispanohablantes están <strong>España, Argentina, Chile, Perú y Uruguay</strong>, con las mismas condiciones y la misma fecha límite.</p>
-<h2>Qué permite</h2><p>Entrar y quedarte hasta <strong>30 días</strong> por negocios, turismo, visitas a familiares o amigos, intercambios o tránsito. Necesitas un pasaporte ordinario válido.</p>
-<h2>Qué no cubre</h2><p>Trabajar, estudiar a largo plazo u otras actividades fuera de esos motivos. Para eso hay que pedir visado en el consulado o centro de visados.</p>`,
+<div class="note"><b>En resumen</b>Con pasaporte ordinario de <strong>España, Argentina, Chile, Perú o Uruguay</strong> puedes estar hasta <strong>30 días</strong> sin pedir visado.</div>
+<h2>Para qué sirve y para qué no</h2><div class="tblw"><table class="tbl"><thead><tr><th>Motivo</th><th>¿Sin visado?</th></tr></thead><tbody>
+<tr><td>Turismo</td><td><strong>Sí</strong>, hasta 30 días</td></tr>
+<tr><td>Negocios</td><td><strong>Sí</strong>, hasta 30 días</td></tr>
+<tr><td>Visitar a familiares o amigos</td><td><strong>Sí</strong>, hasta 30 días</td></tr>
+<tr><td>Intercambios y tránsito</td><td><strong>Sí</strong>, hasta 30 días</td></tr>
+<tr><td>Trabajar</td><td>No, hace falta visado</td></tr>
+<tr><td>Estudios de larga duración</td><td>No, hace falta visado</td></tr>
+</tbody></table></div>
+<h2>Quién entra en la lista</h2><p>La lista oficial tiene <strong>49 países</strong>. Entre los hispanohablantes están España, Argentina, Chile, Perú y Uruguay, con las mismas condiciones y la misma fecha límite.</p><p>México, Colombia y el resto de países hispanohablantes no están en esta lista. Mira tu caso en la ficha de tu ruta: <a href="#ruta-mx-cn">México → China</a>, <a href="#ruta-co-cn">Colombia → China</a>.</p>
+<h2>Preguntas frecuentes</h2>
+<details class="acc2"><summary>¿Y si quiero quedarme más de 30 días?</summary><p>La exención no lo cubre. Pide el visado en el consulado o centro de visados antes de viajar.</p></details>
+<details class="acc2"><summary>¿Vale cualquier pasaporte?</summary><p>Tiene que ser un pasaporte ordinario válido.</p></details>
+<details class="acc2"><summary>¿Qué pasa después del 31 de diciembre de 2028?</summary><p>No se sabe. Es una medida temporal que China ha ido prorrogando, así que comprueba la fecha si viajas más adelante.</p></details>`,
   s:[...PAIR['ES-CN'].src,...PAIR['AR-CN'].src]},
- {id:'reino-unido-eta',t:'Reino Unido: sin ETA no se embarca y el DNI ya no sirve',d:'Desde febrero de 2026 la ETA es obligatoria para embarcar. Cuesta 20 libras.',r:['ES-GB','MX-GB','AR-GB'],
-  b:`<p>Para viajar al Reino Unido por turismo, negocios o visitas de menos de seis meses, los españoles y muchos latinoamericanos necesitan una <strong>ETA</strong>. Cuesta <strong>20 libras</strong> y se pide en <a href="https://www.gov.uk/eta">gov.uk/eta</a>.</p>
-<h2>Sin ETA no se embarca</h2><p>Desde el <strong>25 de febrero de 2026</strong> las compañías no dejan embarcar sin una ETA aprobada. También la necesitan los menores.</p>
-<h2>Pasaporte, no DNI</h2><p>Los españoles ya no pueden entrar con DNI. Hace falta pasaporte válido, salvo quien tiene estatus del EU Settlement Scheme vinculado al DNI.</p>`,
-  s:[PROG.GB.src[0],PAIR['ES-GB'].src[0]]},
- {id:'canada-eta',t:'eTA de Canadá: 7 dólares canadienses y hasta cinco años',d:'Cómo funciona la autorización para volar a Canadá sin visado.',r:['ES-CA','CL-CA','MX-CA','AR-CA','CR-CA','PA-CA','UY-CA'],
-  b:`<p>Si viajas en avión a Canadá y eres de un país exento de visado, necesitas una <strong>eTA</strong>. Cuesta <strong>7 dólares canadienses</strong> por persona y vale <strong>hasta cinco años</strong>, o hasta que caduque el pasaporte.</p>
-<h2>Qué necesitas</h2><p>Pasaporte, tarjeta de crédito y correo electrónico. Cada solicitud es para una sola persona.</p>
-<h2>Cuánto tarda</h2><p>La mayoría se aprueban en minutos. Algunas tardan varios días si piden documentos, así que mejor pedirla antes de comprar el vuelo.</p>`,
+ {id:'reino-unido-eta',rev:'23/12/2026',t:'Reino Unido: sin ETA no se embarca y el DNI ya no sirve',d:'Cuesta 20 libras, dura 2 años y se pide en gov.uk. Quién la necesita, cuánto tarda y qué permite.',r:['ES-GB','MX-GB','AR-GB'],
+  b:`<p>Para viajar al Reino Unido por turismo, negocios o visitas de hasta seis meses, los españoles y muchos latinoamericanos necesitan una <strong>ETA</strong>. Se pide en <a href="https://www.gov.uk/eta" rel="noopener">gov.uk/eta</a> o en la aplicación oficial. Desde el <strong>25 de febrero de 2026</strong> no se puede embarcar sin ella.</p>
+<div class="tblw"><table class="tbl"><thead><tr><th>Lo básico</th><th></th></tr></thead><tbody>
+<tr><td>Precio</td><td><strong>20 libras</strong> por persona, sin devolución</td></tr>
+<tr><td>Validez</td><td><strong>2 años</strong>, o hasta que caduque el pasaporte</td></tr>
+<tr><td>Viajes</td><td>Los que quieras mientras sea válida</td></tr>
+<tr><td>Estancia</td><td>Hasta 6 meses en cada visita</td></tr>
+<tr><td>Respuesta</td><td>Normalmente en un día. Cuenta hasta 3 días laborables</td></tr>
+<tr><td>También sirve para</td><td>Jersey, Guernsey e isla de Man</td></tr>
+</tbody></table></div>
+<h2>Cómo se pide</h2><ol><li>Ten a mano el <strong>pasaporte</strong> con el que vas a viajar, un correo y una tarjeta, Apple Pay o Google Pay.</li><li>Haz una foto del pasaporte y otra de tu cara.</li><li>Responde a las preguntas y paga las 20 libras.</li><li>Repite el proceso <strong>por cada viajero</strong>, también bebés y niños.</li></ol>
+<h2>Pasaporte, no DNI</h2><p>Los españoles ya no pueden entrar con DNI. Hace falta pasaporte válido, salvo quien tiene estatus del EU Settlement Scheme vinculado al DNI.</p>
+<h2>Qué puedes hacer y qué no</h2><div class="tblw"><table class="tbl"><thead><tr><th>Con la ETA sí</th><th>Con la ETA no</th></tr></thead><tbody>
+<tr><td>Turismo y visitas a familia o amigos</td><td>Quedarte más de 6 meses</td></tr>
+<tr><td>Viajes de negocios</td><td>Trabajar para una empresa británica o por tu cuenta, salvo actividades pagadas permitidas</td></tr>
+<tr><td>Estudios de corta duración</td><td>Vivir allí encadenando visitas</td></tr>
+<tr><td>Tránsito pasando el control de pasaportes</td><td>Casarte o registrar una pareja: se pide otro visado</td></tr>
+</tbody></table></div>
+<h2>Preguntas frecuentes</h2>
+<details class="acc2"><summary>Solo hago escala en Londres. ¿La necesito?</summary><p>Sí, si pasas el control de pasaportes. Si te quedas en la zona de tránsito y no lo pasas, no.</p></details>
+<details class="acc2"><summary>Tengo pasaporte británico o irlandés además del español.</summary><p>No puedes pedir la ETA. Viaja con el pasaporte británico o irlandés, o con un certificado del derecho a residir (certificate of entitlement).</p></details>
+<details class="acc2"><summary>Ya tengo visado o permiso de residencia británico.</summary><p>Entonces no necesitas ETA.</p></details>
+<details class="acc2"><summary>He renovado el pasaporte. ¿Me sirve la ETA anterior?</summary><p>No. La ETA termina con el pasaporte con el que la pediste, así que tienes que pedir otra.</p></details>
+<details class="acc2"><summary>¿La ETA garantiza la entrada?</summary><p>No. La decisión final es del control de fronteras. Si tienes antecedentes penales o te han negado la entrada antes, el Gobierno británico aconseja valorar un visado de visitante.</p></details>`,
+  s:[PROG.GB.src[0],['GOV.UK, cómo pedir la ETA','https://www.gov.uk/eta/apply'],['GOV.UK, quién no necesita la ETA','https://www.gov.uk/eta/when-not-need-eta'],['GOV.UK, qué puedes hacer con la ETA','https://www.gov.uk/eta/what-you-can-cannot-do'],PAIR['ES-GB'].src[0]]},
+ {id:'canada-eta',rev:'23/12/2026',t:'eTA de Canadá: 7 dólares canadienses y hasta cinco años',d:'Quién la necesita, cuánto tarda y cuándo no hace falta para entrar en Canadá.',r:['ES-CA','CL-CA','MX-CA','AR-CA','CR-CA','PA-CA','UY-CA'],
+  b:`<p>Si viajas <strong>en avión</strong> a Canadá y eres de un país exento de visado, como España o Chile, necesitas una <strong>eTA</strong>. También la necesitas para hacer escala en un aeropuerto canadiense.</p>
+<div class="tblw"><table class="tbl"><thead><tr><th>Lo básico</th><th></th></tr></thead><tbody>
+<tr><td>Precio</td><td><strong>7 dólares canadienses</strong> por persona</td></tr>
+<tr><td>Validez</td><td>Hasta <strong>5 años</strong>, o hasta que caduque el pasaporte</td></tr>
+<tr><td>Estancia</td><td>Normalmente hasta 6 meses en cada visita</td></tr>
+<tr><td>Respuesta</td><td>Casi siempre en minutos. Algunas tardan varios días</td></tr>
+<tr><td>Qué necesitas</td><td>Pasaporte, tarjeta y correo electrónico</td></tr>
+</tbody></table></div>
+<h2>Depende de cómo llegues</h2><div class="tblw"><table class="tbl"><thead><tr><th>Llegas en</th><th>Exento de visado</th><th>México, Argentina, Costa Rica, Panamá y Uruguay</th></tr></thead><tbody>
+<tr><td>Avión</td><td>eTA</td><td>eTA si cumples las condiciones. Si no, visado</td></tr>
+<tr><td>Coche, autobús, tren o barco</td><td>No hace falta eTA</td><td>Visado</td></tr>
+</tbody></table></div>
+<p>Para los cinco países de la última columna, la eTA solo vale si has tenido un visado de visitante canadiense en los últimos 10 años o tienes un visado de no inmigrante de Estados Unidos vigente. Lo explicamos paso a paso en <a href="#guia-eta-canada-mexico">eTA de Canadá para mexicanos</a>.</p>
+<h2>Tres errores que te dejan en tierra</h2><ol><li><strong>Un número de pasaporte mal escrito.</strong> Si no coincide con el tuyo, la eTA no sirve y hay que pedir otra.</li><li><strong>Cambiar de pasaporte.</strong> La eTA va unida al pasaporte: con uno nuevo necesitas una nueva.</li><li><strong>Pedir una sola para toda la familia.</strong> Cada solicitud es para una persona, también los niños.</li></ol>
+<h2>Preguntas frecuentes</h2>
+<details class="acc2"><summary>Tengo doble nacionalidad y una es la canadiense.</summary><p>No puedes pedir la eTA. Para volar necesitas tu pasaporte canadiense.</p></details>
+<details class="acc2"><summary>Soy residente permanente en Estados Unidos.</summary><p>No necesitas eTA, pero lleva el pasaporte y la prueba de tu residencia.</p></details>
+<details class="acc2"><summary>¿Cuándo la pido?</summary><p>Antes de comprar el vuelo. Aunque la mayoría se aprueban en minutos, algunas necesitan documentos y tardan días.</p></details>
+<details class="acc2"><summary>¿La eTA garantiza la entrada?</summary><p>No. Al llegar decide el agente de fronteras.</p></details>`,
   s:PROG.CA.src},
  {id:'webs-oficiales',t:'Cómo distinguir la web oficial de un intermediario',d:'Cinco comprobaciones rápidas antes de pagar cualquier autorización de viaje.',r:['ES-US','ES-GB','ES-CA'],
   b:`<p>El Gobierno de Estados Unidos y la Comisión Europea avisan de webs que cobran de más por trámites que se piden directamente. Estas comprobaciones te ayudan a no caer.</p>

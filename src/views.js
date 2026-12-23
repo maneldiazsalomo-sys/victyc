@@ -619,14 +619,21 @@ $('#mBlogP').innerHTML=POSTS.slice(0,4).map(p=>`<a href="#blog-${p.id}">${esc(p.
 $('#fGuides').innerHTML=GUIDES.map(g=>`<a href="#guia-${g.id}">${esc(g.t.split(':')[0])}</a>`).join('');
 
 /* herramientas */
+const acc=(t,b)=>`<details class="acc"><summary>${t}<i aria-hidden="true"></i></summary><div class="body"><p>${b}</p></div></details>`;
 const toolCards=()=>`<div class="tools2">
- <a class="tool rv" href="#calculadora-schengen"><div><i class="tico">${ico('calc')}</i><p class="eyebrow">Europa</p><h3>Calculadora Schengen 90/180</h3><p>¿Cuántos días te quedan en Europa?</p></div><span class="arrow">Calcular ${arrow}</span></a>
- <a class="tool rv" href="#comparar"><div><i class="tico">${ico('cmp')}</i><p class="eyebrow">Pasaportes</p><h3>Comparar pasaportes</h3><p>Dos pasaportes, frente a frente.</p></div><span class="arrow">Comparar ${arrow}</span></a>
- <a class="tool rv" href="#esim"><div><i class="tico">${ico('sim')}</i><p class="eyebrow">Conectividad</p><h3>eSIM para viajar</h3><p>Internet desde que aterrizas.</p></div><span class="arrow">Ver guía ${arrow}</span></a>
- <a class="tool rv" href="#destinos"><div><i class="tico">${ico('list')}</i><p class="eyebrow">Directorio</p><h3>${DESTS.length} destinos por pasaporte</h3><p>Busca cualquier país.</p></div><span class="arrow">Ver destinos ${arrow}</span></a>
+ <a class="tool rv" href="#calculadora-schengen"><div><i class="tico">${ico('calc')}</i><p class="eyebrow">Europa</p><h3>Calculadora Schengen 90/180</h3><p>Cuántos días te quedan en Europa y hasta qué fecha puedes quedarte.</p></div><span class="arrow">Calcular ${arrow}</span></a>
+ <a class="tool rv" href="#comparar"><div><i class="tico">${ico('cmp')}</i><p class="eyebrow">Pasaportes</p><h3>Comparar pasaportes</h3><p>Adónde entra cada uno sin visado y en qué destinos se diferencian.</p></div><span class="arrow">Comparar ${arrow}</span></a>
+ <a class="tool rv" href="#esim"><div><i class="tico">${ico('sim')}</i><p class="eyebrow">Conectividad</p><h3>eSIM para viajar</h3><p>Internet desde que aterrizas, sin cambiar de tarjeta.</p></div><span class="arrow">Ver guía ${arrow}</span></a>
+ <a class="tool rv" href="#destinos"><div><i class="tico">${ico('list')}</i><p class="eyebrow">Directorio</p><h3>${DESTS.length} destinos por pasaporte</h3><p>Qué te piden en cada país: nada, un permiso online o un visado.</p></div><span class="arrow">Ver destinos ${arrow}</span></a>
 </div>`;
 function toolsView(){return `<section class="phead"><img src="img/es.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Herramientas</span></div><p class="eyebrow" style="color:#ffb3a8">Herramientas gratuitas</p><h1>Planifica tu viaje sin sorpresas.</h1></div></section>
- <section class="wrap band" style="padding-top:56px">${toolCards()}</section>`}
+ <section class="wrap band" style="padding-top:56px">${toolCards()}</section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>¿Cuál necesitas?</h2></div><div>
+  ${acc('Voy a Europa y no soy de la UE',`Mira en tu ruta si entras sin visado. Si es así, tienes 90 días en cualquier periodo de 180: cuéntalos con la <a href="#calculadora-schengen">calculadora Schengen</a>.`)}
+  ${acc('Tengo dos nacionalidades',`<a href="#comparar">Compara tus dos pasaportes</a> y verás en qué destinos te conviene más viajar con uno que con otro.`)}
+  ${acc('Todavía no sé adónde ir',`En el <a href="#destinos">directorio de destinos</a> ves todos los países según tu pasaporte, separados por requisito.`)}
+  ${acc('Quiero quedarme a vivir, estudiar o trabajar',`Estas herramientas son para viajes cortos. Para estancias largas, entra en <a href="#visados">Vivir fuera</a>.`)}
+ </div></div></section>`}
 
 const SCH_URL='https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en';
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -643,14 +650,24 @@ function calcView(){return `<section class="phead"><img src="img/fr.jpg" alt="">
    <h3 style="margin-top:24px">Tus estancias en el espacio Schengen</h3>
    <div id="stays"></div>
    <p style="margin-top:16px"><button type="button" class="btn" id="addStay">+ Añadir estancia</button></p>
-   <details class="acc" style="margin-top:30px"><summary>Cómo se calcula<i aria-hidden="true"></i></summary><div class="body"><p>El máximo es de 90 días en cualquier periodo de 180 días. El periodo se cuenta hacia atrás desde la fecha de control, y los días de entrada y de salida cuentan como días de estancia.</p><p>Herramienta orientativa. Para un cálculo oficial usa la <a href="${SCH_URL}" rel="noopener">calculadora de la Comisión Europea</a>.</p></div></details>
    <h3 style="margin-top:30px">La regla, en 20 segundos</h3><div class="ytsh"><iframe src="https://www.youtube-nocookie.com/embed/vE-jM5cuob8?rel=0" title="¿Cuántos días puedes estar en Europa? La regla 90/180" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
    <p class="src" style="margin-top:16px">Ejemplo precargado con dos viajes recientes: cambia las fechas por las tuyas.</p>
   </form>
   <div class="result" aria-live="polite"><p style="margin:0 0 6px">Días disponibles en la fecha de control</p><div class="n num" id="rLeft">90</div><p id="rUsed" style="margin-top:10px"></p>
    <div class="days" id="rDays" aria-hidden="true"></div><p class="src" style="color:#9a978f;margin:0">Los últimos 180 días hasta la fecha de control. En rojo, días en Schengen.</p>
    <p id="rMsg" style="margin:18px 0 0;color:#fff;font-weight:600"></p></div>
- </div></section>`}
+ </div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Cómo se cuentan los días.</h2></div>
+  <div class="tools2"><div class="tool"><i class="tico">${ico('calc')}</i><div><h3>90 de 180</h3><p>Cada día se miran los 180 anteriores. En esa ventana no puede haber más de 90 días dentro.</p></div></div>
+  <div class="tool"><i class="tico">${ico('list')}</i><div><h3>Entrada y salida cuentan</h3><p>Llegar un viernes e irte el domingo son 3 días, no 2.</p></div></div>
+  <div class="tool"><i class="tico">${ico('cmp')}</i><div><h3>90 días fuera, a cero</h3><p>Si pasas 90 días seguidos fuera, puedes volver a estar hasta 90.</p></div></div></div>
+  <div style="margin-top:44px">
+  ${acc('Un ejemplo con fechas',`Estuviste en Schengen solo el 1 de enero de 2024 y vuelves el 1 de junio. El último día que puedes estar es el <strong>29 de agosto</strong>: el 1 de enero ya ha salido de la ventana de 180 días y tienes los 90 completos.`)}
+  ${acc('Qué países suman',`Los 29 del espacio Schengen, todos juntos: 25 de la UE más Islandia, Noruega, Suiza y Liechtenstein. Dan igual las fronteras que cruces dentro. <strong>Irlanda y Chipre no cuentan</strong>, porque no son Schengen.`)}
+  ${acc('Qué días no cuentan',`Los que pasas con un permiso de residencia o un visado de larga duración (tipo D) de un país Schengen.`)}
+  ${acc('A quién se aplica',`A quienes no son ciudadanos de la UE y viajan para una estancia corta, con visado Schengen o sin él. Si tienes visado, no puedes pasar tampoco de los días que indica.`)}
+  ${acc('¿El resultado me da derecho a quedarme?',`No. Es una ayuda para planificar y la decisión es de las autoridades de frontera. Compruébalo también en la <a href="${SCH_URL}" rel="noopener">calculadora de la Comisión Europea</a> y mira su <a href="https://ec.europa.eu/assets/home/visa-calculator/docs/short_stay_schengen_calculator_user_manual_en.pdf" rel="noopener">manual oficial</a>, de donde sale el ejemplo.`)}
+  </div></div></section>`}
 function calc(){
  const c=pd($('#ctrl')&&$('#ctrl').value);if(!c)return;const start=addD(c,-179);const used=new Set();
  document.querySelectorAll('.stay').forEach(r=>{const [a,b]=[...r.querySelectorAll('input')].map(i=>pd(i.value));if(!a||!b||b<a)return;for(let d=new Date(a);d<=b;d=addD(d,1)){if(d>=start&&d<=c)used.add(ymd(d))}});
@@ -659,6 +676,10 @@ function calc(){
  let h='';for(let i=0;i<180;i++){const d=addD(start,i);h+=`<i class="${used.has(ymd(d))?'u':''}${i===179?' t':''}"></i>`}$('#rDays').innerHTML=h;
  $('#rMsg').textContent=u>90?`Superas el máximo en ${u-90} días.`:(left===0?'No te quedan días disponibles en esa fecha.':'Puedes estar en Schengen en esa fecha.');
  $('#rMsg').style.color=u>90?'#ff8f80':'#fff';
+ // última fecha posible si te quedas seguido desde la fecha de control
+ if(u<=90){const all=new Set();document.querySelectorAll('.stay').forEach(r=>{const [a,b]=[...r.querySelectorAll('input')].map(i=>pd(i.value));if(!a||!b||b<a)return;for(let d=new Date(a);d<=b&&d<c;d=addD(d,1))all.add(ymd(d))});
+  let last=null;for(let d=c,k=0;k<90;d=addD(d,1),k++){all.add(ymd(d));let n=0;for(let i=0;i<180;i++)if(all.has(ymd(addD(d,-i))))n++;if(n>90)break;last=d}
+  if(last)$('#rMsg').textContent=`Si estás en Schengen desde ese día sin salir, puedes quedarte hasta el ${fmt(last)}.`}
 }
 
 function cmpView(){const b=origin==='MX'?'ES':'MX';return `<section class="phead"><img src="img/us-skyline.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#herramientas">Herramientas</a>/<span>Comparar pasaportes</span></div><p class="eyebrow" style="color:#ffb3a8">Herramienta gratuita</p><h1>Comparar pasaportes.</h1><p class="lead" style="color:#ffffffd0">Elige dos nacionalidades y mira adónde puede viajar cada una sin visado previo.</p></div></section>
@@ -668,7 +689,12 @@ function cmpView(){const b=origin==='MX'?'ES':'MX';return `<section class="phead
   <h2 style="font-size:clamp(26px,3vw,38px)" id="cmpH"></h2>
   <table class="dt"><thead><tr><th>Destino</th><th id="thA"></th><th id="thB"></th></tr></thead><tbody id="cmpRows"></tbody></table>
   <p class="src" style="margin-top:24px">Datos orientativos: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>.</p>
- </section>`}
+ </section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Cómo leer la comparación.</h2></div><div>
+  ${acc('Qué significa «sin visado previo»',`Suma los destinos donde entras sin visado y los que te lo dan al llegar. No incluye los que piden un permiso online antes de volar, como la ESTA de Estados Unidos o la ETA británica, ni los visados que se piden en un consulado.`)}
+  ${acc('Tengo los dos pasaportes. ¿Con cuál viajo?',`Con el que te pida menos en el destino, pero hay excepciones: algunos países exigen a sus propios ciudadanos entrar con su pasaporte. Canadá, por ejemplo, pide a los canadienses su pasaporte canadiense para volar.`)}
+  ${acc('¿Un pasaporte con más destinos es siempre mejor?',`Depende de adónde vayas. Mira la tabla de diferencias y pulsa en tu destino para ver días, precio y fuente oficial de cada caso.`)}
+ </div></div></section>`}
 const easy=k=>k==='f'||k==='o';
 function drawCmp(){
  const a=$('#cA').value,b=$('#cB').value;const ca=counts(a)[0],cb=counts(b)[0];

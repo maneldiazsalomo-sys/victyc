@@ -139,6 +139,43 @@ const TQ = {
 };
 const tqTpl = (l, t) => { const q = TQ[l]; if (!q) return ''; const base = `https://www.awin1.com/cread.php?awinmid=${q.mid}&awinaffid=3195661&ued=`; return `<p class="ix-esr ix-tq"><span>${esc(q.lbl)}</span><a data-tq="${esc(base)}"${q.site !== l ? ' data-tqen="1"' : ''} data-tqs="https://www.tiqets.com/${q.site}/search?q=" href="${esc(base + encodeURIComponent('https://www.tiqets.com/' + q.site + '/'))}" target="_blank" rel="sponsored noopener">Tiqets →</a></p>`; };
 
+// Flibco (Awin 53945, EUR): solo se muestra en los destinos donde opera (intl.js lo quita en el resto)
+const FB_C = 'GB IT BE NL LU FR DE';
+const FB = {
+  en: ['en', 'Airport bus'],
+  fr: ['fr', 'Bus pour l’aéroport'],
+  de: ['de', 'Flughafenbus'],
+  it: ['it', 'Bus per l’aeroporto'],
+  pt: ['pt', 'Autocarro para o aeroporto'],
+  nl: ['nl', 'Luchthavenbus'],
+  ca: ['en', 'Bus a l’aeroport'],
+  pl: ['en', 'Autobus na lotnisko'],
+  cs: ['en', 'Autobus na letiště'],
+  sk: ['en', 'Autobus na letisko'],
+  hu: ['en', 'Reptéri busz'],
+  ro: ['ro', 'Autobuz spre aeroport'],
+  bg: ['en', 'Автобус до летището'],
+  el: ['en', 'Λεωφορείο αεροδρομίου'],
+  hr: ['en', 'Autobus do zračne luke'],
+  sl: ['en', 'Avtobus do letališča'],
+  sr: ['en', 'Autobus do aerodroma'],
+  bs: ['en', 'Autobus do aerodroma'],
+  mk: ['en', 'Автобус до аеродром'],
+  sq: ['en', 'Autobus për në aeroport'],
+  et: ['en', 'Lennujaama buss'],
+  lv: ['en', 'Autobuss uz lidostu'],
+  lt: ['en', 'Autobusas į oro uostą'],
+  fi: ['en', 'Lentokenttäbussi'],
+  sv: ['en', 'Flygbuss'],
+  da: ['en', 'Lufthavnsbus'],
+  no: ['en', 'Flybuss'],
+  is: ['en', 'Flugrúta'],
+  uk: ['en', 'Автобус до аеропорту'],
+  ru: ['en', 'Автобус в аэропорт'],
+  tr: ['tr', 'Havalimanı otobüsü'],
+};
+const fbTpl = l => { const q = FB[l]; return q ? `<p class="ix-esr ix-tq ix-fb" data-c="${FB_C}"><span>${esc(q[1])}</span><a href="${esc('https://www.awin1.com/cread.php?awinmid=53945&awinaffid=3195661&ued=' + encodeURIComponent('https://www.flibco.com/' + q[0]))}" target="_blank" rel="sponsored noopener">Flibco →</a></p>` : ''; };
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] ?? '');
 
@@ -306,7 +343,7 @@ ${esim}`;
   <p class="ix-small">${esc(fill(t.data_n, { d: REVISION }))}</p>
 </div></section>
 ${esim}
-<template id="esimT"><p class="ix-esr"><span>eSIM · ${esc(t.rec)}</span>${AFF.map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener">${n} →</a>`).join('')}</p>${tqTpl(l, t)}<p class="ix-esr"><small>${esc(t.aff_n)}</small></p></template>`;
+<template id="esimT"><p class="ix-esr"><span>eSIM · ${esc(t.rec)}</span>${AFF.map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener">${n} →</a>`).join('')}</p>${tqTpl(l, t)}${fbTpl(l)}<p class="ix-esr"><small>${esc(t.aff_n)}</small></p></template>`;
       const dir = path.join(ROOT, l, o.toLowerCase());
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, 'index.html'), head({ title: fill(t.ti_or, { c: nm }), desc: fill(t.d_or, { c: nm }), url, alts, noindex, img: im }) + header(o) + `\n<main id="app">${main}</main>\n` + footer(o) + scripts);

@@ -34,7 +34,7 @@ const VW=o=>o==='ES'||o==='GQ'?'visado':'visa';
 const IMG={US:'us',FR:'fr',GB:'gb',JP:'jp',IT:'it',ES:'es',MX:'mx',PE:'pe',BR:'br',AU:'au',TH:'th',CA:'ca',PT:'pt',DE:'de',CN:'cn',AR:'ar',CO:'co'};
 for(const c of 'tr ma eg id vn in lk jo ae kr cu do ke tz tn nz mv sg my ph kh np sn za qa cv pa cl ec cr uy py bo gt gr nl ch at be bg hr cy cz dk ee fi hu ie is lv lt lu mt no pl ro sk si se ad al me rs ba ge am om mc hn sv ni uz tw mu sc et bb bn bw by bz gh il jm kg kz la lb md mg mn na rw ug zw ag az bd bs bt dz fj gm kw lc mz tt ve vu'.split(' '))IMG[c.toUpperCase()]=c;
 const img=c=>IMG[c]?`img/${IMG[c]}.jpg`:null;
-const GIMG={'visa-americana-peru':'us','visa-americana-ecuador':'us','cita-visa-americana':'us','eta-canada-mexico':'ca','visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion'};
+const GIMG={'cuanto-cuesta-visa-americana':'us','visa-americana-peru':'us','visa-americana-ecuador':'us','cita-visa-americana':'us','eta-canada-mexico':'ca','visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion'};
 const counts=o=>{const c={};let t=0;for(const d of DESTS){if(d===o)continue;const k=st(REQ[o][d])[1];c[k]=(c[k]||0)+1;t++}return [c,t]};
 const label=(o,d)=>{const s=st(REQ[o][d]);return `<span class="tag"><i class="sq s-${s[1]}"></i>${esc(s[0])}</span>`};
 
@@ -480,7 +480,7 @@ const ESIM_P=[
  {id:'holafly',n:'Holafly',url:'https://esim.holafly.com/es/',aff:null,src:'https://esim.holafly.com/es/',k:'Datos ilimitados por días',pts:['Más de 200 destinos','Plan ilimitado con opción de compartir internet (límite según días)','Soporte por chat las 24 horas']},
  {id:'saily',n:'Saily',url:'https://saily.com/',aff:'https://saily.tpx.lu/HxCxPGOo',src:'https://saily.com/',k:'De 1 GB a ilimitado, de Nord Security',pts:['Más de 200 destinos','Planes de 1 GB a ilimitado','Bloqueo de webs maliciosas y anuncios; número de EE. UU. opcional']},
  {id:'simbye',n:'Simbye',url:'https://simbye.com/',aff:'https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3195661&ued=https%3A%2F%2Fsimbye.com%2F',src:'https://simbye.com/',k:'eSIM con datos y, si quieres, número de teléfono',pts:['Más de 190 países','Planes de datos, también ilimitados','eSIM con número para llamadas y SMS, y números virtuales']},
- {id:'jambosim',n:'JamboSim',url:'https://jambosim.com/',aff:'https://connect.jambosim.com/c/?si=21847&li=1920005&wi=463714&ws=&dl=',src:'https://jambosim.com/',k:'Paquetes de datos por región',pts:['Paquetes para Europa, Norteamérica y todo el mundo','Global+ incluye llamadas y SMS','Empresa de Países Bajos; web en inglés']}];
+ {id:'jambosim',n:'JamboSim',url:'https://jambosim.com/',aff:'https://connect.jambosim.com/c/?si=21847&li=1920005&wi=463714&ws=&dl=',src:'https://jambosim.com/',k:'Paquetes de datos por región',pts:['Paquetes para Europa, Norteamérica y todo el mundo','Global+ incluye llamadas y SMS','Web en español; empresa de Países Bajos']}];
 const esimA=(p,cls='btn')=>`<a class="${cls}" href="${esc(p.aff||p.url)}" rel="${p.aff?'sponsored ':''}noopener" target="_blank">${esc(p.n)}</a>`;
 const AFL=()=>ESIM_P.some(p=>p.aff)?'Empresas que recomendamos':'Servicios no oficiales';
 const kitBtn=p=>`<a class="kbtn" href="${esc(p.aff||p.url)}" rel="${p.aff?'sponsored ':''}noopener" target="_blank"><b>${esc(p.n)}</b><small>${p.aff?'Ver planes':'web del proveedor'}</small>${arrow}</a>`;
@@ -488,10 +488,13 @@ const bars='<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></
 const TQ_ES='https://www.awin1.com/cread.php?awinmid=12426&awinaffid=3195661&ued=';
 // Welcome Pickups (Travelpayouts, proyecto Victyc 622915, subID ruta)
 const WP_ES='https://tpx.lu/xhotVhPL';
+// Flibco (Awin, EUR): autobuses al aeropuerto, solo en los países donde opera
+const FLIBCO='https://www.awin1.com/cread.php?awinmid=53945&awinaffid=3195661&ued='+encodeURIComponent('https://www.flibco.com/es');
+const FLIBCO_C=new Set(['GB','IT','BE','NL','LU','FR','DE']);
 // Shorts de YouTube (@victyc) por ruta: clave ORIGEN-DESTINO → [id, título]
 const SHORTS={'ES-GB':['UVB2WRNwDkM','¿Puedo ir a Reino Unido con el DNI?']};
 const shortVid=k=>SHORTS[k]?`<h2 class="h2s">En 20 segundos</h2><div class="ytsh"><iframe src="https://www.youtube-nocookie.com/embed/${SHORTS[k][0]}?rel=0" title="${esc(SHORTS[k][1])}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`:'';
-const tiq=d=>`<div class="tq rv"><div><p class="eyebrow">Al llegar</p><h3>Qué hacer en ${esc(nm(d))}</h3><p>Entradas, actividades y traslados con reserva en línea.</p></div><div><span class="afl">Te recomendamos</span><a class="kbtn" href="${TQ_ES+encodeURIComponent('https://www.tiqets.com/es/search?q='+nm(d))}" rel="sponsored noopener" target="_blank"><b>Tiqets</b><small>Ver actividades</small>${arrow}</a><a class="kbtn" href="${WP_ES}" rel="sponsored noopener" target="_blank"><b>Welcome Pickups</b><small>Traslado del aeropuerto, según ciudad</small>${arrow}</a><p class="kn">Podemos recibir una comisión si contratas, sin coste para ti.</p></div></div>`;
+const tiq=d=>`<div class="tq rv"><div><p class="eyebrow">Al llegar</p><h3>Qué hacer en ${esc(nm(d))}</h3><p>Entradas, actividades y traslados con reserva en línea.</p></div><div><span class="afl">Te recomendamos</span><a class="kbtn" href="${TQ_ES+encodeURIComponent('https://www.tiqets.com/es/search?q='+nm(d))}" rel="sponsored noopener" target="_blank"><b>Tiqets</b><small>Ver actividades</small>${arrow}</a><a class="kbtn" href="${WP_ES}" rel="sponsored noopener" target="_blank"><b>Welcome Pickups</b><small>Traslado del aeropuerto, según ciudad</small>${arrow}</a>${FLIBCO_C.has(d)?`<a class="kbtn" href="${FLIBCO}" rel="sponsored noopener" target="_blank"><b>Flibco</b><small>Autobús al aeropuerto</small>${arrow}</a>`:''}<p class="kn">Podemos recibir una comisión si contratas, sin coste para ti.</p></div></div>`;
 function kit(o,d,cls=''){
  if(o==='ES'&&d&&RLAH.has(d))return `<div class="kit soft ${cls} rv">${bars}<div class="kt"><p class="eyebrow">Para tu viaje</p><h3>En ${esc(nm(d))} navegas como en casa</h3><p>Con línea española no pagas roaming. ¿Sales de la UE después?</p><a class="arrow" href="#esim">Ver eSIM para otros destinos ${arrow}</a></div></div>`;
  const pick=ESIM_P.filter(p=>p.aff);

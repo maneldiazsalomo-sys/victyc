@@ -22,13 +22,13 @@ function writeAssets() {
   fs.writeFileSync(path.join(dir, 'style.css'), read('style.css'));
   const data = k => `window.VICTYC_${k[0]}=${read(k[1]).trim()};\n`;
   const code = `{\n${read('logic.js')}\n${read('blog.js')}\n${read('becas.js')}\n${read('views.js')}\n${read('fun.js')}\n}\n`;
-  const D = ['DATA', 'data.json'], L = ['LARGAS', 'largas.json'], B = ['BECAS', 'becas.json'], E = ['ESTUDIAR', 'estudiar.json'];
-  const app = [D, L, B, E].map(data).join('') + code;
+  const D = ['DATA', 'data.json'], V = ['VIAJE', 'viaje.json'], L = ['LARGAS', 'largas.json'], B = ['BECAS', 'becas.json'], E = ['ESTUDIAR', 'estudiar.json'];
+  const app = [D, V, L, B, E].map(data).join('') + code;
   fs.writeFileSync(path.join(dir, 'app.js'), app);
   // Paquetes ligeros: el mismo código sin los datos que la página no usa (becas y estudios; visados de larga estancia).
   // El build decide qué paquete lleva cada página comparando lo que pinta cada uno con el completo.
-  fs.writeFileSync(path.join(dir, 'app-b.js'), [D, L].map(data).join('') + code);
-  fs.writeFileSync(path.join(dir, 'app-c.js'), data(D) + code);
+  fs.writeFileSync(path.join(dir, 'app-b.js'), [D, V, L].map(data).join('') + code);
+  fs.writeFileSync(path.join(dir, 'app-c.js'), [D, V].map(data).join('') + code);
   return path.join(dir, 'app.js');
 }
 

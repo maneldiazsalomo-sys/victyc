@@ -105,7 +105,7 @@ const ESR={
  DO:['30','Entrada sin visado','Sin visado: hasta 30 días',[['30 días','Estancia máxima como turista'],FREE,PP6],['Si te quedas más tiempo sin visado, pagas una tasa a la salida que puede superar los 1.400 €.'],'Rep%C3%BAblica%20Dominicana','21/05/2026'],
  MA:['90','Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Máximo en cada periodo de 6 meses'],FREE,PP6],['El DNI español no permite entrar en Marruecos.'],'Marruecos','03/12/2026'],
  TR:['90','Exención de visado','Sin visado: hasta 90 días en 180',[['90 días','Máximo en un periodo de 180 días'],FREE,['6 meses','Validez mínima del pasaporte o DNI']],['Puedes entrar con DNI por algunos aeropuertos y pasos, pero el Ministerio recomienda el pasaporte.'],'Turqu%C3%ADa','17/04/2026'],
- KE:['a','eTA de Kenia','Autorización electrónica de viaje (eTA)',[['3 días','Hábiles, tiempo mínimo de tramitación'],['3 meses','Antelación máxima para pedirla'],PP6],['La necesitan todos los viajeros, también los menores.','Hay webs fraudulentas: usa solo la oficial.'],'Kenia','14/10/2026'],
+ KE:['a','eTA de Kenia','Autorización electrónica de viaje (eTA)',[['3 días','Hábiles, tiempo mínimo de tramitación'],['3 meses','Antelación máxima para pedirla'],PP6],['Desde el 05/10/2026 es obligatorio un seguro médico de viaje contratado por la vía oficial de Kenia. No aceptan pólizas extranjeras.','La necesitan todos los viajeros, también los menores.','Hay webs fraudulentas: usa solo la oficial.'],'Kenia','14/10/2026'],
  TZ:['o','Visado de turismo','Visado de turismo, en línea o a la llegada',[['50 $','Tasa del visado de turismo'],['90 días','Validez máxima']],['Los menores también necesitan visado.','Para ir a Zanzíbar lleva el pasaporte: hay control de inmigración.'],'Tanzania','20/10/2026'],
  TN:['90','Entrada sin visado','Sin visado: menos de 90 días',[['90 días','Estancia máxima'],FREE,['3 meses','Validez del pasaporte tras la salida']],['El DNI no sirve.'],'T%C3%BAnez','22/04/2026'],
  NZ:['a','NZeTA','Autorización electrónica de Nueva Zelanda (NZeTA)',[['3 meses','Estancia máxima por visita'],['2 años','Validez de la NZeTA']],['También tienes que rellenar la declaración de viajero y llevar billete de salida.','Pueden pedirte pruebas de fondos: 1.000 NZD al mes, o 400 NZD si ya tienes alojamiento.'],'Nueva%20Zelanda','17/03/2026'],
@@ -406,6 +406,8 @@ addR('TR',TRS,'e',['DO'],'e-Visa','Visa electrónica o a la llegada',[['3 meses'
 addR('TR',TRS,'v',['GQ'],'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['30 días','e-Visa si cumples las condiciones']],['La e-Visa solo es posible con visa o residencia vigente de Schengen, EE. UU., Reino Unido o Irlanda.']);
 
 const ICO={
+ vac:'<path d="M17 3l4 4M19 5l-3 3M9 7l8 8M15 6l3 3-8.5 8.5H6.5v-3zM6.5 17.5L3 21M10 10l2 2M8 12l2 2"/>',
+ cash:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>',
  pas:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>',
  web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
  pay:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18M7 15h4"/>',
@@ -424,6 +426,22 @@ const ICO={
 };
 const ico=k=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]||''}</svg>`;
 const stepCards=list=>`<ol class="stepc">${list.map(x=>{const [k,t,d]=x.split('|');return `<li class="rv"><i>${ico(k)}</i><b>${esc(t)}</b><span>${esc(d)}</span></li>`}).join('')}</ol>`;
+/* Datos prácticos por destino (src/viaje.json): [moneda, código, vacuna, validez del pasaporte, consejo de dinero].
+   Vacuna, pasaporte y dinero: recomendaciones de viaje del Ministerio de Exteriores de España, leídas país por país el 23/12/2026. Moneda: ISO 4217. Vacío = la fuente no lo dice y no se muestra. */
+const VIAJE=window.VICTYC_VIAJE||{};const VJ_REV='23/12/2026';
+const VJ_V={'0':['Ninguna obligatoria','Según el dato para viajeros desde España'],O:['Fiebre amarilla','Obligatoria. Lleva el certificado internacional'],R:['Fiebre amarilla, según de dónde vengas','Certificado si llegas de un país con riesgo o haces escala en él'],
+ F:['Fiebre amarilla, según de dónde vengas','Certificado si llegas de un país donde hay fiebre amarilla'],S:['Fiebre amarilla, si llegas de África o Sudamérica','Lleva el certificado internacional'],C:['Fiebre amarilla y cólera, según de dónde vengas','Si llegas de un país donde existen'],E:['Ninguna, salvo epidemia','Certificado si vienes de un país con epidemia declarada'],
+ Q:['Fiebre amarilla: pueden pedirla','Se recomienda llevar el certificado'],B:['Fiebre amarilla, recomendada','Depende de la zona que visites'],Z:['Sarampión','Obligatoria de los 6 meses a los 62 años'],P:['Fiebre amarilla, según de dónde vengas','Si llegas de Brasil, Bolivia, Perú o Venezuela'],T:['Fiebre amarilla','No se exige en vuelo directo desde Europa']};
+const VJ_P={'6':['6 meses de validez','Comprueba la fecha antes de comprar el vuelo'],'3':['3 meses de validez','Comprueba la fecha antes de comprar el vuelo'],'1':['1 mes tras la salida','Validez mínima después de tu viaje'],e:['Válido todo el viaje','No piden meses extra']};
+const VJ_N={BH:'Bahréin',BD:'Bangladesh',KR:'Corea',GW:'Guinea-Bissau',KZ:'Kazajstán',MW:'Malawi',MM:'Myanmar',CZ:'República Checa',CG:'República del Congo',VA:'Santa Sede',TL:'Timor Oriental',BS:'Bahamas ',HK:'China',MO:'China'};
+const vjUrl=d=>'https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc='+encodeURIComponent(VJ_N[d]||nm(d)).replace(/%20/g,'+');
+function viajeBox(o,d,h){
+ const x=VIAJE[d];if(!x||o===d)return '';const [cur,code,v,p,tip]=x;const c=[['cash','Moneda',cur,code]];
+ if(p&&o&&!(EU.has(o)&&(EU.has(d)||SCH.has(d))))c.push(['pas','Pasaporte',VJ_P[p][0],o==='ES'?VJ_P[p][1]:'Lo que piden a los españoles. Confírmalo para el tuyo']);
+ if(v)c.push(['vac','Vacunas',...VJ_V[v]]);
+ if(tip)c.push(['pay','Dinero',tip,'']);
+ if(d==='XK'||d==='MO')return '';const one=c.length<2;
+ return `<h2 class="h2s">${h||'Prepara el viaje'}</h2><ul class="vj">${c.map(([k,l,b,s])=>`<li><i>${ico(k)}</i><div><small>${l}</small><b${l==='Dinero'?' class="t"':''}>${esc(b)}</b>${s?`<span>${esc(s)}</span>`:''}</div></li>`).join('')}</ul><p class="src vjs">${one?'Avisos de seguridad y sanidad':'Fuente'}: <a href="${vjUrl(d)}" rel="noopener">Ministerio de Exteriores de España</a>, consultado el ${VJ_REV}.${one?'':` Ahí tienes también los avisos de seguridad de ${esc(nm(d))}.`}</p>`}
 const STEPS={
  a:['pas|Pasaporte en vigor|Válido todo el viaje','web|Solo en la web oficial|Las intermediarias cobran más','pay|Paga la tasa|Guarda el justificante','ok|Espera el sí|Antes de comprar nada','go|Viaja con ese pasaporte|El mismo de la solicitud'],
  e:['web|Portal oficial|Desconfía de otras webs','doc|Pasaporte, foto y datos|Lo que pida el formulario','pay|Paga la tasa|Guarda el justificante','ok|Llévalo contigo|Impreso o en el móvil'],

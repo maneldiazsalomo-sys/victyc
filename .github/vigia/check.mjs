@@ -11,10 +11,14 @@ const urls = [...new Set([...src.matchAll(/https:\/\/[^'"`\s<>)]+/g)].map(m => m
 const state = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : {};
 
 // Versión de la limpieza: al cambiarla, la primera pasada solo guarda la huella nueva, sin avisar.
-const V = 2;
+const V = 3;
 // Partes de cada web que cambian solas (contadores de visitas, «vigentes a fecha de hoy»).
 const only = (h, from, to) => { const i = h.indexOf(from); if (i < 0) return h; const j = h.indexOf(to, i); return h.slice(i, j < 0 ? undefined : j); };
-const pre = (u, h) => /federalregister\.gov/.test(u) ? only(h, 'id="fulltext_content_area"', 'id="footer"') : h;
+const pre = (u, h) => /federalregister\.gov/.test(u) ? only(h, 'id="fulltext_content_area"', 'id="footer"')
+  : /tatnews\.org/.test(u) ? only(h, 'data-widget_type="theme-post-content.default"', 'data-widget_type="post-navigation.default"') : h;
+// Huella por frases: permite enseñar en el aviso qué frases son nuevas.
+const sig = x => crypto.createHash('sha256').update(x).digest('hex').slice(0, 6);
+const parts = t => t.split(/(?<=[.!?:;]) +/).filter(x => x.length > 3);
 const post = (u, t) => /exteriores\.gob\.es/.test(u) ? t.replace(/Recomendaciones vigentes a \d{1,2} de [a-záéíóú]+ de \d{4}/gi, ' ') : t;
 
 const text = html => html
@@ -31,14 +35,18 @@ for (const u of urls) {
     const t = post(u, text(pre(u, await r.text()))).replace(/\s+/g, ' ').trim();
     const h = crypto.createHash('sha256').update(t).digest('hex');
     const prev = state[u];
-    if (prev && (prev.v || 1) === V && prev.hash !== h) changed.push({ u, before: prev.len, after: t.length });
-    state[u] = { v: V, hash: h, len: t.length, checked: new Date().toISOString().slice(0, 10) };
+    const ps = parts(t), c = ps.map(sig);
+    if (prev && (prev.v || 1) === V && prev.hash !== h) {
+      const old = new Set(prev.c || []);
+      changed.push({ u, before: prev.len, after: t.length, fresh: ps.filter((x, i) => !old.has(c[i])).slice(0, 6).map(x => x.slice(0, 240)) });
+    }
+    state[u] = { v: V, hash: h, c, len: t.length, checked: new Date().toISOString().slice(0, 10) };
   } catch (e) { failed.push(`${u} (${e.name})`); }
 }
-fs.writeFileSync(STATE, JSON.stringify(state, null, 1) + '\n');
+fs.writeFileSync(STATE, JSON.stringify(state) + '\n');
 
 const lines = [];
-if (changed.length) lines.push('## Páginas oficiales que han cambiado', '', ...changed.map(c => `- [ ] ${c.u} (texto: ${c.before} → ${c.after} caracteres)`), '', 'Revisar si cambia algún dato de Victyc (tasa, validez, requisito) y actualizar la ficha y la fecha de revisión.');
+if (changed.length) lines.push('## Páginas oficiales que han cambiado', '', ...changed.flatMap(c => [`- [ ] ${c.u} (texto: ${c.before} → ${c.after} caracteres)`, ...(c.fresh || []).map(x => `  - Nuevo: «${x.replace(/[`<>\[\]]/g, ' ')}»`)]), '', 'Revisar si cambia algún dato de Victyc (tasa, validez, requisito) y actualizar la ficha y la fecha de revisión.');
 if (failed.length) lines.push('', '## No se han podido comprobar', '', ...failed.map(f => `- ${f}`));
 fs.writeFileSync('.github/vigia/report.md', lines.join('\n') + '\n');
 console.log(`${urls.length} fuentes, ${changed.length} cambiadas, ${failed.length} con error`);

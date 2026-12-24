@@ -919,7 +919,8 @@ const STEPS={
  o:['web|Confirma dónde|Aeropuertos y fronteras','pay|Lleva la tasa|En la forma de pago que acepten','doc|Ten a mano|Vuelta, alojamiento y dinero'],
  v:['doc|Elige tu visado|Turismo, negocios, estudios…','web|Embajada o consulado|Y su lista de documentos','pay|Cita y tasa|Presenta la solicitud','ok|Espera el visado|Billetes, después'],
  f:['pas|Pasaporte en vigor|Algunos piden meses extra','cal|Cuenta los días|No te pases del máximo','doc|Ten a mano|Vuelta, alojamiento y dinero','web|Registro previo|Mira si hace falta'],
- n:['no|Entrada no permitida|Según los datos actuales','web|Consulta antes|Embajada y tu Ministerio de Exteriores']
+ n:['no|Entrada no permitida|Según los datos actuales','web|Consulta antes|Embajada y tu Ministerio de Exteriores'],
+ sv:['web|Consulado del destino|Si son varios, el de más días','cal|De 6 meses a 15 días antes|Casi siempre con cita','doc|Seguro de 30.000 €|Más medios, alojamiento y vuelta','ok|90 € y 15 días|Tasa y plazo de respuesta']
 };
 
 const GUIDES=[
@@ -1036,6 +1037,17 @@ const GUIDES=[
 <h2>Cuánto dura y cuánto puedes quedarte</h2><p>El ESTA vale <strong>dos años</strong>, o hasta que caduque el pasaporte si es antes. Cada estancia puede durar hasta <strong>90 días</strong>. Se recomienda pedirlo al menos 72 horas antes del viaje.</p>
 <h2>Dónde pedirlo sin pagar de más</h2><p>La única web oficial es <a href="https://esta.cbp.dhs.gov/">esta.cbp.dhs.gov</a>. Muchas webs con nombres parecidos cobran el ESTA a varias veces su precio. Si te piden más de 40,62 dólares, no estás en la web oficial.</p>`,
   s:[PROG.US.src[0],PROG.US.src[1]]},
+ {id:"visado-schengen",rev:"24/12/2026",t:"Visado Schengen paso a paso: dónde pedirlo, cuándo y qué llevar",d:"Para Ecuador, Bolivia, Cuba, República Dominicana y Guinea Ecuatorial. Consulado que toca, plazos, seguro de 30.000 euros, tasa y respuesta.",r:["EC-ES","BO-ES","DO-ES","CU-ES","GQ-ES","EC-IT","EC-FR","BO-IT","DO-FR"],
+  b:`<p>Con pasaporte de <strong>Ecuador, Bolivia, Cuba, República Dominicana o Guinea Ecuatorial</strong> necesitas un visado Schengen para viajar a España, Francia, Italia, Alemania o cualquier otro de los 29 países del espacio Schengen, también para turismo o una escala larga. El resto de países hispanohablantes no lo necesita para estancias cortas.</p>
+<div class="note"><b>En resumen</b>Se pide en el consulado del país donde pasarás más días, entre <strong>6 meses y 15 días antes</strong> del viaje. Cuesta <strong>90 euros</strong> (45 euros de 6 a 11 años), exige un seguro médico de al menos <strong>30.000 euros</strong> y la respuesta llega en unos <strong>15 días</strong>.</div>
+<h2>Qué consulado te toca</h2><ul><li>Si visitas <strong>un solo país</strong>, el consulado de ese país.</li><li>Si visitas <strong>varios</strong>, el del país donde pasarás más tiempo.</li><li>Si estarás <strong>los mismos días</strong> en varios, el del primero al que entras.</li></ul><p>Muchos consulados no reciben en persona: trabajan con un <strong>centro de solicitud de visados</strong> autorizado. El enlace correcto está siempre en la web de la embajada del país de destino en tu país, nunca en un anuncio.</p>
+<h2>Cuándo pedirlo</h2><p>Como pronto <strong>6 meses</strong> antes del viaje y como tarde <strong>15 días</strong> antes. En temporada alta las citas se agotan: pide la tuya en cuanto tengas fechas.</p>
+<h2>Qué llevar</h2><ul><li><strong>Pasaporte</strong> expedido en los últimos 10 años, válido al menos 3 meses después de la fecha en que saldrás del espacio Schengen y con dos páginas en blanco.</li><li><strong>Formulario</strong> de solicitud firmado. Por un menor firma su padre, madre o tutor.</li><li><strong>Foto</strong> reciente, en color y con fondo claro.</li><li><strong>Seguro médico de viaje</strong> con cobertura mínima de 30.000 euros, que incluya urgencias, hospital y repatriación. Te lo explicamos en <a href="#blog-seguro-viaje-schengen">el seguro para el visado Schengen</a>.</li><li>Pruebas del <strong>motivo</strong> del viaje y del <strong>alojamiento</strong>: reservas o una <a href="#blog-carta-invitacion-espana">carta de invitación</a>.</li><li>Pruebas de <strong>dinero suficiente</strong> y de que vas a volver: trabajo, estudios, familia. Las cantidades de España están en <a href="#blog-dinero-para-entrar-en-europa">cuánto dinero piden para entrar en Europa</a>.</li><li>El pago de la <strong>tasa</strong>.</li></ul><p>Al presentar la solicitud te toman las <strong>huellas dactilares</strong>. Cada consulado puede pedir documentos extra: su lista manda.</p>
+<h2>Cuánto cuesta</h2><table class="tbl"><thead><tr><th>Quién</th><th>Tasa</th></tr></thead><tbody><tr><td>Adultos</td><td><strong>90 €</strong></td></tr><tr><td>Niños de 6 a 11 años</td><td><strong>45 €</strong></td></tr></tbody></table><p>Si presentas la solicitud en un centro de visados, este puede cobrarte un <strong>cargo de servicio aparte</strong>.</p>
+<h2>Cuánto tarda</h2><p>El plazo normal es de <strong>15 días</strong> desde que presentas la solicitud. Puede alargarse hasta <strong>45 días</strong> si te piden una entrevista o más documentos. No compres billetes que no se puedan cambiar hasta tener el visado.</p>
+<h2>Visado de varias entradas</h2><p>Si viajas a menudo, el consulado puede darte un visado de varias entradas: sirve para varios viajes mientras esté vigente, siempre sin pasar de 90 días en cualquier periodo de 180. Para contarlos usa la <a href="#calculadora-schengen">calculadora Schengen</a>.</p>
+<h2>Si te lo niegan</h2><p>Te entregan una carta con el motivo y puedes recurrir o volver a pedirlo. Lo tienes en <a href="#blog-visado-schengen-denegado">visado Schengen denegado</a>.</p>`,
+  s:[["Comisión Europea, cómo solicitar un visado Schengen","https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en"],["Ministerio de Asuntos Exteriores de España, visados Schengen","https://exteriores.gob.es/Embajadas/islamabad/en/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx"],["Tu Europa, documentos de viaje para ciudadanos de fuera de la UE","https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_es.htm"],["Comisión Europea, subida de la tasa del visado Schengen (13/06/2024)","https://home-affairs.ec.europa.eu/news/schengen-visa-fee-increased-11-june-2024-2024-06-13_en"]]},
  {id:'etias',rev:'23/12/2026',t:'ETIAS: todavía no se puede pedir y costará 20 euros',d:'La autorización para entrar en Europa sin visado aún no funciona. Esto es lo que sí es oficial.',r:['MX-ES','AR-ES','CO-FR'],
   b:`<p>El ETIAS es la autorización de viaje que tendrán que pedir quienes entran sin visado en 30 países europeos. A día de hoy <strong>no está en funcionamiento</strong> y no se aceptan solicitudes.</p>
 <div class="note"><b>En resumen</b>Si viajas a Europa ahora, <strong>no necesitas ETIAS</strong> y no tienes que pagar nada. Cualquier web que hoy te lo venda no es oficial.</div>
@@ -1129,6 +1141,8 @@ const GUIDES=[
 /* Ampliación de datos verificados (20/12/2026) */
 const EXEMPT_SCH=new Set('AR CL CO CR SV GT HN MX NI PA PY PE UY VE'.split(' '));
 const VISA_SCH=new Set('BO CU DO EC GQ'.split(' '));
+const SCHV_HOW=['Comisión Europea, cómo solicitar un visado Schengen','https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en'];
+const SCHV_INS=['Ministerio de Asuntos Exteriores de España, visados Schengen (seguro mínimo de 30.000 €)','https://exteriores.gob.es/Embajadas/islamabad/en/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx'];
 const REG_SRC=['Reglamento (UE) 2018/1806, anexos I y II (Ministerio de Asuntos Exteriores de España)','https://www.exteriores.gob.es/Consulados/londres/en/Information-consular-services/Documents/Reglamento%202018-1806%20_%20anexos.pdf'];
 const PROGV={
  US:{name:'Visado B1/B2',full:'Visado de visitante B1/B2 (turismo y negocios)',facts:[['185 $','Tasa de solicitud, no reembolsable']],
@@ -1151,7 +1165,7 @@ const CYX={rev:'22/12/2026',name:'Exención de visado',full:'Sin visado: hasta 9
  src:[REG_SRC,['Tu Europa, documentos de viaje para ciudadanos de fuera de la UE','https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_es.htm']],guide:'etias'};
 const SCHV={name:'Visado Schengen',full:'Visado Schengen de corta duración (tipo C)',facts:[['90 €','Tasa para adultos desde el 11/06/2024'],['45 €','Niños de 6 a 11 años'],['90 días','Estancia máxima en 180 días']],
  url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas_en',urlName:'Comisión Europea · visados Schengen',
- src:[REG_SRC,['Comisión Europea, subida de la tasa del visado Schengen (13/06/2024)','https://home-affairs.ec.europa.eu/news/schengen-visa-fee-increased-11-june-2024-2024-06-13_en']],guide:null};
+ src:[REG_SRC,['Comisión Europea, subida de la tasa del visado Schengen (13/06/2024)','https://home-affairs.ec.europa.eu/news/schengen-visa-fee-increased-11-june-2024-2024-06-13_en'],SCHV_HOW,SCHV_INS],guide:'visado-schengen'};
 /* Australia (immi.homeaffairs.gov.au, consultado el 20/12/2026) */
 const AUSRC=[['Departamento del Interior de Australia, eVisitor (subclase 651)','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651'],['Departamento del Interior de Australia, Visitor visa (subclase 600), turismo','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas']];
 PROG.AU={when:'a',name:'eVisitor',full:'eVisitor (subclase 651), autorización electrónica gratuita',facts:[['Gratis','Sin tasa de solicitud'],['3 meses','Estancia máxima por entrada'],['12 meses','Puedes entrar las veces que quieras en ese periodo']],
@@ -1994,7 +2008,7 @@ const VW=o=>o==='ES'||o==='GQ'?'visado':'visa';
 const IMG={US:'us',FR:'fr',GB:'gb',JP:'jp',IT:'it',ES:'es',MX:'mx',PE:'pe',BR:'br',AU:'au',TH:'th',CA:'ca',PT:'pt',DE:'de',CN:'cn',AR:'ar',CO:'co'};
 for(const c of 'tr ma eg id vn in lk jo ae kr cu do ke tz tn nz mv sg my ph kh np sn za qa cv pa cl ec cr uy py bo gt gr nl ch at be bg hr cy cz dk ee fi hu ie is lv lt lu mt no pl ro sk si se ad al me rs ba ge am om mc hn sv ni uz tw mu sc et bb bn bw by bz gh il jm kg kz la lb md mg mn na rw ug zw ag az bd bs bt dz fj gm kw lc mz tt ve vu'.split(' '))IMG[c.toUpperCase()]=c;
 const img=c=>IMG[c]?`img/${IMG[c]}.jpg`:null;
-const GIMG={'cuanto-cuesta-visa-americana':'us','visa-americana-peru':'us','visa-americana-ecuador':'us','cita-visa-americana':'us','eta-canada-mexico':'ca','visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion'};
+const GIMG={'cuanto-cuesta-visa-americana':'us','visa-americana-peru':'us','visa-americana-ecuador':'us','cita-visa-americana':'us','eta-canada-mexico':'ca','visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion','visado-schengen':'es'};
 const counts=o=>{const c={};let t=0;for(const d of DESTS){if(d===o)continue;const k=st(REQ[o][d])[1];c[k]=(c[k]||0)+1;t++}return [c,t]};
 const label=(o,d)=>{const s=st(REQ[o][d]);return `<span class="tag"><i class="sq s-${s[1]}"></i>${esc(s[0])}</span>`};
 
@@ -2104,6 +2118,9 @@ function paintHome(o){
  document.querySelectorAll('#pw b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1000);b.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
 }
 
+/* Franquicias de aduana al entrar en la UE desde fuera (Tu Europa, comprobado el 21/09/2026) */
+const ADU_SRC=[['Tu Europa, alcohol, tabaco e impuestos especiales','https://europa.eu/youreurope/citizens/travel/carry/alcohol-tobacco-cash/index_es.htm'],['Tu Europa, viajar con dinero en efectivo','https://europa.eu/youreurope/citizens/travel/carry/carrying-cash/index_es.htm']];
+const aduana=d=>`<details class="acc docs"><summary>Qué puedes llevar en la maleta (aduana)<i aria-hidden="true"></i></summary><div class="body"><ul><li><b>Compras y regalos:</b> hasta 430 € por persona si llegas en avión o barco, 300 € por tierra. Algunos países fijan 150 € para menores de 15 años.</li><li><b>Tabaco:</b> hasta 200 cigarrillos, 100 puritos, 50 puros o 250 g de tabaco. Por tierra o mar, algunos países bajan a 40 cigarrillos.</li><li><b>Alcohol:</b> 4 litros de vino, 16 de cerveza y, además, 1 litro de bebidas de más de 22° o 2 litros de vino espumoso o generoso.</li><li><b>Menores de 17 años:</b> sin franquicia de tabaco ni alcohol.</li><li><b>Dinero en efectivo:</b> si llevas 10.000 € o más, o su valor en otra moneda, tienes que declararlo en la aduana.</li></ul>${srcList(ADU_SRC)}<p class="src">Normas comunes de la Unión Europea al llegar a ${esc(nm(d))} desde fuera de la UE.</p></div></details>`;
 function route(o,d){
  const code=REQ[o]&&REQ[o][d];const s=st(code);const k=o+'-'+d;
  const pair=PAIR[k];const prog=getProg(o,d,s,code);
@@ -2113,7 +2130,7 @@ function route(o,d){
  const title=ver?ver.full:s[0];
  const notes=[...(prog&&prog.extra?[prog.extra]:[]),...(pair&&pair.notes?pair.notes:[])];
  const srcs=[...(ver?ver.src:[]),...(pair&&pair.src&&pair!==ver?pair.src:[])];
- const steps=(pair&&pair.steps)||STEPS[s[1]]||[];const rev=(ver&&ver.rev)||REV;
+ const steps=(pair&&pair.steps)||(ver===SCHV?STEPS.sv:0)||STEPS[s[1]]||[];const schIn=SCH.has(d)&&!EU.has(o);const rev=(ver&&ver.rev)||REV;
  const others=ORIG.filter(x=>x!==o&&x!==d);
  const more=Object.keys(IMG).filter(x=>x!==o&&x!==d).slice(0,10);
  const rel=GUIDES.filter(g=>g.r.includes(k)||(ver&&ver.guide===g.id)||(etias&&g.id==='etias'));
@@ -2128,7 +2145,8 @@ function route(o,d){
     ${ver?`<p class="badge ok">${check}Verificado en fuente oficial el ${rev}</p><div class="fstrip">${ver.facts.map(([a,b])=>`<div><b class="num${a.length>8?' lg':''}">${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`
      :`<p class="badge pend">Pendiente de verificar</p><div class="note w"><b>Dato orientativo</b>Aún sin comprobar en fuente oficial. Confírmalo con la embajada de ${esc(nm(d))} antes de viajar.</div>`}
     ${ver?`<a class="official mob" href="${esc(ver.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(ver.urlName)}</small></span>${arrow}</a>`:''}
-    <details class="acc docs"><summary>Documentos que conviene llevar<i aria-hidden="true"></i></summary><div class="body"><ul><li>Pasaporte en vigor${o==='ES'&&(EU.has(d)||SCH.has(d))?' o DNI':''}.</li>${s[1]!=='f'&&s[1]!=='x'?`<li>La autorización o el visado aprobado, impreso o en el móvil.</li>`:''}<li>Billete de vuelta o de salida del país.</li><li>Reserva de alojamiento o carta de invitación.</li><li>Seguro de viaje: no siempre es obligatorio, pero es muy recomendable.</li></ul><p class="src">Lista general orientativa. Los documentos exactos los fija el país de destino.</p></div></details>
+    <details class="acc docs"><summary>Documentos que conviene llevar<i aria-hidden="true"></i></summary><div class="body"><ul><li>${schIn?'Pasaporte expedido en los últimos 10 años y válido al menos 3 meses después de tu salida.':`Pasaporte en vigor${o==='ES'&&(EU.has(d)||SCH.has(d))?' o DNI':''}.`}</li>${s[1]!=='f'&&s[1]!=='x'?`<li>La autorización o el visado aprobado, impreso o en el móvil.</li>`:''}<li>Billete de vuelta o de salida del país.</li><li>Reserva de alojamiento o carta de invitación.</li><li>${ver===SCHV?'Seguro médico de viaje obligatorio, con cobertura mínima de 30.000 €.':'Seguro de viaje: no siempre es obligatorio, pero es muy recomendable.'}</li></ul><p class="src">Lista general orientativa. Los documentos exactos los fija el país de destino.</p></div></details>
+    ${EU.has(d)&&!EU.has(o)?aduana(d):''}
     ${euMove?`<div class="note"><b>Libre circulación</b>Como ciudadano de la Unión Europea, viajas a este país con tu documento de identidad o pasaporte en vigor.</div>`:''}
     ${etias?`<div class="note"><b>ETIAS, cuando llegue</b>Hoy no se puede pedir. Costará 20 € y la UE avisará de la fecha con meses de antelación. <a href="#guia-etias">Leer la guía</a></div>`:''}
     ${notes.length?`<h2 class="h2s">Lo que tienes que saber</h2><ul style="padding-left:1.2em">${notes.map(n=>`<li style="margin-bottom:10px">${esc(n)}</li>`).join('')}</ul>`:''}

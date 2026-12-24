@@ -34,7 +34,7 @@ const VW=o=>o==='ES'||o==='GQ'?'visado':'visa';
 const IMG={US:'us',FR:'fr',GB:'gb',JP:'jp',IT:'it',ES:'es',MX:'mx',PE:'pe',BR:'br',AU:'au',TH:'th',CA:'ca',PT:'pt',DE:'de',CN:'cn',AR:'ar',CO:'co'};
 for(const c of 'tr ma eg id vn in lk jo ae kr cu do ke tz tn nz mv sg my ph kh np sn za qa cv pa cl ec cr uy py bo gt gr nl ch at be bg hr cy cz dk ee fi hu ie is lv lt lu mt no pl ro sk si se ad al me rs ba ge am om mc hn sv ni uz tw mu sc et bb bn bw by bz gh il jm kg kz la lb md mg mn na rw ug zw ag az bd bs bt dz fj gm kw lc mz tt ve vu'.split(' '))IMG[c.toUpperCase()]=c;
 const img=c=>IMG[c]?`img/${IMG[c]}.jpg`:null;
-const GIMG={'cuanto-cuesta-visa-americana':'us','visa-americana-peru':'us','visa-americana-ecuador':'us','cita-visa-americana':'us','eta-canada-mexico':'ca','visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion'};
+const GIMG={'cuanto-cuesta-visa-americana':'us','visa-americana-peru':'us','visa-americana-ecuador':'us','cita-visa-americana':'us','eta-canada-mexico':'ca','visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion','visado-schengen':'es'};
 const counts=o=>{const c={};let t=0;for(const d of DESTS){if(d===o)continue;const k=st(REQ[o][d])[1];c[k]=(c[k]||0)+1;t++}return [c,t]};
 const label=(o,d)=>{const s=st(REQ[o][d]);return `<span class="tag"><i class="sq s-${s[1]}"></i>${esc(s[0])}</span>`};
 
@@ -144,6 +144,9 @@ function paintHome(o){
  document.querySelectorAll('#pw b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1000);b.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
 }
 
+/* Franquicias de aduana al entrar en la UE desde fuera (Tu Europa, comprobado el 21/09/2026) */
+const ADU_SRC=[['Tu Europa, alcohol, tabaco e impuestos especiales','https://europa.eu/youreurope/citizens/travel/carry/alcohol-tobacco-cash/index_es.htm'],['Tu Europa, viajar con dinero en efectivo','https://europa.eu/youreurope/citizens/travel/carry/carrying-cash/index_es.htm']];
+const aduana=d=>`<details class="acc docs"><summary>Qué puedes llevar en la maleta (aduana)<i aria-hidden="true"></i></summary><div class="body"><ul><li><b>Compras y regalos:</b> hasta 430 € por persona si llegas en avión o barco, 300 € por tierra. Algunos países fijan 150 € para menores de 15 años.</li><li><b>Tabaco:</b> hasta 200 cigarrillos, 100 puritos, 50 puros o 250 g de tabaco. Por tierra o mar, algunos países bajan a 40 cigarrillos.</li><li><b>Alcohol:</b> 4 litros de vino, 16 de cerveza y, además, 1 litro de bebidas de más de 22° o 2 litros de vino espumoso o generoso.</li><li><b>Menores de 17 años:</b> sin franquicia de tabaco ni alcohol.</li><li><b>Dinero en efectivo:</b> si llevas 10.000 € o más, o su valor en otra moneda, tienes que declararlo en la aduana.</li></ul>${srcList(ADU_SRC)}<p class="src">Normas comunes de la Unión Europea al llegar a ${esc(nm(d))} desde fuera de la UE.</p></div></details>`;
 function route(o,d){
  const code=REQ[o]&&REQ[o][d];const s=st(code);const k=o+'-'+d;
  const pair=PAIR[k];const prog=getProg(o,d,s,code);
@@ -153,7 +156,7 @@ function route(o,d){
  const title=ver?ver.full:s[0];
  const notes=[...(prog&&prog.extra?[prog.extra]:[]),...(pair&&pair.notes?pair.notes:[])];
  const srcs=[...(ver?ver.src:[]),...(pair&&pair.src&&pair!==ver?pair.src:[])];
- const steps=(pair&&pair.steps)||STEPS[s[1]]||[];const rev=(ver&&ver.rev)||REV;
+ const steps=(pair&&pair.steps)||(ver===SCHV?STEPS.sv:0)||STEPS[s[1]]||[];const schIn=SCH.has(d)&&!EU.has(o);const rev=(ver&&ver.rev)||REV;
  const others=ORIG.filter(x=>x!==o&&x!==d);
  const more=Object.keys(IMG).filter(x=>x!==o&&x!==d).slice(0,10);
  const rel=GUIDES.filter(g=>g.r.includes(k)||(ver&&ver.guide===g.id)||(etias&&g.id==='etias'));
@@ -168,7 +171,8 @@ function route(o,d){
     ${ver?`<p class="badge ok">${check}Verificado en fuente oficial el ${rev}</p><div class="fstrip">${ver.facts.map(([a,b])=>`<div><b class="num${a.length>8?' lg':''}">${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`
      :`<p class="badge pend">Pendiente de verificar</p><div class="note w"><b>Dato orientativo</b>Aún sin comprobar en fuente oficial. Confírmalo con la embajada de ${esc(nm(d))} antes de viajar.</div>`}
     ${ver?`<a class="official mob" href="${esc(ver.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(ver.urlName)}</small></span>${arrow}</a>`:''}
-    <details class="acc docs"><summary>Documentos que conviene llevar<i aria-hidden="true"></i></summary><div class="body"><ul><li>Pasaporte en vigor${o==='ES'&&(EU.has(d)||SCH.has(d))?' o DNI':''}.</li>${s[1]!=='f'&&s[1]!=='x'?`<li>La autorización o el visado aprobado, impreso o en el móvil.</li>`:''}<li>Billete de vuelta o de salida del país.</li><li>Reserva de alojamiento o carta de invitación.</li><li>Seguro de viaje: no siempre es obligatorio, pero es muy recomendable.</li></ul><p class="src">Lista general orientativa. Los documentos exactos los fija el país de destino.</p></div></details>
+    <details class="acc docs"><summary>Documentos que conviene llevar<i aria-hidden="true"></i></summary><div class="body"><ul><li>${schIn?'Pasaporte expedido en los últimos 10 años y válido al menos 3 meses después de tu salida.':`Pasaporte en vigor${o==='ES'&&(EU.has(d)||SCH.has(d))?' o DNI':''}.`}</li>${s[1]!=='f'&&s[1]!=='x'?`<li>La autorización o el visado aprobado, impreso o en el móvil.</li>`:''}<li>Billete de vuelta o de salida del país.</li><li>Reserva de alojamiento o carta de invitación.</li><li>${ver===SCHV?'Seguro médico de viaje obligatorio, con cobertura mínima de 30.000 €.':'Seguro de viaje: no siempre es obligatorio, pero es muy recomendable.'}</li></ul><p class="src">Lista general orientativa. Los documentos exactos los fija el país de destino.</p></div></details>
+    ${EU.has(d)&&!EU.has(o)?aduana(d):''}
     ${euMove?`<div class="note"><b>Libre circulación</b>Como ciudadano de la Unión Europea, viajas a este país con tu documento de identidad o pasaporte en vigor.</div>`:''}
     ${etias?`<div class="note"><b>ETIAS, cuando llegue</b>Hoy no se puede pedir. Costará 20 € y la UE avisará de la fecha con meses de antelación. <a href="#guia-etias">Leer la guía</a></div>`:''}
     ${notes.length?`<h2 class="h2s">Lo que tienes que saber</h2><ul style="padding-left:1.2em">${notes.map(n=>`<li style="margin-bottom:10px">${esc(n)}</li>`).join('')}</ul>`:''}

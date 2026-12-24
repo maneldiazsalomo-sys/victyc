@@ -242,7 +242,7 @@ article.post a{color:var(--red)}
 
 footer{background:var(--dark);color:#e9e7e2}
 footer .top{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:36px;padding-block:72px 48px}
-@media(max-width:860px){footer .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:860px){footer .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px 24px;padding-block:56px 32px}footer .top>div:first-child,footer .top>div:last-child{grid-column:1/-1}footer .top>div:last-child{columns:2;column-gap:24px}footer h4{break-after:avoid}footer .top a{break-inside:avoid}}
 footer h4{margin:0 0 14px;font-size:14px;font-weight:600;color:#9a978f}
 footer a{display:block;text-decoration:none;padding:5px 0;font-size:15px;color:#e9e7e2}footer a:hover{color:#fff;text-decoration:underline}
 footer .big{font-size:clamp(64px,13vw,190px);font-weight:800;font-stretch:72%;letter-spacing:-.05em;line-height:.8;color:#ffffff14;padding-block:10px 0;overflow:hidden;white-space:nowrap}

@@ -35,6 +35,9 @@ for (const u of urls) {
     const t = post(u, text(pre(u, await r.text()))).replace(/\s+/g, ' ').trim();
     const h = crypto.createHash('sha256').update(t).digest('hex');
     const prev = state[u];
+    const prev0 = state[u];
+    // Página de bloqueo o de error en lugar del contenido: no es un cambio, se reintenta otro día.
+    if (t.length < 400 || (prev0 && (prev0.v || 1) === V && t.length < prev0.len * 0.4)) { failed.push(`${u} (respuesta incompleta, ${t.length} caracteres)`); continue; }
     const ps = parts(t), c = ps.map(sig);
     if (prev && (prev.v || 1) === V && prev.hash !== h) {
       const old = new Set(prev.c || []);

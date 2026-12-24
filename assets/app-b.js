@@ -1844,7 +1844,8 @@ function viewFor(h){
 function meta(h){let m;const T=' | Victyc';const bm=becasMeta(h);if(bm)return bm;
  if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c),p=getProg(o,d,s,c),pr=PAIR[o+'-'+d],v=pr&&pr.facts?pr:p;
   const W=VW(o),Wc=W[0].toUpperCase()+W.slice(1);
-  return [`${Wc} para ${nm(d)} desde ${nm(o)}: ${v?v.name:s[0]}${T}`,`¿Necesitas ${W} para viajar de ${nm(o)} a ${nm(d)}? ${v?v.full:s[0]}.${(()=>{const f=v&&v.facts.find(x=>/tasa|precio|coste|gratu/i.test(x[1]));return f?' Precio oficial: '+f[0]+'.':''})()} Pasos, documentos y enlace a la web oficial.`]}}
+  const t0=`Requisitos y ${W} para viajar a ${nm(d)} desde ${nm(o)}`,t1=`${t0}: ${v?v.name:s[0]}`;
+  return [(t1.length<=62?t1:t0)+T,`¿Necesitas ${W} para viajar de ${nm(o)} a ${nm(d)}? ${v?v.full:s[0]}.${(()=>{const f=v&&v.facts.find(x=>/tasa|precio|coste|gratu/i.test(x[1]));return f?' Precio oficial: '+f[0]+'.':''})()} Pasos, documentos y enlace a la web oficial.`]}}
  if(m=h.match(/^destinos-([a-z]{2})$/)){const o=m[1].toUpperCase();if(REQ[o]){const c=counts(o)[0];return [`Países sin ${VW(o)} con pasaporte de ${nm(o)}: lista de ${DESTS.length-1} destinos${T}`,`Con pasaporte de ${nm(o)} entras sin ${VW(o)} en ${c.f||0} países. Lista completa de ${DESTS.length-1} destinos: sin ${VW(o)}, autorización electrónica, e-Visa o visado obligatorio.`]}}
  if(m=h.match(/^guia-(.+)$/)){const g=G[m[1]];if(g)return [g.t+T,g.d]}
  if(m=h.match(/^blog-tema-(.+)$/)){if(BCATS[m[1]])return [`${BCATS[m[1]]}: artículos del blog${T}`,`Artículos de Victyc sobre ${BCATS[m[1]].toLowerCase()}: consejos y datos para viajeros hispanohablantes, con fuentes oficiales.`]}

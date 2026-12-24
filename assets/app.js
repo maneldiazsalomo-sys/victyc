@@ -1995,7 +1995,12 @@ const P2H=p=>{let r=p.startsWith(BASE)?p.slice(BASE.length):p.replace(/^\//,'');
  if(r==='blog')return 'blog';if(m=r.match(/^blog\/tema\/(.+)$/))return 'blog-tema-'+m[1];if(m=r.match(/^blog\/(.+)$/))return 'blog-'+m[1];
  if(r==='herramientas')return 'herramientas';if(m=r.match(/^herramientas\/(.+)$/))return m[1];
  return r};
-const fix=html=>BASE?html.replace(/(href|data-h)="#([a-z0-9-]+)"/g,(x,a,h)=>`${a}="${H2P(h)}"`).replace(/src="img\//g,`src="${BASE}img/`):html;
+/* Fotos HD: si hay versiones en img/hd/ (tools/fotos-hd.py), el navegador elige el tamaño justo para la pantalla (de 640 a 3840 px). */
+const HD=new Set('hero us jp fr pe gb it mx cn br ca au es co gente avion es-barcelona graduacion us-skyline estudiantes biblioteca'.split(' '));const HDW=[640,1080,1600,2400,3840];
+/* Fotos de país: hasta 2400 px (bastan para su tamaño en pantalla y pesan la mitad) */
+const HD2=new Set('ad ae ag al am ar at az ba bb bd be bg bn bo bs bt bw by bz ch cl cr cu cv cy cz de dk do dz ec ee eg et fi fj ge gh gm gr gt hn hr hu id ie il in is jm jo ke kg kh kr kw kz lb lc lk lt lu lv ma mc md me mg mn mt mu mv my mz na ni nl no np nz om pa ph pl pt py ro rs rw sc se sg si sk sn sv th tn tr tt tw tz ug uy uz ve vn vu za zw'.split(' '));
+const hdImg=html=>html.replace(/<img ([^>]*?)src="img\/([a-z-]+)\.jpg"([^>]*)>/g,(x,a,n,b)=>{const ws=HD.has(n)?HDW:HD2.has(n)?HDW.slice(0,4):null;if(!ws||/srcset=/.test(a+b))return x;const big=/class="[^"]*\b(bg|par)\b/.test(a+b);const sz=/sizes=/.test(a+b)?'':` sizes="${big?'100vw':'(max-width:700px) 100vw, 50vw'}"`;return `<img ${a}src="img/${n}.jpg" srcset="${ws.map(w=>`img/hd/${n}-${w}.webp ${w}w`).join(', ')}"${sz} decoding="async"${b}>`});
+const fix=html=>(html=hdImg(html),BASE?html.replace(/(href|data-h)="#([a-z0-9-]+)"/g,(x,a,h)=>`${a}="${H2P(h)}"`).replace(/(src|srcset)="img\//g,`$1="${BASE}img/`).replace(/, img\/hd\//g,`, ${BASE}img/hd/`):html);
 const go=h=>{if(BASE&&h.startsWith('/')){location.href=h;return}h=h.replace(/^#/,'');if(BASE)location.href=H2P(h);else location.hash=h};
 const opt=(list,sel)=>list.map(c=>`<option value="${c}"${c===sel?' selected':''}>${esc(nm(c))}</option>`).join('');
 const origSorted=[...ORIG].sort((a,b)=>coll.compare(nm(a),nm(b)));
@@ -2024,19 +2029,30 @@ function bindPass(){
 }
 
 const MOS=[['US','big'],['JP',''],['FR',''],['PE','wide'],['GB',''],['IT',''],['MX',''],['CN',''],['BR','wide'],['CA',''],['AU','']];
-const mosaic=o=>MOS.filter(([d])=>d!==o).map(([d,c])=>`<a class="ph ${c}" href="${pairLink(o,d)}"><img src="${img(d)}" alt="" loading="lazy"><h3>${esc(nm(d))}</h3>${label(o,d)}</a>`).join('');
+const mosaic=o=>MOS.filter(([d])=>d!==o).map(([d,c])=>`<a class="ph ${c}" href="${pairLink(o,d)}"><img src="${img(d)}" sizes="${c==="big"?"(max-width:700px) 100vw, 50vw":"(max-width:700px) 100vw, 25vw"}" alt="" loading="lazy"><h3>${esc(nm(d))}</h3>${label(o,d)}</a>`).join('');
 
 function home(){
  const d0=origin==='US'?'ES':'US';const [c,t]=counts(origin);
- return `<section class="hero"><img class="bg par" data-k=".25" src="img/hero.jpg" alt="">
-  <div class="wrap">
-   <p class="eyebrow" style="color:#ffb3a8">Requisitos de entrada para viajeros hispanohablantes</p>
+ return `<section class="ah"><div class="wrap ahc">
+   <p class="ah-k">Requisitos de entrada para viajeros hispanohablantes</p>
    <h1>Todo lo que te piden para entrar en otro país.</h1>
-   <p class="lead">Visados y tasas oficiales para 20 nacionalidades. Sin intermediarios.</p>
+   <p class="ah-s">Te lo contamos claro, con la fuente oficial al lado. Para 20 nacionalidades, gratis y sin intermediarios.</p>
    ${heroSearch(origin,d0)}
    <div class="quick"><span>Más consultado:</span><a href="#ruta-es-us">ESTA Estados Unidos</a><a href="#ruta-mx-es">México a España</a><a href="#ruta-es-gb">ETA Reino Unido</a><a href="#guia-etias">ETIAS</a><a href="#ruta-es-cn">China sin visado</a></div>
-   <div class="hstats"><div><b class="num">20</b>nacionalidades</div><div><b class="num">${DESTS.length}</b>destinos</div><div><b class="num">${ORIG.length*(DESTS.length-1)}</b>combinaciones</div><div><b>0 €</b>por consultar</div></div>
-  </div></section>
+  </div>
+  <div class="ah-img"><img class="bg" src="img/hero.jpg" alt="Amigos mirando la ciudad al atardecer" fetchpriority="high"></div>
+  <div class="wrap"><div class="hstats"><div><b class="num">20</b>nacionalidades</div><div><b class="num">${DESTS.length}</b>destinos</div><div><b class="num">${ORIG.length*(DESTS.length-1)}</b>combinaciones</div><div><b>0 €</b>por consultar</div></div></div>
+ </section>
+
+ <section class="tiles">
+  ${[['us','Estados Unidos','ESTA a 40,62 $. Vale dos años.','#ruta-es-us','Ver requisitos','full'],
+     ['gb','Reino Unido','ETA a 20 £. Sin ella no embarcas.','#ruta-es-gb','Ver requisitos',''],
+     ['ca','Canadá','eTA a 7 CAD. Hasta cinco años.','#ruta-es-ca','Ver requisitos',''],
+     ['fr','Europa','ETIAS: aún no se pide. Costará 20 €.','#guia-etias','Leer la guía',''],
+     ['cn','China','30 días sin visado. Hasta el 31/12/2028.','#ruta-es-cn','Ver requisitos','']]
+   .map(([im,t,d,h,l,c])=>`<a class="tile${c?' t-'+c:''}" href="${h}"><img src="img/${im}.jpg" sizes="${c?'100vw':'(max-width:800px) 100vw, 50vw'}" alt="" loading="lazy"><div class="tc"><h2>${t}</h2><p>${d}</p><span class="lk">${l} <i aria-hidden="true">›</i></span></div></a>`).join('')}
+  <p class="tnote">Con pasaporte español. Tasas de los gobiernos, comprobadas el ${REV}.</p>
+ </section>
 
  <section class="band hdest"><div class="wrap">
   <div class="sh rv"><div><p class="eyebrow">Destinos populares</p><h2>¿Adónde vas?</h2></div>
@@ -2049,20 +2065,8 @@ function home(){
  <section class="band hkit" style="padding-top:0"><div class="wrap">${kit(null,null,'wide')}</div></section>
  ${becasHome()}
 
- <section class="dark band hpre"><div class="wrap">
-  <div class="sh rv"><div><p class="eyebrow">Tasas oficiales verificadas</p><h2>Paga lo que cuesta. Ni un euro más.</h2></div><p class="lead" style="max-width:30ch">Tarifas de los gobiernos, comprobadas el ${REV}.</p></div>
-  <div class="prices">
-   ${[['Estados Unidos','ESTA','40,62 $','2 años · hasta 90 días','#ruta-es-us'],
-     ['Reino Unido','ETA','20 £','Obligatoria para embarcar · hasta 6 meses','#ruta-es-gb'],
-     ['Canadá','eTA','7 CAD','Hasta 5 años','#ruta-es-ca'],
-     ['Unión Europea','ETIAS','20 €','Aún no se puede pedir','#guia-etias'],
-     ['China','Exención para españoles','0 €','30 días sin visado · hasta el 31/12/2028','#ruta-es-cn']]
-     .map(([c,p,pr,d,h])=>`<a class="prow rv" href="${h}"><div class="c">${c}<small>${p}</small></div><div class="d">${d}</div><div class="p num">${pr}</div><span class="go" aria-hidden="true">${arrow}</span></a>`).join('')}
-  </div>
- </div></section>
-
  <section class="band nomob"><div class="wrap split">
-  <div class="photo rv"><img class="par2" src="img/avion.jpg" alt="Avión despegando"><div class="over"><b class="num">0</b><span>datos personales que te pedimos. Solo información.</span></div></div>
+  <div class="photo rv"><img class="par2" src="img/gente.jpg" alt="Viajera sonriendo en una estación" loading="lazy"><div class="over"><b class="num">0</b><span>datos personales que te pedimos. Solo información.</span></div></div>
   <div><p class="eyebrow">Cómo funciona</p><h2>Tres pasos y sabes qué hacer.</h2><p class="lead">Sin registros. Sin recargos.</p>
    <div class="how">
     <div class="howc rv"><i>${ico('pas')}</i><b>1</b><h3>Elige pasaporte y destino</h3></div>
@@ -2211,7 +2215,7 @@ function route(o,d){
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap">
    <div class="sh"><div><p class="eyebrow">Sigue explorando</p><h2>Más destinos desde ${esc(nm(o))}.</h2></div><a class="arrow" href="#destinos-${o.toLowerCase()}">Ver los ${DESTS.length-1} ${arrow}</a></div>
-   <div class="rail">${more.map(x=>`<a class="ph" href="${pairLink(o,x)}"><img src="${img(x)}" alt="" loading="lazy"><h3>${esc(nm(x))}</h3>${label(o,x)}</a>`).join('')}</div>
+   <div class="rail">${more.map(x=>`<a class="ph" href="${pairLink(o,x)}"><img src="${img(x)}" sizes="340px" alt="" loading="lazy"><h3>${esc(nm(x))}</h3>${label(o,x)}</a>`).join('')}</div>
    <h3 style="margin-top:56px;font-size:28px">Viajar a ${esc(nm(d))} desde otros países</h3>
    <div class="links">${others.map(x=>{const t=st(REQ[x][d]);return `<a href="${pairLink(x,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(x))}<em>${t[2]?t[2]+' días':short[t[1]]}</em></a>`}).join('')}</div>
   </div></section>`}
@@ -2458,7 +2462,7 @@ function dirView(o){
   <p class="lead" style="color:#ffffffd0">Países sin ${VW(o)} y requisito de entrada para turismo en ${t} destinos con pasaporte de ${esc(nm(o))}.</p></div></section>
   <section class="wrap band" style="padding-top:48px">
    <div class="sh"><div><p class="eyebrow">Destacados</p><h2>Los más buscados desde ${esc(nm(o))}.</h2></div></div>
-   <div class="rail" style="margin-bottom:56px">${MOS.map(x=>x[0]).filter(x=>x!==o).map(x=>`<a class="ph" href="${pairLink(o,x)}"><img src="${img(x)}" alt="" loading="lazy"><h3>${esc(nm(x))}</h3>${label(o,x)}</a>`).join('')}</div>
+   <div class="rail" style="margin-bottom:56px">${MOS.map(x=>x[0]).filter(x=>x!==o).map(x=>`<a class="ph" href="${pairLink(o,x)}"><img src="${img(x)}" sizes="340px" alt="" loading="lazy"><h3>${esc(nm(x))}</h3>${label(o,x)}</a>`).join('')}</div>
    <h2 style="font-size:clamp(28px,3vw,40px)">Países sin ${VW(o)} con pasaporte de ${esc(nm(o))}</h2>
    <p style="max-width:70ch;margin:0 0 26px;color:var(--mute)">Con pasaporte de ${esc(nm(o))} puedes entrar por turismo <strong>sin ${VW(o)} en ${c.f||0} países</strong>${c.o?` y con visado a la llegada en ${c.o}`:''}. ${c.a?`${c.a} piden una autorización electrónica de viaje, `:''}${c.e?`${c.e} un visado electrónico `:''}${c.v?`y ${c.v} un visado tramitado antes de viajar`:''}. Abre la ficha de cada país para ver la estancia permitida, el precio oficial y el enlace a la web del gobierno.</p>
    <div class="tools"><label for="dO">Nacionalidad<select id="dO">${opt(origSorted,o)}</select></label><label for="dq">Buscar destino<input id="dq" type="search" placeholder="Escribe un país" value="${esc(q)}"></label></div>
@@ -2647,7 +2651,7 @@ addEventListener('scroll',updProg,{passive:true});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-toc]');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 
 $('#burger').addEventListener('click',()=>{const o=hdr.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
-$('#mDest').innerHTML=['US','JP','FR','PE','GB','MX'].map(d=>`<a href="${pairLink(origin==='ES'&&d==='ES'?'MX':origin,d)}" data-d="${d}"><img src="${img(d)}" alt="" loading="lazy"><span>${esc(nm(d))}</span></a>`).join('');
+$('#mDest').innerHTML=['US','JP','FR','PE','GB','MX'].map(d=>`<a href="${pairLink(origin==='ES'&&d==='ES'?'MX':origin,d)}" data-d="${d}"><img src="${img(d)}" sizes="300px" alt="" loading="lazy"><span>${esc(nm(d))}</span></a>`).join('');
 $('#mOrig').innerHTML=origSorted.map(o=>`<a href="#destinos-${o.toLowerCase()}">Viajar desde ${esc(nm(o))}</a>`).join('');
 const LV_MENU=[...(window.VICTYC_LARGAS_C||LV_C)].sort((a,b)=>coll.compare(nm(a),nm(b)));
 $('#mLv').innerHTML=LV_MENU.map(c=>`<a href="#visados-${c.toLowerCase()}">${esc(nm(c))}</a>`).join('');

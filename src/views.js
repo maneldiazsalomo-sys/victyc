@@ -155,7 +155,20 @@ const MIS_SV={EC:['Centro de visados BLS International, en Quito y en Guayaquil.
  GQ:['Centro de visados BLS International, en Malabo y en Bata. Se puede entregar la solicitud sin cita previa.',[['gq.blsspainvisa.com','https://gq.blsspainvisa.com/spanish/index.php'],['Embajada en Malabo',MIS_LUG('Embajadas/malabo','Guinea Ecuatorial',184)]]]};
 const misBox=o=>{const m=MIS_ES[o];if(!m)return '';const c=m[1]?m[1].split('|').map(x=>{const i=x.indexOf(' ');return [x.slice(0,i),x.slice(i+1)]}):[];
  return `<details class="acc docs"><summary>Embajada y consulados de España en ${esc(nm(o))}<i aria-hidden="true"></i></summary><div class="body"><ul><li><a href="${MIS_EXT}Embajadas/${m[0]}/es/Paginas/index.aspx" rel="noopener">Embajada de España en ${esc(nm(o))}</a></li>${c.map(([s,n])=>`<li><a href="${MIS_EXT}Consulados/${s}/es/Paginas/index.aspx" rel="noopener">Consulado de España en ${esc(n)}</a></li>`).join('')}</ul><p class="src">Direcciones, horarios y citas en cada web. Fuente: Ministerio de Asuntos Exteriores de España, consultado el ${MIS_REV}.</p></div></details>`};
-const svBox=o=>{const v=MIS_SV[o];return v?`<div class="note"><b>Dónde se presenta en ${esc(nm(o))}</b>${esc(v[0])} ${v[1].map(([a,u])=>`<a href="${esc(u)}" rel="noopener">${esc(a)}</a>`).join(' · ')}</div>`:''};
+/* Otros destinos: dónde se presenta el visado Schengen (webs oficiales de cada país, consultadas el 24/12/2026) */
+const FRV='https://france-visas.gouv.fr/es/';
+const SV_D={ES:MIS_SV,
+ FR:{EC:['Con cita en VFS Global, en Quito. Antes se rellena la solicitud en France-Visas. Francia también tramita aquí los visados de corta estancia para Bélgica.',[['France-Visas, Ecuador',FRV+'equateur'],['VFS Global','https://visa.vfsglobal.com/ecu/es/fra']]],
+  BO:['Francia no los tramita en Bolivia: se presentan en el centro BLS de España, en La Paz o en Santa Cruz según tu departamento.',[['France-Visas, Bolivia',FRV+'bolivie'],['bolivia.blsspainvisa.com','https://bolivia.blsspainvisa.com']]],
+  CU:['En el servicio de visados de la Embajada de Francia en La Habana (Miramar, Playa), con cita. La tasa se paga en euros y en efectivo.',[['France-Visas, Cuba',FRV+'cuba']]],
+  DO:['En el servicio de visados de la Embajada de Francia en Santo Domingo (Piantini), con cita. La tasa se paga en pesos dominicanos y en efectivo.',[['France-Visas, República Dominicana',FRV+'dominicaine-republique']]],
+  GQ:['En el servicio de visados de la Embajada de Francia en Malabo, con cita, de lunes a jueves. La tasa se paga en francos CFA y en efectivo.',[['France-Visas, Guinea Ecuatorial',FRV+'guinee-equatoriale']]]},
+ DE:{EC:['En la Embajada de Alemania en Quito, con cita en línea. También tramita los visados para Austria.',[['Embajada de Alemania en Quito','https://quito.diplo.de/ec-es/service/visa-einreise/2809692-2809692']]],
+  BO:['En la Embajada de Alemania en La Paz, con cita en su sistema de reservas.',[['Embajada de Alemania en La Paz','https://la-paz.diplo.de/bo-es/service/2480790-2480790']]]},
+ IT:{EC:['En persona y con cita. Además de la tasa se paga el servicio de VFS Global.',[['Embajada de Italia en Quito, visado de turismo','https://ambquito.esteri.it/wp-content/uploads/2026/06/visa_de_turismo.pdf']]]},
+ AT:{EC:['En la Embajada de Alemania en Quito, que tramita los visados para Austria.',[['Embajada de Alemania en Quito','https://quito.diplo.de/ec-es/service/visa-einreise/2809692-2809692']]]},
+ BE:{EC:['La Embajada de Francia en Quito tramita los visados de corta estancia para Bélgica, con cita en VFS Global.',[['France-Visas, Ecuador',FRV+'equateur']]]}};
+const svBox=(o,d)=>{const v=(SV_D[d]||{})[o];return v?`<div class="note"><b>Dónde se presenta en ${esc(nm(o))}</b>${esc(v[0])} ${v[1].map(([a,u])=>`<a href="${esc(u)}" rel="noopener">${esc(a)}</a>`).join(' · ')}</div>`:''};
 /* Franquicias de aduana al entrar en la UE desde fuera (Tu Europa, comprobado el 21/09/2026) */
 const ADU_SRC=[['Tu Europa, alcohol, tabaco e impuestos especiales','https://europa.eu/youreurope/citizens/travel/carry/alcohol-tobacco-cash/index_es.htm'],['Tu Europa, viajar con dinero en efectivo','https://europa.eu/youreurope/citizens/travel/carry/carrying-cash/index_es.htm']];
 const aduana=d=>`<details class="acc docs"><summary>Qué puedes llevar en la maleta (aduana)<i aria-hidden="true"></i></summary><div class="body"><ul><li><b>Compras y regalos:</b> hasta 430 € por persona si llegas en avión o barco, 300 € por tierra. Algunos países fijan 150 € para menores de 15 años.</li><li><b>Tabaco:</b> hasta 200 cigarrillos, 100 puritos, 50 puros o 250 g de tabaco. Por tierra o mar, algunos países bajan a 40 cigarrillos.</li><li><b>Alcohol:</b> 4 litros de vino, 16 de cerveza y, además, 1 litro de bebidas de más de 22° o 2 litros de vino espumoso o generoso.</li><li><b>Menores de 17 años:</b> sin franquicia de tabaco ni alcohol.</li><li><b>Dinero en efectivo:</b> si llevas 10.000 € o más, o su valor en otra moneda, tienes que declararlo en la aduana.</li></ul>${srcList(ADU_SRC)}<p class="src">Normas comunes de la Unión Europea al llegar a ${esc(nm(d))} desde fuera de la UE.</p></div></details>`;
@@ -190,7 +203,7 @@ function route(o,d){
     ${etias?`<div class="note"><b>ETIAS, cuando llegue</b>Hoy no se puede pedir. Costará 20 € y la UE avisará de la fecha con meses de antelación. <a href="#guia-etias">Leer la guía</a></div>`:''}
     ${notes.length?`<h2 class="h2s">Lo que tienes que saber</h2><ul style="padding-left:1.2em">${notes.map(n=>`<li style="margin-bottom:10px">${esc(n)}</li>`).join('')}</ul>`:''}
     ${steps.length?`<h2 class="h2s">Paso a paso</h2>${stepCards(steps)}`:''}
-    ${d==='ES'&&ver===SCHV?svBox(o):''}
+    ${ver===SCHV?svBox(o,d):''}
     ${s[1]!=='n'&&s[1]!=='x'?viajeBox(o,d):''}
     ${shortVid(k)}
     <div style="margin-top:36px">

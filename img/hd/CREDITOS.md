@@ -1,16 +1,16 @@
 # Fotos HD (Unsplash, licencia Unsplash). Originales a 3840 px; versiones con tools/fotos-hd.py
-- hero: https://unsplash.com/photos/1792943387624-3d0d449b1a77 ·  Maria Lupan
-- us: https://unsplash.com/photos/1767749505538-23e71d1af2c5 ·  Yilei (Jerry) Bao
-- jp: https://unsplash.com/photos/1768663319855-d0fda9b91d1e ·  ayumi kubo
-- fr: https://unsplash.com/photos/1771347819227-bb9308c3b8ad ·  Lens by Benji
-- pe: https://unsplash.com/photos/1723134084358-20a2dc177ff1 ·  Ed Wingate
-- gb: https://unsplash.com/photos/1520986606214-8b456906c813 ·  Lucas Davies
-- it: https://unsplash.com/photos/1652707227612-e3c18815ccc7 ·  PhotoHound
-- mx: https://unsplash.com/photos/1717654543196-4d6826ec4bb8 ·  Shane Lopez
-- cn: https://unsplash.com/photos/1693545279041-8d0db7e56df6 ·  Diana Iksanova
-- br: https://unsplash.com/photos/1593854586136-2edae149504c ·  Gabriel Rissi
-- ca: https://unsplash.com/photos/1561134643-668f9057cce4 ·  Jacky Huang
-- au: https://unsplash.com/photos/1771760171302-2d60b9a3576f ·  Sung Jin Cho
-- es: https://unsplash.com/photos/1539037116277-4db20889f2d4 ·  Florian Wehde
-- co: https://unsplash.com/photos/1715503486591-39e62f58a7b3 ·  Jimmy Hu
-- gente: https://unsplash.com/photos/1592208117290-11096f48f1c7 ·  Rostyslav Savchyn
+- hero: https://images.unsplash.com/photo-1792943387624-3d0d449b1a77 ·  Maria Lupan
+- us: https://images.unsplash.com/photo-1767749505538-23e71d1af2c5 ·  Yilei (Jerry) Bao
+- jp: https://images.unsplash.com/photo-1768663319855-d0fda9b91d1e ·  ayumi kubo
+- fr: https://images.unsplash.com/photo-1771347819227-bb9308c3b8ad ·  Lens by Benji
+- pe: https://images.unsplash.com/photo-1723134084358-20a2dc177ff1 ·  Ed Wingate
+- gb: https://images.unsplash.com/photo-1520986606214-8b456906c813 ·  Lucas Davies
+- it: https://images.unsplash.com/photo-1652707227612-e3c18815ccc7 ·  PhotoHound
+- mx: https://images.unsplash.com/photo-1717654543196-4d6826ec4bb8 ·  Shane Lopez
+- cn: https://images.unsplash.com/photo-1693545279041-8d0db7e56df6 ·  Diana Iksanova
+- br: https://images.unsplash.com/photo-1593854586136-2edae149504c ·  Gabriel Rissi
+- ca: https://images.unsplash.com/photo-1561134643-668f9057cce4 ·  Jacky Huang
+- au: https://images.unsplash.com/photo-1771760171302-2d60b9a3576f ·  Sung Jin Cho
+- es: https://images.unsplash.com/photo-1539037116277-4db20889f2d4 ·  Florian Wehde
+- co: https://images.unsplash.com/photo-1715503486591-39e62f58a7b3 ·  Jimmy Hu
+- gente: https://images.unsplash.com/photo-1592208117290-11096f48f1c7 ·  Rostyslav Savchyn

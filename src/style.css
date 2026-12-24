@@ -818,3 +818,4 @@ details.acc.docs{border-bottom:1px solid var(--line);margin-bottom:26px}
 .hblog .gcards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(max(4vw,16px)*-1);padding-inline:max(4vw,16px);scroll-padding-inline:max(4vw,16px);scrollbar-width:none}.hblog .gcard{flex:0 0 78%;scroll-snap-align:start}.hblog .gcard>p{display:none}.hblog .gcard h3{font-size:20px}
 }
 @media(max-width:600px){.fstrip:not(.lvf) div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}.fstrip div{padding:18px 0 16px}}
+.post .kit p.kn{font-size:11px;line-height:1.4;color:#8f8b85}

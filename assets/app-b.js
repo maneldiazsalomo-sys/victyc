@@ -456,8 +456,8 @@ const STEPS={
 };
 
 const GUIDES=[
- {id:"cuanto-cuesta-visa-americana",rev:"23/12/2026",t:"Cuánto cuesta la visa americana en 2026: tasa y cita",d:"La tasa oficial es de 185 dólares por persona. La cita no se paga aparte. Tabla de precios por tipo de visa y los cobros extra que pueden sumarse.",r:["MX-US","CO-US","PE-US","EC-US","AR-US"],
-  b:`<p>El trámite de la visa americana de turismo o negocios (B1/B2) cuesta <strong>185 dólares por persona</strong>. Es la tasa de solicitud, que el sistema oficial llama arancel MRV, y la pagan todos los solicitantes, <strong>niños incluidos</strong>.</p>
+ {id:"cuanto-cuesta-visa-americana",rev:"24/12/2026",t:"Cuánto cuesta la visa americana en 2026: tasa y cita",d:"La tasa oficial es de 185 dólares por persona. La cita no se paga aparte. Tabla de precios por tipo de visa y los cobros extra que pueden sumarse.",r:["MX-US","CO-US","PE-US","EC-US","AR-US"],
+  b:`<p>El trámite de la visa americana de turismo o negocios (B1/B2) cuesta <strong>185 dólares por persona</strong>. Es la tasa de solicitud, que el sistema oficial llama arancel MRV, y la pagan también los <strong>niños</strong>, con una excepción para los mexicanos menores de 15 años.</p>
 <div class="note"><b>En resumen</b>Agendar la cita <strong>no tiene un costo aparte</strong>: va incluida en los 185 dólares. Quien te cobre «por la cita» es un intermediario, no el consulado.</div>
 <h2>Precio según el tipo de visa</h2>
 <table class="tbl"><thead><tr><th>Tasa</th><th>Tipos de visa</th></tr></thead><tbody>
@@ -466,6 +466,7 @@ const GUIDES=[
 <tr><td><strong>265 USD</strong></td><td>K (prometido o cónyuge de ciudadano estadounidense)</td></tr>
 <tr><td><strong>315 USD</strong></td><td>E1, E2 y E3 (tratados e inversión)</td></tr>
 </tbody></table>
+<h2>Mexicanos menores de 15 años: 15 dólares</h2><p>Pueden pagar una tasa reducida de <strong>15 dólares</strong> por la visa de visitante (B1/B2) si al menos uno de los padres o el tutor legal es mexicano y cumple una de estas condiciones:</p><ul><li>Pide su visa de visitante <strong>al mismo tiempo</strong>.</li><li>Ya tiene una visa de visitante con <strong>10 años de validez</strong>.</li></ul><p>Esa visa vale 10 años o hasta que el menor cumpla 15, lo que ocurra primero.</p>
 <h2>Lo que tienes que saber antes de pagar</h2><ul><li><strong>No se devuelve</strong>, tampoco si te niegan la visa, y no se puede pasar a otra persona.</li><li>Sirve para <strong>una sola solicitud</strong> y vence a los <strong>365 días</strong> del pago.</li><li>Solo vale en el país donde la pagaste.</li><li>Puedes cancelar o reprogramar la cita en el mismo país sin pagar de nuevo.</li><li>Si pagas en efectivo, el pago tarda unos días hábiles en registrarse antes de poder agendar.</li></ul>
 <h2>Pagos que pueden sumarse</h2>
 <details class="acc2" open><summary>Cita prioritaria de pago: 750 dólares</summary><p>Es opcional y solo existe en ciertos países: adelanta la entrevista de una visa B a los siguientes 10 días laborables. No garantiza la visa. Está explicada en la <a href="#guia-cita-visa-americana">guía de la cita</a>.</p></details>

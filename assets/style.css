@@ -819,3 +819,54 @@ details.acc.docs{border-bottom:1px solid var(--line);margin-bottom:26px}
 }
 @media(max-width:600px){.fstrip:not(.lvf) div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}.fstrip div{padding:18px 0 16px}}
 .post .kit p.kn{font-size:11px;line-height:1.4;color:#8f8b85}
+
+/* ===== Capa cálida (24/12/2026): papel cálido, tinta marrón, sombras suaves, fotos HD ===== */
+:root{--bg:light-dark(#fbf8f3,#13100e);--ink:light-dark(#201a16,#f4efe8);--mute:light-dark(#6f665c,#b3aa9f);
+--line:light-dark(#ebe3d7,#2c2622);--soft:light-dark(#f4eee5,#1b1714);--card:light-dark(#ffffff,#1d1916);--dark:#1a1512;--warm:#c9873a;
+--sh1:0 1px 2px #3a24120f,0 2px 8px -2px #3a241214;--sh2:0 2px 4px #3a241210,0 24px 48px -20px #3a241240;--r:10px}
+body{font-feature-settings:"kern","liga","ss01";text-rendering:optimizeLegibility}
+h1,h2{letter-spacing:-.025em}
+.eyebrow{letter-spacing:.01em}
+::selection{background:#d6382b2e}
+img{image-rendering:auto}
+/* cabeceras con foto: luz de atardecer en lugar de azul frío */
+.hero{background:#2a1c14;min-height:min(940px,100svh)}
+.hero::before{background:linear-gradient(90deg,#1c120bdd 0%,#1c120b8c 46%,#1c120b10 100%),linear-gradient(transparent 50%,#1c120bc4)}
+.phead{background:#2a1c14}
+.phead::before{background:linear-gradient(90deg,#1c120bd4,#1c120b5c),linear-gradient(transparent 45%,#1c120bb0)}
+.hero .eyebrow,.phead .eyebrow{color:#f3c9a0!important}
+.hero h1{text-shadow:0 2px 30px #1c120b40}
+/* buscador: blanco cálido, borde fino y sombra profunda (sin halo rojo) */
+.search{background:#fffdf9;border:1px solid #ffffff;border-radius:16px;box-shadow:0 1px 0 #ffffff inset,0 40px 80px -30px #000000b3,0 0 0 8px #ffffff1f;animation:none}
+.search label{border-right-color:#efe7db}.search label:hover{background:#f8f2e9}
+.search button{border-radius:0 15px 15px 0}
+/* tarjetas y mosaico */
+.ph{border-radius:14px;background:#2a1c14;box-shadow:var(--sh1)}
+.ph::after{background:linear-gradient(transparent 38%,#1c120b33 60%,#1c120bcc)}
+.ph:hover img{transform:scale(1.045)}
+.ph img{transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.mosaic{gap:16px}
+.box,.howc,.gcard .im,.side-story .im,.lead-story .im{border-radius:14px}
+.box{background:var(--card);border-color:var(--line);box-shadow:var(--sh1)}
+.photo{border-radius:18px;overflow:hidden;box-shadow:var(--sh2)}
+.photo .over{background:#fffdf9f0;border-radius:12px;color:#201a16}
+/* bandas oscuras: carbón cálido; becas: azul pasaporte */
+.dark{background:var(--dark);color:#f4efe8}.dark .lead{color:#bfb4a7}
+
+.kit,.dcalc,.ticker,.kpill{background:#1d1713}
+.kbtn,.search select,.dc-pick{color:#201a16}
+.kit{border-radius:18px;box-shadow:var(--sh2)}
+.kbtn{border-radius:10px;background:#fffdf9}
+/* cabecera fija: papel translúcido */
+header.solid,header.open{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+.menu{background:var(--card);border-radius:16px;box-shadow:0 40px 80px -30px #3a241266,0 0 0 1px var(--line)}
+.menu .thumbs a{border-radius:10px}
+/* ficha de viaje */
+.fstrip>div{background:var(--card)}
+.official{border-radius:14px;box-shadow:0 20px 40px -20px #d6382b80}
+.note{border-radius:0 12px 12px 0;background:var(--soft)}
+details.acc{border-color:var(--line)}
+.rail .ph{border-radius:14px}
+.eub{background:#1f3a5f}.eul a{background:#1f3a5f}.eul a:hover{background:#18304f}.era{background:#18304f}
+.eub .eyebrow{color:#f3c9a0}.eub .lead,.eub .src{color:#c9d3e0}
+@media(max-width:700px){.search button{border-radius:0 0 15px 15px}.search label{border-bottom-color:#efe7db}}

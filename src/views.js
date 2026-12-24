@@ -625,8 +625,9 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-toc]');if
 $('#burger').addEventListener('click',()=>{const o=hdr.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
 $('#mDest').innerHTML=['US','JP','FR','PE','GB','MX'].map(d=>`<a href="${pairLink(origin==='ES'&&d==='ES'?'MX':origin,d)}" data-d="${d}"><img src="${img(d)}" alt="" loading="lazy"><span>${esc(nm(d))}</span></a>`).join('');
 $('#mOrig').innerHTML=origSorted.map(o=>`<a href="#destinos-${o.toLowerCase()}">Viajar desde ${esc(nm(o))}</a>`).join('');
-$('#mLv').innerHTML=LV_C.map(c=>`<a href="#visados-${c.toLowerCase()}">${esc(nm(c))}</a>`).join('');
-$('#fLv').innerHTML=LV_C.map(c=>`<a href="#visados-${c.toLowerCase()}">${esc(nm(c))}</a>`).join('');
+const LV_MENU=[...(window.VICTYC_LARGAS_C||LV_C)].sort((a,b)=>coll.compare(nm(a),nm(b)));
+$('#mLv').innerHTML=LV_MENU.map(c=>`<a href="#visados-${c.toLowerCase()}">${esc(nm(c))}</a>`).join('');
+$('#fLv').innerHTML=LV_MENU.map(c=>`<a href="#visados-${c.toLowerCase()}">${esc(nm(c))}</a>`).join('');
 $('#mGuides').innerHTML=GUIDES.map(g=>`<a href="#guia-${g.id}">${esc(g.t)}</a>`).join('');
 $('#fOrig').innerHTML=origSorted.slice(0,10).map(o=>`<a href="#destinos-${o.toLowerCase()}">${esc(nm(o))}</a>`).join('');
 $('#fOrig2').innerHTML=origSorted.slice(10).map(o=>`<a href="#destinos-${o.toLowerCase()}">${esc(nm(o))}</a>`).join('');

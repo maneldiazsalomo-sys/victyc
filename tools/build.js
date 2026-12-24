@@ -27,8 +27,10 @@ function writeAssets() {
   fs.writeFileSync(path.join(dir, 'app.js'), app);
   // Paquetes ligeros: el mismo código sin los datos que la página no usa (becas y estudios; visados de larga estancia).
   // El build decide qué paquete lleva cada página comparando lo que pinta cada uno con el completo.
+  // Sin largas.json, el menú y el pie siguen necesitando la lista de países de «Vivir fuera».
+  const menuLv = `window.VICTYC_LARGAS_C=${JSON.stringify(Object.keys(JSON.parse(read('largas.json'))))};\n`;
   fs.writeFileSync(path.join(dir, 'app-b.js'), [D, V, L].map(data).join('') + code);
-  fs.writeFileSync(path.join(dir, 'app-c.js'), [D, V].map(data).join('') + code);
+  fs.writeFileSync(path.join(dir, 'app-c.js'), [D, V].map(data).join('') + menuLv + code);
   return path.join(dir, 'app.js');
 }
 

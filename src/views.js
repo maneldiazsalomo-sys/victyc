@@ -64,17 +64,18 @@ function home(){
    <div class="hstats"><div><b class="num">20</b>nacionalidades</div><div><b class="num">${DESTS.length}</b>destinos</div><div><b class="num">${ORIG.length*(DESTS.length-1)}</b>combinaciones</div><div><b>0 €</b>por consultar</div></div>
   </div></section>
 
- <section class="band"><div class="wrap">
+ <section class="band hdest"><div class="wrap">
   <div class="sh rv"><div><p class="eyebrow">Destinos populares</p><h2>¿Adónde vas?</h2></div>
    <label class="inline-sel" for="mosO">Requisitos para pasaporte de<select id="mosO">${opt(origSorted,origin)}</select></label></div>
   <div class="mosaic" id="mosaic">${mosaic(origin)}</div>
   <p style="margin-top:28px"><a class="arrow" href="#destinos" id="allLink">Ver los ${DESTS.length} destinos ${arrow}</a></p>
  </div></section>
 
- <section class="band" style="padding-top:0"><div class="wrap">${kit(null,null,'wide')}</div></section>
+ ${cambiosHome()}
+ <section class="band hkit" style="padding-top:0"><div class="wrap">${kit(null,null,'wide')}</div></section>
  ${becasHome()}
 
- <section class="dark band"><div class="wrap">
+ <section class="dark band hpre"><div class="wrap">
   <div class="sh rv"><div><p class="eyebrow">Tasas oficiales verificadas</p><h2>Paga lo que cuesta. Ni un euro más.</h2></div><p class="lead" style="max-width:30ch">Tarifas de los gobiernos, comprobadas el ${REV}.</p></div>
   <div class="prices">
    ${[['Estados Unidos','ESTA','40,62 $','2 años · hasta 90 días','#ruta-es-us'],
@@ -86,7 +87,7 @@ function home(){
   </div>
  </div></section>
 
- <section class="band"><div class="wrap split">
+ <section class="band nomob"><div class="wrap split">
   <div class="photo rv"><img class="par2" src="img/avion.jpg" alt="Avión despegando"><div class="over"><b class="num">0</b><span>datos personales que te pedimos. Solo información.</span></div></div>
   <div><p class="eyebrow">Cómo funciona</p><h2>Tres pasos y sabes qué hacer.</h2><p class="lead">Sin registros. Sin recargos.</p>
    <div class="how">
@@ -96,30 +97,30 @@ function home(){
    </div></div>
  </div></section>
 
- <section class="band" style="background:var(--soft)"><div class="wrap">
+ <section class="band nomob" style="background:var(--soft)"><div class="wrap">
   <div class="sh rv"><div><p class="eyebrow">La fuerza de tu pasaporte</p><h2 id="pwT"></h2></div><label class="inline-sel" for="pwO">Pasaporte de<select id="pwO">${opt(origSorted,origin)}</select></label></div>
   <div class="power" id="pw"></div>
   <p class="src" style="margin-top:20px">Datos orientativos. <a href="#destinos" id="pwL">Ver la lista completa</a></p>
  </div></section>
 
- <section class="band"><div class="wrap">
+ <section class="band nomob"><div class="wrap">
   <div class="sh rv"><div><p class="eyebrow">Guías</p><h2>Lo último en visados.</h2></div><a class="arrow" href="#guias">Todas las guías ${arrow}</a></div>
   <div class="ed">
    ${leadStory(GUIDES[0])}
    <div>${GUIDES.slice(1,5).map(sideStory).join('')}</div>
   </div></div></section>
 
- <section class="band" style="padding-top:0"><div class="wrap">
+ <section class="band hblog" style="padding-top:0"><div class="wrap">
   <div class="sh rv"><div><p class="eyebrow">Blog</p><h2>Para leer antes de hacer la maleta.</h2></div><a class="arrow" href="#blog">Todo el blog ${arrow}</a></div>
   <div class="gcards">${POSTS.slice(0,3).map(bCard).join('')}</div>
  </div></section>
 
- <section class="band" style="padding-top:0"><div class="wrap">
+ <section class="band nomob" style="padding-top:0"><div class="wrap">
   <div class="sh rv"><div><p class="eyebrow">Herramientas gratuitas</p><h2>Planifica sin sorpresas.</h2></div><a class="arrow" href="#herramientas">Todas las herramientas ${arrow}</a></div>
   ${toolCards()}
  </div></section>
 
- <section class="band" style="padding-top:0"><div class="wrap faq">
+ <section class="band nomob" style="padding-top:0"><div class="wrap faq">
   <div><p class="eyebrow">Preguntas frecuentes</p><h2>Sin letra pequeña.</h2></div>
   <div>${faq([['¿Victyc tramita visados?','No. Somos una web informativa. No pedimos pasaportes, DNI ni datos de viaje, y no hacemos trámites por nadie. Te enlazamos a la web oficial para que lo hagas tú.'],
   ['¿De dónde salen los datos?','Los precios y condiciones marcados como verificados salen de webs oficiales de gobiernos, con fecha de revisión. El requisito general para cada combinación de países sale de un conjunto de datos público y lo marcamos como orientativo hasta verificarlo.'],
@@ -166,22 +167,23 @@ function route(o,d){
    <div>
     ${ver?`<p class="badge ok">${check}Verificado en fuente oficial el ${rev}</p><div class="fstrip">${ver.facts.map(([a,b])=>`<div><b class="num${a.length>8?' lg':''}">${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`
      :`<p class="badge pend">Pendiente de verificar</p><div class="note w"><b>Dato orientativo</b>Aún sin comprobar en fuente oficial. Confírmalo con la embajada de ${esc(nm(d))} antes de viajar.</div>`}
+    ${ver?`<a class="official mob" href="${esc(ver.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(ver.urlName)}</small></span>${arrow}</a>`:''}
+    <details class="acc docs"><summary>Documentos que conviene llevar<i aria-hidden="true"></i></summary><div class="body"><ul><li>Pasaporte en vigor${o==='ES'&&(EU.has(d)||SCH.has(d))?' o DNI':''}.</li>${s[1]!=='f'&&s[1]!=='x'?`<li>La autorización o el visado aprobado, impreso o en el móvil.</li>`:''}<li>Billete de vuelta o de salida del país.</li><li>Reserva de alojamiento o carta de invitación.</li><li>Seguro de viaje: no siempre es obligatorio, pero es muy recomendable.</li></ul><p class="src">Lista general orientativa. Los documentos exactos los fija el país de destino.</p></div></details>
     ${euMove?`<div class="note"><b>Libre circulación</b>Como ciudadano de la Unión Europea, viajas a este país con tu documento de identidad o pasaporte en vigor.</div>`:''}
     ${etias?`<div class="note"><b>ETIAS, cuando llegue</b>Hoy no se puede pedir. Costará 20 € y la UE avisará de la fecha con meses de antelación. <a href="#guia-etias">Leer la guía</a></div>`:''}
     ${notes.length?`<h2 class="h2s">Lo que tienes que saber</h2><ul style="padding-left:1.2em">${notes.map(n=>`<li style="margin-bottom:10px">${esc(n)}</li>`).join('')}</ul>`:''}
     ${steps.length?`<h2 class="h2s">Paso a paso</h2>${stepCards(steps)}`:''}
     ${s[1]!=='n'&&s[1]!=='x'?viajeBox(o,d):''}
     ${shortVid(k)}
-    ${s[1]!=='n'&&s[1]!=='x'&&!(pair&&pair.steps)?kit(o,d)+tiq(d):''}
     <div style="margin-top:36px">
-    <details class="acc"><summary>Documentos que conviene llevar<i aria-hidden="true"></i></summary><div class="body"><ul><li>Pasaporte en vigor${o==='ES'&&(EU.has(d)||SCH.has(d))?' o DNI':''}.</li>${s[1]!=='f'&&s[1]!=='x'?`<li>La autorización o el visado aprobado, impreso o en el móvil.</li>`:''}<li>Billete de vuelta o de salida del país.</li><li>Reserva de alojamiento o carta de invitación.</li><li>Seguro de viaje: no siempre es obligatorio, pero es muy recomendable.</li></ul><p class="src">Lista general orientativa. Los documentos exactos los fija el país de destino.</p></div></details>
     <details class="acc"${LV[d]?' open':''}><summary>¿Y si viajo por estudios o trabajo?<i aria-hidden="true"></i></summary><div class="body"><p>Esta ficha cubre viajes cortos de turismo o negocios. ${euMove?`Como ciudadano de la UE puedes estudiar, trabajar y vivir en ${esc(nm(d))} sin visado.`:`Para estudiar, trabajar o vivir en ${esc(nm(d))} hace falta un visado específico, que se pide en la embajada o el consulado.`}</p>${LV[d]&&!euMove?`${(()=>{const t=LV[d].types.find(t=>t.id==='vacaciones_trabajo');return t&&(t.eligible||[]).includes(o)?`<p><b>Buena noticia:</b> con pasaporte de ${esc(nm(o))} puedes pedir el visado de vacaciones y trabajo. <a href="${whLink(o,d)}">Ver tu Working Holiday</a></p>`:''})()}<p><a class="arrow" href="#visados-${d.toLowerCase()}">Ver visados de estudios, trabajo y residencia en ${esc(nm(d))} ${arrow}</a></p>`:''}</div></details>
     <details class="acc"><summary>Fuentes y fecha de revisión<i aria-hidden="true"></i></summary><div class="body">${srcList(srcs)}<p class="src">Requisito general: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. Ficha revisada el ${rev}.</p></div></details>
     </div>
     <p class="src" style="margin-top:22px">Información orientativa. Confírmala en la web oficial antes de viajar.</p>
+    ${s[1]!=='n'&&s[1]!=='x'&&!(pair&&pair.steps)?kit(o,d)+tiq(d):''}
    </div>
    <aside class="side">
-    ${ver?`<a class="official" href="${esc(ver.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(ver.urlName)}</small></span>${arrow}</a>`:`<div class="box"><h3>Dónde confirmarlo</h3><p style="font-size:15px;margin:0;color:var(--mute)">En la embajada o el consulado de ${esc(nm(d))} en ${esc(nm(o))}, y en las recomendaciones de viaje del Ministerio de Exteriores de ${esc(nm(o))}.</p></div>`}
+    ${ver?`<a class="official dsk" href="${esc(ver.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(ver.urlName)}</small></span>${arrow}</a>`:`<div class="box"><h3>Dónde confirmarlo</h3><p style="font-size:15px;margin:0;color:var(--mute)">En la embajada o el consulado de ${esc(nm(d))} en ${esc(nm(o))}, y en las recomendaciones de viaje del Ministerio de Exteriores de ${esc(nm(o))}.</p></div>`}
     <div class="box mini"><h3>Consultar otra ruta</h3>${miniSearch(o,d)}</div>
     ${rel.length?`<div class="box"><h3>Guías relacionadas</h3>${rel.map(g=>`<p style="margin:0 0 12px"><a class="arrow" style="border:0" href="#guia-${g.id}">${esc(g.t)}</a></p>`).join('')}</div>`:''}
    </aside>
@@ -557,6 +559,7 @@ function viewFor(h){
  else if(m=h.match(/^wh-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),c=m[2].toUpperCase();if(LV[c]&&lvEl(c,o)){html=whPage(o,c);view='visados';after=()=>whAfter(o,c)}}
  else if(h==='visados'){html=lvHub();view='visados';after=()=>drawLv()}
  else if(m=h.match(/^visados-([a-z]{2})$/)){const c=m[1].toUpperCase();if(LV[c]){html=lvView(c);view='visados';after=()=>{const po=$('#lvPO');if(po&&po.value!==origin){po.value=origin;$('#lvPR').innerHTML=fix(lvPass(c,origin))}const a=location.hash.slice(1);const el=BASE&&a&&document.getElementById(a);if(el){el.open=true;setTimeout(()=>el.scrollIntoView({block:'start'}),60)}}}}
+ else if(h==='novedades'){html=cambiosView();view='guias'}
  else if(h==='guias'){html=guidesView();view='guias'}
  else if(m=h.match(/^guia-([a-z0-9-]+)$/)){if(G[m[1]]){html=guideView(G[m[1]]);view='guias'}}
  else if(h==='blog'){html=blogView();view='blog'}
@@ -583,7 +586,7 @@ function meta(h){let m;const T=' | Victyc';const bm=becasMeta(h);if(bm)return bm
  if(h==='working-holiday')return [`Working Holiday para hispanohablantes: qué países tienen acuerdo con el tuyo${T}`,`Programas de vacaciones y trabajo en ${WH_D.length} países para pasaportes de ${WH_O.map(nm).join(', ')}: edad, cupo y tasa oficial.`];
  if(m=h.match(/^wh-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),c=m[2].toUpperCase();if(LV[c]&&lvEl(c,o)){const p=(WH_P[c]||{})[o]||[];return [`Working Holiday en ${nm(c)} con pasaporte de ${nm(o)}: requisitos y cupo${T}`,`Visado de vacaciones y trabajo en ${nm(c)} para ${nm(o)}${p[0]?': '+p[0]:''}${p[1]?', cupo '+p[1]:''}. Requisitos, tasa oficial, calculadora y enlace a la web oficial.`]}}
  if(h==='visados')return [`Visados para estudiar, trabajar o vivir en el extranjero${T}`,`Visados de estudios, trabajo, nómada digital, Working Holiday y residencia en ${LV_C.length} países, con fuentes oficiales.`];
- const F={esim:['eSIM para viajar: cuándo compensa y cómo elegirla','Qué es una eSIM, cuándo te ahorra dinero frente al roaming, cómo comprobar si tu móvil es compatible y comparativa de Airalo, Holafly y Saily.'],blog:['Blog de viajes y visados','Consejos, documentos, datos y novedades para viajeros hispanohablantes, siempre con su fuente oficial.'],destinos:['Directorio de destinos por pasaporte','Requisitos de entrada en cada país del mundo para viajeros hispanohablantes.'],guias:['Guías de visados y autorizaciones de viaje','Novedades sobre ESTA, ETA, eTA, ETIAS y visados, con fuentes oficiales.'],herramientas:['Herramientas gratuitas para viajeros','Calculadora Schengen 90/180, comparador de pasaportes y directorio de destinos.'],'calculadora-schengen':['Calculadora Schengen 90/180 días','Calcula cuántos días te quedan en el espacio Schengen según la regla de 90 días en 180.'],comparar:['Comparar pasaportes','Compara dos nacionalidades hispanohablantes y mira adónde entra cada una sin visado.'],metodo:['Cómo trabajamos','Fuentes oficiales, datos verificados y datos orientativos en Victyc.'],legal:['Aviso legal y privacidad','Aviso legal y política de privacidad de Victyc.'],afiliados:['Publicidad y afiliados','Cómo se financia Victyc y cómo marcamos los enlaces de afiliado.']};
+ const F={novedades:['Cambios en visados y tasas 2026 y 2027: qué es nuevo y desde cuándo','Los últimos cambios en visados, ESTA, ETA y requisitos de entrada, con fecha, nacionalidades afectadas y fuente oficial.'],esim:['eSIM para viajar: cuándo compensa y cómo elegirla','Qué es una eSIM, cuándo te ahorra dinero frente al roaming, cómo comprobar si tu móvil es compatible y comparativa de Airalo, Holafly y Saily.'],blog:['Blog de viajes y visados','Consejos, documentos, datos y novedades para viajeros hispanohablantes, siempre con su fuente oficial.'],destinos:['Directorio de destinos por pasaporte','Requisitos de entrada en cada país del mundo para viajeros hispanohablantes.'],guias:['Guías de visados y autorizaciones de viaje','Novedades sobre ESTA, ETA, eTA, ETIAS y visados, con fuentes oficiales.'],herramientas:['Herramientas gratuitas para viajeros','Calculadora Schengen 90/180, comparador de pasaportes y directorio de destinos.'],'calculadora-schengen':['Calculadora Schengen 90/180 días','Calcula cuántos días te quedan en el espacio Schengen según la regla de 90 días en 180.'],comparar:['Comparar pasaportes','Compara dos nacionalidades hispanohablantes y mira adónde entra cada una sin visado.'],metodo:['Cómo trabajamos','Fuentes oficiales, datos verificados y datos orientativos en Victyc.'],legal:['Aviso legal y privacidad','Aviso legal y política de privacidad de Victyc.'],afiliados:['Publicidad y afiliados','Cómo se financia Victyc y cómo marcamos los enlaces de afiliado.']};
  if(F[h])return [F[h][0]+T,F[h][1]];
  return ['Victyc · Requisitos de entrada y visados para viajeros hispanohablantes','Qué visado o autorización necesitas para viajar desde cualquier país hispanohablante: precios oficiales verificados, pasos y enlace a la web del gobierno.']}
 function render(){

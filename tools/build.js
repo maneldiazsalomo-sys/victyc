@@ -21,7 +21,7 @@ function writeAssets() {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'style.css'), read('style.css'));
   const data = k => `window.VICTYC_${k[0]}=${read(k[1]).trim()};\n`;
-  const code = `{\n${read('logic.js')}\n${read('blog.js')}\n${read('becas.js')}\n${read('views.js')}\n${read('fun.js')}\n}\n`;
+  const code = `{\n${read('logic.js')}\n${read('blog.js')}\n${read('becas.js')}\n${read('cambios.js')}\n${read('views.js')}\n${read('fun.js')}\n}\n`;
   const D = ['DATA', 'data.json'], V = ['VIAJE', 'viaje.json'], L = ['LARGAS', 'largas.json'], B = ['BECAS', 'becas.json'], E = ['ESTUDIAR', 'estudiar.json'];
   const app = [D, V, L, B, E].map(data).join('') + code;
   fs.writeFileSync(path.join(dir, 'app.js'), app);
@@ -97,7 +97,7 @@ function page(tpl, { h, title, desc, url, main, noindex, date }) {
   await p.waitForFunction(() => window.__V);
 
   const hashes = await p.evaluate(() => {
-    const V = window.__V, out = ['inicio', 'destinos', 'guias', 'herramientas', 'calculadora-schengen', 'comparar', 'metodo', 'legal', 'afiliados', 'esim'];
+    const V = window.__V, out = ['inicio', 'destinos', 'novedades', 'guias', 'herramientas', 'calculadora-schengen', 'comparar', 'metodo', 'legal', 'afiliados', 'esim'];
     for (const o of V.ORIG) out.push('destinos-' + o.toLowerCase());
     for (const g of V.GUIDES) out.push('guia-' + g.id);
     out.push('working-holiday'); out.push(...V.WH); out.push('visados'); for (const c of V.LV_C) out.push('visados-' + c.toLowerCase());

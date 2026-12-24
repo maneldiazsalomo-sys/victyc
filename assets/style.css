@@ -780,3 +780,41 @@ nav.main>a,.dd>a{white-space:nowrap}
 .bvi{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px}.bvi li{margin:0;font-size:16px;line-height:1.4}.bvi small{display:block;font-size:13px;color:var(--mute)}
 .chipl a{border:1px solid var(--line);border-left:3px solid var(--red);padding:9px 12px;font-size:15px;font-weight:500;border-radius:4px;text-decoration:none;color:var(--ink)}.chipl a:hover{background:var(--soft)}
 .post table.dt tbody tr:not(.L){cursor:default}
+
+/* Fichas: la web oficial va arriba en el móvil y a la derecha en pantallas grandes */
+.official.mob{display:none}
+details.acc.docs{border-bottom:1px solid var(--line);margin-bottom:26px}
+@media(max-width:940px){.official.mob{display:flex;margin:0 0 18px}.official.dsk{display:none}}
+@media(max-width:760px){.rgrid .kit .kbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Qué ha cambiado */
+.cbh{font-size:clamp(26px,2.6vw,34px);margin:48px 0 0}
+.cbo{list-style:none;margin:16px 0 0;padding:0;border-top:2px solid var(--ink)}
+.cb{display:grid;grid-template-columns:130px minmax(0,1fr) 190px;gap:28px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+.cb time,.cbm time{display:block}
+.cb time b{display:block;font-size:56px;font-weight:700;font-stretch:78%;line-height:.95;color:var(--red)}
+.cb time span,.cbm time span{font-size:14px;color:var(--mute)}
+.cb h3{font-size:clamp(21px,2vw,26px);margin:0 0 6px}.cb .cbt>p:not(.meta){margin:0;color:var(--mute);max-width:60ch}
+.cb .cbl{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:14px!important}.cb .cbl .arrow{color:var(--ink)}
+.cbs{font-size:13px;color:var(--mute)}
+.cb .im{border-radius:8px;overflow:hidden;aspect-ratio:3/2;background:var(--soft)}.cb .im img{width:100%;height:100%;object-fit:cover}
+.cbm{border-top:2px solid var(--ink)}
+.cbm a{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;font-size:clamp(17px,1.7vw,21px);transition:color .2s}
+.cbm a:hover{color:var(--red)}.cbm time b{font-size:34px;font-weight:700;font-stretch:78%;line-height:1;color:var(--red);margin-right:6px}.cbm time span{font-weight:400}
+@media(max-width:700px){.cb{grid-template-columns:76px minmax(0,1fr);gap:16px;padding:22px 0}.cb .im{display:none}.cb time b{font-size:42px}.cbm a{grid-template-columns:76px minmax(0,1fr) auto;gap:14px;padding:14px 0}.cbm time b{display:block}}
+
+/* Portada en el móvil: lo esencial; el resto está en el menú */
+@media(max-width:700px){
+.nomob{display:none}
+.hdest,.hpre,.hblog,.hcb,.hkit,.band.eub{padding-block:48px}.hcb,.hkit,.hblog{padding-top:0!important}.hblog{padding-top:48px!important}
+.hdest .sh,.hpre .sh,.hblog .sh,.hcb .sh{margin-bottom:22px}
+.hdest .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:10px}
+.hdest .ph{padding:14px}.hdest .ph h3{font-size:21px;margin-bottom:4px}.hdest .ph .tag{font-size:12.5px;line-height:1.25}
+.hdest .ph.big{grid-column:1/-1;grid-row:span 1}.hdest .ph.big h3{font-size:30px}.hdest .ph.wide{grid-column:auto}
+.hdest .ph:nth-child(n+8){display:none}
+.hpre .prow{padding:14px 0;gap:2px 16px}.hpre .prow .c{font-size:20px}.hpre .prow .p{grid-column:2;grid-row:1;font-size:30px;align-self:center}.hpre .prow .d{font-size:14px}.hpre .prow .go{display:none}
+.eub .eul{grid-template-columns:repeat(2,minmax(0,1fr))}.eub .eul a{padding:16px 14px;grid-template-columns:minmax(0,1fr)}.eub .eul a>svg{display:none}.eub .eul span{font-size:14.5px;line-height:1.25}
+.hkit .kbs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hblog .gcards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(max(4vw,16px)*-1);padding-inline:max(4vw,16px);scroll-padding-inline:max(4vw,16px);scrollbar-width:none}.hblog .gcard{flex:0 0 78%;scroll-snap-align:start}.hblog .gcard>p{display:none}.hblog .gcard h3{font-size:20px}
+}
+@media(max-width:600px){.fstrip:not(.lvf) div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}.fstrip div{padding:18px 0 16px}}

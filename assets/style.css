@@ -955,3 +955,42 @@ html{scroll-padding-top:64px}
 .fstrip b{font-size:clamp(48px,6vw,84px);font-weight:650;letter-spacing:-.045em;line-height:1}
 .fstrip>div{padding-block:28px}
 .h2s{font-size:clamp(30px,3.4vw,44px);margin-top:1.6em}
+/* Fondo blanco puro (Manu 24/12 22:12) y foto visible en la primera pantalla */
+:root{--bg:light-dark(#ffffff,#0e0e0f);--soft:light-dark(#f5f5f7,#1a1a1c);--card:light-dark(#ffffff,#1c1c1e);--line:light-dark(#e6e6e9,#2c2c2e);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6)}
+.ah{padding-top:clamp(92px,9vw,128px)}
+.ahc{max-width:1180px}
+.ah-k{margin-bottom:12px}
+.ah h1{max-width:21ch;font-size:clamp(44px,5.8vw,84px);margin-bottom:.28em}
+.ah-s{max-width:52ch;font-size:clamp(18px,1.7vw,23px)}
+.ah .search{margin-top:clamp(26px,3vw,38px)}
+.ah .quick{margin-top:16px}
+.ah-img{margin-top:clamp(36px,4vw,56px);height:clamp(320px,50vw,780px)}
+/* Cabeceras grandes de secciones (becas, estudiar, vivir fuera, working holiday): mismo esquema que la portada */
+.hero{display:flex;flex-direction:column-reverse;min-height:0;background:var(--bg);color:var(--ink);text-align:center}
+.hero::before{display:none}
+.hero img.bg{position:static;width:100%;height:clamp(300px,44vw,680px);object-fit:cover;animation:none;transform:none!important}
+.hero .wrap{padding-block:clamp(92px,9vw,128px) clamp(36px,4vw,56px)}
+.hero h1{max-width:20ch!important;margin-inline:auto;font-size:clamp(42px,5.6vw,80px);text-shadow:none}
+.hero .lead{color:var(--mute);margin-inline:auto;max-width:52ch}
+.hero .eyebrow{display:block;text-align:center}
+.hero .crumbs{justify-content:center;color:var(--mute)}.hero .crumbs a{color:var(--mute)}
+.hero .search{margin-inline:auto;text-align:left;background:var(--card);border:1px solid var(--line);clip-path:none}
+.hero .search label{color:var(--mute)}.hero .search select{color:var(--ink)}
+.hero .quick{justify-content:center;color:var(--mute)}.hero .quick a{color:var(--link);border:0;text-decoration:none}
+.hero .hstats{justify-content:center;border-color:var(--line);color:var(--mute)}.hero .hstats b{color:var(--ink)}
+.hero .ewk,.hero .bpass,.hero .bchk{margin-inline:auto}
+.hero .caps{display:none}
+.hero .wrap>p,.hero .wrap>h1{margin-left:auto!important;margin-right:auto!important;text-align:center}
+.hero .crumbs{display:flex}
+.hfly{display:none!important}
+/* pie claro, letra pequeña y gris, como en Apple */
+footer{background:var(--soft);color:var(--mute);font-size:12.5px}
+footer .top{padding-block:48px 28px;gap:28px}
+footer h4{color:var(--ink);font-size:12.5px;margin-bottom:8px}
+footer a{color:var(--mute);font-size:12.5px;padding:4px 0}footer a:hover{color:var(--ink)}
+footer p{color:var(--mute);font-size:12.5px}
+footer .logo{color:var(--ink)}
+footer .big{color:color-mix(in srgb,var(--ink) 6%,transparent)}
+footer .legal{border-top-color:var(--line);color:var(--mute);font-size:12px}
+footer .soc a,footer [class*=soc] a{background:var(--bg);color:var(--ink);border-color:var(--line)}
+footer .fsoc a{border-color:var(--line);color:var(--ink);background:var(--bg);font-size:13px}footer .fsoc a:hover{background:var(--card);color:var(--ink)}

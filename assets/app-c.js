@@ -737,6 +737,70 @@ const vjTips=l=>`<ul>${l.map(c=>`<li><strong>${esc(nm(c))}</strong>: ${esc(VIAJE
 const S_EXT=['Ministerio de Exteriores de España, recomendaciones de viaje por país (consultadas el 23/12/2026)','https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Recomendaciones-de-viaje.aspx'];
 
 const POSTS=[
+ {id:'permiso-salida-menores-colombia',cat:'familia',img:'co',f:'2026-12-24',t:'Permiso de salida de menores de Colombia: requisitos y qué debe decir',
+  d:'Lo firma el padre o la madre que no viaja, en notaría o consulado. Qué datos lleva, cuánto dura y qué hacer si falta un padre.',
+  r:['CO-ES','CO-US','CO-MX'],
+  b:`<p>Si un niño o adolescente sale de Colombia <strong>sin uno de sus padres</strong>, el que no viaja tiene que firmar un <strong>permiso de salida</strong>. Migración Colombia lo pide en el aeropuerto.</p>
+<div class="tblw"><table class="tbl"><thead><tr><th>El menor viaja</th><th>Quién firma</th></tr></thead><tbody>
+<tr><td>Con los dos padres</td><td>Nadie</td></tr>
+<tr><td>Con uno</td><td>El padre o la madre que <strong>no viaja</strong></td></tr>
+<tr><td>Solo o con otra persona</td><td><strong>Los dos</strong></td></tr>
+<tr><td>Solo la madre figura en el registro civil</td><td>Ella, si el menor viaja sin ella</td></tr></tbody></table></div>
+<h2>Qué debe decir el permiso</h2><p>El formato es libre, pero tiene que incluir:</p><ul><li>Nombre completo y documento del menor.</li><li><strong>País y ciudad</strong> de destino. Si son varios, el primero o donde pase más tiempo.</li><li><strong>Fecha de salida</strong>: un día, un mes o un rango de 30 días como máximo.</li><li>Fecha prevista de <strong>regreso</strong>.</li><li><strong>Motivo</strong> del viaje.</li><li>Nombre y documento de quien lo acompaña, o «viaja solo».</li></ul>
+<div class="note"><b>Cuidado con la fecha</b>El permiso solo sirve dentro de las fechas de salida que pone. Si cambias el vuelo, revisa que siga dentro.</div>
+<h2>Dónde se firma</h2><ul><li><strong>En Colombia:</strong> en una notaría. El trámite genera un código que Migración usa para comprobarlo.</li><li><strong>En el exterior:</strong> en un consulado de Colombia. También ante un notario del país, con <strong>apostilla</strong> y traducción al español si hace falta.</li></ul>
+<h2>Qué llevar al aeropuerto</h2><ul><li>Pasaporte vigente del menor.</li><li>Copia legible del <strong>registro civil de nacimiento</strong>.</li><li>El permiso. Si se firmó ante un notario extranjero, el original en papel.</li><li>Tiquete de salida.</li><li>Visa, si el destino la pide.</li></ul>
+<h2>Casos especiales</h2>
+<details class="acc2"><summary>Uno de los padres murió</summary><p>Se presenta su registro de defunción. Si es de otro país, apostillado y traducido.</p></details>
+<details class="acc2"><summary>No sé dónde está el otro padre</summary><p>Acude al centro zonal del ICBF que corresponde al domicilio del menor. El permiso del defensor de familia vale <strong>60 días hábiles</strong>.</p></details>
+<details class="acc2"><summary>El otro padre no quiere firmar</summary><p>Decide un juez de familia. Empieza con tiempo.</p></details>
+<details class="acc2"><summary>¿Hay un permiso para varios viajes?</summary><p>Sí, por <strong>escritura pública</strong>. Pasados tres meses hay que añadir un certificado de vigencia de hace un mes o menos.</p></details>
+<details class="acc2"><summary>El menor vive fuera de Colombia</summary><p>Si lleva al menos un año fuera y vuelve a su casa con el padre que tiene la custodia, no necesita el permiso. Hay que llevar el certificado de residencia del consulado, el documento de custodia y el registro civil.</p></details>
+<details class="acc2"><summary>¿Cuánto cuesta en notaría?</summary><p>Pendiente de verificar: las páginas oficiales consultadas no dan el precio. Pregunta en tu notaría.</p></details>
+<h2>Y en el país de destino</h2><p>Este permiso solo sirve para salir. Mira también <a href="#guia-visa-americana-colombia">la visa americana</a>, <a href="#blog-dinero-para-entrar-en-europa">el dinero que piden en Europa</a> o los permisos de <a href="#blog-autorizacion-viaje-menores-peru">Perú</a> y <a href="#blog-autorizacion-viaje-menores-argentina">Argentina</a>.</p>`,
+  s:[['Superintendencia de Notariado y Registro (21/12/2026)','https://www.supernotariado.gov.co/prensa/noticias/snr-recuerda-requisitos-notariales-para-salida-de-menores-del-territorio-nacional'],['Migración Colombia, respuesta del 10/06/2026','https://www.migracioncolombia.gov.co/fileadmin/user_upload/informes-garc/2026/junio/213752.pdf'],['Consulado de Colombia en Frankfurt, permiso de salida','https://frankfurt.consulado.gov.co/sites/default/files/PERMISO%20DE%20SALIDA%20DEL%20PAIS%20DE%20MENOR%20DE%20EDAD%202024.pdf'],['ICBF, permiso de salida del país','https://www.icbf.gov.co/portafolio-de-servicios-icbf/permiso-de-salida-del-pais']]},
+ {id:'autorizacion-viaje-menores-peru',cat:'familia',img:'pe',f:'2026-12-24',t:'Autorización de viaje para menores en Perú: notarial, consular o judicial',
+  d:'Vale 90 días y un solo viaje. Quién firma si el menor sale del Perú con uno de sus padres, con otra persona o solo.',
+  r:['PE-ES','PE-US','PE-CL'],
+  b:`<p>Un menor que sale del Perú <strong>sin sus dos padres</strong> necesita una autorización de viaje. Vale <strong>90 días</strong> desde que se emite y sirve para <strong>un solo viaje</strong>.</p>
+<div class="tblw"><table class="tbl"><thead><tr><th>El menor viaja</th><th>Qué necesita</th></tr></thead><tbody>
+<tr><td>Con los dos padres</td><td>Sin autorización</td></tr>
+<tr><td>Con uno</td><td>La firma del que <strong>no viaja</strong></td></tr>
+<tr><td>Solo o con otra persona</td><td>La firma de <strong>los dos</strong></td></tr>
+<tr><td>Con el único que lo reconoció</td><td>Sin autorización</td></tr>
+<tr><td>Con uno, y el otro falleció</td><td>Copia del acta de defunción y acta de nacimiento</td></tr></tbody></table></div>
+<h2>Cuál te toca</h2><ul><li><strong>Notarial:</strong> la normal, si los padres están en el Perú y de acuerdo.</li><li><strong>Consular:</strong> si uno o los dos viven en el extranjero. Después la legaliza el Ministerio de Relaciones Exteriores y, si hace falta, se traduce.</li><li><strong>Judicial:</strong> si uno abandonó el hogar, no hay acuerdo o hay un proceso en el juzgado.</li></ul>
+<h2>Qué debe decir</h2><ul><li>Ciudad de <strong>salida</strong> y de <strong>destino</strong>.</li><li>Fechas de ida y de vuelta.</li><li>Quién se hace cargo del menor en el viaje y en la estancia.</li><li>La aerolínea.</li></ul>
+<div class="note"><b>Cuenta los 90 días</b>La autorización tiene que seguir vigente cuando el menor pase por Migraciones. No la saques con demasiada antelación, y pide otra para el siguiente viaje.</div>
+<h2>Cuándo basta la firma de un solo padre</h2><p>La Ley 32191, de diciembre de 2024, lo permite en casos concretos y con documentos que lo prueben:</p><ul><li><strong>Tratamiento médico urgente</strong> que no se puede dar en el Perú.</li><li><strong>Estudios:</strong> un intercambio o una beca completa.</li><li><strong>Representar al Perú</strong> en olimpiadas o competencias deportivas.</li></ul>
+<h2>Preguntas frecuentes</h2>
+<details class="acc2"><summary>¿Y si el viaje es dentro del Perú?</summary><p>Basta con la autorización de uno de los padres.</p></details>
+<details class="acc2"><summary>Solo uno lo reconoció y viaja con otra persona</summary><p>Firma quien lo reconoció.</p></details>
+<details class="acc2"><summary>¿Cuánto cuesta?</summary><p>Pendiente de verificar: las fuentes oficiales consultadas no dan un precio. Pregunta en la notaría.</p></details>
+<h2>Y en el país de destino</h2><p>La autorización solo sirve para salir del Perú. Mira también <a href="#guia-visa-americana-peru">la visa americana</a>, <a href="#blog-dinero-para-entrar-en-europa">el dinero que piden en Europa</a> o los permisos de <a href="#blog-permiso-salida-menores-colombia">Colombia</a> y <a href="#blog-autorizacion-viaje-menores-argentina">Argentina</a>.</p>`,
+  s:[['Diario Oficial El Peruano, requisitos de Migraciones (26/04/2026)','https://elperuano.pe/noticia/294371-migraciones-conoce-los-requisitos-para-viajar-al-extranjero-con-un-menor-de-edad'],['Congreso del Perú, Ley 32191','https://leyes.congreso.gob.pe/Documentos/2021_2026/ADLP/Texto_Consolidado/32191-TXM.pdf']]},
+ {id:'autorizacion-viaje-menores-argentina',cat:'familia',img:'ar',f:'2026-12-24',t:'Autorización de viaje para menores en Argentina: dónde se hace y cuánto dura',
+  d:'En Migraciones, en el Renaper o ante escribano. Qué opción conviene para un viaje o para todos hasta los 18 años.',
+  r:['AR-ES','AR-US','AR-BR'],
+  b:`<p>Un menor de 18 años que sale de Argentina <strong>sin sus dos padres</strong> necesita la autorización del que no viaja. Si va solo o con otra persona, la de <strong>los dos</strong>.</p>
+<h2>Tres formas de hacerla</h2><div class="tblw"><table class="tbl"><thead><tr><th>Dónde</th><th>Para qué sirve</th></tr></thead><tbody>
+<tr><td>Migraciones</td><td>Un viaje en los <strong>90 días</strong> siguientes, un período o hasta la mayoría de edad</td></tr>
+<tr><td>Renaper o Registro Civil</td><td>Viajar solo a <strong>cualquier país</strong> hasta los 18 años o hasta que venza el pasaporte</td></tr>
+<tr><td>Escribano</td><td>Lo que indique la autorización. La legaliza el colegio de escribanos</td></tr></tbody></table></div>
+<p>Si el padre o la madre está en el exterior, la tramita en el <strong>consulado argentino</strong>.</p>
+<h2>En Migraciones</h2><p>Con <strong>turno previo</strong>, uno por cada menor:</p><ul><li><strong>Normal:</strong> 10 días hábiles.</li><li><strong>Exprés:</strong> 48 horas.</li><li><strong>Al instante:</strong> hasta 2 horas. También en Ezeiza, Aeroparque y Buquebus.</li></ul><p>Precio: pendiente de verificar. La página del trámite no lo indica.</p>
+<h2>En el Renaper</h2><p>Cuesta <strong>39.000 pesos</strong> en Argentina y 30 unidades consulares en el exterior. Es para menores argentinos con DNI y pasaporte vigentes. Los padres pueden ir juntos o por separado, y la autorización llega a Migraciones de forma digital.</p>
+<div class="note"><b>Si renuevas el pasaporte</b>La autorización del Renaper se termina con él. Hay que hacerla otra vez.</div>
+<h2>Qué llevar</h2><ul><li>DNI o pasaporte del menor, el último emitido. El DNI en trámite no sirve.</li><li>DNI de quien autoriza.</li><li><strong>Partida de nacimiento</strong>, libreta de familia o un DNI del menor en el que figuren los dos padres.</li></ul>
+<p>El día del viaje, lleva también la prueba del vínculo, <strong>aunque viajen los dos padres</strong>.</p>
+<h2>Casos especiales</h2>
+<details class="acc2"><summary>Uno de los padres murió</summary><p>Se presenta la partida de defunción junto con la de nacimiento.</p></details>
+<details class="acc2"><summary>En la partida figura un solo padre</summary><p>Autoriza solo esa persona. No pueden pedir más papeles.</p></details>
+<details class="acc2"><summary>El otro padre no quiere firmar</summary><p>Decide un juez.</p></details>
+<details class="acc2"><summary>¿Se puede anular?</summary><p>Sí. Puede hacerlo cualquiera de los padres que la firmó.</p></details>
+<details class="acc2"><summary>El menor viaja con otra persona</summary><p>La autorización lleva los datos de ese adulto y el país de destino. Hasta los 13 años, también los de quien lo recibe, con su dirección.</p></details>
+<h2>Y en el país de destino</h2><p>Esta autorización solo sirve para salir de Argentina. Mira también <a href="#blog-dinero-para-entrar-en-europa">el dinero que piden en Europa</a>, <a href="#blog-pasaporte-validez-europa">la validez del pasaporte</a> o los permisos de <a href="#blog-permiso-salida-menores-colombia">Colombia</a> y <a href="#blog-autorizacion-viaje-menores-peru">Perú</a>.</p>`,
+  s:[['Migraciones, requisitos para viajar con menores (20/07/2026)','https://www.argentina.gob.ar/noticias/migraciones-recuerda-los-requisitos-para-viajar-al-exterior-con-menores-de-edad'],['Argentina.gob.ar, autorización de viaje para menores','https://www.argentina.gob.ar/servicio/autorizacion-de-viaje-para-menores-de-edad'],['Renaper, autorización con pasaporte','https://www.argentina.gob.ar/servicio/autorizacion-de-viaje-al-exterior-para-menores-de-dieciocho-18-anos-que-egresen-del-pais'],['Renaper, tarifario (25/11/2026)','https://www.argentina.gob.ar/interior/renaper/tarifario-de-tramites-de-renaper'],['Ley simple: salida de menores al extranjero','https://www.argentina.gob.ar/justicia/derechofacil/leysimple/salida-de-menores-al-extranjero']]},
  {id:'dinero-para-entrar-en-europa',cat:'europa',img:'fr',f:'2026-12-24',t:'Cuánto dinero piden para entrar en Europa: tabla por países',
   d:'España pide 122,10 euros al día y un mínimo de 1.098,90. Lo que fija cada país de Schengen, según la lista de la Comisión Europea.',
   r:['MX-ES','AR-IT','CO-FR','PE-ES'],
@@ -836,7 +900,7 @@ ${[['DE','45 €',''],['BE','95 € en hotel','45 € si te aloja un particular'
 <details class="acc2"><summary>¿Tienen que ir los dos padres?</summary><p>No. Basta con uno, y no es obligatorio que vaya el menor. La documentación original sí tiene que estar completa.</p></details>
 <details class="acc2"><summary>¿Puede hacerlo el tío o la abuela que viaja con él?</summary><p>Sí, si lleva una autorización de uno de los padres ante notario para hacer el trámite.</p></details>
 <details class="acc2"><summary>¿Hay otra opción?</summary><p>Sí: un permiso ante notario o de un juez. También se presenta en original y tres copias.</p></details>
-<h2>No olvides el país de destino</h2><p>El SAM solo permite salir de México. El menor necesita su pasaporte y, según el país, <a href="#guia-visa-americana-mexico">visa</a> o <a href="#guia-eta-canada-mexico">autorización</a>. Si el menor es español, mira <a href="#blog-menores-viajar-solos-espana">el permiso de la Policía en España</a>.</p>`,
+<h2>No olvides el país de destino</h2><p>El SAM solo permite salir de México. El menor necesita su pasaporte y, según el país, <a href="#guia-visa-americana-mexico">visa</a> o <a href="#guia-eta-canada-mexico">autorización</a>. Si el menor es español, mira <a href="#blog-menores-viajar-solos-espana">el permiso de la Policía en España</a>. Aquí tienes los permisos de <a href="#blog-permiso-salida-menores-colombia">Colombia</a>, <a href="#blog-autorizacion-viaje-menores-peru">Perú</a> y <a href="#blog-autorizacion-viaje-menores-argentina">Argentina</a>.</p>`,
   s:[['Instituto Nacional de Migración, Formato SAM (30/07/2026)','https://www.gob.mx/inm/acciones-y-programas/formato-de-autorizacion-de-salida-del-pais-de-ninas-ninos-adolescentes-y-personas-bajo-tutela-juridica']]},
 
  {id:'vuelo-retrasado-cancelado-indemnizacion',cat:'imprevistos',img:'avion',f:'2026-12-23',t:'Vuelo retrasado o cancelado: cuánto te deben y qué cambia en octubre de 2027',
@@ -1012,7 +1076,7 @@ ${[['DE','45 €',''],['BE','95 € en hotel','45 € si te aloja un particular'
 <h2>Qué llevar</h2><ul><li>El DNI o pasaporte en vigor del adulto que firma.</li><li>Un documento que acredite la filiación y la patria potestad, como el libro de familia.</li></ul>
 <h2>Y el menor, ¿con qué documento viaja?</h2><ul><li>Con <strong>DNI</strong> en vigor dentro de la UE, el Espacio Económico Europeo y Suiza.</li><li>Con <strong>pasaporte</strong> en vigor para el resto de países, incluido el <a href="#blog-autorizaciones-electronicas">Reino Unido, que ya no acepta el DNI</a>.</li></ul>
 <h2>Menores extranjeros que viven en España</h2><p>Sus padres deben acudir al consulado de su país para preparar la documentación.</p>
-<h2>¿Y si el menor sale de México?</h2><p>Allí el permiso es otro: el <a href="#blog-formato-sam-mexico-menores">Formato SAM</a> del Instituto Nacional de Migración.</p>`,
+<h2>¿Y si el menor sale de otro país?</h2><p>En México el permiso es el <a href="#blog-formato-sam-mexico-menores">Formato SAM</a> del Instituto Nacional de Migración. También cambian en <a href="#blog-permiso-salida-menores-colombia">Colombia</a>, <a href="#blog-autorizacion-viaje-menores-peru">Perú</a> y <a href="#blog-autorizacion-viaje-menores-argentina">Argentina</a>.</p>`,
   s:[['Ministerio del Interior, autorización para viaje de menores al extranjero','https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/pasaporte/autorizacion-para-viaje-de-menores-al-extranjero/']]},
 
  {id:'perder-pasaporte-extranjero',cat:'imprevistos',img:'th',f:'2026-12-21',t:'He perdido el pasaporte en el extranjero: qué hacer paso a paso',

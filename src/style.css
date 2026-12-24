@@ -1022,3 +1022,16 @@ footer .top>div:first-child p{color:#6e6e73!important}
 .kpill button{color:#6e6e73}
 .kpill a b{color:#fff}
 .stepc i,.howc i,.ync i{align-self:flex-start;text-align:left}.stepc i svg,.howc i svg,.ync i svg{margin:0}
+/* Desplegable de guies: dues columnes, més curt */
+@media(min-width:901px){
+.menu.g:has(#mGuides){width:min(780px,calc(100vw - 48px))}
+#mGuides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+#mGuides a{font-size:14px;line-height:1.3;padding-block:9px}
+}
+@media(min-width:901px){.menu.g:has(#mGuides){right:auto;left:50%;margin-left:calc(min(780px,100vw - 48px)/-2)}}
+@media(max-width:900px){
+header .menu{box-shadow:none!important;border:0;background:none;padding-left:8px!important;padding-right:8px!important}
+nav.main>a,nav.main .dd>a{font-size:17px;color:#1d1d1f}
+}
+@media(max-width:900px){nav.main{top:52px;height:calc(100svh - 52px);max-height:none;box-shadow:none}}
+@media(max-width:900px){nav.main{justify-content:flex-start}nav.main>*{flex:0 0 auto!important}}

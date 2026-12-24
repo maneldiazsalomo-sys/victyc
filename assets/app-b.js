@@ -1564,15 +1564,26 @@ const mosaic=o=>MOS.filter(([d])=>d!==o).map(([d,c])=>`<a class="ph ${c}" href="
 
 function home(){
  const d0=origin==='US'?'ES':'US';const [c,t]=counts(origin);
- return `<section class="hero"><img class="bg par" data-k=".25" src="img/hero.jpg" alt="">
-  <div class="wrap">
-   <p class="eyebrow" style="color:#ffb3a8">Requisitos de entrada para viajeros hispanohablantes</p>
+ return `<section class="ah"><div class="wrap ahc">
+   <p class="ah-k">Requisitos de entrada para viajeros hispanohablantes</p>
    <h1>Todo lo que te piden para entrar en otro país.</h1>
-   <p class="lead">Te lo contamos claro, con la fuente oficial al lado. Para 20 nacionalidades, gratis y sin intermediarios.</p>
+   <p class="ah-s">Te lo contamos claro, con la fuente oficial al lado. Para 20 nacionalidades, gratis y sin intermediarios.</p>
    ${heroSearch(origin,d0)}
    <div class="quick"><span>Más consultado:</span><a href="#ruta-es-us">ESTA Estados Unidos</a><a href="#ruta-mx-es">México a España</a><a href="#ruta-es-gb">ETA Reino Unido</a><a href="#guia-etias">ETIAS</a><a href="#ruta-es-cn">China sin visado</a></div>
-   <div class="hstats"><div><b class="num">20</b>nacionalidades</div><div><b class="num">${DESTS.length}</b>destinos</div><div><b class="num">${ORIG.length*(DESTS.length-1)}</b>combinaciones</div><div><b>0 €</b>por consultar</div></div>
-  </div></section>
+  </div>
+  <div class="ah-img"><img class="bg" src="img/hero.jpg" alt="Amigos mirando la ciudad al atardecer" fetchpriority="high"></div>
+  <div class="wrap"><div class="hstats"><div><b class="num">20</b>nacionalidades</div><div><b class="num">${DESTS.length}</b>destinos</div><div><b class="num">${ORIG.length*(DESTS.length-1)}</b>combinaciones</div><div><b>0 €</b>por consultar</div></div></div>
+ </section>
+
+ <section class="tiles">
+  ${[['us','Estados Unidos','ESTA a 40,62 $. Vale dos años.','#ruta-es-us','Ver requisitos','full'],
+     ['gb','Reino Unido','ETA a 20 £. Sin ella no embarcas.','#ruta-es-gb','Ver requisitos',''],
+     ['ca','Canadá','eTA a 7 CAD. Hasta cinco años.','#ruta-es-ca','Ver requisitos',''],
+     ['fr','Europa','ETIAS: aún no se pide. Costará 20 €.','#guia-etias','Leer la guía',''],
+     ['cn','China','30 días sin visado. Hasta el 31/12/2028.','#ruta-es-cn','Ver requisitos','']]
+   .map(([im,t,d,h,l,c])=>`<a class="tile${c?' t-'+c:''}" href="${h}"><img src="img/${im}.jpg" sizes="${c?'100vw':'(max-width:800px) 100vw, 50vw'}" alt="" loading="lazy"><div class="tc"><h2>${t}</h2><p>${d}</p><span class="lk">${l} <i aria-hidden="true">›</i></span></div></a>`).join('')}
+  <p class="tnote">Con pasaporte español. Tasas de los gobiernos, comprobadas el ${REV}.</p>
+ </section>
 
  <section class="band hdest"><div class="wrap">
   <div class="sh rv"><div><p class="eyebrow">Destinos populares</p><h2>¿Adónde vas?</h2></div>
@@ -1584,18 +1595,6 @@ function home(){
  ${cambiosHome()}
  <section class="band hkit" style="padding-top:0"><div class="wrap">${kit(null,null,'wide')}</div></section>
  ${becasHome()}
-
- <section class="dark band hpre"><div class="wrap">
-  <div class="sh rv"><div><p class="eyebrow">Tasas oficiales verificadas</p><h2>Paga lo que cuesta. Ni un euro más.</h2></div><p class="lead" style="max-width:30ch">Tarifas de los gobiernos, comprobadas el ${REV}.</p></div>
-  <div class="prices">
-   ${[['Estados Unidos','ESTA','40,62 $','2 años · hasta 90 días','#ruta-es-us'],
-     ['Reino Unido','ETA','20 £','Obligatoria para embarcar · hasta 6 meses','#ruta-es-gb'],
-     ['Canadá','eTA','7 CAD','Hasta 5 años','#ruta-es-ca'],
-     ['Unión Europea','ETIAS','20 €','Aún no se puede pedir','#guia-etias'],
-     ['China','Exención para españoles','0 €','30 días sin visado · hasta el 31/12/2028','#ruta-es-cn']]
-     .map(([c,p,pr,d,h])=>`<a class="prow rv" href="${h}"><div class="c">${c}<small>${p}</small></div><div class="d">${d}</div><div class="p num">${pr}</div><span class="go" aria-hidden="true">${arrow}</span></a>`).join('')}
-  </div>
- </div></section>
 
  <section class="band nomob"><div class="wrap split">
   <div class="photo rv"><img class="par2" src="img/gente.jpg" alt="Viajera sonriendo en una estación" loading="lazy"><div class="over"><b class="num">0</b><span>datos personales que te pedimos. Solo información.</span></div></div>

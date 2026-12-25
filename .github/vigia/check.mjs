@@ -39,7 +39,7 @@ for (const u of urls) {
     // Página de bloqueo o de error en lugar del contenido: no es un cambio, se reintenta otro día.
     if (t.length < 400 || (prev0 && (prev0.v || 1) === V && t.length < prev0.len * 0.4)) { failed.push(`${u} (respuesta incompleta, ${t.length} caracteres)`); continue; }
     const ps = parts(t), c = ps.map(sig);
-    if (prev && (prev.v || 1) === V && prev.hash !== h) {
+    if (prev && (prev.v || 1) === V && prev.len >= 400 && prev.hash !== h) {
       const old = new Set(prev.c || []);
       changed.push({ u, before: prev.len, after: t.length, fresh: ps.filter((x, i) => !old.has(c[i])).slice(0, 6).map(x => x.slice(0, 240)) });
     }

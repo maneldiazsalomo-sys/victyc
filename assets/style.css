@@ -1035,3 +1035,4 @@ nav.main>a,nav.main .dd>a{font-size:17px;color:#1d1d1f}
 }
 @media(max-width:900px){nav.main{top:52px;height:calc(100svh - 52px);max-height:none;box-shadow:none}}
 @media(max-width:900px){nav.main{justify-content:flex-start}nav.main>*{flex:0 0 auto!important}}
+.hubtxt{max-width:68ch;margin:28px 0 8px}.hubtxt p{margin:0 0 14px}

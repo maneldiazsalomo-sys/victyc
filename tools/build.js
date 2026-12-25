@@ -62,7 +62,7 @@ function jsonld(h, title, url, main, date) {
 }
 
 // Fichas sin verificar: visibles para el usuario, pero fuera del índice de Google y del sitemap hasta verificarlas.
-const indexable = (h, main) => !/^ruta-/.test(h) || main.includes('class="badge ok"');
+const indexable = (h, main) => !/^(ruta|viajar-a)-/.test(h) || main.includes('class="badge ok"');
 
 function page(tpl, { h, title, desc, url, main, noindex, date }) {
   return tpl
@@ -105,6 +105,7 @@ function page(tpl, { h, title, desc, url, main, noindex, date }) {
     out.push('blog');
     for (const c of Object.keys(V.BCATS)) out.push('blog-tema-' + c);
     for (const b of V.POSTS) out.push('blog-' + b.id);
+    for (const d of V.HUB) out.push('viajar-a-' + d.toLowerCase());
     for (const o of V.ORIG) for (const d of V.DESTS) if (o !== d) out.push(`ruta-${o.toLowerCase()}-${d.toLowerCase()}`);
     return out;
   });

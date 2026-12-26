@@ -1699,6 +1699,9 @@ const svBox=(o,d)=>{const v=(SV_D[d]||{})[o]||repES(o,d);return v?`<div class="n
 /* Franquicias de aduana al entrar en la UE desde fuera (Tu Europa, comprobado el 21/09/2026) */
 const ADU_SRC=[['Tu Europa, alcohol, tabaco e impuestos especiales','https://europa.eu/youreurope/citizens/travel/carry/alcohol-tobacco-cash/index_es.htm'],['Tu Europa, viajar con dinero en efectivo','https://europa.eu/youreurope/citizens/travel/carry/carrying-cash/index_es.htm']];
 const aduana=d=>`<details class="acc docs"><summary>Qué puedes llevar en la maleta (aduana)<i aria-hidden="true"></i></summary><div class="body"><ul><li><b>Compras y regalos:</b> hasta 430 € por persona si llegas en avión o barco, 300 € por tierra. Algunos países fijan 150 € para menores de 15 años.</li><li><b>Tabaco:</b> hasta 200 cigarrillos, 100 puritos, 50 puros o 250 g de tabaco. Por tierra o mar, algunos países bajan a 40 cigarrillos.</li><li><b>Alcohol:</b> 4 litros de vino, 16 de cerveza y, además, 1 litro de bebidas de más de 22° o 2 litros de vino espumoso o generoso.</li><li><b>Menores de 17 años:</b> sin franquicia de tabaco ni alcohol.</li><li><b>Dinero en efectivo:</b> si llevas 10.000 € o más, o su valor en otra moneda, tienes que declararlo en la aduana.</li></ul>${srcList(ADU_SRC)}<p class="src">Normas comunes de la Unión Europea al llegar a ${esc(nm(d))} desde fuera de la UE.</p></div></details>`;
+/* Respuesta directa a la pregunta que se busca en Google; solo en fichas verificadas */
+const QA_ANS={f:'No.',a:'No hace falta visado, pero sí una autorización electrónica antes de viajar.',e:'Sí.',o:'Sí.',v:'Sí.'};
+const qaLine=(o,d,s,ver,title)=>{if(!ver||!QA_ANS[s[1]])return '';const W=VW(o);const ans=ver===CAX?'Depende de cómo llegues y de tus visados anteriores.':QA_ANS[s[1]].replace('visado,',W+',');return `<p class="qa"><strong>¿Se necesita ${W} para viajar a ${esc(nm(d))} desde ${esc(nm(o))}?</strong> ${ans} ${esc(title)}.</p>`};
 function route(o,d){
  const code=REQ[o]&&REQ[o][d];const s=st(code);const k=o+'-'+d;
  const pair=PAIR[k];const prog=getProg(o,d,s,code);
@@ -1720,6 +1723,7 @@ function route(o,d){
   </div></section>
   <section class="band" style="padding-top:56px"><div class="wrap rgrid">
    <div>
+    ${qaLine(o,d,s,ver,title)}
     ${ver?`<p class="badge ok">${check}Verificado en fuente oficial el ${rev}</p><div class="fstrip">${ver.facts.map(([a,b])=>`<div><b class="num${a.length>8?' lg':''}">${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`
      :`<p class="badge pend">Pendiente de verificar</p><div class="note w"><b>Dato orientativo</b>Aún sin comprobar en fuente oficial. Confírmalo con la embajada de ${esc(nm(d))} antes de viajar.</div>`}
     ${ver?`<a class="official mob" href="${esc(ver.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(ver.urlName)}</small></span>${arrow}</a>`:''}

@@ -138,6 +138,18 @@ function kitPill(o,d){
  el.querySelector('button').addEventListener('click',()=>{el.remove();try{sessionStorage.setItem('victyc-pill','1')}catch(e){}});
 }
 
+/* Artículo «Validez del pasaporte»: las dos condiciones de Schengen con las fechas del lector. */
+if(!window.VICTYC_BUILD)document.addEventListener('input',e=>{
+ const F=e.target.closest('#pvF');if(!F)return;const r=F.querySelector('.pvr'),v=n=>pd(F.elements[n].value),i=v('i'),c=v('c'),en=v('e'),s=v('s');
+ const say=(t,k)=>{r.textContent=t;r.className='pvr '+(k||'')};
+ if(!i||!c||!en||!s)return say('Pon las cuatro fechas y te decimos si cumple.');
+ if(c<=i||s<en)return say('Revisa las fechas: alguna no cuadra.');
+ const min=new Date(s);min.setMonth(min.getMonth()+3);if(min.getDate()!==s.getDate())min.setDate(0);
+ const max=new Date(i);max.setFullYear(max.getFullYear()+10);const bad=[];
+ if(c<min)bad.push(`tiene que valer al menos hasta el ${fmt(min)}`);if(en>max)bad.push('se expidió hace más de 10 años');
+ say(bad.length?`No cumple: ${bad.join(' y ')}.`:'Cumple las dos condiciones.',bad.length?'no':'ok');
+});
+
 function enhance(){
  const h=curHash();let m;
  if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c);const susp=PAIR[o+'-'+d]&&PAIR[o+'-'+d].steps;boardingPass(o,d,s);if(!susp)tripList(o,d,s,getProg(o,d,s,c));if(!susp&&s[1]!=='n'&&s[1]!=='x')kitPill(o,d)}}

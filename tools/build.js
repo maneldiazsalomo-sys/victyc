@@ -40,7 +40,7 @@ const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').repl
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
 // Datos estructurados: migas en todas las páginas con migas, Organization y WebSite en el inicio, Article en las guías.
-function jsonld(h, title, url, main, date) {
+function jsonld(h, title, url, main, date, pub) {
   const out = [];
   const org = { '@type': 'Organization', name: 'Victyc', url: ORIGIN + BASE, logo: ORIGIN + BASE + 'img/favicon-192.png', email: 'hola.victyc@outlook.com', sameAs: ['https://www.instagram.com/somosvictyc/', 'https://www.youtube.com/@victyc', 'https://www.facebook.com/profile.php?id=61598015216040'] };
   if (h === 'inicio') {
@@ -56,7 +56,7 @@ function jsonld(h, title, url, main, date) {
   }
   if (h.startsWith('guia-') || (h.startsWith('blog-') && !h.startsWith('blog-tema-'))) {
     const im = main.match(/<section class="phead"><img src="([^"]+)"/);
-    out.push({ '@context': 'https://schema.org', '@type': 'Article', headline: title.replace(/ \| Victyc$/, ''), inLanguage: 'es', mainEntityOfPage: url, ...(im ? { image: ORIGIN + im[1] } : {}), ...((date || REV_ISO) ? { datePublished: h.startsWith('blog-') ? (date || REV_ISO) : REV_ISO, dateModified: date || REV_ISO } : {}), author: org, publisher: org });
+    out.push({ '@context': 'https://schema.org', '@type': 'Article', headline: title.replace(/ \| Victyc$/, ''), inLanguage: 'es', mainEntityOfPage: url, ...(im ? { image: ORIGIN + im[1] } : {}), ...((date || REV_ISO) ? { datePublished: h.startsWith('blog-') ? (pub || date || REV_ISO) : REV_ISO, dateModified: date || REV_ISO } : {}), author: org, publisher: org });
   }
   return out.map(ld).join('\n');
 }
@@ -64,10 +64,10 @@ function jsonld(h, title, url, main, date) {
 // Fichas sin verificar: visibles para el usuario, pero fuera del índice de Google y del sitemap hasta verificarlas.
 const indexable = (h, main) => !/^(ruta|viajar-a)-/.test(h) || main.includes('class="badge ok"');
 
-function page(tpl, { h, title, desc, url, main, noindex, date }) {
+function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
   return tpl
     .replace('{{ROBOTS}}', noindex ? '\n<meta name="robots" content="noindex, follow">' : '')
-    .replace('{{JSONLD}}', () => jsonld(h, title, url, main, date))
+    .replace('{{JSONLD}}', () => jsonld(h, title, url, main, date, pub))
     .replaceAll('{{TITLE}}', attr(title))
     .replaceAll('{{DESC}}', attr(desc))
     .replaceAll('{{URL}}', url)
@@ -138,12 +138,12 @@ function page(tpl, { h, title, desc, url, main, noindex, date }) {
   const real = await p.evaluate(hs => Object.fromEntries(hs.map(h => [h, window.__V.H2P(h)])), chrome);
   const tplOut = tpl.replace(/href="#([a-z0-9-]+)"/g, (_, h) => `href="${real[h]}"`);
 
-  const urls = [];
+  const urls = [], modOf = {};
   let hidden = 0;
   for (let i = 0; i < hashes.length; i += 200) {
     const batch = await p.evaluate(hs => hs.map(h => {
       const [title, desc] = window.__V.meta(h);
-      return { h, path: window.__V.H2P(h), title, desc, main: window.__V.viewFor(h), date: window.__V.dateOf(h) };
+      return { h, path: window.__V.H2P(h), title, desc, main: window.__V.viewFor(h), date: window.__V.dateOf(h), pub: window.__V.pubOf(h) };
     }), hashes.slice(i, i + 200));
     for (const r of batch) {
       const rel = r.path.slice(BASE.length);
@@ -154,7 +154,7 @@ function page(tpl, { h, title, desc, url, main, noindex, date }) {
       const html = page(tplOut, { ...r, url, noindex });
       fs.writeFileSync(path.join(dir, 'index.html'), pack[r.h] ? html.replace(/assets\/app\.js\?v=[0-9a-f]+/, `assets/${pack[r.h]}?v=${ver(pack[r.h])}`) : html);
       if (r.h === 'inicio') fs.writeFileSync(path.join(ROOT, '404.html'), page(tplOut, { ...r, url, noindex: true }).replace('<head>', '<head>\n<script>if(location.pathname.indexOf("/victyc/")===0)location.replace(location.pathname.slice(7)+location.search+location.hash)</script>'));
-      if (noindex) hidden++; else urls.push(url);
+      if (noindex) hidden++; else (urls.push(url), r.date && (modOf[url] = r.date));
     }
   }
   await browser.close();
@@ -169,12 +169,12 @@ function page(tpl, { h, title, desc, url, main, noindex, date }) {
   }
   const tmp2 = tmp.replace('.build.html', '.build2.html'); fs.renameSync(tmp, tmp2);
 
-  // lastmod = fecha de la última revisión de datos (REV en logic.js), no la fecha de compilación.
+  // lastmod = fecha de la última revisión de datos (REV en logic.js), no la fecha de compilación. Artículos y guías llevan la suya.
   const today = new Date();
   const lastmod = REV_ISO || `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    urls.map(u => `<url><loc>${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+    urls.map(u => `<url><loc>${u}</loc><lastmod>${modOf[u] || lastmod}</lastmod></url>`).join('\n') + '\n</urlset>\n');
   // Avisos: canal RSS con las guías (novedades y cambios de normativa).
   const guides = await (async () => { const b = await chromium.launch({ executablePath: process.env.CHROME || undefined }); const pg = await b.newPage(); await pg.goto('file://' + tmp2); await pg.waitForFunction(() => window.__V); const g = await pg.evaluate(() => [...window.__V.POSTS.map(x => ({ id: x.id, t: x.t, d: x.d, f: x.f || null, path: window.__V.H2P('blog-' + x.id) })), ...window.__V.GUIDES.map(x => ({ id: x.id, t: x.t, d: x.d, f: x.f || null, path: window.__V.H2P('guia-' + x.id) }))]); await b.close(); return g; })();
   const xml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

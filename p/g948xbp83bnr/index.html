@@ -181,6 +181,7 @@ td .barc i{position:absolute;inset:0 auto 0 0;background:var(--lime)}
       <nav class="tabs" role="tablist">
         <button role="tab" data-v="resum" aria-selected="true">Resum</button>
         <button role="tab" data-v="google" aria-selected="false">Google</button>
+        <button role="tab" data-v="web" aria-selected="false">Web</button>
         <button role="tab" data-v="instagram" aria-selected="false">Instagram</button>
         <button role="tab" data-v="facebook" aria-selected="false">Facebook</button>
         <button role="tab" data-v="youtube" aria-selected="false">YouTube</button>
@@ -197,11 +198,12 @@ td .barc i{position:absolute;inset:0 auto 0 0;background:var(--lime)}
     <div id="alerts"></div>
     <div class="view on" id="v-resum"></div>
     <div class="view" id="v-google"></div>
+    <div class="view" id="v-web"></div>
     <div class="view" id="v-instagram"></div>
     <div class="view" id="v-facebook"></div>
     <div class="view" id="v-youtube"></div>
     <div class="view" id="v-tiktok"></div>
-    <div class="foot"><span>Dades: Google Search Console · Instagram i Facebook Graph API · YouTube Data API · TikTok API</span><span>Es recullen cada 3 hores</span><span>Xifrat AES-256-GCM</span></div>
+    <div class="foot"><span>Dades: Google Search Console · Google Analytics · Instagram i Facebook Graph API · YouTube Data API · TikTok API</span><span>Es recullen cada 3 hores</span><span>Xifrat AES-256-GCM</span></div>
   </main>
 </div>
 
@@ -211,7 +213,7 @@ td .barc i{position:absolute;inset:0 auto 0 0;background:var(--lime)}
 const $ = s => document.querySelector(s);
 const DATA_URL = 'data.enc.json';
 const DB = 'victyc-panell', STORE = 'k';
-let DATA = null, STATE = { gRange: 28, igRange: 28 };
+let DATA = null, STATE = { gRange: 28, igRange: 28, gaRange: 28 };
 
 /* ---------- xifratge ---------- */
 const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -381,6 +383,15 @@ function viewResum() {
     ${card('CTR', pct(t.ctr), delta(t.ctr, p.ctr), spark(gd.map(r => r.ctr)), 2)}
     ${card('Posició mitjana', pos(t.position), delta(t.position, p.position, true), '', 3)}
   </div></section>`;
+  const ga = DATA.analytics || {}, gat = ga.totals28 || {}, gap = ga.prev28 || {}, gad = (ga.daily || []).slice(-28);
+  h += `<section class="sec"><div class="sh"><h2><b>Web</b> · Google Analytics · últims 28 dies</h2></div>${!ga.totals28
+    ? `<div class="panel"><div class="empty" style="height:120px">${gaPending(ga)}</div></div>`
+    : `<div class="cards">
+    ${card('Usuaris', n(gat.activeUsers), delta(gat.activeUsers, gap.activeUsers), spark(gad.map(r => r.activeUsers)), 0)}
+    ${card('Sessions', n(gat.sessions), delta(gat.sessions, gap.sessions), spark(gad.map(r => r.sessions)), 1)}
+    ${card('Pàgines vistes', compact(gat.screenPageViews), delta(gat.screenPageViews, gap.screenPageViews), spark(gad.map(r => r.screenPageViews)), 2)}
+    ${card('Ara mateix', n(ga.realtime), '<span class="d">usuaris actius · 30 min</span>', '', 3)}
+  </div>`}</section>`;
   h += `<section class="sec"><div class="sh"><h2><b>Instagram</b> · últims 28 dies</h2></div><div class="cards six">
     ${card('Seguidors', n(ig.followers), '<span class="d">' + (ig.mediaCount != null ? n(ig.mediaCount) + ' publicacions' : '') + '</span>', spark(fh.slice(-30).map(r => r.count)), 0)}
     ${card('Abast', compact(igReach), delta(igReach, igPrev.length >= 28 ? sum(igPrev, 'reach') : null), spark(igd.map(r => r.reach)), 1)}
@@ -534,6 +545,40 @@ function postGrid(items, cells, opt = {}) {
       <div class="pb"><div class="cap">${esc(t)}</div><div class="ms">${cells.map(c => `<div><span>${c[0]}</span><b>${n(r[c[1]])}</b></div>`).join('')}</div></div></a>`;
   }).join('')}</div>`;
 }
+function gaPending(ga) {
+  return ga.error ? 'Encara no s\'han pogut llegir les dades d\'Analytics. Es tornarà a provar al proper recull.'
+    : 'Pendent: les visites de la web sortiran aquí al proper recull (Analytics pot trigar fins a 48 hores a mostrar les primeres dades).';
+}
+function viewWeb() {
+  const ga = DATA.analytics || {};
+  if (!ga.totals28) return `<div class="panel"><div class="empty" style="height:180px">${gaPending(ga)}</div></div>`;
+  const days = STATE.gaRange || 28, d = (ga.daily || []).slice(-days);
+  const t = days === 28 ? ga.totals28 : { activeUsers: null, sessions: sum(d, 'sessions'), screenPageViews: sum(d, 'screenPageViews') };
+  const p = days === 28 ? ga.prev28 : {};
+  const seg = `<div class="seg" data-k="gaRange">${[7, 28, 90].map(x => `<button aria-pressed="${x === days}" data-d="${x}">${x} d</button>`).join('')}</div>`;
+  const pcols = [
+    { h: 'Pàgina', get: r => r.key, html: r => `<a href="https://victyc.com${esc(r.key)}" target="_blank" rel="noopener noreferrer">${esc(r.key)}</a>` },
+    { h: 'Vistes', get: r => r.views, fmt: n, bar: true },
+    { h: 'Usuaris', get: r => r.users, fmt: n },
+  ];
+  const ccols = [{ h: 'Canal', get: r => r.key, html: r => esc(r.key) }, { h: 'Sessions', get: r => r.sessions, fmt: n, bar: true }];
+  const kcols = [{ h: 'País', get: r => r.key, html: r => esc(r.key) }, { h: 'Usuaris', get: r => r.users, fmt: n, bar: true }];
+  return `<section class="sec"><div class="sh"><h2><b>Google Analytics</b> · victyc.com</h2>${seg}</div><div class="cards">
+      ${card('Usuaris', days === 28 ? n(t.activeUsers) : '—', days === 28 ? delta(t.activeUsers, p.activeUsers) : '<span class="d">només a 28 d</span>', '', 0)}
+      ${card('Sessions', n(t.sessions), delta(t.sessions, p.sessions), '', 1)}
+      ${card('Pàgines vistes', n(t.screenPageViews), delta(t.screenPageViews, p.screenPageViews), '', 2)}
+      ${card('Ara mateix', n(ga.realtime), '<span class="d">usuaris actius · 30 min</span>', '', 3)}
+    </div></section>
+    <section class="sec grid2">
+      ${chartBox('Usuaris per dia', days + ' dies', d.map(r => ({ date: r.date, value: r.activeUsers })))}
+      ${chartBox('Pàgines vistes per dia', days + ' dies', d.map(r => ({ date: r.date, value: r.screenPageViews })), { kind: 'bar' })}
+    </section>
+    <section class="sec grid2">
+      <div><div class="sh"><h2><b>D'on venen</b></h2><span class="note">sessions · 28 dies</span></div>${table(ccols, ga.channels || [])}</div>
+      <div><div class="sh"><h2><b>Països</b></h2><span class="note">usuaris · 28 dies</span></div>${table(kcols, ga.countries || [])}</div>
+    </section>
+    <section class="sec"><div class="sh"><h2><b>Pàgines</b></h2><span class="note">top 100 · últims 28 dies · només visitants que accepten cookies</span></div>${table(pcols, ga.pages || [])}</section>`;
+}
 function ytPending(yt) {
   return yt.error ? 'Encara no s\'han pogut llegir les dades de YouTube. Es tornarà a provar al proper recull.'
     : 'Pendent: les dades de YouTube sortiran aquí al proper recull.';
@@ -592,7 +637,7 @@ function viewTikTok() {
     <section class="sec"><div class="sh"><h2><b>Vídeos</b></h2><span class="note">últims ${v.length} · clica una targeta per obrir-la</span></div>${postGrid(v, [['Vistes', 'views'], ['M\'agrada', 'likes'], ['Coment.', 'comments'], ['Compart.', 'shares']])}</section>`;
 }
 
-const VIEWS = { resum: viewResum, google: viewGoogle, instagram: viewInstagram, facebook: viewFacebook, youtube: viewYouTube, tiktok: viewTikTok };
+const VIEWS = { resum: viewResum, google: viewGoogle, web: viewWeb, instagram: viewInstagram, facebook: viewFacebook, youtube: viewYouTube, tiktok: viewTikTok };
 let current = 'resum';
 function render() {
   charts.length = 0;
@@ -603,7 +648,7 @@ function render() {
   // Avisos només quan una font que funcionava deixa de funcionar; si encara no
   // s'ha connectat mai, ja ho diuen les seves targetes.
   const al = [];
-  for (const [k, name] of [['google', 'Google'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['youtube', 'YouTube'], ['tiktok', 'TikTok']]) {
+  for (const [k, name] of [['google', 'Google'], ['analytics', 'Analytics'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['youtube', 'YouTube'], ['tiktok', 'TikTok']]) {
     const src = DATA[k];
     if (src?.error && src.stale) al.push(`<div class="alert"><b>${name}:</b> ${friendly(k, src.error)} Es mostren les últimes dades bones.</div>`);
   }

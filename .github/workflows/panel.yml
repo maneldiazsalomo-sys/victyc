@@ -35,7 +35,7 @@ jobs:
           workload_identity_provider: projects/490897264337/locations/global/workloadIdentityPools/github/providers/victyc
           service_account: panell-lectura@victyc-panell.iam.gserviceaccount.com
           token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly,https://www.googleapis.com/auth/youtube.readonly
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly,https://www.googleapis.com/auth/youtube.readonly,https://www.googleapis.com/auth/analytics.readonly
           create_credentials_file: false
 
       - name: Recull i xifra les dades

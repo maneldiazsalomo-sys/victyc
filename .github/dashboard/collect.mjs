@@ -9,6 +9,7 @@
 //   IG_TOKEN             token de la API d'Instagram amb permís d'estadístiques (IG… o EAA…)
 //   IG_USER_ID           id del compte d'Instagram (només per a tokens EAA; per defecte @somosvictyc)
 //   FB_TOKEN             token de la pàgina de Facebook (pages_read_engagement, read_insights); sense ell queda «pendent»
+//   GA_PROPERTY          propietat de Google Analytics (per defecte 571680383, victyc.com); es llegeix amb el mateix token de Google
 //   YT_HANDLE            canal de YouTube (per defecte @victyc); es llegeix amb el mateix token de Google
 //   TT_CLIENT_KEY, TT_CLIENT_SECRET, TT_REFRESH_TOKEN   app de TikTok (Login Kit) i el refresh token del compte
 //   TT_NEW_REFRESH_FILE  on deixar el refresh token de TikTok nou, si canvia (opcional)
@@ -302,6 +303,40 @@ async function collectYT() {
   };
 }
 
+// ---------- Google Analytics ----------
+// Visites de victyc.com (Analytics Data API v1beta) amb el token de Google de la federació.
+// Només compten els visitants que accepten les cookies a l'avís de la web.
+const GA = 'https://analyticsdata.googleapis.com/v1beta/properties/' + (process.env.GA_PROPERTY || '571680383');
+async function collectGA() {
+  const token = process.env.GSC_ACCESS_TOKEN;
+  if (!token) return { error: 'Falta la connexió amb Google.' };
+  const post = (path, body) => getJSON(`${GA}:${path}`, { method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const M = ['activeUsers', 'sessions', 'screenPageViews', 'engagementRate'];
+  const mets = M.map(name => ({ name }));
+  const row = (r, from = 0) => Object.fromEntries(M.map((k, i) => [k, Number(r?.metricValues?.[i + from]?.value ?? 0)]));
+  const R28 = { startDate: '28daysAgo', endDate: 'yesterday' }, P28 = { startDate: '56daysAgo', endDate: '29daysAgo' };
+  const [daily, tot, pages, chans, countries, rt] = await Promise.all([
+    post('runReport', { dateRanges: [{ startDate: '90daysAgo', endDate: 'today' }], dimensions: [{ name: 'date' }], metrics: mets, orderBys: [{ dimension: { dimensionName: 'date' } }], limit: 100 }),
+    post('runReport', { dateRanges: [R28, P28], metrics: mets }),
+    post('runReport', { dateRanges: [R28], dimensions: [{ name: 'pagePath' }], metrics: [{ name: 'screenPageViews' }, { name: 'activeUsers' }], orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }], limit: 100 }),
+    post('runReport', { dateRanges: [R28], dimensions: [{ name: 'sessionDefaultChannelGroup' }], metrics: [{ name: 'sessions' }], orderBys: [{ metric: { metricName: 'sessions' }, desc: true }], limit: 20 }),
+    post('runReport', { dateRanges: [R28], dimensions: [{ name: 'country' }], metrics: [{ name: 'activeUsers' }], orderBys: [{ metric: { metricName: 'activeUsers' }, desc: true }], limit: 20 }),
+    post('runRealtimeReport', { metrics: [{ name: 'activeUsers' }] }).catch(() => null),
+  ]);
+  // Amb dos períodes, l'API afegeix la dimensió dateRange: date_range_0 = actual, date_range_1 = anterior.
+  const byRange = Object.fromEntries((tot.rows || []).map(r => [r.dimensionValues?.[0]?.value || 'date_range_0', row(r)]));
+  const iso = d => `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`;
+  return {
+    property: GA.split('/').pop(),
+    daily: (daily.rows || []).map(r => ({ date: iso(r.dimensionValues[0].value), ...row(r) })),
+    totals28: byRange.date_range_0 || row(null), prev28: byRange.date_range_1 || row(null),
+    pages: (pages.rows || []).map(r => ({ key: r.dimensionValues[0].value, views: Number(r.metricValues[0].value), users: Number(r.metricValues[1].value) })),
+    channels: (chans.rows || []).map(r => ({ key: r.dimensionValues[0].value, sessions: Number(r.metricValues[0].value) })),
+    countries: (countries.rows || []).map(r => ({ key: r.dimensionValues[0].value, users: Number(r.metricValues[0].value) })),
+    realtime: rt ? Number(rt.rows?.[0]?.metricValues?.[0]?.value ?? 0) : null,
+  };
+}
+
 // ---------- TikTok ----------
 const TT = 'https://open.tiktokapis.com/v2';
 async function collectTT() {
@@ -338,13 +373,14 @@ async function collectTT() {
 const safe = async (name, fn) => {
   try { return await fn(); } catch (e) { console.error(`${name}:`, e.message); return { error: e.message }; }
 };
-const [facebook, google, instagram, tiktok, youtube] = await Promise.all([safe('Facebook', collectFB), safe('Search Console', collectGSC), safe('Instagram', collectIG), safe('TikTok', collectTT), safe('YouTube', collectYT)]);
+const [facebook, google, instagram, tiktok, youtube, analytics] = await Promise.all([safe('Facebook', collectFB), safe('Search Console', collectGSC), safe('Instagram', collectIG), safe('TikTok', collectTT), safe('YouTube', collectYT), safe('Analytics', collectGA)]);
 
 // Si una font falla, es mantenen les dades anteriors i es marca l'error.
 const keep = (now, old) => now.error && old && !old.error ? { ...old, error: now.error, stale: true } : now;
 const data = {
   generated: new Date().toISOString(),
   google: keep(google, prev?.google),
+  analytics: keep(analytics, prev?.analytics),
   instagram: keep(instagram, prev?.instagram),
   tiktok: keep(tiktok, prev?.tiktok),
   youtube: keep(youtube, prev?.youtube),
@@ -353,4 +389,4 @@ const data = {
 
 fs.mkdirSync(OUT.split('/').slice(0, -1).join('/') || '.', { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(encrypt(data, salt)) + '\n');
-console.log(`Desat ${OUT}. Google: ${data.google.error ? 'error' : 'ok'} · Instagram: ${data.instagram.error ? 'error' : 'ok'} · TikTok: ${data.tiktok.pending ? 'pendent' : data.tiktok.error ? 'error' : 'ok'} · YouTube: ${data.youtube.error ? 'error' : 'ok'} · Facebook: ${data.facebook.pending ? 'pendent' : data.facebook.error ? 'error' : 'ok'}`);
+console.log(`Desat ${OUT}. Google: ${data.google.error ? 'error' : 'ok'} · Analytics: ${data.analytics.error ? 'error' : 'ok'} · Instagram: ${data.instagram.error ? 'error' : 'ok'} · TikTok: ${data.tiktok.pending ? 'pendent' : data.tiktok.error ? 'error' : 'ok'} · YouTube: ${data.youtube.error ? 'error' : 'ok'} · Facebook: ${data.facebook.pending ? 'pendent' : data.facebook.error ? 'error' : 'ok'}`);

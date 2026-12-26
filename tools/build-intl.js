@@ -327,7 +327,9 @@ ${esim}`;
       const url = ORIGIN + U(l, o);
       const noindex = false;
       const langsFor = LANGS.filter(([L]) => hasPage(L, o));
-      const alts = [...langsFor.map(([L, H]) => [H, U(L, o)]), ['x-default', U('en', o)]];
+      // Idioma + país del pasaporte (fr-BE, de-AT, en-GB…). Kosovo (XK) no tiene código ISO oficial: solo idioma.
+      const rg = String(o).toUpperCase() === 'XK' ? '' : '-' + String(o).toUpperCase();
+      const alts = [...langsFor.map(([L, H]) => [H + rg, U(L, o)]), ['x-default', U('en', o)]];
       const rows = DESTS.filter(d => d !== o).map(d => [d, status(o, d, DATA[o][d] || '?')]).filter(r => r[1]).sort((a, b) => coll.compare(name(a[0]), name(b[0])));
       const cnt = { free: 0, auth: 0, voa: 0, visa: 0 };
       for (const [, st] of rows) cnt[GROUP[st.s]]++;

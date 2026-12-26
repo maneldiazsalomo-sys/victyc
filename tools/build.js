@@ -20,6 +20,7 @@ function writeAssets() {
   const dir = path.join(ROOT, 'assets');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'style.css'), read('style.css'));
+  fs.writeFileSync(path.join(dir, 'consent.js'), read('consent.js'));
   const data = k => `window.VICTYC_${k[0]}=${read(k[1]).trim()};\n`;
   const code = `{\n${read('logic.js')}\n${read('blog.js')}\n${read('becas.js')}\n${read('cambios.js')}\n${read('views.js')}\n${read('fun.js')}\n}\n`;
   const D = ['DATA', 'data.json'], V = ['VIAJE', 'viaje.json'], L = ['LARGAS', 'largas.json'], B = ['BECAS', 'becas.json'], E = ['ESTUDIAR', 'estudiar.json'];
@@ -80,7 +81,7 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
   const appFile = writeAssets();
   const crypto = require('crypto');
   const ver = f => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets', f))).digest('hex').slice(0, 8);
-  const tpl = read('page.html').replace('assets/style.css', 'assets/style.css?v=' + ver('style.css')).replace('assets/app.js', 'assets/app.js?v=' + ver('app.js'));
+  const tpl = read('page.html').replace('assets/style.css', 'assets/style.css?v=' + ver('style.css')).replace('assets/app.js', 'assets/app.js?v=' + ver('app.js')).replace('assets/consent.js', 'assets/consent.js?v=' + ver('consent.js'));
 
   // Página auxiliar que carga la app sin pintarla, para generar cada vista.
   const shell = tpl.replace('{{MAIN}}', '')

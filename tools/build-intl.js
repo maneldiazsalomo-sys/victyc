@@ -202,7 +202,7 @@ module.exports = function buildIntl({ ROOT, ORIGIN, BASE }) {
   fs.copyFileSync(path.join(ROOT, 'src/intl/intl.js'), path.join(ROOT, 'assets/intl.js'));
   const crypto = require('crypto');
   const ver = f => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets', f))).digest('hex').slice(0, 8);
-  const V = { base: ver('style.css'), css: ver('intl.css'), js: ver('intl.js') };
+  const V = { base: ver('style.css'), css: ver('intl.css'), js: ver('intl.js'), ck: ver('consent.js') };
 
   const urls = [];
   let hidden = 0;
@@ -279,10 +279,10 @@ ${alts.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${ORIGIN}${u
     <div><h4>${esc(t.all_pp)}</h4><div class="ix-fl">${passportList.slice(0, 47).map(c => `<a href="${U(pageLang(l, c), c)}">${esc(name(c))}</a>`).join('')}</div></div>
   </div>
   <div class="wrap"><div class="big" aria-hidden="true">victyc</div></div>
-  <div class="wrap legal"><span>${esc(t.aff_n)}</span><span><a href="${BASE}legal/">Legal</a> · <a href="${BASE}afiliados/">${esc(t.aff)}</a> · <a href="mailto:hola.victyc@outlook.com">hola.victyc@outlook.com</a> · Unsplash</span></div>
+  <div class="wrap legal"><span>${esc(t.aff_n)}</span><span><a href="${BASE}legal/">Legal</a> · <a href="${BASE}legal/" data-cookies>Cookies</a> · <a href="${BASE}afiliados/">${esc(t.aff)}</a> · <a href="mailto:hola.victyc@outlook.com">hola.victyc@outlook.com</a> · Unsplash</span></div>
 </footer>`;
     const conf = { l, base: BASE, pp: Object.fromEntries(ORIGINS.map(c => [c, U(pageLang(l, c), c)])), d: Object.fromEntries(DESTS.map(c => [name(c), c])) };
-    const scripts = `<script>window.IX=${JSON.stringify(conf).replace(/</g, '\\u003c')}</script>\n<script src="${BASE}assets/intl.js?v=${V.js}" defer></script>\n</body>\n</html>\n`;
+    const scripts = `<script>window.IX=${JSON.stringify(conf).replace(/</g, '\\u003c')}</script>\n<script src="${BASE}assets/intl.js?v=${V.js}" defer></script>\n<script src="${BASE}assets/consent.js?v=${V.ck}" defer></script>\n</body>\n</html>\n`;
     const datalist = `<datalist id="dl">${DESTS.map(c => `<option value="${esc(name(c))}">`).join('')}</datalist>`;
     const form = (cc) => `<form class="ix-form reveal" id="check" autocomplete="off">
   <label><span>${esc(t.from)}</span><select name="p">${passportList.map(c => `<option value="${c}"${c === (cc || mine[0]) ? ' selected' : ''}>${esc(name(c))}</option>`).join('')}</select></label>

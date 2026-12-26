@@ -189,7 +189,7 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
   // La portada en español enlaza sus versiones en otros idiomas (hreflang)
   {
     const f = path.join(ROOT, 'index.html');
-    const alts = [['es', BASE], ...intl.langs.map(([l, h]) => [h, BASE + l + '/']), ['x-default', BASE + 'en/']].map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${ORIGIN}${u}">`).join('\n');
+    const alts = intl.homeAlts.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${ORIGIN}${u}">`).join('\n');
     fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/(<link rel="canonical"[^>]*>)/, `$1\n${alts}`));
   }
   const tmp2 = tmp.replace('.build.html', '.build2.html'); fs.renameSync(tmp, tmp2);

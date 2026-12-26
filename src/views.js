@@ -26,7 +26,9 @@ const HD=new Set('hero us jp fr pe gb it mx cn br ca au es co gente avion es-bar
 /* Fotos de país: hasta 2400 px (bastan para su tamaño en pantalla y pesan la mitad) */
 const HD2=new Set('ad ae ag al am ar at az ba bb bd be bg bn bo bs bt bw by bz ch cl cr cu cv cy cz de dk do dz ec ee eg et fi fj ge gh gm gr gt hn hr hu id ie il in is jm jo ke kg kh kr kw kz lb lc lk lt lu lv ma mc md me mg mn mt mu mv my mz na ni nl no np nz om pa ph pl pt py ro rs rw sc se sg si sk sn sv th tn tr tt tw tz ug uy uz ve vn vu za zw'.split(' '));
 const hdImg=html=>html.replace(/<img ([^>]*?)src="img\/([a-z-]+)\.jpg"([^>]*)>/g,(x,a,n,b)=>{const ws=HD.has(n)?HDW:HD2.has(n)?HDW.slice(0,4):null;if(!ws||/srcset=/.test(a+b))return x;const big=/class="[^"]*\b(bg|par)\b/.test(a+b);const sz=/sizes=/.test(a+b)?'':` sizes="${big?'100vw':'(max-width:700px) 100vw, 50vw'}"`;return `<img ${a}src="img/${n}.jpg" srcset="${ws.map(w=>`img/hd/${n}-${w}.webp ${w}w`).join(', ')}"${sz} decoding="async"${b}>`});
-const fix=html=>(html=hdImg(html),BASE?html.replace(/(href|data-h)="#([a-z0-9-]+)"/g,(x,a,h)=>`${a}="${H2P(h)}"`).replace(/(src|srcset)="img\//g,`$1="${BASE}img/`).replace(/, img\/hd\//g,`, ${BASE}img/hd/`):html);
+/* Fichas sin verificar (noindex): enlace con nofollow para que Google gaste el rastreo en las verificadas */
+const nofo=h=>{const m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/);if(!m)return false;const o=m[1].toUpperCase(),d=m[2].toUpperCase();return !!(REQ[o]&&REQ[o][d]&&!isVer(o,d))};
+const fix=html=>(html=hdImg(html),BASE?html.replace(/(href|data-h)="#([a-z0-9-]+)"/g,(x,a,h)=>`${a}="${H2P(h)}"${a==='href'&&nofo(h)?' rel="nofollow"':''}`).replace(/(src|srcset)="img\//g,`$1="${BASE}img/`).replace(/, img\/hd\//g,`, ${BASE}img/hd/`):html);
 const go=h=>{if(BASE&&h.startsWith('/')){location.href=h;return}h=h.replace(/^#/,'');if(BASE)location.href=H2P(h);else location.hash=h};
 const opt=(list,sel)=>list.map(c=>`<option value="${c}"${c===sel?' selected':''}>${esc(nm(c))}</option>`).join('');
 const origSorted=[...ORIG].sort((a,b)=>coll.compare(nm(a),nm(b)));

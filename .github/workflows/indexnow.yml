@@ -1,0 +1,26 @@
+name: IndexNow (Bing y otros buscadores)
+on:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enviar las URL del sitemap
+        run: |
+          sleep 120
+          python3 - <<'PY'
+          import re, json, urllib.request
+          urls = re.findall(r'<loc>([^<]+)</loc>', open('sitemap.xml').read())[:10000]
+          body = json.dumps({"host": "victyc.com", "key": "ea8c075fb7ad8074d842dda75b15577b", "keyLocation": "https://victyc.com/ea8c075fb7ad8074d842dda75b15577b.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              r = urllib.request.urlopen(req, timeout=60); print(len(urls), "URL enviadas, respuesta", r.status)
+          except urllib.error.HTTPError as e:
+              print("IndexNow respondió", e.code, e.read()[:300]); raise SystemExit(1)
+          PY

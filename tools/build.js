@@ -158,6 +158,30 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
     }
   }
   await browser.close();
+  // hreflang por país (es-MX, es-AR…): las páginas que existen una vez por nacionalidad se enlazan entre sí,
+  // para que Google enseñe a cada país la suya. Solo entre páginas indexables; la genérica va como x-default.
+  {
+    const have = new Set(urls), groups = {};
+    const put = (k, cc, u, xd) => { (groups[k] = groups[k] || { m: [], xd }).m.push([cc, u]); };
+    for (const u of urls) {
+      const q = u.slice(ORIGIN.length + BASE.length); let m;
+      if (m = q.match(/^ruta\/([a-z]{2})-([a-z]{2})\/$/)) put('r' + m[2], m[1], u, `${ORIGIN}${BASE}viajar-a-${m[2]}/`);
+      else if (m = q.match(/^destinos\/([a-z]{2})\/$/)) put('d', m[1], u, `${ORIGIN}${BASE}destinos/`);
+      else if (m = q.match(/^becas\/para\/([a-z]{2})\/$/)) put('b', m[1], u, `${ORIGIN}${BASE}becas/`);
+      else if (m = q.match(/^working-holiday\/([a-z]{2})-([a-z]{2})\/$/)) put('w' + m[2], m[1], u, `${ORIGIN}${BASE}working-holiday/`);
+    }
+    let n = 0;
+    for (const g of Object.values(groups)) {
+      if (g.m.length < 2) continue;
+      const xd = have.has(g.xd) && !g.xd.endsWith('/destinos/') && !g.xd.endsWith('/becas/') && !g.xd.endsWith('/working-holiday/') ? g.xd : null;
+      const alts = [...g.m.map(([cc, u]) => `<link rel="alternate" hreflang="es-${cc.toUpperCase()}" href="${u}">`), ...(xd ? [`<link rel="alternate" hreflang="x-default" href="${xd}">`] : [])].join('\n');
+      for (const u of [...g.m.map(x => x[1]), ...(xd ? [xd] : [])]) {
+        const f = path.join(ROOT, u.slice(ORIGIN.length + BASE.length), 'index.html');
+        fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/(<link rel="canonical"[^>]*>)/, `$1\n${alts}`)); n++;
+      }
+    }
+    console.log(`hreflang por país en ${n} páginas`);
+  }
   // Web europea: portadas por idioma y fichas por pasaporte (tools/build-intl.js)
   const intl = require('./build-intl.js')({ ROOT, ORIGIN, BASE });
   urls.push(...intl.urls);

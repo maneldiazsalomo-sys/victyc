@@ -1037,11 +1037,8 @@ nav.main>a,nav.main .dd>a{font-size:17px;color:#1d1d1f}
 @media(max-width:900px){nav.main{justify-content:flex-start}nav.main>*{flex:0 0 auto!important}}
 .hubtxt{max-width:68ch;margin:28px 0 8px}.hubtxt p{margin:0 0 14px}
 
-<<<<<<< ours
 .qa{font-size:18px;line-height:1.5;margin:0 0 22px;max-width:62ch}.qa strong{display:block;margin-bottom:4px}
-=======
 .pvf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;margin:18px 0 28px;padding:22px;background:#f5f5f7}
 .pvf .field{margin-bottom:14px}.pvf .pvr{grid-column:1/-1;margin:4px 0 0;font-weight:600}.pvf .pvr.ok{color:#1a7f37}.pvf .pvr.no{color:var(--red)}
 @media(max-width:480px){.pvf{padding:16px;gap:0 10px}.pvf input{padding:10px 6px;font-size:14px}}
 .post details.acc2+p{margin-top:20px}
->>>>>>> theirs

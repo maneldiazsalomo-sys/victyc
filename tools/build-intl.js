@@ -196,6 +196,11 @@ module.exports = function buildIntl({ ROOT, ORIGIN, BASE }) {
   const hasPage = (l, c) => l === 'en' || (native[c] || []).includes(l);
   const pageLang = (l, c) => hasPage(l, c) ? l : (native[c] || ['en'])[0];
   const U = (l, c) => `${BASE}${l}/${c ? c.toLowerCase() + '/' : ''}`;
+  // hreflang de las portadas: el idioma solo y, además, cada país donde se habla, a la misma dirección
+  // (es + es-MX, es-AR…; bs + bs-BA). El mismo conjunto va en la portada española y en las 31 de idioma.
+  const ES_CC = Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data.json'), 'utf8')).o);
+  const homeAlts = () => [...LANGS.map(([L, H, , cs]) => [H, U(L), cs]), ['es', BASE, ES_CC]]
+    .flatMap(([H, u, cs]) => [[H, u], ...cs.filter(c => c !== 'XK').map(c => [`${H}-${c}`, u])]).concat([['x-default', U('en')]]);
 
   fs.mkdirSync(path.join(ROOT, 'assets'), { recursive: true });
   fs.copyFileSync(path.join(ROOT, 'src/intl/intl.css'), path.join(ROOT, 'assets/intl.css'));
@@ -298,7 +303,7 @@ ${alts.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${ORIGIN}${u
     // --- Portada del idioma ---
     {
       const url = ORIGIN + U(l);
-      const alts = [...LANGS.map(([L, H]) => [H, U(L)]), ['es', BASE], ['x-default', U('en')]];
+      const alts = homeAlts();
       const tiles = mine.map(c => { const im = PHOTO.has(c.toLowerCase()) ? c.toLowerCase() : null; return `<a class="ix-tile${im ? '' : ' txt'}" href="${U(l, c)}">${im ? `<img src="${BASE}img/${im}.jpg" alt="" loading="lazy">` : `<i aria-hidden="true">${c}</i>`}<span>${esc(name(c))}</span><b aria-hidden="true">→</b></a>`; }).join('');
       const main = `<section class="hero ix-hero"><img class="bg" src="${BASE}img/${photo}.jpg" alt="" fetchpriority="high"><div class="wrap">
   <div class="eyebrow" style="color:#fff">Victyc · ${LANGS.find(x => x[0] === l)[2]}</div>
@@ -370,5 +375,5 @@ ${esim}
       if (noindex) hidden++; else urls.push(url);
     }
   }
-  return { urls, hidden, langs: LANGS.map(([l, h]) => [l, h]) };
+  return { urls, hidden, homeAlts: homeAlts() };
 };

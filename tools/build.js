@@ -20,6 +20,7 @@ function writeAssets() {
   const dir = path.join(ROOT, 'assets');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'style.css'), read('style.css'));
+  fs.writeFileSync(path.join(dir, 'consent.js'), read('consent.js'));
   const data = k => `window.VICTYC_${k[0]}=${read(k[1]).trim()};\n`;
   const code = `{\n${read('logic.js')}\n${read('blog.js')}\n${read('becas.js')}\n${read('cambios.js')}\n${read('views.js')}\n${read('fun.js')}\n}\n`;
   const D = ['DATA', 'data.json'], V = ['VIAJE', 'viaje.json'], L = ['LARGAS', 'largas.json'], B = ['BECAS', 'becas.json'], E = ['ESTUDIAR', 'estudiar.json'];

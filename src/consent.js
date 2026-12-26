@@ -2,7 +2,7 @@
 // Analytics solo se carga si el visitante pulsa «Aceptar». La elección se guarda en el navegador (localStorage).
 // Cualquier enlace o botón con data-cookies vuelve a abrir el aviso.
 (function () {
-  var GA_ID = 'G-XXXXXXXXXX'; // ID de medición de la propiedad «victyc.com» en Google Analytics
+  var GA_ID = 'G-4CNBJXNQWG'; // ID de medición del flujo «Victyc web» (cuenta 421991031, propiedad 571680383 en Google Analytics)
   var KEY = 'victyc-cookies';
   if (window.VICTYC_BUILD || /^\/p\//.test(location.pathname)) return;
 
@@ -51,12 +51,12 @@
 
   var loaded = false;
   function load() {
-    if (loaded || /X{6}/.test(GA_ID)) return;
+    if (loaded) return;
     loaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { dataLayer.push(arguments); };
     gtag('js', new Date());
-    gtag('config', GA_ID, { anonymize_ip: true });
+    gtag('config', GA_ID);
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;

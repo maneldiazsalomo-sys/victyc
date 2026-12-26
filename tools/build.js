@@ -81,7 +81,7 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
   const appFile = writeAssets();
   const crypto = require('crypto');
   const ver = f => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets', f))).digest('hex').slice(0, 8);
-  const tpl = read('page.html').replace('assets/style.css', 'assets/style.css?v=' + ver('style.css')).replace('assets/app.js', 'assets/app.js?v=' + ver('app.js'));
+  const tpl = read('page.html').replace('assets/style.css', 'assets/style.css?v=' + ver('style.css')).replace('assets/app.js', 'assets/app.js?v=' + ver('app.js')).replace('assets/consent.js', 'assets/consent.js?v=' + ver('consent.js'));
 
   // Página auxiliar que carga la app sin pintarla, para generar cada vista.
   const shell = tpl.replace('{{MAIN}}', '')

@@ -408,6 +408,55 @@ addR('JP',['Ministerio de Asuntos Exteriores de Japón, exención de visado (en 
 /* Turquía */
 addR('TR',TRS,'e',['DO'],'e-Visa','Visa electrónica o a la llegada',[['3 meses','Validez, entradas múltiples'],['En línea','También a la llegada o en consulado']],['La web oficial es evisa.gov.tr.']);
 addR('TR',TRS,'v',['GQ'],'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['30 días','e-Visa si cumples las condiciones']],['La e-Visa solo es posible con visa o residencia vigente de Schengen, EE. UU., Reino Unido o Irlanda.']);
+/* Latinoamérica, tercera tanda (26/12/2026): un organismo oficial por destino, leído país por país */
+const addN=(d,src,code,list,name,full,facts,notes)=>{addR(d,src,code,list,name,full,facts,notes);for(const o of list)PAIR[o+'-'+d].rev='26/12/2026'};
+const libre=(d,src,n,list,facts,notes,cap)=>addN(d,src,''+n,list,'Entrada sin visa','Sin visa: hasta '+n+' días',[[n+' días',cap||'Máximo por visita'],...facts],notes);
+/* Hong Kong */
+const HKS=['Departamento de Inmigración de Hong Kong, requisitos de visado por país (22/09/2026, en inglés)','https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html'],HKF=[['Hong Kong','No sirve para entrar en China continental']],HKN=['China continental tiene sus propias reglas: consúltalas aparte si vas a cruzar la frontera.'];
+libre('HK',HKS,90,L('AR CL CO EC MX UY VE'),HKF,HKN);
+addN('HK',HKS,'90',['ES'],'Entrada sin visado','Sin visado: hasta 90 días',[['90 días','Máximo por visita'],...HKF],HKN);
+libre('HK',HKS,30,L('BO CR DO SV GT HN NI PA PY PE'),HKF,HKN);
+libre('HK',HKS,14,['GQ'],HKF,HKN);
+addN('HK',HKS,'v',['CU'],'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['Tránsito','Exento si es directo y no sales del aeropuerto']],HKN);
+/* Taiwán */
+const TWS=['Oficina de Asuntos Consulares de Taiwán, entrada sin visado (17/07/2026, en inglés)','https://www.boca.gov.tw/cp-149-4486-7785a-2.html'],TWF=[['6 meses','Vigencia mínima del pasaporte']],TWN=['Necesitas billete de vuelta o de salida con plaza confirmada.','La estancia no se puede prorrogar.'];
+libre('TW',TWS,90,L('CL GT HN PY'),TWF,TWN);
+libre('TW',TWS,30,['DO'],TWF,TWN);
+addN('TW',TWS,'v',sin('CL','GT','HN','PY','DO'),'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['Sin exención','Tu país no está en la lista de entrada sin visado']]);
+/* Serbia: una página oficial por país */
+const RSP={AR:'argentina',BO:'bolivija',CL:'cile',CO:'kolumbija',CR:'kostarika',CU:'kuba',DO:'dominikanska-republika',EC:'ekvador',SV:'el-salvador',GQ:'ekvatorijalna-gvineja',GT:'gvatemala',HN:'honduras',MX:'meksiko',NI:'nikaragva',PA:'panama',PY:'paragvaj',PE:'peru',UY:'urugvaj',VE:'venecuela'};
+const rss=o=>['Ministerio de Asuntos Exteriores de Serbia, régimen de visados para '+nm(o)+' (en inglés)','https://www.mfa.gov.rs/en/citizens/travel-serbia/visa-regime/'+RSP[o]];
+for(const o of L('AR CL CR MX PA PE UY VE'))libre('RS',rss(o),90,[o],[['6 meses','Periodo en el que cuentan esos días']],['Serbia no es Schengen: los días que pases allí no cuentan para los 90 de Schengen.'],'Estancia máxima');
+for(const o of L('CO PY'))libre('RS',rss(o),30,[o],[['1 año','Periodo en el que cuentan esos días']],['Serbia no es Schengen: los días que pases allí no cuentan para los 90 de Schengen.'],'Estancia máxima');
+for(const o of L('BO CU DO EC SV GQ GT HN NI'))addN('RS',rss(o),'v',[o],'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['Pasaporte ordinario','Sin exención para tu país']],o==='CU'?['Además de la visa, en la frontera piden documentos propios para cubanos, como una carta de invitación ante notario: están en la página oficial.']:[]);
+/* Jamaica */
+const JMS=['PICA, inmigración de Jamaica, requisitos de visado por país (en inglés)','https://www.pica.gov.jm/immigration/entry-visa-requirements'],JMF=[['Turismo','Motivo del viaje']],JMY=['Piden el certificado de vacuna de la fiebre amarilla.'];
+libre('JM',JMS,180,['DO'],JMF);
+libre('JM',JMS,90,L('CL MX'),JMF);
+libre('JM',JMS,30,L('AR CO CR EC SV GT PA UY VE'),JMF);
+libre('JM',JMS,30,L('BO PY PE'),[['Fiebre amarilla','Certificado de vacunación obligatorio']],JMY);
+addN('JM',JMS,'v',['HN'],'Visa, con excepción','Visa, salvo que tengas la de EE. UU., Canadá, Reino Unido o Schengen',[['30 días','Sin visa de Jamaica si tienes una de esas cuatro'],['Visa','En los demás casos, antes de viajar']]);
+addN('JM',JMS,'v',L('CU GQ NI'),'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['Pasaporte ordinario','Sin exención para tu país']]);
+/* Irlanda */
+const IES=['Gobierno de Irlanda, nacionalidades con y sin visado (12/05/2025, en inglés)','https://assets.ireland.ie/documents/List_of_Visa_Required_Non_Visa_Required_Nationalities_-_May_2025.pdf'],IEN=['Irlanda no es Schengen: una visa Schengen no sirve para entrar.'];
+addN('IE',IES,'f',L('AR CL CR SV GT MX NI PA PY UY'),'Entrada sin visa','Sin visa para turismo',[['Sin visa','Tu país está en la lista de exentos'],['En la frontera','Te confirman los días de estancia']],IEN);
+addN('IE',IES,'v',L('BO CO CU DO EC GQ HN PE VE'),'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['No es Schengen','La visa Schengen no sirve']],IEN);
+/* Bahamas */
+const BSS=['Departamento de Inmigración de Bahamas, requisitos de visado por país (en inglés)','https://www.immigration.gov.bs/entry-requirements/before-your-arrival/'];
+libre('BS',BSS,90,L('AR BO CL CO CR EC SV GT HN MX NI PA PY PE UY VE'),[['Turismo','El agente de frontera fija los días']],['La norma dice hasta 3 meses.'],'Hasta 3 meses');
+addN('BS',BSS,'v',['DO'],'Visa, con excepción','Visa, salvo con visa o residencia de EE. UU., Canadá, Reino Unido o Schengen',[['3 meses','Sin visa de Bahamas si tienes una de esas'],['6 meses','Vigencia que le debe quedar a esa visa o residencia']],['La excepción por residencia solo vale para la permanente.']);
+addN('BS',BSS,'v',L('CU GQ'),'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['e-Visa','Se pide al Ministerio de Exteriores de Bahamas']]);
+/* Tailandia */
+const THS=['Embajada de Tailandia en Doha, lista completa de exenciones (16/09/2026, en inglés)','https://doha.thaiembassy.org/en/publicservice/tourist-visa-exemption-visa-on-arrival'];
+libre('TH',THS,90,L('AR CL PE'),[['20.000 THB','Dinero que pueden pedirte por persona']],['Por tierra o mar solo se puede entrar así 2 veces al año.','Rellena antes la tarjeta digital de llegada (TDAC).']);
+addN('TH',THS,'e',sin('AR','CL','PE'),'e-Visa','Visa electrónica antes de viajar',[['e-Visa','Se pide en thaievisa.go.th'],['15/09/2026','Desde entonces ya no hay exención de 60 días']],['Tampoco hay visa a la llegada para tu pasaporte.','Rellena antes la tarjeta digital de llegada (TDAC).']);
+/* Kenia */
+const KES=['Gobierno de Kenia, quién necesita la eTA (en inglés)','https://etakenya.go.ke/how-to-apply'];
+addN('KE',KES,'a',sin('GQ'),'eTA de Kenia','Autorización electrónica de viaje (eTA)',[['3 días','Hábiles, tiempo habitual de tramitación'],['6 meses','Vigencia mínima del pasaporte']],['La necesitan todos los viajeros, también los bebés.','Lleva reserva de alojamiento y el itinerario de ida y vuelta.']);
+libre('KE',KES,60,['GQ'],[['Sin eTA','Tu país está exento']]);
+/* Maldivas */
+addN('MV',['Inmigración de Maldivas, visado de turista a la llegada (en inglés)','https://www.immigration.gov.mv/visa/tourist-visa'],'o',LAT,'Visa a la llegada','Visa de turista a la llegada, sin trámite previo',[['A la llegada','Para todas las nacionalidades'],['96 horas','Antes del vuelo: Traveller Declaration, gratis']],['Lleva billete de vuelta y hotel reservado.','El pasaporte debe ser de lectura mecánica.','Si llegas desde un país con fiebre amarilla, piden el certificado de vacuna.']);
+
 
 const ICO={
  vac:'<path d="M17 3l4 4M19 5l-3 3M9 7l8 8M15 6l3 3-8.5 8.5H6.5v-3zM6.5 17.5L3 21M10 10l2 2M8 12l2 2"/>',
@@ -1454,6 +1503,7 @@ function becaView(b){
   <div class="bfx"><div class="rv"><i>${ico('pay')}</i><h2>${b.k==='credito'?'Qué te prestan':'Qué te pagan'}</h2><p>${esc(b.cov||'')}</p></div><div class="rv"><i>${ico('cal')}</i><h2>Cuándo</h2><p>${esc(b.dt||'')}</p>${s.end||s.open?`<button type="button" class="btn" data-ics="${b.id}">Añadir al calendario</button>`:''}</div>${b.m?`<div class="rv"><i>${ico('go')}</i><h2>Cuánto dura</h2><p>${esc(b.m)}</p></div>`:''}</div>
   ${reqs.length?`<div class="bqz rv" id="bqz"><div class="trip-h"><div><p class="eyebrow">Compruébalo en 10 segundos</p><h2 class="h2s" style="margin:0">¿Cumples?</h2></div><div class="trip-n"><b>0</b>/${reqs.length}</div></div><div class="trip-bar"><i></i></div>${reqs.map(r=>`<button type="button" aria-pressed="false" data-rq><span class="tick">${check}</span>${esc(r)}</button>`).join('')}<p class="bqo">Tiene buena pinta. Lee las bases y a por ella.</p></div>`:''}
   ${b.tip?`<div class="note rv"><b>Truco</b>${esc(b.tip)}</div>`:''}
+  ${b.mas?`<h2 class="h2s" style="margin-top:44px">Los detalles</h2>${b.mas.map(([q,l],i)=>`<details class="acc"${i?'':' open'}><summary>${esc(q)}<i aria-hidden="true"></i></summary><div class="body"><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`).join('')}`:''}
   <h2 class="h2s" style="margin-top:44px">Quién puede pedirla</h2><div class="bwho">${who.map(o=>`<a href="#becas-${o.toLowerCase()}">${esc(nm(o))}</a>`).join('')}</div>${b.chk?'<p class="src">Confirma que tu país está en la lista de la convocatoria: cambia de un año a otro.</p>':b.o==='all'?'<p class="src">Abierta a cualquier nacionalidad.</p>':''}
   ${bcVisa(b)}
   <p class="src">Fuentes: <a href="${esc(b.u)}" rel="noopener">${esc(b.org)}</a>${b.src2?` · <a href="${esc(b.src2[1])}" rel="noopener">${esc(b.src2[0])}</a>`:''}. Victyc no gestiona becas ni solicitudes.</p>

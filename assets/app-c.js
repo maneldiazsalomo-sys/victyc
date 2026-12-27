@@ -787,8 +787,8 @@ const GUIDES=[
 <h2>2. Compara el precio</h2><p>En cada ficha de Victyc tienes la tasa oficial verificada. Si te piden más, estás pagando un servicio extra.</p>
 <h2>3. Busca quién está detrás</h2><p>Un intermediario legal debe decir que no es oficial y quién es la empresa. Si no lo dice, no sigas.</p>
 <h2>4. Desconfía de las prisas</h2><p>Mensajes como «últimas plazas» o «tramitación urgente» no tienen sentido en un trámite oficial online.</p>
-<h2>5. Usar un gestor puede tener sentido</h2><p>Para visados consulares complejos, un servicio de tramitación puede ahorrarte tiempo. Que sea una elección, no un engaño.</p>`,
-  s:[]}
+<h2>5. Usar un gestor puede tener sentido</h2><p>Para visados consulares complejos, un servicio de tramitación puede ahorrarte tiempo. Que sea una elección, no un engaño.</p><p>Para salir de dudas, pega la dirección en nuestra herramienta <a href="#web-oficial">¿Es oficial esta web?</a></p>`,
+  s:[['Consulado de España en Edimburgo, advertencia sobre solicitudes fraudulentas de la ETA (21/05/2025)','https://www.exteriores.gob.es/Consulados/edimburgo/es/Comunicacion/Noticias/Paginas/Articulos/Advertencia-sobre-solicitudes-fraudulentas-de-la-Autorizaci%C3%B3n-Electr%C3%B3nica-de-Viaje-(ETA)--.aspx']]}
 ];
 
 /* Ampliación de datos verificados (20/12/2026) */
@@ -1711,7 +1711,7 @@ const H2P=h=>{let m;if(h==='inicio'||!h)return BASE;
  if(h==='estudiar')return `${BASE}estudiar/`;if(m=h.match(/^estudiar-([a-z]{2})$/))return `${BASE}estudiar/${m[1]}/`;
  if(h==='guias')return `${BASE}guias/`;if(m=h.match(/^guia-(.+)$/))return `${BASE}guias/${m[1]}/`;
  if(h==='blog')return `${BASE}blog/`;if(m=h.match(/^blog-tema-(.+)$/))return `${BASE}blog/tema/${m[1]}/`;if(m=h.match(/^blog-(.+)$/))return `${BASE}blog/${m[1]}/`;
- if(h==='herramientas')return `${BASE}herramientas/`;if(h==='calculadora-schengen'||h==='comparar'||h==='espera-visa-americana'||h==='varios-paises')return `${BASE}herramientas/${h}/`;
+ if(h==='herramientas')return `${BASE}herramientas/`;if(h==='calculadora-schengen'||h==='comparar'||h==='espera-visa-americana'||h==='varios-paises'||h==='web-oficial')return `${BASE}herramientas/${h}/`;
  return `${BASE}${h}/`};
 const P2H=p=>{let r=p.startsWith(BASE)?p.slice(BASE.length):p.replace(/^\//,'');r=r.replace(/index\.html$/,'').replace(/\/$/,'');let m;if(!r)return 'inicio';
  if(m=r.match(/^ruta\/([a-z]{2})-([a-z]{2})$/))return `ruta-${m[1]}-${m[2]}`;
@@ -2405,6 +2405,7 @@ function viewFor(h){
  else if(h==='herramientas'){html=toolsView();view='herramientas'}
  else if(h==='calculadora-schengen'){html=calcView();view='herramientas';after=()=>{addStay(-40,-30);addStay(-10,-3);calc()}}
  else if(h==='comparar'){html=cmpView();view='herramientas';after=()=>drawCmp()}
+ else if(h==='web-oficial'){html=woView();view='herramientas';after=()=>bindWo()}
  else if(h==='varios-paises'){html=rvView();view='herramientas';after=()=>bindRv()}
  else if(h==='espera-visa-americana'){html=esperaView();view='herramientas';after=()=>bindEsp()}
  if(!html){html=home();view='inicio';after=()=>paintHome(origin)}
@@ -2424,7 +2425,7 @@ function meta(h){let m;const T=' | Victyc';const bm=becasMeta(h);if(bm)return bm
  if(h==='working-holiday')return [`Working Holiday para hispanohablantes: qué países tienen acuerdo con el tuyo${T}`,`Programas de vacaciones y trabajo en ${WH_D.length} países para pasaportes de ${WH_O.map(nm).join(', ')}: edad, cupo y tasa oficial.`];
  if(m=h.match(/^wh-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),c=m[2].toUpperCase();if(LV[c]&&lvEl(c,o)){const p=(WH_P[c]||{})[o]||[];return [`Working Holiday en ${nm(c)} con pasaporte de ${nm(o)}: requisitos y cupo${T}`,`Visado de vacaciones y trabajo en ${nm(c)} para ${nm(o)}${p[0]?': '+p[0]:''}${p[1]?', cupo '+p[1]:''}. Requisitos, tasa oficial, calculadora y enlace a la web oficial.`]}}
  if(h==='visados')return [`Visados para estudiar, trabajar o vivir en el extranjero${T}`,`Visados de estudios, trabajo, nómada digital, Working Holiday y residencia en ${LV_C.length} países, con fuentes oficiales.`];
- const F={novedades:['Cambios en visados y tasas 2026 y 2027: qué es nuevo y desde cuándo','Los últimos cambios en visados, ESTA, ETA y requisitos de entrada, con fecha, nacionalidades afectadas y fuente oficial.'],esim:['eSIM para viajar: cuándo compensa y cómo elegirla','Qué es una eSIM, cuándo te ahorra dinero frente al roaming, cómo comprobar si tu móvil es compatible y comparativa de Airalo, Holafly y Saily.'],blog:['Blog de viajes y visados','Consejos, documentos, datos y novedades para viajeros hispanohablantes, siempre con su fuente oficial.'],destinos:['Directorio de destinos por pasaporte','Requisitos de entrada en cada país del mundo para viajeros hispanohablantes.'],guias:['Guías de visados y autorizaciones de viaje','Novedades sobre ESTA, ETA, eTA, ETIAS y visados, con fuentes oficiales.'],herramientas:['Herramientas gratuitas para viajeros','Calculadora Schengen 90/180, comparador de pasaportes y directorio de destinos.'],'calculadora-schengen':['Calculadora Schengen 90/180 días','Calcula cuántos días te quedan en el espacio Schengen según la regla de 90 días en 180.'],'varios-paises':['Viaje por varios países: qué visado necesitas en cada destino','Añade todos los países de tu viaje y mira qué te pide cada uno según tu pasaporte: sin visado, permiso online o visado. Con aviso de los días Schengen.'],'espera-visa-americana':['Cita para la visa americana: meses de espera por consulado','Cuánto tarda la cita de la visa americana en cada consulado de México, Colombia, Perú, Centroamérica, Sudamérica y España. Datos oficiales del Departamento de Estado.'],comparar:['Comparar pasaportes','Compara dos nacionalidades hispanohablantes y mira adónde entra cada una sin visado.'],metodo:['Cómo trabajamos','Fuentes oficiales, datos verificados y datos orientativos en Victyc.'],legal:['Aviso legal y privacidad','Aviso legal y política de privacidad de Victyc.'],afiliados:['Publicidad y afiliados','Cómo se financia Victyc y cómo marcamos los enlaces de afiliado.']};
+ const F={novedades:['Cambios en visados y tasas 2026 y 2027: qué es nuevo y desde cuándo','Los últimos cambios en visados, ESTA, ETA y requisitos de entrada, con fecha, nacionalidades afectadas y fuente oficial.'],esim:['eSIM para viajar: cuándo compensa y cómo elegirla','Qué es una eSIM, cuándo te ahorra dinero frente al roaming, cómo comprobar si tu móvil es compatible y comparativa de Airalo, Holafly y Saily.'],blog:['Blog de viajes y visados','Consejos, documentos, datos y novedades para viajeros hispanohablantes, siempre con su fuente oficial.'],destinos:['Directorio de destinos por pasaporte','Requisitos de entrada en cada país del mundo para viajeros hispanohablantes.'],guias:['Guías de visados y autorizaciones de viaje','Novedades sobre ESTA, ETA, eTA, ETIAS y visados, con fuentes oficiales.'],herramientas:['Herramientas gratuitas para viajeros','Calculadora Schengen 90/180, comparador de pasaportes y directorio de destinos.'],'calculadora-schengen':['Calculadora Schengen 90/180 días','Calcula cuántos días te quedan en el espacio Schengen según la regla de 90 días en 180.'],'web-oficial':['¿Es oficial esta web? Comprueba dónde pedir la ESTA, la ETA o el visado','Pega la dirección y mira si es la web del gobierno o un intermediario que cobra de más. Lista de webs oficiales de ESTA, ETA, eTA, K-ETA, ETIAS y visados.'],'varios-paises':['Viaje por varios países: qué visado necesitas en cada destino','Añade todos los países de tu viaje y mira qué te pide cada uno según tu pasaporte: sin visado, permiso online o visado. Con aviso de los días Schengen.'],'espera-visa-americana':['Cita para la visa americana: meses de espera por consulado','Cuánto tarda la cita de la visa americana en cada consulado de México, Colombia, Perú, Centroamérica, Sudamérica y España. Datos oficiales del Departamento de Estado.'],comparar:['Comparar pasaportes','Compara dos nacionalidades hispanohablantes y mira adónde entra cada una sin visado.'],metodo:['Cómo trabajamos','Fuentes oficiales, datos verificados y datos orientativos en Victyc.'],legal:['Aviso legal y privacidad','Aviso legal y política de privacidad de Victyc.'],afiliados:['Publicidad y afiliados','Cómo se financia Victyc y cómo marcamos los enlaces de afiliado.']};
  if(F[h])return [F[h][0]+T,F[h][1]];
  return ['Victyc · Requisitos de entrada y visados para viajeros hispanohablantes','Qué visado o autorización necesitas para viajar desde cualquier país hispanohablante: precios oficiales verificados, pasos y enlace a la web del gobierno.']}
 function render(){
@@ -2483,6 +2484,7 @@ const toolCards=()=>`<div class="tools2">
  <a class="tool rv" href="#comparar"><div><i class="tico">${ico('cmp')}</i><p class="eyebrow">Pasaportes</p><h3>Comparar pasaportes</h3><p>Adónde entra cada uno sin visado y en qué destinos se diferencian.</p></div><span class="arrow">Comparar ${arrow}</span></a>
  <a class="tool rv" href="#varios-paises"><div><i class="tico">${ico('list')}</i><p class="eyebrow">Itinerario</p><h3>Viaje por varios países</h3><p>Todos los destinos de tu viaje y qué te pide cada uno, en una sola lista.</p></div><span class="arrow">Planificar ${arrow}</span></a>
  <a class="tool rv" href="#espera-visa-americana"><div><i class="tico">${ico('cal')}</i><p class="eyebrow">Estados Unidos</p><h3>Espera de la cita para la visa</h3><p>Meses hasta la primera entrevista en cada consulado, con datos oficiales.</p></div><span class="arrow">Ver esperas ${arrow}</span></a>
+ <a class="tool rv" href="#web-oficial"><div><i class="tico">${ico('lock')}</i><p class="eyebrow">Seguridad</p><h3>¿Es oficial esta web?</h3><p>Pega la dirección y mira si es del gobierno o un intermediario que cobra de más.</p></div><span class="arrow">Comprobar ${arrow}</span></a>
  <a class="tool rv" href="#esim"><div><i class="tico">${ico('sim')}</i><p class="eyebrow">Conectividad</p><h3>eSIM para viajar</h3><p>Internet desde que aterrizas, sin cambiar de tarjeta.</p></div><span class="arrow">Ver guía ${arrow}</span></a>
  <a class="tool rv" href="#destinos"><div><i class="tico">${ico('list')}</i><p class="eyebrow">Directorio</p><h3>${DESTS.length} destinos por pasaporte</h3><p>Qué te piden en cada país: nada, un permiso online o un visado.</p></div><span class="arrow">Ver destinos ${arrow}</span></a>
 </div>`;
@@ -2631,6 +2633,48 @@ function bindRv(){const O=$('#rvO'),D=$('#rvD');if(!O)return;
  O.addEventListener('change',()=>{setOrigin(O.value);rvDraw()});
  D.addEventListener('change',()=>{const d=D.value;D.value='';if(!d)return;const L=rvGet();if(!L.includes(d)&&L.length<RV_MAX)L.push(d);rvDraw()});
  $('#rvChips').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const L=rvGet();if(b.dataset.rm==='*')L.length=0;else{const i=L.indexOf(b.dataset.rm);if(i>=0)L.splice(i,1)}rvDraw()})}
+
+/* ¿Es oficial esta web? Comprueba el dominio en el navegador (no se envía a ningún sitio) */
+const WO=[
+ ['esta.cbp.dhs.gov','ESTA de Estados Unidos','Gobierno de EE. UU. (CBP)','guia-esta-precio'],
+ ['ais.usvisa-info.com','Cita para la visa americana','Sistema oficial de citas del Departamento de Estado','guia-cita-visa-americana'],
+ ['ceac.state.gov','Formulario DS-160 de la visa americana','Departamento de Estado de EE. UU.','guia-ds-160'],
+ ['travel.state.gov','Visados de Estados Unidos','Departamento de Estado de EE. UU.',''],
+ ['gov.uk','ETA y visados del Reino Unido','Gobierno del Reino Unido','guia-reino-unido-eta'],
+ ['canada.ca','eTA y visados de Canadá','Gobierno de Canadá (IRCC)','guia-canada-eta'],
+ ['europa.eu','ETIAS y sistema de entradas y salidas (EES)','Unión Europea','guia-etias'],
+ ['immi.homeaffairs.gov.au','ETA y visados de Australia','Gobierno de Australia',''],
+ ['immigration.govt.nz','NZeTA de Nueva Zelanda','Gobierno de Nueva Zelanda',''],
+ ['k-eta.go.kr','K-ETA de Corea del Sur','Gobierno de Corea del Sur',''],
+ ['etakenya.go.ke','eTA de Kenia','Gobierno de Kenia',''],
+ ['evisa.gov.vn','e-Visa de Vietnam','Gobierno de Vietnam',''],
+ ['evisa.gov.ph','e-Visa de Filipinas','Gobierno de Filipinas',''],
+ ['ica.gov.sg','Tarjeta de llegada de Singapur','Gobierno de Singapur',''],
+];
+const WO_GOV=/(^|\.)((gov|gob|go|govt|gouv|gub|gv|admin|mil|government)\.[a-z]{2}|gov|europa\.eu|canada\.ca|gc\.ca|gouv\.fr|bund\.de|diplo\.de|admin\.ch|government\.nl|governo\.it|esteri\.it|gov\.pt|exteriores\.gob\.es)$/;
+const WO_KW=/etias|visa|visado|ds-?160|esta|immigration|travel-?auth|(^|[.-])eta([.-]|$)|eta-?(uk|canada)|uketa|canadaeta/;
+const woHost=s=>{s=String(s||'').trim().toLowerCase();if(!s)return '';s=s.replace(/^[a-z]+:\/\//,'').replace(/^[^@\/]*@/,'').split(/[\/?#:\s]/)[0].replace(/^www\./,'').replace(/\.$/,'');return /^[a-z0-9.-]+\.[a-z]{2,}$/.test(s)?s:''};
+function woCheck(raw){const h=woHost(raw);if(!raw.trim())return '';if(!h)return `<div class="wor l-n"><b>Escribe una dirección web</b><p>Por ejemplo: esta.cbp.dhs.gov o https://www.ejemplo.com/esta</p></div>`;
+ const k=WO.find(w=>h===w[0]||h.endsWith('.'+w[0]));
+ if(k)return `<div class="wor l-f"><span class="meta">${esc(h)}</span><b>Web oficial</b><p>${esc(k[1])}. ${esc(k[2])}.${k[3]?` <a href="#${k[3]}">Lee nuestra guía</a>.`:''}</p></div>`;
+ if(WO_GOV.test(h))return `<div class="wor l-f"><span class="meta">${esc(h)}</span><b>Dominio de un gobierno</b><p>La terminación de la dirección es de una administración pública. Aun así, comprueba que es el organismo del país al que viajas y que el precio coincide con la tasa oficial.</p></div>`;
+ const kw=WO_KW.test(h.replace(/\.[a-z]+$/,''));
+ return `<div class="wor l-v"><span class="meta">${esc(h)}</span><b>No es un dominio de gobierno</b><p>${kw?'Su nombre se parece al de un trámite oficial, pero la dirección no es de ningún gobierno. ':''}Puede ser un intermediario que cobra un servicio extra por un trámite que puedes hacer tú en la web oficial. Si es un centro de visados (BLS, VFS Global, TLScontact), entra desde la web de la embajada para asegurarte de que es el que ella indica.</p></div>`}
+function woView(){return `<section class="phead"><img src="img/avion.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#herramientas">Herramientas</a>/<span>¿Es oficial esta web?</span></div><p class="eyebrow" style="color:#ffb3a8">Herramienta gratuita</p><h1>¿Es oficial esta web?</h1><p class="lead" style="color:#ffffffd0">Pega la dirección donde vas a pedir tu ESTA, ETA, eTA o visado y te decimos si es la web del gobierno o un intermediario.</p></div></section>
+ <section class="wrap band" style="padding-top:56px">
+  <div class="tools wot"><label for="woIn">Dirección de la web<input id="woIn" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Ejemplo: esta.cbp.dhs.gov"></label></div>
+  <div id="woOut" aria-live="polite"></div>
+  <p class="src">La comprobación se hace en tu navegador: la dirección no se envía ni se guarda.</p>
+  <h2 style="font-size:clamp(26px,3vw,38px);margin-top:56px">Webs oficiales de los trámites más buscados</h2>
+  <table class="dt wotb"><thead><tr><th>Trámite</th><th>Web oficial</th><th class="hide">Quién la gestiona</th></tr></thead><tbody>${WO.map(w=>`<tr><td><strong>${w[3]?`<a href="#${w[3]}">${esc(w[1])}</a>`:esc(w[1])}</strong></td><td><a href="https://${w[0]}/" rel="noopener">${esc(w[0])}</a></td><td class="hide">${esc(w[2])}</td></tr>`).join('')}</tbody></table>
+ </section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Por qué importa.</h2></div><div>
+  ${acc('¿Los intermediarios son ilegales?','No siempre. Pero cobran bastante más que la tasa oficial por rellenar el mismo formulario, y algunos no dicen que no son oficiales. El Consulado de España en Edimburgo, por ejemplo, avisó en 2025 de webs fraudulentas que ofrecían tramitar la ETA británica, cuya tasa oficial era de 16 libras.')}
+  ${acc('Cómo saber cuánto cuesta de verdad','En cada ficha de Victyc tienes la tasa oficial verificada y el enlace a la web del gobierno. Si te piden más, estás pagando un servicio extra. Mira, por ejemplo, el <a href="#guia-esta-precio">precio oficial de la ESTA</a>.')}
+  ${acc('Me han cobrado en una web no oficial','Guarda el justificante y contacta con tu banco para pedir la devolución del cargo si no te dijeron que era un servicio privado. Comprueba en la web oficial si tu solicitud existe de verdad.')}
+  ${acc('Más señales de alerta','Lo explicamos en la guía <a href="#guia-webs-oficiales">cómo distinguir la web oficial de un intermediario</a>.')}
+ </div></div></section>`}
+function bindWo(){const i=$('#woIn');if(!i)return;const o=$('#woOut');let q='';try{q=new URLSearchParams(location.search).get('url')||''}catch(e){}if(q){i.value=q;o.innerHTML=fix(woCheck(q))}i.addEventListener('input',()=>{o.innerHTML=fix(woCheck(i.value))})}
 
 if(BASE)document.querySelectorAll('header a[href^="#"],footer a[href^="#"]').forEach(a=>a.setAttribute('href',H2P(a.getAttribute('href').slice(1))));
 if(BASE)document.querySelectorAll('header img,footer img').forEach(i=>{const s=i.getAttribute('src');if(s&&s.startsWith('img/'))i.setAttribute('src',BASE+s)});

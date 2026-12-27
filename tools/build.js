@@ -106,7 +106,7 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
   await p.waitForFunction(() => window.__V);
 
   const hashes = await p.evaluate(() => {
-    const V = window.__V, out = ['inicio', 'destinos', 'novedades', 'guias', 'herramientas', 'calculadora-schengen', 'comparar', 'espera-visa-americana', 'varios-paises', 'metodo', 'legal', 'afiliados', 'esim'];
+    const V = window.__V, out = ['inicio', 'destinos', 'novedades', 'guias', 'herramientas', 'calculadora-schengen', 'comparar', 'espera-visa-americana', 'varios-paises', 'web-oficial', 'metodo', 'legal', 'afiliados', 'esim'];
     for (const o of V.ORIG) out.push('destinos-' + o.toLowerCase());
     for (const g of V.GUIDES) out.push('guia-' + g.id);
     out.push('working-holiday'); out.push(...V.WH); out.push('visados'); for (const c of V.LV_C) out.push('visados-' + c.toLowerCase());

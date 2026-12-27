@@ -750,8 +750,8 @@ const GUIDES=[
 <h2>2. Compara el precio</h2><p>En cada ficha de Victyc tienes la tasa oficial verificada. Si te piden más, estás pagando un servicio extra.</p>
 <h2>3. Busca quién está detrás</h2><p>Un intermediario legal debe decir que no es oficial y quién es la empresa. Si no lo dice, no sigas.</p>
 <h2>4. Desconfía de las prisas</h2><p>Mensajes como «últimas plazas» o «tramitación urgente» no tienen sentido en un trámite oficial online.</p>
-<h2>5. Usar un gestor puede tener sentido</h2><p>Para visados consulares complejos, un servicio de tramitación puede ahorrarte tiempo. Que sea una elección, no un engaño.</p>`,
-  s:[]}
+<h2>5. Usar un gestor puede tener sentido</h2><p>Para visados consulares complejos, un servicio de tramitación puede ahorrarte tiempo. Que sea una elección, no un engaño.</p><p>Para salir de dudas, pega la dirección en nuestra herramienta <a href="#web-oficial">¿Es oficial esta web?</a></p>`,
+  s:[['Consulado de España en Edimburgo, advertencia sobre solicitudes fraudulentas de la ETA (21/05/2025)','https://www.exteriores.gob.es/Consulados/edimburgo/es/Comunicacion/Noticias/Paginas/Articulos/Advertencia-sobre-solicitudes-fraudulentas-de-la-Autorizaci%C3%B3n-Electr%C3%B3nica-de-Viaje-(ETA)--.aspx']]}
 ];
 
 /* Ampliación de datos verificados (20/12/2026) */

@@ -1061,3 +1061,9 @@ nav.main>a,nav.main .dd>a{font-size:17px;color:#1d1d1f}
 .rvver{display:inline-block;margin-left:8px;padding:2px 7px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--st-f);border:1px solid currentColor;vertical-align:2px}
 
 .post .tbl+p{margin-top:18px}
+/* ¿Es oficial esta web? */
+.wot{grid-template-columns:minmax(0,560px)}
+.wor{margin:22px 0 14px;padding:22px 24px;background:var(--soft);border-left:5px solid var(--st-n);max-width:760px}
+.wor.l-f{border-left-color:var(--st-f)}.wor.l-v{border-left-color:var(--red)}
+.wor b{display:block;font-size:clamp(26px,3vw,36px);font-weight:700;font-stretch:80%;line-height:1.1;margin:4px 0 8px}.wor p{margin:0;max-width:62ch}
+.dt.wotb tbody tr{cursor:default}

@@ -5,7 +5,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Archivo,system-ui,sans-serif;font-stretch:100%;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);font-stretch:100%;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{max-width:100%;display:block}
 h1,h2,h3{font-weight:700;font-stretch:84%;line-height:1.02;margin:0 0 .45em;letter-spacing:-.02em}
@@ -1099,3 +1099,9 @@ nav.main>a,nav.main .dd>a{font-size:17px;color:#1d1d1f}
 .pcard.top{grid-column:1/-1;border:2px solid var(--red);position:relative}
 .pcard.top h3{font-size:30px}.pcard .ptag{align-self:start;background:#d6382b;color:#fff;font-size:12px;font-weight:700;padding:4px 10px}
 .pcard.top a.btn,.post .pcard.top a.btn{align-self:start;background:#d6382b;color:#fff;border-color:#d6382b;text-decoration:none}.post .pcard.top a.btn:hover{background:#1d1d1f;border-color:#1d1d1f}
+/* Tipografia (27/12): la del sistema d'Apple (SF Pro) als Mac i iPhone; Inter, la més semblant i amb grec i ciríl·lic, a la resta. Logo en Archivo. */
+:root{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{font-optical-sizing:auto;text-rendering:optimizeLegibility}
+button,input,select,textarea{font-family:inherit}
+h1,h2{letter-spacing:-.025em}
+.logo{font-family:Archivo,var(--font);font-weight:800;font-stretch:90%}

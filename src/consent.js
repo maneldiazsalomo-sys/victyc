@@ -79,9 +79,9 @@
   function show() {
     if (box) { box.hidden = false; return; }
     var css = document.createElement('style');
-    css.textContent = '.vck{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#111;color:#f4f1ec;border:1px solid #2a2a2a;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:18px 20px;font:15px/1.45 Archivo,system-ui,sans-serif}' +
+    css.textContent = '.vck{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#111;color:#f4f1ec;border:1px solid #2a2a2a;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:18px 20px;font:15px/1.45 var(--font,system-ui,sans-serif)}' +
       '.vck p{margin:0 0 14px}.vck a{color:#f4f1ec;text-decoration:underline;text-underline-offset:3px}' +
-      '.vck div{display:flex;gap:10px;flex-wrap:wrap}.vck button{flex:1 1 140px;font:600 15px Archivo,system-ui,sans-serif;padding:11px 16px;border:1px solid #f4f1ec;background:transparent;color:#f4f1ec;cursor:pointer;border-radius:0}' +
+      '.vck div{display:flex;gap:10px;flex-wrap:wrap}.vck button{flex:1 1 140px;font:600 15px var(--font,system-ui,sans-serif);padding:11px 16px;border:1px solid #f4f1ec;background:transparent;color:#f4f1ec;cursor:pointer;border-radius:0}' +
       '.vck button.y{background:#d6382b;border-color:#d6382b;color:#fff}.vck button:focus-visible{outline:2px solid #f4f1ec;outline-offset:2px}';
     document.head.appendChild(css);
     box = document.createElement('div');

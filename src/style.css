@@ -1089,3 +1089,13 @@ nav.main>a,nav.main .dd>a{font-size:17px;color:#1d1d1f}
 
 /* Caja de autoría en guías y blog */
 .byb{margin-top:32px;padding:18px 0 0;border-top:1px solid #141414}.byb b{display:block;font-size:16px;letter-spacing:.01em}.byb span{display:block;font-size:14px;color:var(--mute);margin:2px 0 8px}article.post .byb p{max-width:none;font-size:14px;line-height:1.55;color:var(--mute);margin:0}
+
+/* eSIM destacada */
+.kbs .kbtn.top{grid-column:1/-1}
+.kit a.kbtn.top,.kit .kbtn.top{background:#d6382b;color:#fff;box-shadow:none;padding:16px}
+.kit .kbtn.top b{font-size:21px}.kit .kbtn.top small{color:#fff}
+.post .kit a.kbtn.top{color:#fff}
+.kit a.kbtn.top:hover,.kit .kbtn.top:hover{background:#1d1d1f}
+.pcard.top{grid-column:1/-1;border:2px solid var(--red);position:relative}
+.pcard.top h3{font-size:30px}.pcard .ptag{align-self:start;background:#d6382b;color:#fff;font-size:12px;font-weight:700;padding:4px 10px}
+.pcard.top a.btn,.post .pcard.top a.btn{align-self:start;background:#d6382b;color:#fff;border-color:#d6382b;text-decoration:none}.post .pcard.top a.btn:hover{background:#1d1d1f;border-color:#1d1d1f}

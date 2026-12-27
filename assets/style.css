@@ -1086,3 +1086,6 @@ nav.main>a,nav.main .dd>a{font-size:17px;color:#1d1d1f}
 /* Espera: fecha del viaje */
 .espt{grid-template-columns:minmax(0,260px) minmax(0,260px)}
 .espx .fit{font-size:13px;font-weight:600;margin-top:4px}.espx .fit.ok{color:var(--st-f)}.espx .fit.no{color:var(--red)}
+
+/* Caja de autoría en guías y blog */
+.byb{margin-top:32px;padding:18px 0 0;border-top:1px solid #141414}.byb b{display:block;font-size:16px;letter-spacing:.01em}.byb span{display:block;font-size:14px;color:var(--mute);margin:2px 0 8px}article.post .byb p{max-width:none;font-size:14px;line-height:1.55;color:var(--mute);margin:0}

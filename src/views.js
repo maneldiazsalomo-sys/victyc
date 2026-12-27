@@ -33,6 +33,8 @@ const go=h=>{if(BASE&&h.startsWith('/')){location.href=h;return}h=h.replace(/^#/
 const opt=(list,sel)=>list.map(c=>`<option value="${c}"${c===sel?' selected':''}>${esc(nm(c))}</option>`).join('');
 const origSorted=[...ORIG].sort((a,b)=>coll.compare(nm(a),nm(b)));
 const pairLink=(o,d)=>`#ruta-${o.toLowerCase()}-${d.toLowerCase()}`;
+/* Caja de autoría (E-E-A-T): quién escribe, cuándo se revisó y cómo trabajamos */
+const byBox=(d,n)=>`<div class="byb"><b>Redacción Victyc</b><span>Revisado el ${d}${n?` · ${n} fuente${n>1?'s':''} citada${n>1?'s':''}`:''}</span><p>Cada dato sale de la web oficial que lo publica, enlazada arriba. Información orientativa: verifica siempre en la web oficial antes de viajar. <a href="#metodo">Cómo trabajamos</a> · <a href="mailto:hola.victyc@outlook.com?subject=Correcci%C3%B3n">¿Ves un error? Avísanos</a></p></div>`;
 const srcList=s=>s&&s.length?`<p class="src">Fuentes: ${s.map(([t,u])=>`<a href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>`:'';
 const arrow='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>';
 const check='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
@@ -620,7 +622,7 @@ function guideView(g){
  const US=/visa-americana|ds-160|esta-precio|visa-integrity/;const clu=US.test(g.id)?GUIDES.filter(x=>x!==g&&US.test(x.id)):[];
  const others=[...clu,...GUIDES.filter(x=>x!==g&&!clu.includes(x))].slice(0,4);const dc=g.r[0].split('-')[1];
  return `<section class="phead"><img src="img/${GIMG[g.id]}.jpg" alt="${esc(g.t)}"><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#guias">Guías</a></div><p class="eyebrow" style="color:#ffb3a8">Guía · revisada el ${g.rev||REV}</p><h1 style="font-size:clamp(36px,5vw,68px);max-width:20ch">${esc(g.t)}</h1></div></section>
- <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post"><p class="lead">${esc(g.d)}</p>${g.b}${ESP_G[g.id]?espBox(ESP_G[g.id]):''}${srcList(g.s)}<p class="src">Información orientativa. Verifica siempre en la web oficial.</p></article>
+ <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post"><p class="lead">${esc(g.d)}</p>${g.b}${ESP_G[g.id]?espBox(ESP_G[g.id]):''}${srcList(g.s)}${byBox(g.rev||REV,(g.s||[]).length)}</article>
  <aside class="side">${toolBox(TOOL_P[g.id])}${clu.length?`<div class="box"><h3>Todo sobre la visa americana</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${clu.map(x=>`<a href="#guia-${x.id}">${esc(x.t)}</a>`).join('')}</div></div>`:''}<div class="box"><h3>Fichas relacionadas</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${g.r.map(k=>{const [o,d]=k.split('-');const t=st(REQ[o][d]);return `<a href="${pairLink(o,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(o))} → ${esc(nm(d))}</a>`}).join('')}</div></div><div class="box mini"><h3>Consultar una ruta</h3>${miniSearch(origin,dc)}</div></aside></div></section>
  <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Sigue leyendo.</h2><a class="arrow" href="#guias">Todas las guías ${arrow}</a></div><div class="ed"><div>${others.slice(0,2).map(sideStory).join('')}</div><div>${others.slice(2).map(sideStory).join('')}</div></div></div></section>`}
 

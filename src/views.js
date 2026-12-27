@@ -237,7 +237,7 @@ function route(o,d){
     ${shortVid(k)}
     <div style="margin-top:36px">
     <details class="acc"${LV[d]?' open':''}><summary>¿Y si viajo por estudios o trabajo?<i aria-hidden="true"></i></summary><div class="body"><p>Esta ficha cubre viajes cortos de turismo o negocios. ${euMove?`Como ciudadano de la UE puedes estudiar, trabajar y vivir en ${esc(nm(d))} sin visado.`:`Para estudiar, trabajar o vivir en ${esc(nm(d))} hace falta un visado específico, que se pide en la embajada o el consulado.`}</p>${LV[d]&&!euMove?`${(()=>{const t=LV[d].types.find(t=>t.id==='vacaciones_trabajo');return t&&(t.eligible||[]).includes(o)?`<p><b>Buena noticia:</b> con pasaporte de ${esc(nm(o))} puedes pedir el visado de vacaciones y trabajo. <a href="${whLink(o,d)}">Ver tu Working Holiday</a></p>`:''})()}<p><a class="arrow" href="#visados-${d.toLowerCase()}">Ver visados de estudios, trabajo y residencia en ${esc(nm(d))} ${arrow}</a></p>`:''}</div></details>
-    <details class="acc"><summary>Fuentes y fecha de revisión<i aria-hidden="true"></i></summary><div class="body">${srcList(srcs)}<p class="src">Requisito general: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. Ficha revisada el ${rev}.</p></div></details>
+    <details class="acc"><summary>Fuentes y fecha de revisión<i aria-hidden="true"></i></summary><div class="body">${srcList(srcs)}<p class="src">${ver?'':`Requisito general: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. `}Ficha revisada el ${rev}.</p></div></details>
     </div>
     <p class="src" style="margin-top:22px">Información orientativa. Confírmala en la web oficial antes de viajar.</p>
     ${s[1]!=='n'&&s[1]!=='x'&&!(pair&&pair.steps)?kit(o,d)+tiq(d):''}
@@ -304,7 +304,7 @@ function hubView(d){
     <table class="dt"><thead><tr><th>Nacionalidad</th><th>Requisito</th><th class="hide">Estancia sin visa</th><th class="hide">Ficha</th></tr></thead><tbody>${rows}</tbody></table>
     ${SCH.has(d)?dineroBox(d):''}
     ${SCH.has(d)?`<div class="note" style="margin-top:28px"><b>Cuenta tus días</b>Si entras sin visa, el límite es de 90 días en 180 en todo Schengen. <a href="#calculadora-schengen">Usa la calculadora Schengen</a> antes de comprar los billetes.</div>`:''}
-    <p class="src" style="margin-top:22px">Requisito general: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. «Verificado» indica ficha con tasa y estancia comprobadas en la web oficial. Información orientativa: confírmala antes de viajar.</p>
+    <p class="src" style="margin-top:22px">${nv<os.length?`Fichas sin verificar: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. `:''}«Verificado» indica que el requisito se ha comprobado en una fuente oficial, enlazada en cada ficha. Información orientativa: confírmala antes de viajar.</p>
    </div>
    <aside class="side">
     ${rel.length?`<div class="box"><h3>Guías relacionadas</h3>${rel.slice(0,6).map(x=>`<p style="margin:0 0 12px"><a class="arrow" style="border:0" href="#guia-${x.id}">${esc(x.t)}</a></p>`).join('')}</div>`:''}
@@ -564,7 +564,7 @@ const REGS={
 function regList(o){
  return Object.entries(REGS).map(([n,l])=>{
   const c=l.split(' ').filter(d=>d!==o&&DESTS.includes(d)&&st(REQ[o][d])[1]==='f').sort((a,b)=>coll.compare(nm(a),nm(b)));
-  return c.length?`<details class="acc2"><summary>${n}: ${c.length} ${c.length===1?'país':'países'} sin ${VW(o)}</summary><p>${c.map(d=>{const s=st(REQ[o][d]);return esc(nm(d))+(s[2]?` (${s[2]} días)`:'')}).join(', ')}.</p></details>`:''}).join('')}
+  return c.length?`<details class="acc2"><summary>${n}: ${c.length} ${c.length===1?'país':'países'} sin ${VW(o)}</summary><p>${c.map(d=>{const s=st(REQ[o][d]);return esc(nm(d))+(s[2]?` (${s[2]} días)`:'')+(isVer(o,d)?'':'*')}).join(', ')}.</p></details>`:''}).join('')}
 function dirView(o){
  const [c,t]=counts(o);
  return `<section class="phead"><img src="img/es-barcelona.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Destinos</span></div><p class="eyebrow" style="color:#ffb3a8">Directorio de destinos</p><h1>Países sin ${VW(o)} con pasaporte de ${esc(nm(o))}.</h1>
@@ -574,11 +574,11 @@ function dirView(o){
    <div class="rail" style="margin-bottom:56px">${MOS.map(x=>x[0]).filter(x=>x!==o).map(x=>`<a class="ph" href="${pairLink(o,x)}"><img src="${img(x)}" sizes="340px" alt="" loading="lazy"><h3>${esc(nm(x))}</h3>${label(o,x)}</a>`).join('')}</div>
    <h2 style="font-size:clamp(28px,3vw,40px)">¿A cuántos países puedes viajar sin ${VW(o)} con pasaporte de ${esc(nm(o))}?</h2>
    <p style="max-width:70ch;margin:0 0 26px;color:var(--mute)">Con pasaporte de ${esc(nm(o))} puedes entrar por turismo <strong>sin ${VW(o)} en ${c.f||0} países</strong>${c.o?` y con visado a la llegada en ${c.o}`:''}. ${c.a?`${c.a} piden una autorización electrónica de viaje, `:''}${c.e?`${c.e} un visado electrónico `:''}${c.v?`y ${c.v} un visado tramitado antes de viajar`:''}. Abre la ficha de cada país para ver la estancia permitida, el precio oficial y el enlace a la web del gobierno.</p>
-   <div style="max-width:70ch;margin:0 0 40px">${regList(o)}</div>
+   <div style="max-width:70ch;margin:0 0 40px">${regList(o)}<p class="src" style="margin-top:14px">* Dato orientativo, todavía sin comprobar en una fuente oficial. Llevamos ${DESTS.filter(d=>d!==o&&isVer(o,d)).length} de ${t} destinos comprobados para este pasaporte.</p></div>
    <div class="tools"><label for="dO">Nacionalidad<select id="dO">${opt(origSorted,o)}</select></label><label for="dq">Buscar destino<input id="dq" type="search" placeholder="Escribe un país" value="${esc(q)}"></label></div>
    <div class="tabs" role="tablist" id="ftabs"><button role="tab" data-k="all" aria-selected="${filt==='all'}">Todos <em>${t}</em></button>${KEYS.filter(k=>c[k]).map(k=>`<button role="tab" data-k="${k}" aria-selected="${filt===k}"><i class="sq s-${k}"></i>${ST[k][0]} <em>${c[k]}</em></button>`).join('')}</div>
    <table class="dt"><thead><tr><th>País</th><th>Requisito</th><th class="hide">Estancia sin visado</th><th class="hide">Ficha</th></tr></thead><tbody id="dir">${dirRows(o)}</tbody></table>
-   <p class="src" style="margin-top:28px">Datos orientativos: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. «Verificado» indica ficha con precio oficial comprobado.</p>
+   <p class="src" style="margin-top:28px">«Verificado» indica que el requisito se ha comprobado en una fuente oficial, enlazada en la ficha. «Orientativo»: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>, pendiente de comprobar.</p>
   </section>`}
 const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 function dirRows(o){
@@ -869,7 +869,7 @@ function cmpView(){const b=origin==='MX'?'ES':'MX';return `<section class="phead
   <div class="cmpx" id="cmpTop"></div>
   <h2 style="font-size:clamp(26px,3vw,38px)" id="cmpH"></h2>
   <table class="dt"><thead><tr><th>Destino</th><th id="thA"></th><th id="thB"></th></tr></thead><tbody id="cmpRows"></tbody></table>
-  <p class="src" style="margin-top:24px">Datos orientativos: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>.</p>
+  <p class="src" style="margin-top:24px">* Dato orientativo (<a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>). Sin asterisco: comprobado en una fuente oficial, enlazada en la ficha.</p>
  </section>
  <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Cómo leer la comparación.</h2></div><div>
   ${acc('Qué significa «sin visado previo»',`Suma los destinos donde entras sin visado y los que te lo dan al llegar. No incluye los que piden un permiso online antes de volar, como la ESTA de Estados Unidos o la ETA británica, ni los visados que se piden en un consulado.`)}
@@ -884,7 +884,7 @@ function drawCmp(){
  const diff=DESTS.filter(d=>d!==a&&d!==b&&st(REQ[a][d])[1]!==st(REQ[b][d])[1]).sort((x,y)=>coll.compare(nm(x),nm(y)));
  $('#cmpH').textContent=`${diff.length} destinos con requisitos distintos`;
  $('#thA').textContent=nm(a);$('#thB').textContent=nm(b);
- const cell=(o,d)=>{const s=st(REQ[o][d]);return `<td><a href="${pairLink(o,d)}" class="req" style="font-weight:500"><i class="sq s-${s[1]}"></i>${esc(short[s[1]]==='Sin visado'&&s[2]?s[2]+' días sin visado':ST[s[1]]?ST[s[1]][0]:s[0])}</a></td>`};
+ const cell=(o,d)=>{const s=st(REQ[o][d]);return `<td><a href="${pairLink(o,d)}" class="req" style="font-weight:500"><i class="sq s-${s[1]}"></i>${esc(short[s[1]]==='Sin visado'&&s[2]?s[2]+' días sin visado':ST[s[1]]?ST[s[1]][0]:s[0])}${d===o||isVer(o,d)?'':'*'}</a></td>`};
  $('#cmpRows').innerHTML=fix(diff.map(d=>`<tr><td><strong>${esc(nm(d))}</strong></td>${cell(a,d)}${cell(b,d)}</tr>`).join(''));
 }
 
@@ -909,7 +909,7 @@ function esperaView(){const c=espDef();return `<section class="phead"><img src="
   <p class="src">Datos del Departamento de Estado actualizados el ${esc(espF(ESP.rev))} (comprobados por Victyc el ${esc(espF(ESP.read))}). Son estimaciones: se abren citas nuevas a menudo y puede salirte antes.</p>
   <h2 style="font-size:clamp(26px,3vw,38px);margin-top:56px">Todos los consulados</h2>
   <table class="dt esp"><thead><tr><th>Consulado</th><th>Turismo y negocios (B1/B2)</th><th class="hide">Media del último mes</th><th class="hide">Estudiantes (F, M, J)</th></tr></thead><tbody>${espRows()}</tbody></table>
-  <p class="src" style="margin-top:24px">Fuente: <a href="${ESP_URL}" rel="noopener">Departamento de Estado de EE. UU., Global Visa Wait Times</a>. «Sin dato»: el consulado no publica la cifra (en La Habana, Caracas y Barcelona no se hacen entrevistas de visa de turista con normalidad).</p>
+  <p class="src" style="margin-top:24px">Fuente: <a href="${ESP_URL}" rel="noopener">Departamento de Estado de EE. UU., Global Visa Wait Times</a>. «Sin dato»: la tabla oficial no da una cifra para ese consulado.</p>
  </section>
  <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Cómo leer estos datos.</h2></div><div>
   ${acc('Qué es «próxima cita»','Es el tiempo que, según el Departamento de Estado, tendrías que esperar hoy para la primera entrevista disponible en ese consulado. Se cuenta desde que pagas la tasa y entras en el sistema de citas.')}
@@ -939,7 +939,7 @@ function rvView(){const L=rvGet();return `<section class="phead"><img src="img/a
   ${acc('Varios países de Schengen cuentan como uno','Si entras sin visado, los días en todos los países del espacio Schengen se suman: máximo 90 en cualquier periodo de 180. Cuéntalos con la <a href="#calculadora-schengen">calculadora Schengen</a>.')}
   ${acc('Las escalas también cuentan','Algunos países piden visado de tránsito aunque no salgas del aeropuerto, y en Estados Unidos y Canadá hace falta la ESTA, la eTA o un visado incluso para hacer escala. Lo explicamos en <a href="#blog-escala-visado-transito">escalas y visado de tránsito</a>.')}
   ${acc('El pasaporte tiene que durar todo el viaje','Cada país pone su mínimo de validez desde la fecha de salida. Mira cuáles piden 6 meses en <a href="#blog-paises-pasaporte-6-meses-validez">países que piden 6 meses de pasaporte</a>.')}
-  ${acc('¿Estos datos son oficiales?','Las fichas con la marca «Verificado» se han comprobado en la web oficial del gobierno. El resto son orientativos (${esc(DATASET)}): entra en cada destino y confirma en el enlace oficial antes de viajar.')}
+  ${acc('¿Estos datos son oficiales?',`Las fichas con la marca «Verificado» se han comprobado en la web oficial del gobierno. El resto son orientativos (${esc(DATASET)}): entra en cada destino y confirma en el enlace oficial antes de viajar.`)}
  </div></div></section>`}
 function rvChips(L){return L.map(d=>`<button type="button" class="chip rvc" data-rm="${d}" aria-label="Quitar ${esc(nm(d))}">${esc(nm(d))}<span aria-hidden="true">×</span></button>`).join('')+(L.length?`<button type="button" class="chip off rvclr" data-rm="*">Vaciar</button>`:'')}
 function rvOut(o,L){if(!L.length)return `<p class="lead" style="margin-top:28px">Añade al menos un destino.</p>`;
@@ -994,7 +994,7 @@ function woView(){return `<section class="phead"><img src="img/avion.jpg" alt=""
  </section>
  <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Por qué importa.</h2></div><div>
   ${acc('¿Los intermediarios son ilegales?','No siempre. Pero cobran bastante más que la tasa oficial por rellenar el mismo formulario, y algunos no dicen que no son oficiales. El Consulado de España en Edimburgo, por ejemplo, avisó en 2025 de webs fraudulentas que ofrecían tramitar la ETA británica, cuya tasa oficial era de 16 libras.')}
-  ${acc('Cómo saber cuánto cuesta de verdad','En cada ficha de Victyc tienes la tasa oficial verificada y el enlace a la web del gobierno. Si te piden más, estás pagando un servicio extra. Mira, por ejemplo, el <a href="#guia-esta-precio">precio oficial de la ESTA</a>.')}
+  ${acc('Cómo saber cuánto cuesta de verdad','En las fichas verificadas de Victyc tienes la tasa oficial y el enlace a la web del gobierno. Si te piden más, estás pagando un servicio extra. Mira, por ejemplo, el <a href="#guia-esta-precio">precio oficial de la ESTA</a>.')}
   ${acc('Me han cobrado en una web no oficial','Guarda el justificante y contacta con tu banco para pedir la devolución del cargo si no te dijeron que era un servicio privado. Comprueba en la web oficial si tu solicitud existe de verdad.')}
   ${acc('Más señales de alerta','Lo explicamos en la guía <a href="#guia-webs-oficiales">cómo distinguir la web oficial de un intermediario</a>.')}
  </div></div></section>`}

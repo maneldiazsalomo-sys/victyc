@@ -2719,15 +2719,28 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(
 const miniSearch=(o,d)=>`<form id="mini"><label for="mO">Nacionalidad<select id="mO">${opt(origSorted,o)}</select></label><label for="mD">Destino<select id="mD">${opt(DESTS,d)}</select></label><button>Ver ficha ${arrow}</button></form>`;
 
 let filt='all',q='';
+/* Lista de países sin visa por continente (texto en el HTML, para «a cuántos países puedo viajar sin visa») */
+const REGS={
+ 'Europa':'AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA XK',
+ 'América del Sur':'AR BO BR CL CO EC GY PE PY SR UY VE',
+ 'Norteamérica, Centroamérica y Caribe':'AG BB BS BZ CA CR CU DM DO GD GT HN HT JM KN LC MX NI PA SV TT US VC',
+ 'Asia y Oriente Medio':'AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KP KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TL TM TR TW UZ VN YE',
+ 'África':'AO BF BI BJ BW CD CF CG CI CM CV DJ DZ EG ER ET GA GH GM GN GQ GW KE KM LR LS LY MA MG ML MR MU MW MZ NA NE NG RW SC SD SL SN SO SS ST SZ TD TG TN TZ UG ZA ZM ZW',
+ 'Oceanía':'AU FJ FM KI MH NR NZ PG PW SB TO TV VU WS'};
+function regList(o){
+ return Object.entries(REGS).map(([n,l])=>{
+  const c=l.split(' ').filter(d=>d!==o&&DESTS.includes(d)&&st(REQ[o][d])[1]==='f').sort((a,b)=>coll.compare(nm(a),nm(b)));
+  return c.length?`<details class="acc2"><summary>${n}: ${c.length} ${c.length===1?'país':'países'} sin ${VW(o)}</summary><p>${c.map(d=>{const s=st(REQ[o][d]);return esc(nm(d))+(s[2]?` (${s[2]} días)`:'')}).join(', ')}.</p></details>`:''}).join('')}
 function dirView(o){
  const [c,t]=counts(o);
- return `<section class="phead"><img src="img/es-barcelona.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Destinos</span></div><p class="eyebrow" style="color:#ffb3a8">Directorio de destinos</p><h1>Desde ${esc(nm(o))}, al mundo.</h1>
-  <p class="lead" style="color:#ffffffd0">Países sin ${VW(o)} y requisito de entrada para turismo en ${t} destinos con pasaporte de ${esc(nm(o))}.</p></div></section>
+ return `<section class="phead"><img src="img/es-barcelona.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Destinos</span></div><p class="eyebrow" style="color:#ffb3a8">Directorio de destinos</p><h1>Países sin ${VW(o)} con pasaporte de ${esc(nm(o))}.</h1>
+  <p class="lead" style="color:#ffffffd0">${c.f||0} países sin ${VW(o)} y el requisito de entrada para turismo en ${t} destinos.</p></div></section>
   <section class="wrap band" style="padding-top:48px">
    <div class="sh"><div><p class="eyebrow">Destacados</p><h2>Los más buscados desde ${esc(nm(o))}.</h2></div></div>
    <div class="rail" style="margin-bottom:56px">${MOS.map(x=>x[0]).filter(x=>x!==o).map(x=>`<a class="ph" href="${pairLink(o,x)}"><img src="${img(x)}" sizes="340px" alt="" loading="lazy"><h3>${esc(nm(x))}</h3>${label(o,x)}</a>`).join('')}</div>
-   <h2 style="font-size:clamp(28px,3vw,40px)">Países sin ${VW(o)} con pasaporte de ${esc(nm(o))}</h2>
+   <h2 style="font-size:clamp(28px,3vw,40px)">¿A cuántos países puedes viajar sin ${VW(o)} con pasaporte de ${esc(nm(o))}?</h2>
    <p style="max-width:70ch;margin:0 0 26px;color:var(--mute)">Con pasaporte de ${esc(nm(o))} puedes entrar por turismo <strong>sin ${VW(o)} en ${c.f||0} países</strong>${c.o?` y con visado a la llegada en ${c.o}`:''}. ${c.a?`${c.a} piden una autorización electrónica de viaje, `:''}${c.e?`${c.e} un visado electrónico `:''}${c.v?`y ${c.v} un visado tramitado antes de viajar`:''}. Abre la ficha de cada país para ver la estancia permitida, el precio oficial y el enlace a la web del gobierno.</p>
+   <div style="max-width:70ch;margin:0 0 40px">${regList(o)}</div>
    <div class="tools"><label for="dO">Nacionalidad<select id="dO">${opt(origSorted,o)}</select></label><label for="dq">Buscar destino<input id="dq" type="search" placeholder="Escribe un país" value="${esc(q)}"></label></div>
    <div class="tabs" role="tablist" id="ftabs"><button role="tab" data-k="all" aria-selected="${filt==='all'}">Todos <em>${t}</em></button>${KEYS.filter(k=>c[k]).map(k=>`<button role="tab" data-k="${k}" aria-selected="${filt===k}"><i class="sq s-${k}"></i>${ST[k][0]} <em>${c[k]}</em></button>`).join('')}</div>
    <table class="dt"><thead><tr><th>País</th><th>Requisito</th><th class="hide">Estancia sin visado</th><th class="hide">Ficha</th></tr></thead><tbody id="dir">${dirRows(o)}</tbody></table>
@@ -2870,7 +2883,7 @@ function meta(h){let m;const T=' | Victyc';const bm=becasMeta(h);if(bm)return bm
   const t0=`Requisitos y ${W} para viajar a ${nm(d)} desde ${nm(o)}`,t1=`${t0}: ${v?v.name:s[0]}`;
   return [(t1.length<=62?t1:t0)+T,`¿Necesitas ${W} para viajar de ${nm(o)} a ${nm(d)}? ${v?v.full:s[0]}.${(()=>{const f=v&&v.facts.find(x=>/tasa|precio|coste|gratu/i.test(x[1]));return f?' Precio oficial: '+f[0]+'.':''})()} Pasos, documentos y enlace a la web oficial.`]}}
  if(m=h.match(/^viajar-a-([a-z]{2})$/)){const d=m[1].toUpperCase();if(HUB.includes(d)){const os=ORIG.filter(o=>o!==d),f=os.filter(o=>st(REQ[o][d])[1]==='f').length;return [`Requisitos para viajar a ${nm(d)}: ¿necesitas visa? Por país${T}`,`Requisitos y visa para viajar a ${nm(d)} según tu nacionalidad: ${f} de ${os.length} países hispanohablantes entran sin visa. Tabla con estancia, requisito y ficha de cada pasaporte.`]}}
- if(m=h.match(/^destinos-([a-z]{2})$/)){const o=m[1].toUpperCase();if(REQ[o]){const c=counts(o)[0];return [`Países sin ${VW(o)} con pasaporte de ${nm(o)}: lista de ${DESTS.length-1} destinos${T}`,`Con pasaporte de ${nm(o)} entras sin ${VW(o)} en ${c.f||0} países. Lista completa de ${DESTS.length-1} destinos: sin ${VW(o)}, autorización electrónica, e-Visa o visado obligatorio.`]}}
+ if(m=h.match(/^destinos-([a-z]{2})$/)){const o=m[1].toUpperCase();if(REQ[o]){const c=counts(o)[0];return [`Países sin ${VW(o)} con pasaporte de ${nm(o)}: ${c.f||0} destinos y lista completa${T}`,`Con pasaporte de ${nm(o)} entras sin ${VW(o)} en ${c.f||0} países. Lista completa de ${DESTS.length-1} destinos: sin ${VW(o)}, autorización electrónica, e-Visa o visado obligatorio.`]}}
  if(m=h.match(/^guia-(.+)$/)){const g=G[m[1]];if(g)return [g.t+T,g.d]}
  if(m=h.match(/^blog-tema-(.+)$/)){if(BCATS[m[1]])return [`${BCATS[m[1]]}: artículos del blog${T}`,`Artículos de Victyc sobre ${BCATS[m[1]].toLowerCase()}: consejos y datos para viajeros hispanohablantes, con fuentes oficiales.`]}
  if(m=h.match(/^blog-(.+)$/)){const p=BP[m[1]];if(p)return [p.t+T,p.d]}

@@ -41,12 +41,20 @@ const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').repl
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
 // Datos estructurados: migas en todas las páginas con migas, Organization y WebSite en el inicio, Article en las guías.
-function jsonld(h, title, url, main, date, pub) {
+function jsonld(h, title, url, main, date, pub, desc) {
   const out = [];
   const org = { '@type': 'Organization', name: 'Victyc', url: ORIGIN + BASE, logo: ORIGIN + BASE + 'img/favicon-192.png', email: 'hola.victyc@outlook.com', sameAs: ['https://www.instagram.com/somosvictyc/', 'https://www.youtube.com/@victyc', 'https://www.facebook.com/profile.php?id=61598015216040'] };
   if (h === 'inicio') {
     out.push({ '@context': 'https://schema.org', ...org });
     out.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Victyc', url: ORIGIN + BASE, inLanguage: 'es' });
+  }
+  if (h === 'metodo') out.push({ '@context': 'https://schema.org', '@type': 'AboutPage', name: strip(title.replace(/ \| Victyc$/, '')), url, inLanguage: 'es', about: org, publisher: org });
+  // Fichas, directorios y páginas «Vivir fuera» con dato verificado: la fecha de revisión oficial va también en los datos
+  // estructurados, para que Google y los buscadores con IA vean de cuándo es el dato (frescura).
+  const rv = !h.startsWith('guia-') && !h.startsWith('blog-') && main.match(/class="badge ok"[^>]*>(?:(?!<\/p>)[\s\S])*? el (\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (rv) {
+    const iso = `${rv[3]}-${rv[2].padStart(2, '0')}-${rv[1].padStart(2, '0')}`;
+    out.push({ '@context': 'https://schema.org', '@type': 'WebPage', name: strip(title.replace(/ \| Victyc$/, '')), ...(desc ? { description: strip(desc) } : {}), url, inLanguage: 'es', dateModified: iso, lastReviewed: iso, isPartOf: { '@type': 'WebSite', name: 'Victyc', url: ORIGIN + BASE }, publisher: org });
   }
   const cr = main.match(/<div class="crumbs">([\s\S]*?)<\/div>/);
   if (cr) {
@@ -57,7 +65,7 @@ function jsonld(h, title, url, main, date, pub) {
   }
   if (h.startsWith('guia-') || (h.startsWith('blog-') && !h.startsWith('blog-tema-'))) {
     const im = main.match(/<section class="phead"><img src="([^"]+)"/);
-    out.push({ '@context': 'https://schema.org', '@type': 'Article', headline: title.replace(/ \| Victyc$/, ''), inLanguage: 'es', mainEntityOfPage: url, ...(im ? { image: ORIGIN + im[1] } : {}), ...((date || REV_ISO) ? { datePublished: h.startsWith('blog-') ? (pub || date || REV_ISO) : REV_ISO, dateModified: date || REV_ISO } : {}), author: org, publisher: org });
+    out.push({ '@context': 'https://schema.org', '@type': 'Article', headline: title.replace(/ \| Victyc$/, ''), ...(desc ? { description: strip(desc) } : {}), inLanguage: 'es', mainEntityOfPage: url, ...(im ? { image: ORIGIN + im[1] } : {}), ...((date || REV_ISO) ? { datePublished: h.startsWith('blog-') ? (pub || date || REV_ISO) : REV_ISO, dateModified: date || REV_ISO } : {}), author: org, publisher: org });
   }
   return out.map(ld).join('\n');
 }
@@ -68,7 +76,7 @@ const indexable = (h, main) => !/^(ruta|viajar-a)-/.test(h) || main.includes('cl
 function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
   return tpl
     .replace('{{ROBOTS}}', noindex ? '\n<meta name="robots" content="noindex, follow">' : '')
-    .replace('{{JSONLD}}', () => jsonld(h, title, url, main, date, pub))
+    .replace('{{JSONLD}}', () => jsonld(h, title, url, main, date, pub, desc))
     .replaceAll('{{TITLE}}', attr(title))
     .replaceAll('{{DESC}}', attr(desc))
     .replaceAll('{{URL}}', url)
@@ -139,7 +147,7 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
   const real = await p.evaluate(hs => Object.fromEntries(hs.map(h => [h, window.__V.H2P(h)])), chrome);
   const tplOut = tpl.replace(/href="#([a-z0-9-]+)"/g, (_, h) => `href="${real[h]}"`);
 
-  const urls = [], modOf = {};
+  const urls = [], modOf = {}, info = {};
   let hidden = 0;
   for (let i = 0; i < hashes.length; i += 200) {
     const batch = await p.evaluate(hs => hs.map(h => {
@@ -155,7 +163,7 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
       const html = page(tplOut, { ...r, url, noindex });
       fs.writeFileSync(path.join(dir, 'index.html'), pack[r.h] ? html.replace(/assets\/app\.js\?v=[0-9a-f]+/, `assets/${pack[r.h]}?v=${ver(pack[r.h])}`) : html);
       if (r.h === 'inicio') fs.writeFileSync(path.join(ROOT, '404.html'), page(tplOut, { ...r, url, noindex: true }).replace('<head>', '<head>\n<script>if(location.pathname.indexOf("/victyc/")===0)location.replace(location.pathname.slice(7)+location.search+location.hash)</script>'));
-      if (noindex) hidden++; else (urls.push(url), r.date && (modOf[url] = r.date));
+      if (noindex) hidden++; else (urls.push(url), info[r.h] = { url, t: r.title.replace(/ \| Victyc$/, ''), d: r.desc }, r.date && (modOf[url] = r.date));
     }
   }
   await browser.close();
@@ -210,6 +218,22 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
   fs.unlinkSync(tmp2);
 
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: ${BASE}p/\nSitemap: ${ORIGIN}${BASE}sitemap.xml\n`);
+  // llms.txt: índice en Markdown para asistentes de IA (ChatGPT, Claude, Perplexity…). Google no lo usa; cuesta poco y
+  // se rehace solo en cada build con las páginas indexables. Solo lo esencial: secciones, guías, blog y requisitos por destino.
+  {
+    const line = x => `- [${x.t}](${x.url})${x.d ? ': ' + strip(x.d) : ''}`;
+    const pick = re => Object.keys(info).filter(h => re.test(h)).map(h => line(info[h]));
+    const sec = (t, a) => a.length ? `\n## ${t}\n\n${a.join('\n')}\n` : '';
+    fs.writeFileSync(path.join(ROOT, 'llms.txt'),
+      `# Victyc\n\n> Requisitos de entrada, visados y autorizaciones de viaje para viajeros de países hispanohablantes, con precios y plazos comprobados en las webs oficiales de cada gobierno. Cada ficha indica si el dato está verificado en fuente oficial, la fecha de revisión y el enlace a la fuente. Victyc es informativa: no tramita visados ni pide documentos.\n\nMétodo y fuentes: ${ORIGIN}${BASE}metodo/ · Cambios de normativa: ${ORIGIN}${BASE}novedades/ · Mapa del sitio: ${ORIGIN}${BASE}sitemap.xml\n` +
+      sec('Guías', pick(/^guia-/)) +
+      sec('Requisitos para viajar a cada destino, por nacionalidad', pick(/^viajar-a-/)) +
+      sec('Países sin visado para cada pasaporte', pick(/^destinos-/)) +
+      sec('Herramientas', pick(/^(calculadora-schengen|comparar|esim)$/)) +
+      sec('Vivir, estudiar y trabajar fuera', pick(/^(visados|working-holiday|estudiar|becas)$/)) +
+      sec('Blog', pick(/^blog-(?!tema-)/)) +
+      `\n## Optional\n\n- Fichas por pareja de países (origen-destino): ${ORIGIN}${BASE}ruta/mx-es/ y similares; la lista completa está en el sitemap.\n`);
+  }
   if (ORIGIN === 'https://victyc.com') fs.writeFileSync(path.join(ROOT, 'CNAME'), 'victyc.com\n');
 
   if (errors.length) { console.error('Errores en la app:', errors); process.exit(1); }

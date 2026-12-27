@@ -1059,3 +1059,5 @@ nav.main>a,nav.main .dd>a{font-size:17px;color:#1d1d1f}
 .espx .col.l-a,.espx .col.l-e{border-top-color:var(--st-a)}.espx .col.l-v{border-top-color:var(--st-v)}
 .dt.rvtb tbody tr{cursor:default}.dt.rvtb .sq{margin-right:6px}
 .rvver{display:inline-block;margin-left:8px;padding:2px 7px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--st-f);border:1px solid currentColor;vertical-align:2px}
+
+.post .tbl+p{margin-top:18px}

@@ -41,7 +41,7 @@ const VW=o=>o==='ES'||o==='GQ'?'visado':'visa';
 const IMG={US:'us',FR:'fr',GB:'gb',JP:'jp',IT:'it',ES:'es',MX:'mx',PE:'pe',BR:'br',AU:'au',TH:'th',CA:'ca',PT:'pt',DE:'de',CN:'cn',AR:'ar',CO:'co'};
 for(const c of 'tr ma eg id vn in lk jo ae kr cu do ke tz tn nz mv sg my ph kh np sn za qa cv pa cl ec cr uy py bo gt gr nl ch at be bg hr cy cz dk ee fi hu ie is lv lt lu mt no pl ro sk si se ad al me rs ba ge am om mc hn sv ni uz tw mu sc et bb bn bw by bz gh il jm kg kz la lb md mg mn na rw ug zw ag az bd bs bt dz fj gm kw lc mz tt ve vu'.split(' '))IMG[c.toUpperCase()]=c;
 const img=c=>IMG[c]?`img/${IMG[c]}.jpg`:null;
-const GIMG={'cuanto-cuesta-visa-americana':'us','visa-americana-peru':'us','visa-americana-ecuador':'us','cita-visa-americana':'us','eta-canada-mexico':'ca','visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion','visado-schengen':'es'};
+const GIMG={'visa-integrity-fee':'us-skyline','cuanto-cuesta-visa-americana':'us','visa-americana-peru':'us','visa-americana-ecuador':'us','cita-visa-americana':'us','eta-canada-mexico':'ca','visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion','visado-schengen':'es'};
 const counts=o=>{const c={};let t=0;for(const d of DESTS){if(d===o)continue;const k=st(REQ[o][d])[1];c[k]=(c[k]||0)+1;t++}return [c,t]};
 const label=(o,d)=>{const s=st(REQ[o][d]);return `<span class="tag"><i class="sq s-${s[1]}"></i>${esc(s[0])}</span>`};
 
@@ -580,7 +580,7 @@ function drawDir(o){
 function guidesView(){return `<section class="phead"><img src="img/avion.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Guías</span></div><p class="eyebrow" style="color:#ffb3a8">Guías Victyc</p><h1>Lo que cambia en visados, explicado.</h1><p class="lead" style="color:#ffffffd0">Novedades sobre autorizaciones y tasas, siempre con su fuente oficial.</p></div></section>
  <section class="wrap band" style="padding-top:56px"><div class="gcards">${GUIDES.map(g=>`<a class="gcard rv" href="#guia-${g.id}"><div class="im"><img src="img/${GIMG[g.id]}.jpg" alt="" loading="lazy"></div><span class="meta">Guía · revisada el ${g.rev||REV}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></a>`).join('')}</div></section>`}
 function guideView(g){
- const US=/visa-americana|ds-160|esta-precio/;const clu=US.test(g.id)?GUIDES.filter(x=>x!==g&&US.test(x.id)):[];
+ const US=/visa-americana|ds-160|esta-precio|visa-integrity/;const clu=US.test(g.id)?GUIDES.filter(x=>x!==g&&US.test(x.id)):[];
  const others=[...clu,...GUIDES.filter(x=>x!==g&&!clu.includes(x))].slice(0,4);const dc=g.r[0].split('-')[1];
  return `<section class="phead"><img src="img/${GIMG[g.id]}.jpg" alt="${esc(g.t)}"><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#guias">Guías</a></div><p class="eyebrow" style="color:#ffb3a8">Guía · revisada el ${g.rev||REV}</p><h1 style="font-size:clamp(36px,5vw,68px);max-width:20ch">${esc(g.t)}</h1></div></section>
  <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post"><p class="lead">${esc(g.d)}</p>${g.b}${srcList(g.s)}<p class="src">Información orientativa. Verifica siempre en la web oficial.</p></article>

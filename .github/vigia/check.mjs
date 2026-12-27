@@ -19,7 +19,8 @@ const pre = (u, h) => /federalregister\.gov/.test(u) ? only(h, 'id="fulltext_con
 // Huella por frases: permite enseñar en el aviso qué frases son nuevas.
 const sig = x => crypto.createHash('sha256').update(x).digest('hex').slice(0, 6);
 const parts = t => t.split(/(?<=[.!?:;]) +/).filter(x => x.length > 3);
-const post = (u, t) => /exteriores\.gob\.es/.test(u) ? t.replace(/Recomendaciones vigentes a \d{1,2} de [a-záéíóú]+ de \d{4}/gi, ' ') : t;
+const post = (u, t) => /exteriores\.gob\.es/.test(u) ? t.replace(/Recomendaciones vigentes a \d{1,2} de [a-záéíóú]+ de \d{4}/gi, ' ')
+  : /tatnews\.org/.test(u) ? t.replace(/[\d,.]+K? Show More Copy Link[\s\S]*$/i, ' ') : t; // contador de compartidos y pie
 
 const text = html => html
   .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>/gi, ' ')

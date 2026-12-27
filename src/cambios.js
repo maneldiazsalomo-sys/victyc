@@ -20,6 +20,7 @@ const CAMBIOS=[
  ['2026-04-10',LATAM,'de','Europa deja de sellar pasaportes','El Sistema de Entradas y Salidas (EES) funciona ya en 29 países: huellas y foto en la frontera.','blog-ees-sistema-entradas-salidas','Leer el artículo',srcOf(BP['ees-sistema-entradas-salidas'].s,/entry-exit-system_en/)],
  ['2026-04-02',['NI'],'us','Estados Unidos: fianza para visitantes de Nicaragua','Al aprobarte el visado B1/B2 pueden pedirte entre 10.000 y 20.000 dólares.','ruta-ni-us','Ver la ficha',US_BOND],
  ['2026-02-25',ORIG.filter(o=>REQ[o].GB==='a'),'gb','Reino Unido: sin ETA no se embarca','Cuesta 20 libras y dura 2 años. El DNI español no sirve.','guia-reino-unido-eta','Leer la guía',srcOf(PROG.GB.src,/gov\.uk\/eta/)],
+ ['2026-02-16',['CO','CU','GQ','MX','PE','VE'],'ni','Nicaragua: visa previa para seis pasaportes','México, Colombia, Perú, Venezuela, Cuba y Guinea Ecuatorial necesitan visa consultada antes de viajar.',{CO:'ruta-co-ni',CU:'ruta-cu-ni',GQ:'ruta-gq-ni',MX:'ruta-mx-ni',PE:'ruta-pe-ni',VE:'ruta-ve-ni'},'Ver la ficha',NIS],
  ['2026-01-01',['CU','VE','GQ'],'us','Estados Unidos suspende visados','Cuba y Venezuela: turismo, estudios e inmigrante. Guinea Ecuatorial: todos. Hay excepciones.',{CU:'ruta-cu-us',VE:'ruta-ve-us',GQ:'ruta-gq-us'},'Ver la ficha',US_BAN]
 ].sort((a,b)=>b[0].localeCompare(a[0]));
 const cbToday=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};

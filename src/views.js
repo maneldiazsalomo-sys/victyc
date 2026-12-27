@@ -222,6 +222,7 @@ function route(o,d){
     ${ver?`<p class="badge ok">${check}Verificado en fuente oficial el ${rev}</p><div class="fstrip">${ver.facts.map(([a,b])=>`<div><b class="num${a.length>8?' lg':''}">${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`
      :`<p class="badge pend">Pendiente de verificar</p><div class="note w"><b>Dato orientativo</b>Aún sin comprobar en fuente oficial. Confírmalo con la embajada de ${esc(nm(d))} antes de viajar.</div>`}
     ${ver?`<a class="official mob" href="${esc(ver.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(ver.urlName)}</small></span>${arrow}</a>`:''}
+    <button type="button" class="btn prt" data-print>${ico('doc')}Imprimir o guardar en PDF</button>
     <details class="acc docs"><summary>Documentos que conviene llevar<i aria-hidden="true"></i></summary><div class="body"><ul><li>${schIn?'Pasaporte expedido en los últimos 10 años y válido al menos 3 meses después de tu salida.':`Pasaporte en vigor${o==='ES'&&(EU.has(d)||SCH.has(d))?' o DNI':''}.`}</li>${s[1]!=='f'&&s[1]!=='x'?`<li>La autorización o el visado aprobado, impreso o en el móvil.</li>`:''}<li>Billete de vuelta o de salida del país.</li><li>Reserva de alojamiento o carta de invitación.</li><li>${ver===SCHV?'Seguro médico de viaje obligatorio, con cobertura mínima de 30.000 €.':'Seguro de viaje: no siempre es obligatorio, pero es muy recomendable.'}</li></ul><p class="src">Lista general orientativa. Los documentos exactos los fija el país de destino.</p></div></details>
     ${EU.has(d)&&!EU.has(o)?aduana(d):''}
     ${d==='ES'?misBox(o):''}
@@ -897,10 +898,13 @@ const espM=v=>v==='NA'||v==null||v===''?null:v.startsWith('<')?0.4:parseFloat(v)
 const espT=v=>{const n=espM(v);if(n===null)return 'Sin dato';if(n<0.5)return 'Menos de 2 semanas';return `${String(n).replace('.',',')} ${n===1?'mes':'meses'}`};
 const espCuando=v=>{const n=espM(v),d=espD(ESP.rev);if(n===null||!d)return '';if(n<0.5)return 'Hay citas casi enseguida';const x=new Date(d.getTime()+n*30.44*864e5);return `Primera cita hacia ${x.toLocaleDateString('es',{month:'long',year:'numeric'})}`};
 const espLvl=v=>{const n=espM(v);return n===null?'n':n<1?'f':n<4?'o':'e'};
+let espTrip=null;
+const espEta=v=>{const n=espM(v),d=espD(ESP.rev);if(n===null||!d)return null;return new Date(d.getTime()+Math.max(n,0)*30.44*864e5)};
+const espFit=v=>{if(!espTrip)return '';const e=espEta(v);if(!e)return '';return e<=espTrip?'<span class="fit ok">Llega antes de tu viaje</span>':'<span class="fit no">No llega a tiempo: mira otra ciudad o la cita de emergencia</span>'};
 const espDef=()=>ESP_C.includes(origin)&&origin!=='ES'?origin:'MX';
 function esperaView(){const c=espDef();return `<section class="phead"><img src="img/us.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#herramientas">Herramientas</a>/<span>Espera de la cita para la visa americana</span></div><p class="eyebrow" style="color:#ffb3a8">Herramienta gratuita</p><h1>¿Cuánto tarda la cita para la visa americana?</h1><p class="lead" style="color:#ffffffd0">Meses de espera en cada consulado de Estados Unidos de México, Centroamérica, Sudamérica, el Caribe y España, con los datos oficiales del Departamento de Estado.</p></div></section>
  <section class="wrap band" style="padding-top:56px">
-  <div class="tools"><label for="espC">Dónde pides la cita<select id="espC">${opt(ESP_C,c)}</select></label></div>
+  <div class="tools espt"><label for="espC">Dónde pides la cita<select id="espC">${opt(ESP_C,c)}</select></label><label for="espV">Fecha de tu viaje (opcional)<input id="espV" type="date"></label></div>
   <div class="espx" id="espTop">${espCards(c)}</div>
   <p class="src">Datos del Departamento de Estado actualizados el ${esc(espF(ESP.rev))} (comprobados por Victyc el ${esc(espF(ESP.read))}). Son estimaciones: se abren citas nuevas a menudo y puede salirte antes.</p>
   <h2 style="font-size:clamp(26px,3vw,38px);margin-top:56px">Todos los consulados</h2>
@@ -914,9 +918,11 @@ function esperaView(){const c=espDef();return `<section class="phead"><img src="
   ${acc('Necesito viajar antes','Existe la cita de emergencia por motivos graves (salud, entierro, estudios que empiezan) y, en algunos países, una cita prioritaria de pago. Lo tienes en la <a href="#guia-cita-visa-americana">guía de la cita para la visa americana</a>.')}
   ${acc('¿Cuánto cuesta la visa?','La tasa general es de 185 dólares. Mira el precio en tu moneda y los pagos extra en <a href="#guia-cuanto-cuesta-visa-americana">cuánto cuesta la visa americana</a>.')}
  </div></div></section>`}
-function espCards(c){return ESP.rows.filter(r=>r[1]===c).map(r=>`<div class="col l-${espLvl(r[4])}"><span class="meta">${esc(r[2])}</span><b class="num">${esc(espT(r[4]))}</b><span class="src">próxima cita de turismo (B1/B2)</span><span class="when">${esc(espCuando(r[4]))}</span></div>`).join('')}
+function espCards(c){return ESP.rows.filter(r=>r[1]===c).map(r=>`<div class="col l-${espLvl(r[4])}"><span class="meta">${esc(r[2])}</span><b class="num">${esc(espT(r[4]))}</b><span class="src">próxima cita de turismo (B1/B2)</span><span class="when">${esc(espCuando(r[4]))}</span>${espFit(r[4])}</div>`).join('')}
 function espRows(){return ESP_C.map(c=>`<tr class="L"><td colspan="4">${esc(nm(c))}</td></tr>`+ESP.rows.filter(r=>r[1]===c).map(r=>`<tr data-c="${c}"><td><strong>${esc(r[2])}</strong></td><td><i class="sq s-${espLvl(r[4])}"></i>${esc(espT(r[4]))}</td><td class="hide">${r[3]==='NA'?'—':esc(espT(r[3]))}</td><td class="hide">${esc(espT(r[5]))}</td></tr>`).join('')).join('')}
-function bindEsp(){const s=$('#espC');if(!s)return;s.addEventListener('change',()=>{$('#espTop').innerHTML=espCards(s.value);if(REQ[s.value])setOrigin(s.value)})}
+function bindEsp(){const s=$('#espC'),v=$('#espV');if(!s)return;const draw=()=>{$('#espTop').innerHTML=fix(espCards(s.value))};
+ s.addEventListener('change',()=>{draw();if(REQ[s.value])setOrigin(s.value)});
+ v.addEventListener('change',()=>{const [y,m,d]=(v.value||'').split('-').map(Number);espTrip=y?new Date(y,m-1,d):null;draw()})}
 
 /* Viaje por varios países: requisitos de cada destino de un mismo viaje (?d=FR,IT,JP para compartirlo) */
 const RV_MAX=10;
@@ -1012,6 +1018,11 @@ function wgView(){const o=ORIG.includes(origin)&&origin!=='ES'?origin:'MX',d=o==
  </div></div></section>`}
 function bindWg(){const O=$('#wgO'),D=$('#wgD');if(!O)return;const up=()=>{$('#wgC').value=wgCode(O.value,D.value);$('#wgF').src=`${BASE||'/'}widget/?o=${O.value}&d=${D.value}`};O.addEventListener('change',up);D.addEventListener('change',up);
  $('#wgB').addEventListener('click',()=>{const t=$('#wgC');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(()=>document.execCommand('copy')).finally(()=>{$('#wgB').textContent='Copiado';setTimeout(()=>{$('#wgB').textContent='Copiar código'},2000)})})}
+
+/* Imprimir o guardar en PDF: abre los desplegables para que salgan en papel */
+document.addEventListener('click',e=>{if(e.target.closest('[data-print]'))window.print()});
+addEventListener('beforeprint',()=>document.querySelectorAll('#app details:not([open])').forEach(d=>{d.open=true;d.dataset.pr=1}));
+addEventListener('afterprint',()=>document.querySelectorAll('#app details[data-pr]').forEach(d=>{d.open=false;delete d.dataset.pr}));
 
 if(BASE)document.querySelectorAll('header a[href^="#"],footer a[href^="#"]').forEach(a=>a.setAttribute('href',H2P(a.getAttribute('href').slice(1))));
 if(BASE)document.querySelectorAll('header img,footer img').forEach(i=>{const s=i.getAttribute('src');if(s&&s.startsWith('img/'))i.setAttribute('src',BASE+s)});

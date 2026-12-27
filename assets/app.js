@@ -910,7 +910,8 @@ addR('JP',['Ministerio de Asuntos Exteriores de Japón, exención de visado (en 
 addR('TR',TRS,'e',['DO'],'e-Visa','Visa electrónica o a la llegada',[['3 meses','Validez, entradas múltiples'],['En línea','También a la llegada o en consulado']],['La web oficial es evisa.gov.tr.']);
 addR('TR',TRS,'v',['GQ'],'Visa obligatoria','Visa antes de viajar',[['Visa','Antes de viajar'],['30 días','e-Visa si cumples las condiciones']],['La e-Visa solo es posible con visa o residencia vigente de Schengen, EE. UU., Reino Unido o Irlanda.']);
 /* Latinoamérica, tercera tanda (26/12/2026): un organismo oficial por destino, leído país por país */
-const addN=(d,src,code,list,name,full,facts,notes)=>{addR(d,src,code,list,name,full,facts,notes);for(const o of list)PAIR[o+'-'+d].rev='26/12/2026'};
+let RVN='26/12/2026';
+const addN=(d,src,code,list,name,full,facts,notes)=>{addR(d,src,code,list,name,full,facts,notes);for(const o of list)PAIR[o+'-'+d].rev=RVN};
 const libre=(d,src,n,list,facts,notes,cap)=>addN(d,src,''+n,list,'Entrada sin visa','Sin visa: hasta '+n+' días',[[n+' días',cap||'Máximo por visita'],...facts],notes);
 /* Hong Kong */
 const HKS=['Departamento de Inmigración de Hong Kong, requisitos de visado por país (22/09/2026, en inglés)','https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html'],HKF=[['Hong Kong','No sirve para entrar en China continental']],HKN=['China continental tiene sus propias reglas: consúltalas aparte si vas a cruzar la frontera.'];
@@ -958,6 +959,32 @@ libre('KE',KES,60,['GQ'],[['Sin eTA','Tu país está exento']]);
 /* Maldivas */
 addN('MV',['Inmigración de Maldivas, visado de turista a la llegada (en inglés)','https://www.immigration.gov.mv/visa/tourist-visa'],'o',LAT,'Visa a la llegada','Visa de turista a la llegada, sin trámite previo',[['A la llegada','Para todas las nacionalidades'],['96 horas','Antes del vuelo: Traveller Declaration, gratis']],['Lleva billete de vuelta y hotel reservado.','El pasaporte debe ser de lectura mecánica.','Si llegas desde un país con fiebre amarilla, piden el certificado de vacuna.']);
 
+
+/* Latinoamérica, cuarta tanda (27/12/2026) */
+RVN='27/12/2026';
+/* Nicaragua: norma nueva desde el 16/02/2026 */
+const NIS=['Migración de Nicaragua, Disposición 002-2026, publicada por el INAC (18/02/2026)','https://www.inac.gob.ni/cambio-de-categorias-migratorias-de-visa-para-ingresar-a-nicaragua/'];
+addN('NI',NIS,'f',L('AR BO CL CR DO EC SV GT HN PA PY UY'),'Entrada sin visa','Sin visa (libre visado)',[['Sin visa','Tu país está en la lista de exentos'],['16/02/2026','Desde cuándo rige esta lista']],['La norma no fija los días: te los confirman en la frontera.']);
+addN('NI',NIS,'v',L('CO CU GQ MX PE VE'),'Visa consultada','Visa consultada antes de viajar',[['Categoría C','La autoriza Migración de Nicaragua'],['16/02/2026','Desde cuándo es obligatoria']],['Una norma de febrero de 2026 cambió la lista: no te fíes de páginas anteriores a esa fecha.']);
+PAIR['CO-NI'].notes=['Los raizales nacidos en San Andrés, Providencia y Santa Catalina conservan el libre visado.',...PAIR['CO-NI'].notes];
+/* El Salvador: buscador oficial por nacionalidad y pasaporte */
+const SVS=['Ministerio de Relaciones Exteriores de El Salvador, buscador de visas por nacionalidad','https://rree.gob.sv/visas/'];
+addN('SV',SVS,'f',L('AR BO CL CO CR DO EC MX PA PY PE UY'),'Entrada sin visa','Sin visa con pasaporte ordinario',[['Categoría A','Exento de visa'],['En la frontera','Te confirman los días de estancia']]);
+addN('SV',SVS,'v',L('CU GQ VE'),'Visa consular, con excepción','Visa, salvo con visa vigente de EE. UU., Canadá o Schengen',[['Categoría B','Visa que da el consulado'],['Exento','Con visa vigente de EE. UU., Canadá o Schengen']],['Aunque estés exento por tener una de esas visas, pasa antes por el consulado: te ponen un sello en el pasaporte.','También puede cambiar tu caso si resides legalmente en un país exento.']);
+/* Sudáfrica */
+const ZAS=['Ministerio de Exteriores de Sudáfrica, países exentos de visado (en inglés)','https://dirco.gov.za/canberra/visa-countries/'],ZAM=['Embajada de Sudáfrica en México, información sobre visas (en inglés)','https://dirco.gov.za/mexico/visa-info/'];
+libre('ZA',ZAS,90,L('AR CL EC PA PY UY VE'),[['Tránsito','También exento']]);
+libre('ZA',ZAS,30,L('BO CR PE'),[['Tránsito','También exento']]);
+addN('ZA',ZAS,'v',L('CO CU DO GQ'),'Visa obligatoria','Visa de visitante antes de viajar',[['Visa','Antes de viajar'],['Pasaporte ordinario','Sin exención para tu país']]);
+addN('ZA',ZAM,'v',L('SV GT HN NI'),'Visa obligatoria','Visa de visitante antes de viajar',[['47 $','Tasa de la visa, más la comisión del banco'],['10 días hábiles','Tiempo de trámite'],['90 días','Estancia máxima']],['La tramita la Embajada de Sudáfrica en México.','Puede emitirse hasta 3 meses antes del viaje.']);
+for(const o of L('SV GT HN NI'))PAIR[o+'-ZA'].src=[ZAM,ZAS];
+addN('ZA',ZAM,'a',['MX'],'ETA de Sudáfrica','Autorización electrónica (ETA) o visa',[['ETA','Si llegas a Johannesburgo (O. R. Tambo o Lanseria) o Ciudad del Cabo'],['0 $','La visa, gratis para mexicanos'],['10 días hábiles','Tiempo de trámite de la visa']],['Si llegas por tierra o en crucero necesitas la visa de visitante.','La ETA se pide en eta.dha.gov.za. Una vez solicitada, ya no puedes pedir la visa en la embajada en Ciudad de México.']);
+/* Pasaporte ecuatoriano: listado de su Cancillería, solo donde coincide con nuestros datos */
+const ECS=['Cancillería del Ecuador, países que no requieren visa a los ecuatorianos (05/08/2025)','https://www.cancilleria.gob.ec/2020/07/13/listado-de-paises-que-no-requieren-visa-a-los-ciudadanos-ecuatorianos/'],ECN='El listado oficial es de agosto de 2025: confírmalo con el consulado del destino antes de comprar.';
+for(const [d,n] of Object.entries({BR:90,HN:90,VE:90,RU:90,BB:90,GE:90,QA:30,BY:30,KZ:30,TJ:30,DM:21,OM:14}))libre(d,ECS,n,['EC'],[['Turismo','Con pasaporte ordinario']],[ECN]);
+PAIR['EC-KZ'].notes.unshift('Kazajistán está implantando la autorización QazETA: comprueba si ya te la piden.');
+for(const d of L('AM GD GY HT VC'))addN(d,ECS,'f',['EC'],'Entrada sin visa','Sin visa con pasaporte ordinario',[['Sin visa','Para turismo'],['En la frontera','Te confirman los días de estancia']],[ECN]);
+for(const d of L('BH BI KH KM JO MG MW MU MH NA NP RW WS LC TZ TL ZM ZW'))addN(d,ECS,'o',['EC'],'Visa a la llegada','Visa a la llegada',[['A la llegada','Con pasaporte ordinario'],['Antes de volar','Confirma el precio y los días']],[ECN]);
 
 const ICO={
  vac:'<path d="M17 3l4 4M19 5l-3 3M9 7l8 8M15 6l3 3-8.5 8.5H6.5v-3zM6.5 17.5L3 21M10 10l2 2M8 12l2 2"/>',
@@ -2146,6 +2173,7 @@ const CAMBIOS=[
  ['2026-04-10',LATAM,'de','Europa deja de sellar pasaportes','El Sistema de Entradas y Salidas (EES) funciona ya en 29 países: huellas y foto en la frontera.','blog-ees-sistema-entradas-salidas','Leer el artículo',srcOf(BP['ees-sistema-entradas-salidas'].s,/entry-exit-system_en/)],
  ['2026-04-02',['NI'],'us','Estados Unidos: fianza para visitantes de Nicaragua','Al aprobarte el visado B1/B2 pueden pedirte entre 10.000 y 20.000 dólares.','ruta-ni-us','Ver la ficha',US_BOND],
  ['2026-02-25',ORIG.filter(o=>REQ[o].GB==='a'),'gb','Reino Unido: sin ETA no se embarca','Cuesta 20 libras y dura 2 años. El DNI español no sirve.','guia-reino-unido-eta','Leer la guía',srcOf(PROG.GB.src,/gov\.uk\/eta/)],
+ ['2026-02-16',['CO','CU','GQ','MX','PE','VE'],'ni','Nicaragua: visa previa para seis pasaportes','México, Colombia, Perú, Venezuela, Cuba y Guinea Ecuatorial necesitan visa consultada antes de viajar.',{CO:'ruta-co-ni',CU:'ruta-cu-ni',GQ:'ruta-gq-ni',MX:'ruta-mx-ni',PE:'ruta-pe-ni',VE:'ruta-ve-ni'},'Ver la ficha',NIS],
  ['2026-01-01',['CU','VE','GQ'],'us','Estados Unidos suspende visados','Cuba y Venezuela: turismo, estudios e inmigrante. Guinea Ecuatorial: todos. Hay excepciones.',{CU:'ruta-cu-us',VE:'ruta-ve-us',GQ:'ruta-gq-us'},'Ver la ficha',US_BAN]
 ].sort((a,b)=>b[0].localeCompare(a[0]));
 const cbToday=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};

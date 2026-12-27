@@ -224,8 +224,8 @@ window.VICTYC_ESTUDIAR={
   "f": "100 % del IPREM al mes",
   "w": "30 h/semana. En estudios superiores el permiso ya viene incluido",
   "h": 30,
-  "t": "1 mes desde el día siguiente a la solicitud; sin respuesta, se entiende denegada",
-  "tip": "Si a la solicitud no le responden en un mes, se entiende denegada: pídela con tiempo.",
+  "t": "1 mes si pides el visado desde fuera de España o 2 meses si lo pides desde España; sin respuesta, se entiende denegada",
+  "tip": "Si no te responden dentro del plazo, se entiende denegada: pídela con tiempo.",
   "u": "https://www.inclusion.gob.es/web/migraciones/w/estancia-por-estudios",
   "s": [
    [
@@ -1050,7 +1050,7 @@ const GUIDES=[
 <details class="acc2" open><summary>Cita prioritaria de pago: 750 dólares</summary><p>Es opcional y solo existe en ciertos países: adelanta la entrevista de una visa B a los siguientes 10 días laborables. Es un programa temporal, aprobado <strong>hasta el 31/12/2026</strong>: antes de contar con ella en 2027, mira si sigue en el sistema de citas. No garantiza la visa. Está explicada en la <a href="#guia-cita-visa-americana">guía de la cita</a>.</p></details>
 <details class="acc2"><summary>Arancel de reciprocidad</summary><p>Según tu nacionalidad y el tipo de visa, puede cobrarse un arancel adicional al emitir la visa. Se consulta por país en la <a href="https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country.html" rel="noopener">tabla de reciprocidad</a> del Departamento de Estado.</p></details>
 <details class="acc2"><summary>Arancel SEVIS, solo estudiantes e intercambio</summary><p>Quien pide una visa F, M o J paga además el arancel SEVIS, por separado, y debe presentar el comprobante antes de que le emitan la visa.</p></details>
-<details class="acc2"><summary>«Visa integrity fee»: 250 dólares</summary><p>Una ley de EE. UU. de 2025 prevé esta tasa adicional. A 27/12/2026 la página oficial de tasas del Departamento de Estado no la incluye, pero la Universidad de Boston avisa a sus estudiantes de que <a href="https://www.bu.edu/isso/2026/05/19/visa-integrity-fee/" rel="noopener">algunos consulados ya la cobran</a> al aprobar la visa. Cuenta con ella en tu presupuesto. <a href="#guia-visa-integrity-fee">Qué es, quién la pagaría y si ya se cobra</a>.</p></details>
+<details class="acc2"><summary>«Visa integrity fee»: 250 dólares</summary><p>Una ley de EE. UU. de 2025 prevé esta tasa adicional. A 27/12/2026 la página oficial de tasas del Departamento de Estado no la incluye y no hay fecha oficial de inicio. Antes de la entrevista, mira la web de tu embajada por si la pide. <a href="#guia-visa-integrity-fee">Qué es, quién la pagaría y si ya se cobra</a>.</p></details>
 <h2>Si tienes pasaporte de España o de Chile</h2><p>No necesitas visa para turismo o negocios, sino la autorización ESTA, que es más barata: mira <a href="#guia-esta-precio">cuánto cuesta el ESTA</a>.</p>
 <h2>¿Y el formulario DS-160?</h2><p>Llenar el <a href="#guia-ds-160">DS-160</a> es gratis. Se paga solo la tasa de solicitud.</p>
 <h2>Por país</h2><p>Cómo y dónde se paga cambia según el país: <a href="#guia-visa-americana-mexico">México</a>, <a href="#guia-visa-americana-colombia">Colombia</a>, <a href="#guia-visa-americana-peru">Perú</a> y <a href="#guia-visa-americana-ecuador">Ecuador</a>.</p>
@@ -1061,13 +1061,12 @@ const GUIDES=[
   s:[["Departamento de Estado de EE. UU., aranceles de visa (sistema oficial de citas, México)","https://ais.usvisa-info.com/es-mx/niv/information/fee"],["Aranceles de visa en Perú","https://ais.usvisa-info.com/es-pe/niv/information/fee"],["Departamento de Estado de EE. UU., tasas de visado","https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"]]},
  {id:"visa-integrity-fee",rev:"27/12/2026",t:"Visa integrity fee: qué es la tasa de 250 dólares y si ya se cobra",d:"Una ley de EE. UU. añade al menos 250 dólares a cada visa aprobada. No hay fecha oficial de inicio. Quién la pagaría, quién no y cuánto costaría la visa en 2027.",r:["MX-US","CO-US","PE-US","EC-US","AR-US"],
   b:`<p>La «visa integrity fee» es una tasa extra de <strong>al menos 250 dólares</strong> para quien reciba una visa de no inmigrante de Estados Unidos, incluida la de turismo. Está en una ley de julio de 2025, pero <strong>el Gobierno no ha publicado una fecha de inicio</strong>.</p>
-<div class="note"><b>A 27/12/2026</b>La página oficial de tasas del Departamento de Estado <strong>no la incluye</strong>: la visa B1/B2 sigue en <strong>185 dólares</strong>. La Universidad de Boston avisa de que <a href="https://www.bu.edu/isso/2026/05/19/visa-integrity-fee/" rel="noopener">algunos consulados ya la cobran</a>, sin decir cuáles.</div>
+<div class="note"><b>A 27/12/2026</b>La página oficial de tasas del Departamento de Estado <strong>no la incluye</strong>: la visa B1/B2 sigue en <strong>185 dólares</strong>.</div>
 <h2>¿Ya se cobra?</h2><p>No hay una confirmación oficial. Esto es lo que dice cada fuente:</p>
 <table class="tbl"><thead><tr><th>Fuente</th><th>Qué dice</th></tr></thead><tbody>
 <tr><td>Ley de EE. UU. (8 U.S.C. 1806)</td><td>La tasa existe y se paga al emitir la visa</td></tr>
 <tr><td>Departamento de Estado, página de tasas</td><td>No aparece</td></tr>
-<tr><td>Servicio de Investigación del Congreso, 09/10/2026</td><td>No pudo verificar que se esté aplicando</td></tr>
-<tr><td>Universidad de Boston, 2026</td><td>Algunos consulados han empezado a cobrarla</td></tr></tbody></table>
+<tr><td>Servicio de Investigación del Congreso, 09/10/2026</td><td>No pudo verificar que se esté aplicando</td></tr></tbody></table>
 <p>Mira la web de tu embajada antes de la entrevista y no pagues esta tasa a intermediarios.</p>
 <h2>Cuánto costaría la visa americana en 2027</h2>
 <table class="tbl"><thead><tr><th>Concepto</th><th>Importe</th><th>Cuándo se paga</th></tr></thead><tbody>
@@ -1078,7 +1077,7 @@ const GUIDES=[
 <h2>Quién la pagaría y quién no</h2><ul><li><strong>Sí:</strong> quien reciba una visa de no inmigrante: turismo, estudios, intercambio o trabajo temporal. La ley no permite rebajas ni exenciones, tampoco para niños.</li><li><strong>No, si te niegan la visa:</strong> se cobra al emitirla. Lo que pierdes es la tasa de 185 dólares.</li><li><strong>No, si viajas con <a href="#guia-esta-precio">ESTA</a>:</strong> pasaportes de España y Chile, porque no se emite una visa.</li><li><strong>No, si ya tienes visa vigente:</strong> la tasa va ligada a la emisión de una nueva.</li></ul>
 <h2>¿Se puede recuperar?</h2><p>La ley dice que el Gobierno <strong>puede</strong> devolverla, no que esté obligado. Solo cuando la visa haya caducado, si cumpliste todas sus condiciones, no trabajaste sin permiso y saliste del país como tarde <strong>5 días</strong> después del último día de validez, sin pedir una prórroga. También si dentro del plazo te concedieron una prórroga o la residencia. Todavía no hay un trámite publicado para pedirla.</p>
 <h2>Qué hacer ahora</h2><ul><li>Calcula tu viaje con <strong>250 dólares más por persona</strong>, por si acaso.</li><li>Si vas a pedir la visa, empieza por el <a href="#guia-ds-160">DS-160</a> y la <a href="#guia-cita-visa-americana">cita</a>. La tasa de solicitud sigue siendo de 185 dólares.</li><li>Mira los pasos de tu país: <a href="#guia-visa-americana-mexico">México</a>, <a href="#guia-visa-americana-colombia">Colombia</a>, <a href="#guia-visa-americana-peru">Perú</a> y <a href="#guia-visa-americana-ecuador">Ecuador</a>.</li></ul>`,
-  s:[["Código de Estados Unidos, 8 U.S.C. 1806, visa integrity fee","https://uscode.house.gov/us/usc/t8/s1806/"],["Departamento de Estado de EE. UU., tasas de visado","https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"],["Servicio de Investigación del Congreso, informe R47857 (09/10/2026)","https://www.everycrsreport.com/files/2026-10-09_R47857_98bade5db7fe1134a4287f693e06d07c12485957.html"],["Universidad de Boston, visa integrity fee","https://www.bu.edu/isso/2026/05/19/visa-integrity-fee/"]]},
+  s:[["Código de Estados Unidos, 8 U.S.C. 1806, visa integrity fee","https://uscode.house.gov/us/usc/t8/s1806/"],["Departamento de Estado de EE. UU., tasas de visado","https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"],["Servicio de Investigación del Congreso, informe R47857 (09/10/2026)","https://www.congress.gov/crs_external_products/R/PDF/R47857/R47857.8.pdf"]]},
  {id:"visa-americana-peru",rev:"22/12/2026",t:"Visa americana desde Perú: pasos, costo y cita en Lima",d:"Cuánto cuesta, cómo pagar, las dos citas (CAS y entrevista) y qué llevar si solicitas la visa de EE. UU. en Perú.",r:["PE-US"],
   b:`<p>Los peruanos necesitan la <strong>visa de visitante B1/B2</strong> para viajar a Estados Unidos por turismo o negocios. La tasa es de <strong>185 dólares</strong> por persona, niños incluidos, y no es reembolsable ni transferible.</p>
 <h2>Los pasos, en orden</h2><ol><li>Llena el formulario <strong>DS-160</strong> en <a href="https://ceac.state.gov/genniv/">ceac.state.gov</a> y guarda el número de confirmación. Te lo explicamos en la <a href="#guia-ds-160">guía del DS-160</a>.</li><li>Crea una cuenta en <a href="https://ais.usvisa-info.com/es-pe/niv">ais.usvisa-info.com</a>, el sistema oficial de citas para Perú.</li><li>Paga la tasa: en efectivo, con la hoja de pago que te da el sistema (tarda hasta <strong>2 días hábiles</strong> en registrarse), o con tarjeta de crédito.</li><li>Programa la cita del <strong>CAS</strong> (huellas y foto) al menos un día antes de la entrevista consular.</li><li>Acude a las dos citas. La Sección Consular está en la Embajada en Lima.</li></ol>
@@ -1143,7 +1142,7 @@ const GUIDES=[
 <h2>Qué llevar</h2><ul><li>Pasaporte vigente, con al menos <strong>seis meses</strong> de validez después de la fecha en que piensas entrar.</li><li>El pasaporte con tu última visa, si ya tuviste una.</li><li>La hoja de confirmación del DS-160 y la de la cita, impresas.</li><li>Una foto a color de 5 x 5 cm, de los últimos seis meses.</li></ul><p>Para turismo no hace falta carta de invitación. Aun así, el funcionario puede pedirte pruebas de tu viaje, de tus lazos en México o de cómo lo pagarás.</p>
 <h2>El pago dura un año</h2><p>La tasa pagada vale <strong>365 días</strong>, solo para una solicitud y solo en México. Si cambias la cita dentro del país, no pagas otra vez.</p>
 <h2>Si necesitas viajar pronto</h2><p>Primero reserva una cita normal en la primera fecha libre. Después, desde tu cuenta, pide la <strong>cita urgente</strong> e indica la fecha y el motivo del viaje. Todas las opciones, en la <a href="#guia-cita-visa-americana">guía de la cita para la visa americana</a>.</p><h2>Renovar sin entrevista</h2><p>Algunos solicitantes pueden renovar sin entrevista en persona. En general, el Departamento de Estado lo permite si renuevas una visa B1/B2 que está vigente o caducó en los últimos <strong>12 meses</strong>, tenías al menos <strong>18 años</strong> cuando te la dieron, te tomaron las diez huellas entonces, la visa no se perdió ni fue revocada y no te han negado una visa después. El propio sistema de citas te dice si calificas, y el consulado puede pedirte entrevista igualmente.</p><h2>Si te la niegan</h2><p>El funcionario te entrega una carta con el motivo. Si es la sección <strong>214(b)</strong>, para volver a intentarlo hay que hacer una solicitud nueva, pagar otra vez la tasa y explicar qué ha cambiado en tu situación.</p>
-<h2>Otra tasa que conviene vigilar</h2><p>Una ley de EE. UU. de 2025 prevé una tasa adicional llamada «visa integrity fee». A 22/12/2026, la página oficial de tasas del Departamento de Estado no la incluye, pero la Universidad de Boston avisa a sus estudiantes de que <a href="https://www.bu.edu/isso/2026/05/19/visa-integrity-fee/" rel="noopener">algunos consulados ya la cobran</a>: <strong>250 dólares</strong>, al aprobarte la visa. Cuenta con ella en tu presupuesto. <a href="#guia-visa-integrity-fee">Quién la pagaría y si ya se cobra</a>.</p><p>No compres boletos no reembolsables hasta tener la visa en el pasaporte.</p>`,
+<h2>Otra tasa que conviene vigilar</h2><p>Una ley de EE. UU. de 2025 prevé una tasa adicional llamada «visa integrity fee». Son <strong>250 dólares</strong> al aprobarte la visa. A 27/12/2026, la página oficial de tasas del Departamento de Estado no la incluye y no hay fecha oficial de inicio. <a href="#guia-visa-integrity-fee">Quién la pagaría y si ya se cobra</a>.</p><p>No compres boletos no reembolsables hasta tener la visa en el pasaporte.</p>`,
   s:[["Departamento de Estado de EE. UU., cómo solicitar la visa en México (ais.usvisa-info.com)", "https://ais.usvisa-info.com/es-mx/niv/information/niv"], ["Pagos de la visa en México", "https://ais.usvisa-info.com/es-mx/niv/information/fee"], ["Información del CAS en México", "https://ais.usvisa-info.com/es-mx/niv/information/asc"], ["Documentación requerida en México", "https://ais.usvisa-info.com/es-mx/niv/information/required_docs"], ["Departamento de Estado de EE. UU., visa de visitante", "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html"], ["Departamento de Estado de EE. UU., tasas de visado", "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"]]},
  {id:"visa-americana-colombia",rev:"22/12/2026",t:"Visa americana desde Colombia: pasos, costo y cita en Bogotá",d:"Cuánto cuesta, cómo pagar, la cita en el CAS de Bogotá y qué documentos llevar a la entrevista.",r:["CO-US"],
   b:`<p>Los colombianos necesitan la <strong>visa de visitante B1/B2</strong> para viajar a Estados Unidos por turismo o negocios. La tasa es de <strong>185 dólares</strong> por persona, niños incluidos, y no es reembolsable.</p>
@@ -1152,7 +1151,7 @@ const GUIDES=[
 <h2>Qué llevar a la entrevista</h2><ul><li>Pasaporte con al menos <strong>seis meses</strong> de validez después de tu llegada prevista.</li><li>El pasaporte con tu última visa, si la tuviste.</li><li>Confirmación del DS-160 y de la cita.</li><li>Pruebas de tu viaje y de tus lazos en Colombia, por si las piden.</li></ul>
 <h2>El pago dura un año</h2><p>Vale <strong>365 días</strong> para una sola solicitud en Colombia. Puedes cambiar la cita sin pagar de nuevo.</p>
 <h2>Si necesitas viajar pronto</h2><p>Reserva una cita normal y, después, pide la <strong>cita urgente</strong> desde tu cuenta con la fecha y el motivo del viaje. Todas las opciones, en la <a href="#guia-cita-visa-americana">guía de la cita para la visa americana</a>.</p><h2>Renovar sin entrevista</h2><p>Algunos solicitantes pueden renovar sin entrevista en persona. En general, el Departamento de Estado lo permite si renuevas una visa B1/B2 que está vigente o caducó en los últimos <strong>12 meses</strong>, tenías al menos <strong>18 años</strong> cuando te la dieron, te tomaron las diez huellas entonces, la visa no se perdió ni fue revocada y no te han negado una visa después. El propio sistema de citas te dice si calificas, y el consulado puede pedirte entrevista igualmente.</p><h2>Si te la niegan</h2><p>El funcionario te entrega una carta con el motivo. Si es la sección <strong>214(b)</strong>, para volver a intentarlo hay que hacer una solicitud nueva, pagar otra vez la tasa y explicar qué ha cambiado en tu situación.</p>
-<h2>Otra tasa que conviene vigilar</h2><p>Una ley de EE. UU. de 2025 prevé una tasa adicional llamada «visa integrity fee». A 22/12/2026, la página oficial de tasas del Departamento de Estado no la incluye, pero la Universidad de Boston avisa a sus estudiantes de que <a href="https://www.bu.edu/isso/2026/05/19/visa-integrity-fee/" rel="noopener">algunos consulados ya la cobran</a>: <strong>250 dólares</strong>, al aprobarte la visa. Cuenta con ella en tu presupuesto. <a href="#guia-visa-integrity-fee">Quién la pagaría y si ya se cobra</a>.</p>`,
+<h2>Otra tasa que conviene vigilar</h2><p>Una ley de EE. UU. de 2025 prevé una tasa adicional llamada «visa integrity fee». Son <strong>250 dólares</strong> al aprobarte la visa. A 27/12/2026, la página oficial de tasas del Departamento de Estado no la incluye y no hay fecha oficial de inicio. <a href="#guia-visa-integrity-fee">Quién la pagaría y si ya se cobra</a>.</p>`,
   s:[["Departamento de Estado de EE. UU., cómo solicitar la visa en Colombia (ais.usvisa-info.com)", "https://ais.usvisa-info.com/es-co/niv/information/niv"], ["Aranceles de visa en Colombia", "https://ais.usvisa-info.com/es-co/niv/information/fee"], ["Información del CAS en Colombia", "https://ais.usvisa-info.com/es-co/niv/information/asc"], ["Departamento de Estado de EE. UU., visa de visitante", "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html"], ["Departamento de Estado de EE. UU., tasas de visado", "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"]]},
  {id:"ds-160",t:"Formulario DS-160 paso a paso: cómo llenarlo sin perder lo hecho",d:"Dónde se llena, cómo guardar el avance, qué foto subir y qué hacer cuando lo envías.",r:["MX-US", "CO-US", "AR-US", "PE-US"],
   b:`<p>El <strong>DS-160</strong> es el formulario de solicitud de visa de no inmigrante de Estados Unidos. Es obligatorio para la visa de turista B1/B2 y se llena antes de pedir cualquier cita. <strong>Es gratis</strong>: la tasa de 185 dólares se paga después, en la web de citas.</p>
@@ -1277,11 +1276,11 @@ const GUIDES=[
 <details class="acc2"><summary>¿La eTA garantiza la entrada?</summary><p>No. Al llegar decide el agente de fronteras.</p></details>`,
   s:PROG.CA.src},
  {id:'webs-oficiales',t:'Cómo distinguir la web oficial de un intermediario',d:'Cinco comprobaciones rápidas antes de pagar cualquier autorización de viaje.',r:['ES-US','ES-GB','ES-CA'],
-  b:`<p>El Gobierno de Estados Unidos y la Comisión Europea avisan de webs que cobran de más por trámites que se piden directamente. Estas comprobaciones te ayudan a no caer.</p>
+  b:`<p>El Ministerio de Exteriores de España ha avisado de webs fraudulentas que ofrecen tramitar la ETA británica. Pasa lo mismo con otras autorizaciones de viaje. Estas comprobaciones te ayudan a no caer.</p>
 <h2>1. Mira el dominio</h2><p>Las webs oficiales usan dominios del gobierno: <strong>.gov</strong> en EE. UU., <strong>canada.ca</strong>, <strong>gov.uk</strong>, <strong>europa.eu</strong>. Un nombre con «esta», «visa» o «etias» no la hace oficial.</p>
-<h2>2. Compara el precio</h2><p>En cada ficha de Victyc tienes la tasa oficial verificada. Si te piden más, estás pagando un servicio extra.</p>
+<h2>2. Compara el precio</h2><p>En las fichas verificadas de Victyc tienes la tasa oficial y el enlace a la web del gobierno. Si te piden más, estás pagando un servicio extra.</p>
 <h2>3. Busca quién está detrás</h2><p>Un intermediario legal debe decir que no es oficial y quién es la empresa. Si no lo dice, no sigas.</p>
-<h2>4. Desconfía de las prisas</h2><p>Mensajes como «últimas plazas» o «tramitación urgente» no tienen sentido en un trámite oficial online.</p>
+<h2>4. Desconfía de las prisas</h2><p>Mensajes como «últimas plazas» son una señal de alerta: las autorizaciones de viaje no se agotan.</p>
 <h2>5. Usar un gestor puede tener sentido</h2><p>Para visados consulares complejos, un servicio de tramitación puede ahorrarte tiempo. Que sea una elección, no un engaño.</p><p>Para salir de dudas, pega la dirección en nuestra herramienta <a href="#web-oficial">¿Es oficial esta web?</a></p>`,
   s:[['Consulado de España en Edimburgo, advertencia sobre solicitudes fraudulentas de la ETA (21/05/2025)','https://www.exteriores.gob.es/Consulados/edimburgo/es/Comunicacion/Noticias/Paginas/Articulos/Advertencia-sobre-solicitudes-fraudulentas-de-la-Autorizaci%C3%B3n-Electr%C3%B3nica-de-Viaje-(ETA)--.aspx']]}
 ];
@@ -1825,7 +1824,7 @@ ${DINERO_UE.slice()
   r:['ES-JP','CL-US','MX-ES'],dyn:true,
   b:()=>{const rows=origSorted.map(o=>{const [c]=counts(o);return [o,(c.f||0)+(c.o||0),c.a||0,(c.e||0),c.v||0]}).sort((a,b)=>b[1]-a[1]||coll.compare(nm(a[0]),nm(b[0])));const mx=rows[0][1];
    return `<p>¿Con qué pasaporte de habla hispana se viaja más fácil? Hemos contado, para cada uno, a cuántos destinos se puede entrar <strong>sin tramitar nada antes</strong>: sin visado o con visado a la llegada.</p>
-<div class="note"><b>Datos orientativos</b>El cálculo sale de ${esc(DATASET)}. Los requisitos cambian: antes de viajar, comprueba siempre la ficha de tu ruta.</div>
+<div class="note"><b>Datos orientativos</b>El cálculo parte de ${esc(DATASET)}, que <strong>no es una fuente oficial</strong>, corregido con las rutas que ya hemos comprobado en webs oficiales. Antes de viajar, mira la ficha de tu ruta: ahí indicamos si está verificada.</div>
 <h2>La clasificación</h2><div class="rank">${rows.map(([o,n,a,e,v],i)=>`<a class="rk" href="#destinos-${o.toLowerCase()}"><span class="pos">${i+1}</span><span class="nm">${esc(nm(o))}</span><span class="barw"><i style="--w:${(n/mx*100).toFixed(1)}%"></i></span><b>${n}</b></a>`).join('')}</div>
 <p class="src">Número de destinos sin visado previo (incluye visado a la llegada). Toca un país para ver su lista completa.</p>
 <h2>Lo que muestran los datos</h2><p>Los pasaportes de <strong>${esc(nm(rows[0][0]))}</strong>, <strong>${esc(nm(rows[1][0]))}</strong> y <strong>${esc(nm(rows[2][0]))}</strong> encabezan la lista. En el otro extremo, <strong>${esc(nm(rows[rows.length-1][0]))}</strong> es el que menos destinos tiene sin trámite previo.</p>
@@ -1842,7 +1841,7 @@ ${DINERO_UE.slice()
 <h2>¿Y tu país no está?</h2><p>Busca tu ruta en el <a href="#inicio">buscador de Victyc</a>: te decimos qué trámite necesitas y te enlazamos a la web oficial.</p>`,
   s:[REG_SRC,['GOV.UK, lista de nacionalidades que necesitan visado (actualizada el 10/12/2026)','https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list'],JPSRC[0]]},
 
- {id:'checklist-antes-de-viajar',cat:'consejos',img:'hero',f:'2026-12-21',t:'Antes de viajar: la lista de comprobación de 10 puntos',
+ {id:'checklist-antes-de-viajar',cat:'consejos',img:'hero',f:'2026-12-21',u:'2026-12-27',t:'Antes de viajar: la lista de comprobación de 10 puntos',
   d:'Pasaporte, autorizaciones, seguro, copias y teléfonos de emergencia. Repásala dos semanas antes de salir.',
   r:['ES-US','MX-ES','CO-ES'],
   b:`<p>La mayoría de problemas en la frontera se evitan con una revisión tranquila unas semanas antes. Esta es la nuestra. Puedes ir marcando cada punto.</p>
@@ -1860,9 +1859,9 @@ ${DINERO_UE.slice()
 <li><label><input type="checkbox"> <span><strong>Días de estancia.</strong> Si vuelves a Europa este año, cuenta los días con la <a href="#calculadora-schengen">calculadora Schengen</a>.</span></label></li>
 </ol>
 <p>¿Algo sale mal en el viaje? Ten a mano nuestra guía sobre <a href="#blog-perder-pasaporte-extranjero">qué hacer si pierdes el pasaporte</a>.</p>`,
-  s:[]},
+  s:[['Tu Europa: documentos para entrar en la UE','https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_es.htm'],['Comisión Europea: solicitar un visado Schengen','https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en'],['GOV.UK: cuándo necesitas una ETA','https://www.gov.uk/eta/when-need-eta']]},
 
- {id:'glosario-viajero',cat:'consejos',img:'pt',f:'2026-12-21',t:'Diccionario del viajero: 12 palabras que conviene entender',
+ {id:'glosario-viajero',cat:'consejos',img:'pt',f:'2026-12-21',u:'2026-12-27',t:'Diccionario del viajero: 12 palabras que conviene entender',
   d:'Visado, exención, e-Visa, tránsito, apostilla… Qué significa cada término sin lenguaje de ventanilla.',
   r:['MX-US','ES-CN','AR-AU'],
   b:`<p>Los trámites de viaje tienen su propio idioma. Aquí lo traducimos. Toca cada palabra para ver su significado.</p>
@@ -1880,7 +1879,7 @@ ${[['Visado','Permiso que da un país para entrar en su territorio. Se pide ante
 ['Apostilla','Sello que reconoce un documento público de un país en otro país del Convenio de La Haya. Se usa en trámites de residencia, estudios o matrimonio, no para turismo.']]
  .map(([k,v])=>`<details class="acc2"><summary>${k}</summary><p>${v}</p></details>`).join('')}
 <p>Si quieres saber cuál de estos trámites necesitas tú, <a href="#inicio">consulta tu ruta</a>.</p>`,
-  s:[]}
+  s:[['Comisión Europea: espacio Schengen','https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en'],['Comisión Europea: solicitar un visado Schengen','https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en'],['GOV.UK: cuándo necesitas una ETA','https://www.gov.uk/eta/when-need-eta'],['Conferencia de La Haya: apostilla','https://www.hcch.net/en/instruments/conventions/specialised-sections/apostille']]}
 ];
 const BP=Object.fromEntries(POSTS.map(p=>[p.id,p]));
 const bBody=p=>typeof p.b==='function'?p.b():p.b;
@@ -2436,7 +2435,7 @@ function route(o,d){
     ${shortVid(k)}
     <div style="margin-top:36px">
     <details class="acc"${LV[d]?' open':''}><summary>¿Y si viajo por estudios o trabajo?<i aria-hidden="true"></i></summary><div class="body"><p>Esta ficha cubre viajes cortos de turismo o negocios. ${euMove?`Como ciudadano de la UE puedes estudiar, trabajar y vivir en ${esc(nm(d))} sin visado.`:`Para estudiar, trabajar o vivir en ${esc(nm(d))} hace falta un visado específico, que se pide en la embajada o el consulado.`}</p>${LV[d]&&!euMove?`${(()=>{const t=LV[d].types.find(t=>t.id==='vacaciones_trabajo');return t&&(t.eligible||[]).includes(o)?`<p><b>Buena noticia:</b> con pasaporte de ${esc(nm(o))} puedes pedir el visado de vacaciones y trabajo. <a href="${whLink(o,d)}">Ver tu Working Holiday</a></p>`:''})()}<p><a class="arrow" href="#visados-${d.toLowerCase()}">Ver visados de estudios, trabajo y residencia en ${esc(nm(d))} ${arrow}</a></p>`:''}</div></details>
-    <details class="acc"><summary>Fuentes y fecha de revisión<i aria-hidden="true"></i></summary><div class="body">${srcList(srcs)}<p class="src">Requisito general: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. Ficha revisada el ${rev}.</p></div></details>
+    <details class="acc"><summary>Fuentes y fecha de revisión<i aria-hidden="true"></i></summary><div class="body">${srcList(srcs)}<p class="src">${ver?'':`Requisito general: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. `}Ficha revisada el ${rev}.</p></div></details>
     </div>
     <p class="src" style="margin-top:22px">Información orientativa. Confírmala en la web oficial antes de viajar.</p>
     ${s[1]!=='n'&&s[1]!=='x'&&!(pair&&pair.steps)?kit(o,d)+tiq(d):''}
@@ -2503,7 +2502,7 @@ function hubView(d){
     <table class="dt"><thead><tr><th>Nacionalidad</th><th>Requisito</th><th class="hide">Estancia sin visa</th><th class="hide">Ficha</th></tr></thead><tbody>${rows}</tbody></table>
     ${SCH.has(d)?dineroBox(d):''}
     ${SCH.has(d)?`<div class="note" style="margin-top:28px"><b>Cuenta tus días</b>Si entras sin visa, el límite es de 90 días en 180 en todo Schengen. <a href="#calculadora-schengen">Usa la calculadora Schengen</a> antes de comprar los billetes.</div>`:''}
-    <p class="src" style="margin-top:22px">Requisito general: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. «Verificado» indica ficha con tasa y estancia comprobadas en la web oficial. Información orientativa: confírmala antes de viajar.</p>
+    <p class="src" style="margin-top:22px">${nv<os.length?`Fichas sin verificar: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. `:''}«Verificado» indica que el requisito se ha comprobado en una fuente oficial, enlazada en cada ficha. Información orientativa: confírmala antes de viajar.</p>
    </div>
    <aside class="side">
     ${rel.length?`<div class="box"><h3>Guías relacionadas</h3>${rel.slice(0,6).map(x=>`<p style="margin:0 0 12px"><a class="arrow" style="border:0" href="#guia-${x.id}">${esc(x.t)}</a></p>`).join('')}</div>`:''}
@@ -2763,7 +2762,7 @@ const REGS={
 function regList(o){
  return Object.entries(REGS).map(([n,l])=>{
   const c=l.split(' ').filter(d=>d!==o&&DESTS.includes(d)&&st(REQ[o][d])[1]==='f').sort((a,b)=>coll.compare(nm(a),nm(b)));
-  return c.length?`<details class="acc2"><summary>${n}: ${c.length} ${c.length===1?'país':'países'} sin ${VW(o)}</summary><p>${c.map(d=>{const s=st(REQ[o][d]);return esc(nm(d))+(s[2]?` (${s[2]} días)`:'')}).join(', ')}.</p></details>`:''}).join('')}
+  return c.length?`<details class="acc2"><summary>${n}: ${c.length} ${c.length===1?'país':'países'} sin ${VW(o)}</summary><p>${c.map(d=>{const s=st(REQ[o][d]);return esc(nm(d))+(s[2]?` (${s[2]} días)`:'')+(isVer(o,d)?'':'*')}).join(', ')}.</p></details>`:''}).join('')}
 function dirView(o){
  const [c,t]=counts(o);
  return `<section class="phead"><img src="img/es-barcelona.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Destinos</span></div><p class="eyebrow" style="color:#ffb3a8">Directorio de destinos</p><h1>Países sin ${VW(o)} con pasaporte de ${esc(nm(o))}.</h1>
@@ -2773,11 +2772,11 @@ function dirView(o){
    <div class="rail" style="margin-bottom:56px">${MOS.map(x=>x[0]).filter(x=>x!==o).map(x=>`<a class="ph" href="${pairLink(o,x)}"><img src="${img(x)}" sizes="340px" alt="" loading="lazy"><h3>${esc(nm(x))}</h3>${label(o,x)}</a>`).join('')}</div>
    <h2 style="font-size:clamp(28px,3vw,40px)">¿A cuántos países puedes viajar sin ${VW(o)} con pasaporte de ${esc(nm(o))}?</h2>
    <p style="max-width:70ch;margin:0 0 26px;color:var(--mute)">Con pasaporte de ${esc(nm(o))} puedes entrar por turismo <strong>sin ${VW(o)} en ${c.f||0} países</strong>${c.o?` y con visado a la llegada en ${c.o}`:''}. ${c.a?`${c.a} piden una autorización electrónica de viaje, `:''}${c.e?`${c.e} un visado electrónico `:''}${c.v?`y ${c.v} un visado tramitado antes de viajar`:''}. Abre la ficha de cada país para ver la estancia permitida, el precio oficial y el enlace a la web del gobierno.</p>
-   <div style="max-width:70ch;margin:0 0 40px">${regList(o)}</div>
+   <div style="max-width:70ch;margin:0 0 40px">${regList(o)}<p class="src" style="margin-top:14px">* Dato orientativo, todavía sin comprobar en una fuente oficial. Llevamos ${DESTS.filter(d=>d!==o&&isVer(o,d)).length} de ${t} destinos comprobados para este pasaporte.</p></div>
    <div class="tools"><label for="dO">Nacionalidad<select id="dO">${opt(origSorted,o)}</select></label><label for="dq">Buscar destino<input id="dq" type="search" placeholder="Escribe un país" value="${esc(q)}"></label></div>
    <div class="tabs" role="tablist" id="ftabs"><button role="tab" data-k="all" aria-selected="${filt==='all'}">Todos <em>${t}</em></button>${KEYS.filter(k=>c[k]).map(k=>`<button role="tab" data-k="${k}" aria-selected="${filt===k}"><i class="sq s-${k}"></i>${ST[k][0]} <em>${c[k]}</em></button>`).join('')}</div>
    <table class="dt"><thead><tr><th>País</th><th>Requisito</th><th class="hide">Estancia sin visado</th><th class="hide">Ficha</th></tr></thead><tbody id="dir">${dirRows(o)}</tbody></table>
-   <p class="src" style="margin-top:28px">Datos orientativos: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. «Verificado» indica ficha con precio oficial comprobado.</p>
+   <p class="src" style="margin-top:28px">«Verificado» indica que el requisito se ha comprobado en una fuente oficial, enlazada en la ficha. «Orientativo»: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>, pendiente de comprobar.</p>
   </section>`}
 const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 function dirRows(o){
@@ -3068,7 +3067,7 @@ function cmpView(){const b=origin==='MX'?'ES':'MX';return `<section class="phead
   <div class="cmpx" id="cmpTop"></div>
   <h2 style="font-size:clamp(26px,3vw,38px)" id="cmpH"></h2>
   <table class="dt"><thead><tr><th>Destino</th><th id="thA"></th><th id="thB"></th></tr></thead><tbody id="cmpRows"></tbody></table>
-  <p class="src" style="margin-top:24px">Datos orientativos: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>.</p>
+  <p class="src" style="margin-top:24px">* Dato orientativo (<a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>). Sin asterisco: comprobado en una fuente oficial, enlazada en la ficha.</p>
  </section>
  <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Cómo leer la comparación.</h2></div><div>
   ${acc('Qué significa «sin visado previo»',`Suma los destinos donde entras sin visado y los que te lo dan al llegar. No incluye los que piden un permiso online antes de volar, como la ESTA de Estados Unidos o la ETA británica, ni los visados que se piden en un consulado.`)}
@@ -3083,7 +3082,7 @@ function drawCmp(){
  const diff=DESTS.filter(d=>d!==a&&d!==b&&st(REQ[a][d])[1]!==st(REQ[b][d])[1]).sort((x,y)=>coll.compare(nm(x),nm(y)));
  $('#cmpH').textContent=`${diff.length} destinos con requisitos distintos`;
  $('#thA').textContent=nm(a);$('#thB').textContent=nm(b);
- const cell=(o,d)=>{const s=st(REQ[o][d]);return `<td><a href="${pairLink(o,d)}" class="req" style="font-weight:500"><i class="sq s-${s[1]}"></i>${esc(short[s[1]]==='Sin visado'&&s[2]?s[2]+' días sin visado':ST[s[1]]?ST[s[1]][0]:s[0])}</a></td>`};
+ const cell=(o,d)=>{const s=st(REQ[o][d]);return `<td><a href="${pairLink(o,d)}" class="req" style="font-weight:500"><i class="sq s-${s[1]}"></i>${esc(short[s[1]]==='Sin visado'&&s[2]?s[2]+' días sin visado':ST[s[1]]?ST[s[1]][0]:s[0])}${d===o||isVer(o,d)?'':'*'}</a></td>`};
  $('#cmpRows').innerHTML=fix(diff.map(d=>`<tr><td><strong>${esc(nm(d))}</strong></td>${cell(a,d)}${cell(b,d)}</tr>`).join(''));
 }
 
@@ -3108,7 +3107,7 @@ function esperaView(){const c=espDef();return `<section class="phead"><img src="
   <p class="src">Datos del Departamento de Estado actualizados el ${esc(espF(ESP.rev))} (comprobados por Victyc el ${esc(espF(ESP.read))}). Son estimaciones: se abren citas nuevas a menudo y puede salirte antes.</p>
   <h2 style="font-size:clamp(26px,3vw,38px);margin-top:56px">Todos los consulados</h2>
   <table class="dt esp"><thead><tr><th>Consulado</th><th>Turismo y negocios (B1/B2)</th><th class="hide">Media del último mes</th><th class="hide">Estudiantes (F, M, J)</th></tr></thead><tbody>${espRows()}</tbody></table>
-  <p class="src" style="margin-top:24px">Fuente: <a href="${ESP_URL}" rel="noopener">Departamento de Estado de EE. UU., Global Visa Wait Times</a>. «Sin dato»: el consulado no publica la cifra (en La Habana, Caracas y Barcelona no se hacen entrevistas de visa de turista con normalidad).</p>
+  <p class="src" style="margin-top:24px">Fuente: <a href="${ESP_URL}" rel="noopener">Departamento de Estado de EE. UU., Global Visa Wait Times</a>. «Sin dato»: la tabla oficial no da una cifra para ese consulado.</p>
  </section>
  <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Cómo leer estos datos.</h2></div><div>
   ${acc('Qué es «próxima cita»','Es el tiempo que, según el Departamento de Estado, tendrías que esperar hoy para la primera entrevista disponible en ese consulado. Se cuenta desde que pagas la tasa y entras en el sistema de citas.')}
@@ -3138,7 +3137,7 @@ function rvView(){const L=rvGet();return `<section class="phead"><img src="img/a
   ${acc('Varios países de Schengen cuentan como uno','Si entras sin visado, los días en todos los países del espacio Schengen se suman: máximo 90 en cualquier periodo de 180. Cuéntalos con la <a href="#calculadora-schengen">calculadora Schengen</a>.')}
   ${acc('Las escalas también cuentan','Algunos países piden visado de tránsito aunque no salgas del aeropuerto, y en Estados Unidos y Canadá hace falta la ESTA, la eTA o un visado incluso para hacer escala. Lo explicamos en <a href="#blog-escala-visado-transito">escalas y visado de tránsito</a>.')}
   ${acc('El pasaporte tiene que durar todo el viaje','Cada país pone su mínimo de validez desde la fecha de salida. Mira cuáles piden 6 meses en <a href="#blog-paises-pasaporte-6-meses-validez">países que piden 6 meses de pasaporte</a>.')}
-  ${acc('¿Estos datos son oficiales?','Las fichas con la marca «Verificado» se han comprobado en la web oficial del gobierno. El resto son orientativos (${esc(DATASET)}): entra en cada destino y confirma en el enlace oficial antes de viajar.')}
+  ${acc('¿Estos datos son oficiales?',`Las fichas con la marca «Verificado» se han comprobado en la web oficial del gobierno. El resto son orientativos (${esc(DATASET)}): entra en cada destino y confirma en el enlace oficial antes de viajar.`)}
  </div></div></section>`}
 function rvChips(L){return L.map(d=>`<button type="button" class="chip rvc" data-rm="${d}" aria-label="Quitar ${esc(nm(d))}">${esc(nm(d))}<span aria-hidden="true">×</span></button>`).join('')+(L.length?`<button type="button" class="chip off rvclr" data-rm="*">Vaciar</button>`:'')}
 function rvOut(o,L){if(!L.length)return `<p class="lead" style="margin-top:28px">Añade al menos un destino.</p>`;
@@ -3193,7 +3192,7 @@ function woView(){return `<section class="phead"><img src="img/avion.jpg" alt=""
  </section>
  <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Por qué importa.</h2></div><div>
   ${acc('¿Los intermediarios son ilegales?','No siempre. Pero cobran bastante más que la tasa oficial por rellenar el mismo formulario, y algunos no dicen que no son oficiales. El Consulado de España en Edimburgo, por ejemplo, avisó en 2025 de webs fraudulentas que ofrecían tramitar la ETA británica, cuya tasa oficial era de 16 libras.')}
-  ${acc('Cómo saber cuánto cuesta de verdad','En cada ficha de Victyc tienes la tasa oficial verificada y el enlace a la web del gobierno. Si te piden más, estás pagando un servicio extra. Mira, por ejemplo, el <a href="#guia-esta-precio">precio oficial de la ESTA</a>.')}
+  ${acc('Cómo saber cuánto cuesta de verdad','En las fichas verificadas de Victyc tienes la tasa oficial y el enlace a la web del gobierno. Si te piden más, estás pagando un servicio extra. Mira, por ejemplo, el <a href="#guia-esta-precio">precio oficial de la ESTA</a>.')}
   ${acc('Me han cobrado en una web no oficial','Guarda el justificante y contacta con tu banco para pedir la devolución del cargo si no te dijeron que era un servicio privado. Comprueba en la web oficial si tu solicitud existe de verdad.')}
   ${acc('Más señales de alerta','Lo explicamos en la guía <a href="#guia-webs-oficiales">cómo distinguir la web oficial de un intermediario</a>.')}
  </div></div></section>`}

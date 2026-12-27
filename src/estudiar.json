@@ -142,8 +142,8 @@
   "f": "100 % del IPREM al mes",
   "w": "30 h/semana. En estudios superiores el permiso ya viene incluido",
   "h": 30,
-  "t": "1 mes desde el día siguiente a la solicitud; sin respuesta, se entiende denegada",
-  "tip": "Si a la solicitud no le responden en un mes, se entiende denegada: pídela con tiempo.",
+  "t": "1 mes si pides el visado desde fuera de España o 2 meses si lo pides desde España; sin respuesta, se entiende denegada",
+  "tip": "Si no te responden dentro del plazo, se entiende denegada: pídela con tiempo.",
   "u": "https://www.inclusion.gob.es/web/migraciones/w/estancia-por-estudios",
   "s": [
    [

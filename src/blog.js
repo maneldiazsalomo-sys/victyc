@@ -471,7 +471,7 @@ ${DINERO_UE.slice()
   r:['ES-JP','CL-US','MX-ES'],dyn:true,
   b:()=>{const rows=origSorted.map(o=>{const [c]=counts(o);return [o,(c.f||0)+(c.o||0),c.a||0,(c.e||0),c.v||0]}).sort((a,b)=>b[1]-a[1]||coll.compare(nm(a[0]),nm(b[0])));const mx=rows[0][1];
    return `<p>¿Con qué pasaporte de habla hispana se viaja más fácil? Hemos contado, para cada uno, a cuántos destinos se puede entrar <strong>sin tramitar nada antes</strong>: sin visado o con visado a la llegada.</p>
-<div class="note"><b>Datos orientativos</b>El cálculo sale de ${esc(DATASET)}. Los requisitos cambian: antes de viajar, comprueba siempre la ficha de tu ruta.</div>
+<div class="note"><b>Datos orientativos</b>El cálculo parte de ${esc(DATASET)}, que <strong>no es una fuente oficial</strong>, corregido con las rutas que ya hemos comprobado en webs oficiales. Antes de viajar, mira la ficha de tu ruta: ahí indicamos si está verificada.</div>
 <h2>La clasificación</h2><div class="rank">${rows.map(([o,n,a,e,v],i)=>`<a class="rk" href="#destinos-${o.toLowerCase()}"><span class="pos">${i+1}</span><span class="nm">${esc(nm(o))}</span><span class="barw"><i style="--w:${(n/mx*100).toFixed(1)}%"></i></span><b>${n}</b></a>`).join('')}</div>
 <p class="src">Número de destinos sin visado previo (incluye visado a la llegada). Toca un país para ver su lista completa.</p>
 <h2>Lo que muestran los datos</h2><p>Los pasaportes de <strong>${esc(nm(rows[0][0]))}</strong>, <strong>${esc(nm(rows[1][0]))}</strong> y <strong>${esc(nm(rows[2][0]))}</strong> encabezan la lista. En el otro extremo, <strong>${esc(nm(rows[rows.length-1][0]))}</strong> es el que menos destinos tiene sin trámite previo.</p>
@@ -488,7 +488,7 @@ ${DINERO_UE.slice()
 <h2>¿Y tu país no está?</h2><p>Busca tu ruta en el <a href="#inicio">buscador de Victyc</a>: te decimos qué trámite necesitas y te enlazamos a la web oficial.</p>`,
   s:[REG_SRC,['GOV.UK, lista de nacionalidades que necesitan visado (actualizada el 10/12/2026)','https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list'],JPSRC[0]]},
 
- {id:'checklist-antes-de-viajar',cat:'consejos',img:'hero',f:'2026-12-21',t:'Antes de viajar: la lista de comprobación de 10 puntos',
+ {id:'checklist-antes-de-viajar',cat:'consejos',img:'hero',f:'2026-12-21',u:'2026-12-27',t:'Antes de viajar: la lista de comprobación de 10 puntos',
   d:'Pasaporte, autorizaciones, seguro, copias y teléfonos de emergencia. Repásala dos semanas antes de salir.',
   r:['ES-US','MX-ES','CO-ES'],
   b:`<p>La mayoría de problemas en la frontera se evitan con una revisión tranquila unas semanas antes. Esta es la nuestra. Puedes ir marcando cada punto.</p>
@@ -506,9 +506,9 @@ ${DINERO_UE.slice()
 <li><label><input type="checkbox"> <span><strong>Días de estancia.</strong> Si vuelves a Europa este año, cuenta los días con la <a href="#calculadora-schengen">calculadora Schengen</a>.</span></label></li>
 </ol>
 <p>¿Algo sale mal en el viaje? Ten a mano nuestra guía sobre <a href="#blog-perder-pasaporte-extranjero">qué hacer si pierdes el pasaporte</a>.</p>`,
-  s:[]},
+  s:[['Tu Europa: documentos para entrar en la UE','https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_es.htm'],['Comisión Europea: solicitar un visado Schengen','https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en'],['GOV.UK: cuándo necesitas una ETA','https://www.gov.uk/eta/when-need-eta']]},
 
- {id:'glosario-viajero',cat:'consejos',img:'pt',f:'2026-12-21',t:'Diccionario del viajero: 12 palabras que conviene entender',
+ {id:'glosario-viajero',cat:'consejos',img:'pt',f:'2026-12-21',u:'2026-12-27',t:'Diccionario del viajero: 12 palabras que conviene entender',
   d:'Visado, exención, e-Visa, tránsito, apostilla… Qué significa cada término sin lenguaje de ventanilla.',
   r:['MX-US','ES-CN','AR-AU'],
   b:`<p>Los trámites de viaje tienen su propio idioma. Aquí lo traducimos. Toca cada palabra para ver su significado.</p>
@@ -526,7 +526,7 @@ ${[['Visado','Permiso que da un país para entrar en su territorio. Se pide ante
 ['Apostilla','Sello que reconoce un documento público de un país en otro país del Convenio de La Haya. Se usa en trámites de residencia, estudios o matrimonio, no para turismo.']]
  .map(([k,v])=>`<details class="acc2"><summary>${k}</summary><p>${v}</p></details>`).join('')}
 <p>Si quieres saber cuál de estos trámites necesitas tú, <a href="#inicio">consulta tu ruta</a>.</p>`,
-  s:[]}
+  s:[['Comisión Europea: espacio Schengen','https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en'],['Comisión Europea: solicitar un visado Schengen','https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en'],['GOV.UK: cuándo necesitas una ETA','https://www.gov.uk/eta/when-need-eta'],['Conferencia de La Haya: apostilla','https://www.hcch.net/en/instruments/conventions/specialised-sections/apostille']]}
 ];
 const BP=Object.fromEntries(POSTS.map(p=>[p.id,p]));
 const bBody=p=>typeof p.b==='function'?p.b():p.b;

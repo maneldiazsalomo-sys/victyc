@@ -255,7 +255,7 @@ ${alts.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${ORIGIN}${u
 <meta property="og:url" content="${url}"><meta property="og:image" content="${ORIGIN}${BASE}img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,100,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..600&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@90,800&text=victyc&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="${BASE}img/favicon.svg"><link rel="apple-touch-icon" href="${BASE}img/apple-touch-icon.png">
 <link rel="preload" as="image" href="${BASE}img/${img}.jpg">
 <link rel="stylesheet" href="${BASE}assets/style.css?v=${V.base}"><link rel="stylesheet" href="${BASE}assets/intl.css?v=${V.css}">

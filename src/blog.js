@@ -387,10 +387,11 @@ ${DINERO_UE.slice()
 <details class="acc2"><summary>¿Esto afecta a los ciudadanos de la UE?</summary><p>No. Estas dos condiciones son para nacionales de países de fuera de la UE.</p></details>`,
   s:[['Tu Europa, documentos de viaje para ciudadanos de fuera de la UE','https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_es.htm']]},
 
- {id:'seguro-viaje-schengen',cat:'documentos',img:'it',f:'2026-12-21',t:'Seguro médico para el visado Schengen: 30.000 euros y qué debe cubrir',
+ {id:'seguro-viaje-schengen',cat:'documentos',img:'it',f:'2026-12-21',t:'Seguro médico para el visado Schengen: cobertura mínima de 30.000 euros',
   d:'Si necesitas visado para Europa, el seguro de viaje es obligatorio. Esto es lo que tiene que incluir.',
   r:['BO-ES','EC-ES','DO-ES','CU-ES'],
   b:`<p>Para pedir un <strong>visado Schengen</strong> de corta duración tienes que presentar un seguro médico de viaje. Es un requisito común a todos los países de Schengen.</p>
+<div class="note"><b>En resumen</b>La cobertura médica mínima exigida es de <strong>30.000 euros</strong>, válida en todo Schengen y durante toda la estancia. Es la misma para cualquier nacionalidad y país de residencia.</div>
 <h2>Quién lo necesita</h2><p>Entre los países hispanohablantes, necesitan visado Schengen los ciudadanos de ${latamSet(VISA_SCH).map(c=>esc(nm(c))).join(', ')}. El resto de América Latina entra sin visado, aunque llevar seguro sigue siendo muy recomendable.</p>
 <h2>Las condiciones del seguro</h2><ul><li>Cobertura mínima de <strong>30.000 euros</strong>.</li><li>Debe cubrir la <strong>repatriación por motivos médicos</strong>, la atención médica urgente, la hospitalización de urgencia y el fallecimiento.</li><li>Tiene que ser válido en <strong>todos los países de Schengen</strong> y durante <strong>toda la estancia</strong>.</li><li>Se recomienda contratarlo en tu país de residencia, pero las reclamaciones deben poder cobrarse en Europa.</li></ul>
 <h2>Si pides un visado de varias entradas</h2><p>El seguro tiene que cubrir el primer viaje. Al pedirlo firmas una declaración de que contratarás seguro para los siguientes.</p>

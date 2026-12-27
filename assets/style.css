@@ -1042,3 +1042,5 @@ nav.main>a,nav.main .dd>a{font-size:17px;color:#1d1d1f}
 .pvf .field{margin-bottom:14px}.pvf .pvr{grid-column:1/-1;margin:4px 0 0;font-weight:600}.pvf .pvr.ok{color:#1a7f37}.pvf .pvr.no{color:var(--red)}
 @media(max-width:480px){.pvf{padding:16px;gap:0 10px}.pvf input{padding:10px 6px;font-size:14px}}
 .post details.acc2+p{margin-top:20px}
+
+.post .tbl+p{margin-top:18px}

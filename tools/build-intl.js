@@ -100,7 +100,6 @@ const holafly = (l) => 'https://holafly.sjv.io/c/8494140/2006335/24764?u=' + enc
 const AFF = [
   ['Airalo', 'https://airalo.tpx.lu/V6V9t72v'],
   ['Saily', 'https://saily.tpx.lu/HxCxPGOo'],
-  ['Simbye', 'https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3195661&ued=https%3A%2F%2Fsimbye.com%2F'],
   ['JamboSim', 'https://connect.jambosim.com/c/?si=21847&li=1920005&wi=463714&ws=&dl='],
 ];
 

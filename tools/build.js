@@ -17,6 +17,35 @@ const ORIGIN = OLD(process.argv[3]) ? 'https://victyc.com' : process.argv[3];
 const read = f => fs.readFileSync(path.join(SRC, f), 'utf8');
 const attr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+// Quita los cuerpos «b:`…`» de guías y artículos. Recorre la plantilla respetando los ${…} anidados.
+function noBodies(code) {
+  const end = i => {  // i apunta justo después de la comilla invertida inicial
+    for (; i < code.length; i++) {
+      if (code[i] === '\\') i++;
+      else if (code[i] === '`') return i + 1;
+      else if (code[i] === '$' && code[i + 1] === '{') {
+        let depth = 1;
+        for (i += 2; depth; i++) {
+          const c = code[i];
+          if (c === '`') i = end(i + 1) - 1;
+          else if (c === "'" || c === '"') { for (i++; code[i] !== c; i++) if (code[i] === '\\') i++; }
+          else if (c === '{') depth++;
+          else if (c === '}') depth--;
+        }
+        i--;
+      }
+    }
+    throw new Error('Plantilla sin cerrar al quitar los cuerpos');
+  };
+  let out = '', last = 0;
+  for (const m of code.matchAll(/^ {2}b:`/gm)) {
+    if (m.index < last) continue;
+    out += code.slice(last, m.index) + "  b:''";
+    last = end(m.index + m[0].length);
+  }
+  return out + code.slice(last);
+}
+
 function writeAssets() {
   const dir = path.join(ROOT, 'assets');
   fs.mkdirSync(dir, { recursive: true });
@@ -33,6 +62,8 @@ function writeAssets() {
   const menuLv = `window.VICTYC_LARGAS_C=${JSON.stringify(Object.keys(JSON.parse(read('largas.json'))))};\n`;
   fs.writeFileSync(path.join(dir, 'app-b.js'), [D, V, L, W].map(data).join('') + code);
   fs.writeFileSync(path.join(dir, 'app-c.js'), [D, V, W].map(data).join('') + menuLv + code);
+  // El más ligero, para las fichas: además, sin el texto de las guías y los artículos (solo hacen falta títulos y resúmenes).
+  fs.writeFileSync(path.join(dir, 'app-d.js'), [D, V, W].map(data).join('') + menuLv + noBodies(code));
   return path.join(dir, 'app.js');
 }
 
@@ -80,7 +111,7 @@ function lastChange(file) {
   const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {}, now = {};
   const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
   const fn = (url, main) => {
-    const text = main.replace(/<aside class="side">[\s\S]*?<\/aside>/g, ' ').replace(/<p class="eyebrow">Sigue explorando[\s\S]*$/, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const text = main.replace(/<aside class="side">[\s\S]*?<\/aside>/g, ' ').replace(/<div class="bpass"[\s\S]*?<\/section>/, ' ').replace(/<p class="eyebrow">Sigue explorando[\s\S]*$/, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     const h = crypto.createHash('md5').update(text).digest('hex').slice(0, 10);
     now[url] = old[url] && old[url][0] === h ? old[url] : [h, today];
     return now[url][1];
@@ -89,8 +120,9 @@ function lastChange(file) {
   return fn;
 }
 
-function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
+function page(tpl, { h, title, desc, url, main, noindex, date, pub, pre }) {
   return tpl
+    .replace('{{PRE}}', pre ? ` data-pre="${pre}"` : '')
     .replace('{{ROBOTS}}', noindex ? '\n<meta name="robots" content="noindex, follow">' : '')
     .replace('{{JSONLD}}', () => jsonld(h, title, url, main, date, pub, desc))
     .replaceAll('{{TITLE}}', attr(title))
@@ -107,7 +139,7 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
   const tpl = read('page.html').replace('assets/style.css', 'assets/style.css?v=' + ver('style.css')).replace('assets/app.js', 'assets/app.js?v=' + ver('app.js')).replace('assets/consent.js', 'assets/consent.js?v=' + ver('consent.js'));
 
   // Página auxiliar que carga la app sin pintarla, para generar cada vista.
-  const shell = tpl.replace('{{MAIN}}', '')
+  const shell = tpl.replace('{{MAIN}}', '').replace('{{PRE}}', '')
     .replace(/<script>window\.VICTYC_BASE[^<]*<\/script>/, `<script>window.VICTYC_BASE=${JSON.stringify(BASE)};window.VICTYC_BUILD=true</script>`)
     .replace(/<script src="[^"]*app\.js[^"]*" defer><\/script>/, `<script src="file://${appFile}"></script>`);
   const tmp = path.join(ROOT, '.build.html');
@@ -139,7 +171,7 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
   {
     const full = {};
     for (let i = 0; i < hashes.length; i += 300) Object.assign(full, await p.evaluate(hs => Object.fromEntries(hs.map(h => [h, window.__V.viewFor(h)])), hashes.slice(i, i + 300)));
-    for (const v of ['app-c.js', 'app-b.js']) {
+    for (const v of ['app-d.js', 'app-c.js', 'app-b.js']) {
       const tmpv = path.join(ROOT, '.build-v.html');
       fs.writeFileSync(tmpv, fs.readFileSync(tmp, 'utf8').replace(`file://${appFile}`, 'file://' + path.join(ROOT, 'assets', v)));
       const pv = await browser.newPage();
@@ -171,7 +203,8 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
   for (let i = 0; i < hashes.length; i += 200) {
     const batch = await p.evaluate(hs => hs.map(h => {
       const [title, desc] = window.__V.meta(h);
-      return { h, path: window.__V.H2P(h), title, desc, main: window.__V.viewFor(h), date: window.__V.dateOf(h), pub: window.__V.pubOf(h) };
+      const main = window.__V.viewFor(h);
+      return { h, path: window.__V.H2P(h), title, desc, main, pre: window.__V.huella(main), date: window.__V.dateOf(h), pub: window.__V.pubOf(h) };
     }), hashes.slice(i, i + 200));
     for (const r of batch) {
       const rel = r.path.slice(BASE.length);

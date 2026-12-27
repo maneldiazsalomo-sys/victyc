@@ -554,6 +554,7 @@ PAIR['NI-US']={rev:'22/12/2026',name:'Visado B1/B2 con fianza',full:'Visado de v
  facts:[['185 $','Tasa de solicitud, no reembolsable'],['10.000 a 20.000 $','Fianza que pueden pedirte si te aprueban el visado']],
  notes:['Desde el 02/04/2026, Nicaragua está en la lista de países sujetos a fianza para el visado B1/B2. El importe (10.000, 15.000 o 20.000 dólares) se fija en la entrevista.','Paga la fianza solo si te lo indica el funcionario consular, y solo en Pay.gov, la web oficial de pagos.'],
  url:'https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html',urlName:'travel.state.gov',src:[US_FEES,US_BOND],guide:null};
+const ETIAS_PREV=['Comisión Europea, COM(2026) 682, nota 25: previsión de inicio del ETIAS (01/12/2026, en inglés)','https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A52026DC0682'];
 const ETIAS_SRC=['Comisión Europea, Asuntos de Interior: ETIAS','https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en'];
 
 /* Rutas verificadas el 22/12/2026.
@@ -1097,12 +1098,12 @@ const GUIDES=[
 <h2>Visado de varias entradas</h2><p>Si viajas a menudo, el consulado puede darte un visado de varias entradas: sirve para varios viajes mientras esté vigente, siempre sin pasar de 90 días en cualquier periodo de 180. Para contarlos usa la <a href="#calculadora-schengen">calculadora Schengen</a>.</p>
 <h2>Si te lo niegan</h2><p>Te entregan una carta con el motivo y puedes recurrir o volver a pedirlo. Lo tienes en <a href="#blog-visado-schengen-denegado">visado Schengen denegado</a>.</p>`,
   s:[["Comisión Europea, cómo solicitar un visado Schengen","https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en"],["Ministerio de Asuntos Exteriores de España, visados Schengen","https://exteriores.gob.es/Embajadas/islamabad/en/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx"],["Tu Europa, documentos de viaje para ciudadanos de fuera de la UE","https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_es.htm"],["Comisión Europea, subida de la tasa del visado Schengen (13/06/2024)","https://home-affairs.ec.europa.eu/news/schengen-visa-fee-increased-11-june-2024-2024-06-13_en"]]},
- {id:'etias',rev:'23/12/2026',t:'ETIAS: todavía no se puede pedir y costará 20 euros',d:'La autorización para entrar en Europa sin visado aún no funciona. Esto es lo que sí es oficial.',r:['MX-ES','AR-ES','CO-FR'],
+ {id:'etias',rev:'27/12/2026',t:'ETIAS: todavía no se puede pedir y costará 20 euros',d:'La autorización para entrar en Europa sin visado aún no funciona. La Comisión Europea prevé que empiece en el segundo trimestre de 2027.',r:['MX-ES','AR-ES','CO-FR'],
   b:`<p>El ETIAS es la autorización de viaje que tendrán que pedir quienes entran sin visado en 30 países europeos. A día de hoy <strong>no está en funcionamiento</strong> y no se aceptan solicitudes.</p>
-<div class="note"><b>En resumen</b>Si viajas a Europa ahora, <strong>no necesitas ETIAS</strong> y no tienes que pagar nada. Cualquier web que hoy te lo venda no es oficial.</div>
+<div class="note"><b>En resumen</b>Si viajas a Europa ahora, <strong>no necesitas ETIAS</strong> y no tienes que pagar nada. La Comisión Europea prevé que empiece en el <strong>segundo trimestre de 2027</strong>, pero no hay un día confirmado. Cualquier web que hoy te lo venda no es oficial.</div>
 <h2>Qué se sabe y qué no</h2><div class="tblw"><table class="tbl"><thead><tr><th>Pregunta</th><th>Respuesta oficial</th></tr></thead><tbody>
 <tr><td>¿Se puede pedir ya?</td><td><strong>No.</strong> No se recogen solicitudes</td></tr>
-<tr><td>¿Cuándo empieza?</td><td>Sin fecha. La Unión Europea la anunciará varios meses antes</td></tr>
+<tr><td>¿Cuándo empieza?</td><td><strong>Previsto para el segundo trimestre de 2027</strong> (de abril a junio). Es una previsión: el día exacto no está confirmado y la Unión Europea lo anunciará varios meses antes</td></tr>
 <tr><td>¿Cuánto costará?</td><td><strong>20 euros</strong>, en lugar de los 7 previstos al principio</td></tr>
 <tr><td>¿Dónde se pedirá?</td><td>En una web y una aplicación oficiales</td></tr>
 <tr><td>¿Para qué estancias?</td><td>Cortas: hasta 90 días en cualquier periodo de 180</td></tr>
@@ -1113,7 +1114,7 @@ const GUIDES=[
 <details class="acc2"><summary>He pagado un ETIAS en una web. ¿Me sirve?</summary><p>No. El sistema no acepta solicitudes, así que nadie puede tramitarlo todavía. <a href="#guia-webs-oficiales">Cómo distinguir la web oficial</a>.</p></details>
 <details class="acc2"><summary>¿El ETIAS será un visado?</summary><p>No. Es una autorización para quienes ya pueden entrar sin visado. No cambia el máximo de 90 días.</p></details>
 <details class="acc2"><summary>Tengo pasaporte español y también de otro país. ¿Lo necesitaré?</summary><p>Los ciudadanos de la UE no lo necesitan. Viaja con tu pasaporte español.</p></details>`,
-  s:[ETIAS_SRC]},
+  s:[ETIAS_SRC,ETIAS_PREV]},
  {id:'china-sin-visado',rev:'23/12/2026',t:'China amplía hasta 2028 la entrada sin visado para españoles',d:'Hasta 30 días sin visado para turismo, negocios y visitas. También para argentinos, chilenos, peruanos y uruguayos.',r:['ES-CN','AR-CN','CL-CN','PE-CN','UY-CN'],
   b:`<p>China ha prorrogado hasta el <strong>31 de diciembre de 2028</strong> la exención unilateral de visado para los ciudadanos españoles. Lo anunció el 1 de diciembre de 2026 y lo recoge el Consulado General de España en Pekín.</p>
 <div class="note"><b>En resumen</b>Con pasaporte ordinario de <strong>España, Argentina, Chile, Perú o Uruguay</strong> puedes estar hasta <strong>30 días</strong> sin pedir visado.</div>
@@ -1608,7 +1609,7 @@ ${DINERO_UE.slice()
 <h2>Cuánto cuesta y cuánto dura el registro</h2><div class="tblw"><table class="tbl"><tbody><tr><td>Precio</td><td><strong>Gratis</strong></td></tr><tr><td>Trámite previo</td><td>Ninguno: se hace en la frontera</td></tr><tr><td>Validez del registro</td><td><strong>3 años</strong></td></tr><tr><td>Menores de 12 años</td><td>Sin huellas, solo foto</td></tr></tbody></table></div>
 <h2>Cuánto tiempo guardan tus datos</h2><div class="tblw"><table class="tbl"><tbody><tr><td>Cada entrada y salida</td><td><strong>3 años</strong></td></tr><tr><td>Tu ficha personal</td><td><strong>3 años y 1 día</strong> desde la última salida</td></tr><tr><td>Si no consta tu salida</td><td><strong>5 años</strong> desde que se acabó tu estancia permitida</td></tr></tbody></table></div>
 <h2>En qué países funciona</h2><p>En los 29 de Schengen: Alemania, Austria, Bélgica, Bulgaria, Chequia, Croacia, Dinamarca, Eslovaquia, Eslovenia, España, Estonia, Finlandia, Francia, Grecia, Hungría, Islandia, Italia, Letonia, Liechtenstein, Lituania, Luxemburgo, Malta, Noruega, Países Bajos, Polonia, Portugal, Rumanía, Suecia y Suiza. <strong>No</strong> en Irlanda ni en Chipre.</p>
-<h2>EES no es ETIAS</h2><p>Son dos sistemas distintos. El EES ya funciona y no hay que pedir nada: se hace en la frontera. El <a href="#guia-etias">ETIAS</a> será una autorización previa que se pedirá por internet, pero todavía no está en marcha.</p>
+<h2>EES no es ETIAS</h2><p>Son dos sistemas distintos. El EES ya funciona y no hay que pedir nada: se hace en la frontera. El <a href="#guia-etias">ETIAS</a> será una autorización previa que se pedirá por internet, pero todavía no está en marcha. La Comisión Europea prevé que empiece en el segundo trimestre de 2027.</p>
 <h2>Consejo práctico</h2><p>Como el sistema calcula solo tus días de estancia, conviene llevar la cuenta de la <a href="#blog-regla-90-180">regla de 90 días en 180</a> antes de cada viaje.</p>
 <h2>Preguntas frecuentes</h2>
 <details class="acc2"><summary>¿Puedo negarme a dar las huellas o la foto?</summary><p>Puedes, pero entonces <strong>no te dejan entrar</strong>.</p></details>
@@ -1617,7 +1618,7 @@ ${DINERO_UE.slice()
 <details class="acc2"><summary>Una web me cobra por el EES. ¿Es normal?</summary><p>No. El registro es gratis y se hace en el control de fronteras. No tienes que pagar a nadie.</p></details>
 <details class="acc2"><summary>¿Qué pasa si me quedo más de 90 días?</summary><p>El sistema detecta solo a quien se pasa del tiempo permitido. Usa la <a href="#calculadora-schengen">calculadora Schengen</a> antes de reservar.</p></details>
 <details class="acc2"><summary>¿Qué más me pueden pedir al entrar?</summary><p>Alojamiento, billete de vuelta y <a href="#blog-dinero-para-entrar-en-europa">dinero para la estancia</a>. Revisa también <a href="#blog-pasaporte-validez-europa">la validez del pasaporte</a>.</p></details>`,
-  s:[['Comisión Europea, Sistema de Entradas y Salidas (EES)','https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en'],['Unión Europea, datos que guarda el EES','https://travel-europe.europa.eu/ees/data-held-by-ees'],['GOV.UK, países con EES (18/12/2026)','https://www.gov.uk/guidance/eu-entryexit-system'],['Frontex, aplicación Travel to Europe','https://www.frontex.europa.eu/what-we-do/etias-ees/travel-to-europe-app/'],['GOV.UK, requisitos de entrada en Francia: EES, menores y validez','https://www.gov.uk/foreign-travel-advice/france/entry-requirements'],['Comisión Europea, el EES empezó a funcionar el 12 de octubre de 2025','https://home-affairs.ec.europa.eu/news/new-entryexit-system-went-live-12-october-2025-10-13_en']]},
+  s:[ETIAS_PREV,['Comisión Europea, Sistema de Entradas y Salidas (EES)','https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en'],['Unión Europea, datos que guarda el EES','https://travel-europe.europa.eu/ees/data-held-by-ees'],['GOV.UK, países con EES (18/12/2026)','https://www.gov.uk/guidance/eu-entryexit-system'],['Frontex, aplicación Travel to Europe','https://www.frontex.europa.eu/what-we-do/etias-ees/travel-to-europe-app/'],['GOV.UK, requisitos de entrada en Francia: EES, menores y validez','https://www.gov.uk/foreign-travel-advice/france/entry-requirements'],['Comisión Europea, el EES empezó a funcionar el 12 de octubre de 2025','https://home-affairs.ec.europa.eu/news/new-entryexit-system-went-live-12-october-2025-10-13_en']]},
 
  {id:'pasaporte-validez-europa',cat:'documentos',img:'avion',f:'2026-12-21',u:'2026-12-26',t:'Validez del pasaporte para viajar a Europa: la regla de los 3 meses y los 10 años',
   d:'Cuánta vigencia debe tener tu pasaporte para entrar en el espacio Schengen: 3 meses tras la salida y expedido hace menos de 10 años. Con ejemplos.',
@@ -1703,7 +1704,7 @@ ${DINERO_UE.slice()
 <h2>Antes de salir de casa</h2><ul><li>Guarda una foto o copia del pasaporte en el correo o en la nube.</li><li>Apunta el teléfono y la dirección del consulado de tu país en el destino.</li><li>Lleva otro documento con foto y un par de fotos de carné: agilizan el trámite.</li><li>Revisa qué cubre tu seguro de viaje si pierdes documentos.</li></ul>`,
   s:[['Administración General del Estado, pasaportes perdidos o robados','https://administracion.gob.es/pag_Home/Tu-espacio-europeo/derechos-obligaciones/ciudadanos/viajes/documentos/pasaportes-perdidos.html'],['Real Decreto 116/2013, pasaporte provisional y salvoconducto (BOE)','https://boe.es/buscar/act.php?id=BOE-A-2013-2033'],['Embajada de México en Colombia, pasaportes de emergencia','https://embamex.sre.gob.mx/colombia/images/consulado/pasaportes/Pasaportes_de_Emergencia.pdf'],['Uruguay, pasaporte de emergencia','https://www.gub.uy/ministerio-relaciones-exteriores/consulado-general-rosario/tramites-servicios/pasaporte-emergencia']]},
 
- {id:'autorizaciones-electronicas',cat:'consejos',img:'gb',f:'2026-12-21',t:'ESTA, eTA, ETA y ETIAS: las cuatro autorizaciones, cara a cara',
+ {id:'autorizaciones-electronicas',cat:'consejos',img:'gb',f:'2026-12-21',u:'2026-12-27',t:'ESTA, eTA, ETA y ETIAS: las cuatro autorizaciones, cara a cara',
   d:'Qué es cada una, cuánto cuesta en la web oficial y qué pasa si no la tienes.',
   r:['ES-US','ES-CA','ES-GB','CL-US'],
   b:`<p>Cada vez más países piden una <strong>autorización electrónica</strong> a quien entra sin visado. No es un visado: se pide por internet, es más barata y suele resolverse en poco tiempo. Estas son las cuatro que más afectan a los viajeros hispanohablantes.</p>
@@ -1716,9 +1717,9 @@ ${DINERO_UE.slice()
 <h2>ESTA, Estados Unidos</h2><p>Vale <strong>dos años</strong> o hasta que caduque el pasaporte, con estancias de hasta 90 días. Lo necesitan los países del Programa de Exención de Visados, como España y Chile. Más detalles en <a href="#guia-esta-precio">nuestra guía del ESTA</a>.</p>
 <h2>eTA, Canadá</h2><p>Vale <strong>hasta cinco años</strong> o hasta que caduque el pasaporte. Solo hace falta si llegas en avión. <a href="#guia-canada-eta">Guía de la eTA</a>.</p>
 <h2>ETA, Reino Unido</h2><p>Permite visitas de hasta 6 meses. Desde el 25 de febrero de 2026, sin ETA aprobada <strong>no te dejan embarcar</strong>. También hace falta si haces escala y pasas el control de pasaportes. La necesitan, entre otros, los ciudadanos de España, ${UK_ETA.map(c=>esc(nm(c))).join(', ')}.</p>
-<h2>ETIAS, Europa</h2><p>Todavía no funciona. La tasa está fijada en 20 euros y la UE anunciará la fecha con meses de antelación. <a href="#guia-etias">Lo que sabemos del ETIAS</a>.</p>
+<h2>ETIAS, Europa</h2><p>Todavía no funciona. La tasa está fijada en 20 euros. La Comisión Europea prevé que empiece en el segundo trimestre de 2027, sin día confirmado. <a href="#guia-etias">Lo que sabemos del ETIAS</a>.</p>
 <h2>Lo que tienen en común</h2><ul><li>Van ligadas al <strong>número de pasaporte</strong>: si lo renuevas, pides otra.</li><li><strong>No garantizan la entrada</strong>: la decisión final es del agente de frontera.</li><li>Hay webs no oficiales que cobran varias veces el precio. <a href="#guia-webs-oficiales">Aprende a distinguirlas</a>.</li></ul>`,
-  s:[PROG.US.src[0],PROG.CA.src[0],['GOV.UK, Electronic travel authorisation (ETA)','https://www.gov.uk/eta'],ETIAS_SRC]},
+  s:[PROG.US.src[0],PROG.CA.src[0],['GOV.UK, Electronic travel authorisation (ETA)','https://www.gov.uk/eta'],ETIAS_SRC,ETIAS_PREV]},
 
  {id:'pasaportes-hispanohablantes',cat:'datos',img:'ar',f:'2026-12-21',t:'Qué pasaporte hispanohablante abre más puertas',
   d:'Comparamos los 20 pasaportes de habla hispana: a cuántos destinos entra cada uno sin visado previo.',
@@ -2324,7 +2325,7 @@ function route(o,d){
     ${EU.has(d)&&!EU.has(o)?aduana(d):''}
     ${d==='ES'?misBox(o):''}
     ${euMove?`<div class="note"><b>Libre circulación</b>Como ciudadano de la Unión Europea, viajas a este país con tu documento de identidad o pasaporte en vigor.</div>`:''}
-    ${etias?`<div class="note"><b>ETIAS, cuando llegue</b>Hoy no se puede pedir. Costará 20 € y la UE avisará de la fecha con meses de antelación. <a href="#guia-etias">Leer la guía</a></div>`:''}
+    ${etias?`<div class="note"><b>ETIAS, cuando llegue</b>Hoy no se puede pedir. Costará 20 €. La Comisión Europea prevé que empiece en el segundo trimestre de 2027, sin día confirmado. <a href="#guia-etias">Leer la guía</a></div>`:''}
     ${notes.length?`<h2 class="h2s">Lo que tienes que saber</h2><ul style="padding-left:1.2em">${notes.map(n=>`<li style="margin-bottom:10px">${esc(n)}</li>`).join('')}</ul>`:''}
     ${steps.length?`<h2 class="h2s">Paso a paso</h2>${stepCards(steps)}`:''}
     ${ver&&schIn?dineroBox(d):''}
@@ -2368,7 +2369,7 @@ function hubIntro(d,g){
  const p=[];
  if(SCH.has(d)){p.push(`${n} forma parte del espacio Schengen: las reglas de entrada son las mismas que en los otros ${SCH.size-1} países del área, y los días que pases en cualquiera de ellos cuentan juntos.`);
   if(free.length)p.push(`Con pasaporte de ${L(free)} entras por turismo <strong>sin visa</strong> hasta <strong>90 días en cualquier periodo de 180</strong>. Te pueden pedir en la frontera billete de vuelta, alojamiento y medios económicos.`);
-  if(free.length)p.push('La autorización ETIAS todavía no se pide: costará 20 € y la UE anunciará la fecha con meses de antelación. <a href="#guia-etias">Qué es ETIAS</a>.');
+  if(free.length)p.push('La autorización ETIAS todavía no se pide y costará 20 €. La Comisión Europea prevé que empiece en el segundo trimestre de 2027, sin día confirmado. <a href="#guia-etias">Qué es ETIAS</a>.');
   if(need.length)p.push(`Con pasaporte de ${L(need)} necesitas un <strong>visado Schengen</strong> (tipo C) antes de viajar: se pide en el consulado de ${n} con cita, cuesta 90 € y exige un seguro médico de al menos 30.000 €.`);
   if(d!=='ES')p.push('Los españoles viajan con DNI o pasaporte y sin límite de días, por la libre circulación de la Unión Europea.');}
  else{

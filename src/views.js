@@ -226,7 +226,7 @@ function route(o,d){
     ${EU.has(d)&&!EU.has(o)?aduana(d):''}
     ${d==='ES'?misBox(o):''}
     ${euMove?`<div class="note"><b>Libre circulación</b>Como ciudadano de la Unión Europea, viajas a este país con tu documento de identidad o pasaporte en vigor.</div>`:''}
-    ${etias?`<div class="note"><b>ETIAS, cuando llegue</b>Hoy no se puede pedir. Costará 20 € y la UE avisará de la fecha con meses de antelación. <a href="#guia-etias">Leer la guía</a></div>`:''}
+    ${etias?`<div class="note"><b>ETIAS, cuando llegue</b>Hoy no se puede pedir. Costará 20 €. La Comisión Europea prevé que empiece en el segundo trimestre de 2027, sin día confirmado. <a href="#guia-etias">Leer la guía</a></div>`:''}
     ${notes.length?`<h2 class="h2s">Lo que tienes que saber</h2><ul style="padding-left:1.2em">${notes.map(n=>`<li style="margin-bottom:10px">${esc(n)}</li>`).join('')}</ul>`:''}
     ${steps.length?`<h2 class="h2s">Paso a paso</h2>${stepCards(steps)}`:''}
     ${ver&&schIn?dineroBox(d):''}
@@ -270,7 +270,7 @@ function hubIntro(d,g){
  const p=[];
  if(SCH.has(d)){p.push(`${n} forma parte del espacio Schengen: las reglas de entrada son las mismas que en los otros ${SCH.size-1} países del área, y los días que pases en cualquiera de ellos cuentan juntos.`);
   if(free.length)p.push(`Con pasaporte de ${L(free)} entras por turismo <strong>sin visa</strong> hasta <strong>90 días en cualquier periodo de 180</strong>. Te pueden pedir en la frontera billete de vuelta, alojamiento y medios económicos.`);
-  if(free.length)p.push('La autorización ETIAS todavía no se pide: costará 20 € y la UE anunciará la fecha con meses de antelación. <a href="#guia-etias">Qué es ETIAS</a>.');
+  if(free.length)p.push('La autorización ETIAS todavía no se pide y costará 20 €. La Comisión Europea prevé que empiece en el segundo trimestre de 2027, sin día confirmado. <a href="#guia-etias">Qué es ETIAS</a>.');
   if(need.length)p.push(`Con pasaporte de ${L(need)} necesitas un <strong>visado Schengen</strong> (tipo C) antes de viajar: se pide en el consulado de ${n} con cita, cuesta 90 € y exige un seguro médico de al menos 30.000 €.`);
   if(d!=='ES')p.push('Los españoles viajan con DNI o pasaporte y sin límite de días, por la libre circulación de la Unión Europea.');}
  else{

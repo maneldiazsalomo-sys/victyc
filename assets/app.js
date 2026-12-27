@@ -1076,6 +1076,7 @@ const GUIDES=[
   b:`<p>La cita para la visa americana se agenda en un único sitio oficial, <a href="https://ais.usvisa-info.com/es-mx/niv" rel="noopener">ais.usvisa-info.com</a>, después de llenar el <a href="#guia-ds-160">DS-160</a> y pagar la tasa de <strong>185 dólares</strong>. Esta guía resume lo que responde ese sistema en su versión para México; el mismo sistema da las citas en Colombia y en otros países de América Latina, donde algunos detalles pueden cambiar.</p>
 <div class="note"><b>En resumen</b>Nadie consigue citas antes que tú: el Departamento de Estado dice que cualquier tercero que prometa un acceso más rápido <strong>está cometiendo un fraude</strong>. Las únicas vías para adelantar son la cita de emergencia y, donde exista, la cita prioritaria de pago.</div>
 <h2>Son dos citas, no una</h2><p>Primero la del <strong>CAS</strong> (huellas y foto) y después la de la <strong>Sección Consular</strong> (entrevista). La del CAS tiene que ser al menos un día antes. Los pasos completos y las direcciones están en las guías de <a href="#guia-visa-americana-mexico">México</a> y <a href="#guia-visa-americana-colombia">Colombia</a>.</p>
+<h2>¿Cuánto tarda la cita?</h2><p>Depende del consulado, y dentro de un mismo país cambia mucho. Mira los <a href="#espera-visa-americana">meses de espera en cada ciudad</a> antes de elegir dónde agendar.</p>
 <h2>Cómo adelantar la cita</h2>
 <details class="acc2" open><summary>Cita de emergencia (sin costo extra)</summary><p>El consulado puede adelantar la entrevista si hay una situación <strong>urgente e imprevista</strong>, como un funeral, una emergencia médica o el inicio del curso escolar. Primero reserva una cita normal; después pídela desde tu cuenta y adjunta una justificación que lo demuestre.</p></details>
 <details class="acc2"><summary>Cita prioritaria de pago (750 dólares)</summary><p>La norma que la creó es temporal y llega <strong>hasta el 31/12/2026</strong>: para 2027, comprueba si el sistema la sigue ofreciendo.</p><p>Para visas de turismo o negocios (categoría B). Cada solicitante paga <strong>750 USD</strong>, aparte de la tasa de 185, para agendar una cita dentro de los siguientes <strong>10 días laborables</strong>. El sistema avisa de que solo existe en ciertos países y solo aparece si hay citas disponibles y cumples los criterios. Se pide desde tu cuenta, en «Pedir Entrevista Urgente».</p><ul><li><strong>No garantiza la visa</strong>: solo da una fecha más temprana.</li><li>No es reembolsable ni transferible.</li><li>Se agenda <strong>una sola vez</strong>: no se puede reprogramar. Si la cancelas o no te presentas, pierdes los 750 dólares.</li><li>En un grupo o familia, paga cada persona; el sistema deja separar el grupo.</li><li>No sirve para renovaciones sin entrevista.</li></ul></details>
@@ -1147,7 +1148,7 @@ const GUIDES=[
 <h2>Quién puede pedir el ESTA</h2><p>Los ciudadanos de países del Programa de Exención de Visados que viajan por turismo o negocios. Entre los países hispanohablantes son <strong>España y Chile</strong>. El resto necesita <a href="#guia-cuanto-cuesta-visa-americana">visa, que cuesta 185 dólares</a>.</p><ul><li>Pasaporte <strong>electrónico, con chip</strong>. El provisional no sirve.</li><li>Pasaporte válido al menos <strong>6 meses</strong> después de tu salida de Estados Unidos, salvo que tu país tenga un acuerdo que lo evite.</li><li>Viaje de turismo, visita, tratamiento médico o negocios. Para estudiar con créditos o trabajar hace falta visado.</li></ul>
 <h2>Quién no puede usar el ESTA</h2><p>Aunque tengas pasaporte español o chileno, tienes que pedir visado si:</p><ul><li>Has estado en <strong>Cuba</strong> desde el <strong>12 de enero de 2021</strong>.</li><li>Has estado en Irán, Irak, Libia, Somalia, Sudán, Siria, Yemen o Corea del Norte desde el <strong>1 de marzo de 2011</strong>.</li><li>Tienes también la nacionalidad de <strong>Cuba</strong>, Corea del Norte, Irán, Irak, Sudán o Siria.</li></ul><p>Si viajas a Cuba con un ESTA ya aprobado, te lo revocan.</p>
 <h2>Cuánto dura y cuándo hay que pagar otro</h2><p>Vale <strong>dos años</strong>, o hasta que caduque el pasaporte si es antes, y sirve para varios viajes. Tienes que pedir uno nuevo, y pagarlo, si:</p><ul><li>Renuevas el pasaporte.</li><li>Cambias de nombre o de nacionalidad.</li><li>Cambia alguna de tus respuestas de sí o no del formulario.</li></ul>
-<h2>Dónde pedirlo sin pagar de más</h2><p>La única web oficial es <a href="https://esta.cbp.dhs.gov/">esta.cbp.dhs.gov</a>. Muchas webs con nombres parecidos cobran el ESTA a varias veces su precio. Si te piden más de 40,62 dólares, no estás en la web oficial.</p>
+<h2>Dónde pedirlo sin pagar de más</h2><p>La única web oficial es <a href="https://esta.cbp.dhs.gov/">esta.cbp.dhs.gov</a>. Muchas webs con nombres parecidos cobran el ESTA a varias veces su precio. Si te piden más de 40,62 dólares, no estás en la web oficial. ¿Dudas? <a href="#web-oficial">Pega aquí la dirección y te decimos si es oficial</a>.</p>
 <h2>Preguntas frecuentes</h2>
 <details class="acc2"><summary>¿Qué pasa si me deniegan el ESTA?</summary><p>Solo pierdes los 10,62 dólares de tramitación. Para viajar tienes que pedir un visado en la embajada o el consulado.</p></details>
 <details class="acc2"><summary>¿Necesito ESTA para una escala?</summary><p>Sí, también si solo cambias de avión. En la dirección de Estados Unidos escribe «In Transit» y tu destino final. Más casos en <a href="#blog-escala-visado-transito">la guía de escalas</a>.</p></details>
@@ -1882,7 +1883,7 @@ function postView(p){
  <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post"><p class="lead">${esc(p.d)}</p>
  ${hs.length>2?`<details class="toc"><summary>En este artículo</summary><ol>${hs.map((h,k)=>`<li><a href="#sec_${k+1}" data-toc>${esc(h)}</a></li>`).join('')}</ol></details>`:''}
  ${bodyA}${srcList(p.s)}<p class="src">Por la redacción de Victyc. Información orientativa: verifica siempre en la web oficial antes de viajar.</p></article>
- <aside class="side"><div class="box"><h3>Fichas relacionadas</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${p.r.map(k=>{const [o,d]=k.split('-');const t=st(REQ[o][d]);return `<a href="${pairLink(o,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(o))} → ${esc(nm(d))}</a>`}).join('')}</div></div><div class="box mini"><h3>Consultar una ruta</h3>${miniSearch(origin,dc)}</div></aside></div></section>
+ <aside class="side">${toolBox(TOOL_P[p.id])}<div class="box"><h3>Fichas relacionadas</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${p.r.map(k=>{const [o,d]=k.split('-');const t=st(REQ[o][d]);return `<a href="${pairLink(o,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(o))} → ${esc(nm(d))}</a>`}).join('')}</div></div><div class="box mini"><h3>Consultar una ruta</h3>${miniSearch(origin,dc)}</div></aside></div></section>
  <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Sigue leyendo.</h2><a class="arrow" href="#blog">Todo el blog ${arrow}</a></div><div class="ed"><div>${more.slice(0,2).map(bSide).join('')}</div><div>${more.slice(2).map(bSide).join('')}</div></div></div></section>`}
 
 /* Becas y visados de estudiante: /becas/, /becas/<id>/, /becas/para/<xx>/, /estudiar/ y /estudiar/<xx>/.
@@ -2401,6 +2402,7 @@ function route(o,d){
     ${steps.length?`<h2 class="h2s">Paso a paso</h2>${stepCards(steps)}`:''}
     ${ver&&schIn?dineroBox(d):''}
     ${ver===SCHV?svBox(o,d):''}
+    ${ver&&d==='US'&&s[1]==='v'?espBox(o):''}
     ${s[1]!=='n'&&s[1]!=='x'?viajeBox(o,d):''}
     ${shortVid(k)}
     <div style="margin-top:36px">
@@ -2413,6 +2415,7 @@ function route(o,d){
    <aside class="side">
     ${ver?`<a class="official dsk" href="${esc(ver.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(ver.urlName)}</small></span>${arrow}</a>`:`<div class="box"><h3>Dónde confirmarlo</h3><p style="font-size:15px;margin:0;color:var(--mute)">En la embajada o el consulado de ${esc(nm(d))} en ${esc(nm(o))}, y en las recomendaciones de viaje del Ministerio de Exteriores de ${esc(nm(o))}.</p></div>`}
     <div class="box mini"><h3>Consultar otra ruta</h3>${miniSearch(o,d)}</div>
+    ${toolBox(routeTools(o,d,s[1]))}
     ${rel.length?`<div class="box"><h3>Guías relacionadas</h3>${rel.map(g=>`<p style="margin:0 0 12px"><a class="arrow" style="border:0" href="#guia-${g.id}">${esc(g.t)}</a></p>`).join('')}</div>`:''}
    </aside>
   </div></section>
@@ -2476,6 +2479,7 @@ function hubView(d){
    <aside class="side">
     ${rel.length?`<div class="box"><h3>Guías relacionadas</h3>${rel.slice(0,6).map(x=>`<p style="margin:0 0 12px"><a class="arrow" style="border:0" href="#guia-${x.id}">${esc(x.t)}</a></p>`).join('')}</div>`:''}
     <div class="box mini"><h3>Consultar tu ruta</h3>${miniSearch(os.includes('MX')?'MX':os[0],d)}</div>
+    ${toolBox(d==='US'?['espera-visa-americana','web-oficial']:SCH.has(d)?['calculadora-schengen','varios-paises']:['web-oficial','varios-paises'])}
    </aside>
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap">
@@ -2762,12 +2766,28 @@ function drawDir(o){
 
 function guidesView(){return `<section class="phead"><img src="img/avion.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Guías</span></div><p class="eyebrow" style="color:#ffb3a8">Guías Victyc</p><h1>Lo que cambia en visados, explicado.</h1><p class="lead" style="color:#ffffffd0">Novedades sobre autorizaciones y tasas, siempre con su fuente oficial.</p></div></section>
  <section class="wrap band" style="padding-top:56px"><div class="gcards">${GUIDES.map(g=>`<a class="gcard rv" href="#guia-${g.id}"><div class="im"><img src="img/${GIMG[g.id]}.jpg" alt="" loading="lazy"></div><span class="meta">Guía · revisada el ${g.rev||REV}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></a>`).join('')}</div></section>`}
+/* Herramientas relacionadas: enlace en el lateral de guías, artículos, fichas y páginas por destino */
+const TOOLS={'espera-visa-americana':'Meses de espera para la cita de la visa','varios-paises':'¿Vas a varios países? Mira qué te pide cada uno','web-oficial':'¿Es oficial esta web? Compruébalo','calculadora-schengen':'Calcula tus días en Schengen'};
+const TOOL_P={
+ 'cita-visa-americana':['espera-visa-americana','web-oficial'],'cuanto-cuesta-visa-americana':['espera-visa-americana','web-oficial'],'visa-integrity-fee':['espera-visa-americana','web-oficial'],'ds-160':['espera-visa-americana','web-oficial'],
+ 'visa-americana-mexico':['espera-visa-americana','web-oficial'],'visa-americana-colombia':['espera-visa-americana','web-oficial'],'visa-americana-peru':['espera-visa-americana','web-oficial'],'visa-americana-ecuador':['espera-visa-americana','web-oficial'],
+ 'foto-visa-americana':['espera-visa-americana'],'esta-precio':['web-oficial','varios-paises'],'reino-unido-eta':['web-oficial','varios-paises'],'canada-eta':['web-oficial','varios-paises'],'eta-canada-mexico':['web-oficial','espera-visa-americana'],
+ 'etias':['calculadora-schengen','web-oficial'],'webs-oficiales':['web-oficial'],'china-sin-visado':['varios-paises'],'visado-schengen':['calculadora-schengen','varios-paises'],
+ 'autorizaciones-electronicas':['web-oficial','varios-paises'],'escala-visado-transito':['varios-paises'],'regla-90-180':['calculadora-schengen','varios-paises'],'ees-sistema-entradas-salidas':['calculadora-schengen'],
+ 'latinoamericanos-europa-uk-japon':['varios-paises'],'dinero-para-entrar-en-europa':['varios-paises'],'pasaporte-validez-europa':['varios-paises'],'paises-pasaporte-6-meses-validez':['varios-paises'],'paises-vacuna-fiebre-amarilla':['varios-paises'],'checklist-antes-de-viajar':['varios-paises','web-oficial']};
+const toolBox=l=>l&&l.length?`<div class="box"><h3>Herramientas gratis</h3>${l.map(x=>`<p style="margin:0 0 12px"><a class="arrow" style="border:0" href="#${x}">${esc(TOOLS[x])}</a></p>`).join('')}</div>`:'';
+const routeTools=(o,d,k)=>d==='US'&&ESP_C.includes(o)&&k==='v'?['espera-visa-americana','web-oficial']:k==='a'||k==='e'?['web-oficial','varios-paises']:SCH.has(d)&&!EU.has(o)?['calculadora-schengen','varios-paises']:['varios-paises'];
+/* Espera de la cita para la visa americana en los consulados de un país (mismos datos que la herramienta) */
+function espBox(o){
+ const l=ESP.rows.filter(r=>r[1]===o&&/^<?[0-9.]+$/.test(r[4]));if(!l.length)return '';
+ return `<h2 class="h2s">¿Cuánto tarda la cita en ${esc(nm(o))}?</h2><table class="tbl"><thead><tr><th>Consulado</th><th>Próxima cita de turismo (B1/B2)</th></tr></thead><tbody>${l.map(r=>`<tr><td>${esc(r[2])}</td><td><strong>${esc(espT(r[4]))}</strong></td></tr>`).join('')}</tbody></table><p class="src">Estimación del <a href="${ESP_URL}" rel="noopener">Departamento de Estado</a>, actualizada el ${esc(espF(ESP.rev))}. <a href="#espera-visa-americana">Ver todos los consulados</a>.</p>`}
+const ESP_G={'visa-americana-mexico':'MX','visa-americana-colombia':'CO','visa-americana-peru':'PE','visa-americana-ecuador':'EC'};
 function guideView(g){
  const US=/visa-americana|ds-160|esta-precio|visa-integrity/;const clu=US.test(g.id)?GUIDES.filter(x=>x!==g&&US.test(x.id)):[];
  const others=[...clu,...GUIDES.filter(x=>x!==g&&!clu.includes(x))].slice(0,4);const dc=g.r[0].split('-')[1];
  return `<section class="phead"><img src="img/${GIMG[g.id]}.jpg" alt="${esc(g.t)}"><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#guias">Guías</a></div><p class="eyebrow" style="color:#ffb3a8">Guía · revisada el ${g.rev||REV}</p><h1 style="font-size:clamp(36px,5vw,68px);max-width:20ch">${esc(g.t)}</h1></div></section>
- <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post"><p class="lead">${esc(g.d)}</p>${g.b}${srcList(g.s)}<p class="src">Información orientativa. Verifica siempre en la web oficial.</p></article>
- <aside class="side">${clu.length?`<div class="box"><h3>Todo sobre la visa americana</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${clu.map(x=>`<a href="#guia-${x.id}">${esc(x.t)}</a>`).join('')}</div></div>`:''}<div class="box"><h3>Fichas relacionadas</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${g.r.map(k=>{const [o,d]=k.split('-');const t=st(REQ[o][d]);return `<a href="${pairLink(o,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(o))} → ${esc(nm(d))}</a>`}).join('')}</div></div><div class="box mini"><h3>Consultar una ruta</h3>${miniSearch(origin,dc)}</div></aside></div></section>
+ <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post"><p class="lead">${esc(g.d)}</p>${g.b}${ESP_G[g.id]?espBox(ESP_G[g.id]):''}${srcList(g.s)}<p class="src">Información orientativa. Verifica siempre en la web oficial.</p></article>
+ <aside class="side">${toolBox(TOOL_P[g.id])}${clu.length?`<div class="box"><h3>Todo sobre la visa americana</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${clu.map(x=>`<a href="#guia-${x.id}">${esc(x.t)}</a>`).join('')}</div></div>`:''}<div class="box"><h3>Fichas relacionadas</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${g.r.map(k=>{const [o,d]=k.split('-');const t=st(REQ[o][d]);return `<a href="${pairLink(o,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(o))} → ${esc(nm(d))}</a>`}).join('')}</div></div><div class="box mini"><h3>Consultar una ruta</h3>${miniSearch(origin,dc)}</div></aside></div></section>
  <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Sigue leyendo.</h2><a class="arrow" href="#guias">Todas las guías ${arrow}</a></div><div class="ed"><div>${others.slice(0,2).map(sideStory).join('')}</div><div>${others.slice(2).map(sideStory).join('')}</div></div></div></section>`}
 
 function textView(kind){

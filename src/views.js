@@ -231,6 +231,7 @@ function route(o,d){
     ${steps.length?`<h2 class="h2s">Paso a paso</h2>${stepCards(steps)}`:''}
     ${ver&&schIn?dineroBox(d):''}
     ${ver===SCHV?svBox(o,d):''}
+    ${ver&&d==='US'&&s[1]==='v'?espBox(o):''}
     ${s[1]!=='n'&&s[1]!=='x'?viajeBox(o,d):''}
     ${shortVid(k)}
     <div style="margin-top:36px">
@@ -243,6 +244,7 @@ function route(o,d){
    <aside class="side">
     ${ver?`<a class="official dsk" href="${esc(ver.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(ver.urlName)}</small></span>${arrow}</a>`:`<div class="box"><h3>Dónde confirmarlo</h3><p style="font-size:15px;margin:0;color:var(--mute)">En la embajada o el consulado de ${esc(nm(d))} en ${esc(nm(o))}, y en las recomendaciones de viaje del Ministerio de Exteriores de ${esc(nm(o))}.</p></div>`}
     <div class="box mini"><h3>Consultar otra ruta</h3>${miniSearch(o,d)}</div>
+    ${toolBox(routeTools(o,d,s[1]))}
     ${rel.length?`<div class="box"><h3>Guías relacionadas</h3>${rel.map(g=>`<p style="margin:0 0 12px"><a class="arrow" style="border:0" href="#guia-${g.id}">${esc(g.t)}</a></p>`).join('')}</div>`:''}
    </aside>
   </div></section>
@@ -306,6 +308,7 @@ function hubView(d){
    <aside class="side">
     ${rel.length?`<div class="box"><h3>Guías relacionadas</h3>${rel.slice(0,6).map(x=>`<p style="margin:0 0 12px"><a class="arrow" style="border:0" href="#guia-${x.id}">${esc(x.t)}</a></p>`).join('')}</div>`:''}
     <div class="box mini"><h3>Consultar tu ruta</h3>${miniSearch(os.includes('MX')?'MX':os[0],d)}</div>
+    ${toolBox(d==='US'?['espera-visa-americana','web-oficial']:SCH.has(d)?['calculadora-schengen','varios-paises']:['web-oficial','varios-paises'])}
    </aside>
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap">
@@ -592,12 +595,28 @@ function drawDir(o){
 
 function guidesView(){return `<section class="phead"><img src="img/avion.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Guías</span></div><p class="eyebrow" style="color:#ffb3a8">Guías Victyc</p><h1>Lo que cambia en visados, explicado.</h1><p class="lead" style="color:#ffffffd0">Novedades sobre autorizaciones y tasas, siempre con su fuente oficial.</p></div></section>
  <section class="wrap band" style="padding-top:56px"><div class="gcards">${GUIDES.map(g=>`<a class="gcard rv" href="#guia-${g.id}"><div class="im"><img src="img/${GIMG[g.id]}.jpg" alt="" loading="lazy"></div><span class="meta">Guía · revisada el ${g.rev||REV}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></a>`).join('')}</div></section>`}
+/* Herramientas relacionadas: enlace en el lateral de guías, artículos, fichas y páginas por destino */
+const TOOLS={'espera-visa-americana':'Meses de espera para la cita de la visa','varios-paises':'¿Vas a varios países? Mira qué te pide cada uno','web-oficial':'¿Es oficial esta web? Compruébalo','calculadora-schengen':'Calcula tus días en Schengen'};
+const TOOL_P={
+ 'cita-visa-americana':['espera-visa-americana','web-oficial'],'cuanto-cuesta-visa-americana':['espera-visa-americana','web-oficial'],'visa-integrity-fee':['espera-visa-americana','web-oficial'],'ds-160':['espera-visa-americana','web-oficial'],
+ 'visa-americana-mexico':['espera-visa-americana','web-oficial'],'visa-americana-colombia':['espera-visa-americana','web-oficial'],'visa-americana-peru':['espera-visa-americana','web-oficial'],'visa-americana-ecuador':['espera-visa-americana','web-oficial'],
+ 'foto-visa-americana':['espera-visa-americana'],'esta-precio':['web-oficial','varios-paises'],'reino-unido-eta':['web-oficial','varios-paises'],'canada-eta':['web-oficial','varios-paises'],'eta-canada-mexico':['web-oficial','espera-visa-americana'],
+ 'etias':['calculadora-schengen','web-oficial'],'webs-oficiales':['web-oficial'],'china-sin-visado':['varios-paises'],'visado-schengen':['calculadora-schengen','varios-paises'],
+ 'autorizaciones-electronicas':['web-oficial','varios-paises'],'escala-visado-transito':['varios-paises'],'regla-90-180':['calculadora-schengen','varios-paises'],'ees-sistema-entradas-salidas':['calculadora-schengen'],
+ 'latinoamericanos-europa-uk-japon':['varios-paises'],'dinero-para-entrar-en-europa':['varios-paises'],'pasaporte-validez-europa':['varios-paises'],'paises-pasaporte-6-meses-validez':['varios-paises'],'paises-vacuna-fiebre-amarilla':['varios-paises'],'checklist-antes-de-viajar':['varios-paises','web-oficial']};
+const toolBox=l=>l&&l.length?`<div class="box"><h3>Herramientas gratis</h3>${l.map(x=>`<p style="margin:0 0 12px"><a class="arrow" style="border:0" href="#${x}">${esc(TOOLS[x])}</a></p>`).join('')}</div>`:'';
+const routeTools=(o,d,k)=>d==='US'&&ESP_C.includes(o)&&k==='v'?['espera-visa-americana','web-oficial']:k==='a'||k==='e'?['web-oficial','varios-paises']:SCH.has(d)&&!EU.has(o)?['calculadora-schengen','varios-paises']:['varios-paises'];
+/* Espera de la cita para la visa americana en los consulados de un país (mismos datos que la herramienta) */
+function espBox(o){
+ const l=ESP.rows.filter(r=>r[1]===o&&/^<?[0-9.]+$/.test(r[4]));if(!l.length)return '';
+ return `<h2 class="h2s">¿Cuánto tarda la cita en ${esc(nm(o))}?</h2><table class="tbl"><thead><tr><th>Consulado</th><th>Próxima cita de turismo (B1/B2)</th></tr></thead><tbody>${l.map(r=>`<tr><td>${esc(r[2])}</td><td><strong>${esc(espT(r[4]))}</strong></td></tr>`).join('')}</tbody></table><p class="src">Estimación del <a href="${ESP_URL}" rel="noopener">Departamento de Estado</a>, actualizada el ${esc(espF(ESP.rev))}. <a href="#espera-visa-americana">Ver todos los consulados</a>.</p>`}
+const ESP_G={'visa-americana-mexico':'MX','visa-americana-colombia':'CO','visa-americana-peru':'PE','visa-americana-ecuador':'EC'};
 function guideView(g){
  const US=/visa-americana|ds-160|esta-precio|visa-integrity/;const clu=US.test(g.id)?GUIDES.filter(x=>x!==g&&US.test(x.id)):[];
  const others=[...clu,...GUIDES.filter(x=>x!==g&&!clu.includes(x))].slice(0,4);const dc=g.r[0].split('-')[1];
  return `<section class="phead"><img src="img/${GIMG[g.id]}.jpg" alt="${esc(g.t)}"><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#guias">Guías</a></div><p class="eyebrow" style="color:#ffb3a8">Guía · revisada el ${g.rev||REV}</p><h1 style="font-size:clamp(36px,5vw,68px);max-width:20ch">${esc(g.t)}</h1></div></section>
- <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post"><p class="lead">${esc(g.d)}</p>${g.b}${srcList(g.s)}<p class="src">Información orientativa. Verifica siempre en la web oficial.</p></article>
- <aside class="side">${clu.length?`<div class="box"><h3>Todo sobre la visa americana</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${clu.map(x=>`<a href="#guia-${x.id}">${esc(x.t)}</a>`).join('')}</div></div>`:''}<div class="box"><h3>Fichas relacionadas</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${g.r.map(k=>{const [o,d]=k.split('-');const t=st(REQ[o][d]);return `<a href="${pairLink(o,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(o))} → ${esc(nm(d))}</a>`}).join('')}</div></div><div class="box mini"><h3>Consultar una ruta</h3>${miniSearch(origin,dc)}</div></aside></div></section>
+ <section class="wrap band" style="padding-top:56px"><div class="rgrid"><article class="post"><p class="lead">${esc(g.d)}</p>${g.b}${ESP_G[g.id]?espBox(ESP_G[g.id]):''}${srcList(g.s)}<p class="src">Información orientativa. Verifica siempre en la web oficial.</p></article>
+ <aside class="side">${toolBox(TOOL_P[g.id])}${clu.length?`<div class="box"><h3>Todo sobre la visa americana</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${clu.map(x=>`<a href="#guia-${x.id}">${esc(x.t)}</a>`).join('')}</div></div>`:''}<div class="box"><h3>Fichas relacionadas</h3><div class="links" style="grid-template-columns:minmax(0,1fr)">${g.r.map(k=>{const [o,d]=k.split('-');const t=st(REQ[o][d]);return `<a href="${pairLink(o,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(o))} → ${esc(nm(d))}</a>`}).join('')}</div></div><div class="box mini"><h3>Consultar una ruta</h3>${miniSearch(origin,dc)}</div></aside></div></section>
  <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Sigue leyendo.</h2><a class="arrow" href="#guias">Todas las guías ${arrow}</a></div><div class="ed"><div>${others.slice(0,2).map(sideStory).join('')}</div><div>${others.slice(2).map(sideStory).join('')}</div></div></div></section>`}
 
 function textView(kind){

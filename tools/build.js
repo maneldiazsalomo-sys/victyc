@@ -4,6 +4,7 @@
 //   origen: dominio para URLs canónicas y sitemap
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
@@ -73,6 +74,21 @@ function jsonld(h, title, url, main, date, pub, desc) {
 // Fichas sin verificar: visibles para el usuario, pero fuera del índice de Google y del sitemap hasta verificarlas.
 const indexable = (h, main) => !/^(ruta|viajar-a)-/.test(h) || main.includes('class="badge ok"');
 
+// Fecha del último cambio real del texto de cada página, para el lastmod del sitemap. Se guarda una huella del contenido
+// principal, sin la barra lateral ni los enlaces a otras páginas; si la huella no cambia, la fecha tampoco.
+function lastChange(file) {
+  const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {}, now = {};
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
+  const fn = (url, main) => {
+    const text = main.replace(/<aside class="side">[\s\S]*?<\/aside>/g, ' ').replace(/<p class="eyebrow">Sigue explorando[\s\S]*$/, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const h = crypto.createHash('md5').update(text).digest('hex').slice(0, 10);
+    now[url] = old[url] && old[url][0] === h ? old[url] : [h, today];
+    return now[url][1];
+  };
+  fn.save = () => fs.writeFileSync(file, '{\n' + Object.keys(now).sort().map(k => `${JSON.stringify(k)}:${JSON.stringify(now[k])}`).join(',\n') + '\n}\n');
+  return fn;
+}
+
 function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
   return tpl
     .replace('{{ROBOTS}}', noindex ? '\n<meta name="robots" content="noindex, follow">' : '')
@@ -87,7 +103,6 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
 
 (async () => {
   const appFile = writeAssets();
-  const crypto = require('crypto');
   const ver = f => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets', f))).digest('hex').slice(0, 8);
   const tpl = read('page.html').replace('assets/style.css', 'assets/style.css?v=' + ver('style.css')).replace('assets/app.js', 'assets/app.js?v=' + ver('app.js')).replace('assets/consent.js', 'assets/consent.js?v=' + ver('consent.js'));
 
@@ -145,9 +160,13 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
   // Cabecera y pie: enlaces reales en el HTML (antes eran «#ancla» y solo funcionaban con JavaScript).
   const chrome = [...new Set([...tpl.matchAll(/href="#([a-z0-9-]+)"/g)].map(m => m[1]))];
   const real = await p.evaluate(hs => Object.fromEntries(hs.map(h => [h, window.__V.H2P(h)])), chrome);
-  const tplOut = tpl.replace(/href="#([a-z0-9-]+)"/g, (_, h) => `href="${real[h]}"`);
+  // Las listas del pie las pinta el navegador: aquí van ya escritas para que los buscadores sigan esos enlaces desde cualquier página.
+  const lists = await p.evaluate(ids => Object.fromEntries(ids.map(id => [id, document.getElementById(id).innerHTML.replace(/href="#([a-z0-9-]+)"/g, (_, h) => `href="${window.__V.H2P(h)}"`)])), ['fOrig', 'fOrig2', 'fLv', 'fGuides']);
+  const tplOut = tpl.replace(/href="#([a-z0-9-]+)"/g, (_, h) => `href="${real[h]}"`)
+    .replace(/(<div id="(fOrig2?|fLv|fGuides)"[^>]*>)<\/div>/g, (_, tag, id) => tag + lists[id] + '</div>');
 
   const urls = [], modOf = {}, info = {};
+  const changed = lastChange(path.join(ROOT, 'tools', 'lastmod.json'));
   let hidden = 0;
   for (let i = 0; i < hashes.length; i += 200) {
     const batch = await p.evaluate(hs => hs.map(h => {
@@ -163,7 +182,7 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
       const html = page(tplOut, { ...r, url, noindex });
       fs.writeFileSync(path.join(dir, 'index.html'), pack[r.h] ? html.replace(/assets\/app\.js\?v=[0-9a-f]+/, `assets/${pack[r.h]}?v=${ver(pack[r.h])}`) : html);
       if (r.h === 'inicio') fs.writeFileSync(path.join(ROOT, '404.html'), page(tplOut, { ...r, url, noindex: true }).replace('<head>', '<head>\n<script>if(location.pathname.indexOf("/victyc/")===0)location.replace(location.pathname.slice(7)+location.search+location.hash)</script>'));
-      if (noindex) hidden++; else (urls.push(url), info[r.h] = { url, t: r.title.replace(/ \| Victyc$/, ''), d: r.desc }, r.date && (modOf[url] = r.date));
+      if (noindex) hidden++; else (urls.push(url), modOf[url] = changed(r.path, r.main), info[r.h] = { url, t: r.title.replace(/ \| Victyc$/, ''), d: r.desc }, r.date && (modOf[url] = r.date));
     }
   }
   // Widget para otras webs (/widget/): página ligera e independiente que se puede incrustar con un iframe.
@@ -213,9 +232,10 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
   }
   const tmp2 = tmp.replace('.build.html', '.build2.html'); fs.renameSync(tmp, tmp2);
 
-  // lastmod = fecha de la última revisión de datos (REV en logic.js), no la fecha de compilación. Artículos y guías llevan la suya.
+  // lastmod: día en que cambió de verdad el texto de la página (lastChange). Artículos y guías llevan su propia fecha; las páginas de otros idiomas, la de la última revisión de datos.
   const today = new Date();
   const lastmod = REV_ISO || `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  changed.save();
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     urls.map(u => `<url><loc>${u}</loc><lastmod>${modOf[u] || lastmod}</lastmod></url>`).join('\n') + '\n</urlset>\n');

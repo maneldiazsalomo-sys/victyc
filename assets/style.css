@@ -1067,3 +1067,8 @@ nav.main>a,nav.main .dd>a{font-size:17px;color:#1d1d1f}
 .wor.l-f{border-left-color:var(--st-f)}.wor.l-v{border-left-color:var(--red)}
 .wor b{display:block;font-size:clamp(26px,3vw,36px);font-weight:700;font-stretch:80%;line-height:1.1;margin:4px 0 8px}.wor p{margin:0;max-width:62ch}
 .dt.wotb tbody tr{cursor:default}
+/* Widget para otras webs */
+.wgx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:32px}
+@media(max-width:800px){.wgx{grid-template-columns:minmax(0,1fr)}}
+.wgh{font-size:20px;margin:0 0 12px}
+.wgc{display:block;width:100%;padding:14px;border:1px solid var(--line);background:var(--soft);font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);resize:vertical;margin-bottom:12px}

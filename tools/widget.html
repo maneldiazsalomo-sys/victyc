@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>¿Necesito visado? Requisitos de viaje | Victyc</title>
+<link rel="canonical" href="{{ORIGIN}}/herramientas/widget/">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d1d1f;background:#fff}
+.w{border:1px solid #d2d2d7;padding:16px 18px 12px;max-width:640px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.hd b{font-size:18px;letter-spacing:-.01em}
+.lg{display:flex;align-items:center;gap:6px;font-weight:700;color:#1d1d1f;text-decoration:none;font-size:14px}
+.lg svg{width:18px;height:18px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:12px;font-weight:600;color:#6e6e73}
+select{display:block;width:100%;margin-top:4px;min-height:42px;padding:8px 10px;border:1px solid #d2d2d7;border-radius:0;background:#fff;color:#1d1d1f;font:inherit}
+.r{margin-top:14px;padding:12px 14px;background:#f5f5f7;border-left:4px solid #8e8e93}
+.r.f-f{border-left-color:#1a7f37}.r.f-a,.r.f-e{border-left-color:#2f5fd0}.r.f-o{border-left-color:#c07a00}.r.f-v,.r.f-n{border-left-color:#d6382b}
+.r strong{display:block;font-size:19px;letter-spacing:-.01em}
+.r a{display:inline-block;margin-top:6px;color:#d6382b;font-weight:600;text-decoration:none}
+.r a:hover{text-decoration:underline}
+.ft{margin-top:10px;font-size:11.5px;color:#6e6e73}.ft a{color:inherit}
+@media(max-width:300px){.f{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+ <div class="hd"><b>¿Necesito visado?</b><a class="lg" href="{{ORIGIN}}/" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" fill="#d6382b"/><path d="M48 92H88L116 160L166 52H208L136 204H96Z" fill="#fff"/></svg>victyc</a></div>
+ <div class="f"><label>Tu pasaporte<select id="o"></select></label><label>Destino<select id="d"></select></label></div>
+ <div class="r" id="r" aria-live="polite"></div>
+ <p class="ft">Información orientativa. Confirma siempre en la web oficial antes de viajar. <a href="{{ORIGIN}}/" target="_blank" rel="noopener">Victyc</a></p>
+</div>
+<script src="data.js?v={{VER}}"></script>
+<script>
+(function(){var W=window.VICTYC_W,q={};location.search.slice(1).split('&').forEach(function(p){var k=p.split('=');q[k[0]]=decodeURIComponent(k[1]||'').toUpperCase()});
+var o=document.getElementById('o'),d=document.getElementById('d'),r=document.getElementById('r');
+function opts(el,list,sel){el.innerHTML=list.map(function(c){return '<option value="'+c+'"'+(c===sel?' selected':'')+'>'+W.n[c]+'</option>'}).join('')}
+var dl=W.d.slice().sort(function(a,b){return W.n[a].localeCompare(W.n[b],'es')});
+opts(o,W.o,W.o.indexOf(q.o)>=0?q.o:'MX');opts(d,dl,dl.indexOf(q.d)>=0?q.d:'ES');
+var L={f:'Sin visado',a:'Autorización electrónica de viaje',e:'Visado electrónico (e-Visa)',o:'Visado a la llegada',v:'Visado obligatorio',n:'Entrada no admitida',x:'Es tu propio país'};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(){var a=o.value,b=d.value,c=(W.r[a]||{})[b]||'',k=/^\d+$/.test(c)?'f':(L[c]?c:'x'),t=/^\d+$/.test(c)?'Sin visado hasta '+c+' días':L[k];
+ r.className='r f-'+k;r.innerHTML='<strong>'+esc(t)+'</strong>'+(a===b?'':'<a href="'+W.u+'/ruta/'+a.toLowerCase()+'-'+b.toLowerCase()+'/" target="_blank" rel="noopener">Pasos, precio oficial y web del gobierno en Victyc &rsaquo;</a>')}
+o.onchange=d.onchange=draw;draw()})();
+</script>
+</body>
+</html>

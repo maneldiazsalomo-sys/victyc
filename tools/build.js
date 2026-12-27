@@ -106,7 +106,7 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
   await p.waitForFunction(() => window.__V);
 
   const hashes = await p.evaluate(() => {
-    const V = window.__V, out = ['inicio', 'destinos', 'novedades', 'guias', 'herramientas', 'calculadora-schengen', 'comparar', 'espera-visa-americana', 'varios-paises', 'web-oficial', 'metodo', 'legal', 'afiliados', 'esim'];
+    const V = window.__V, out = ['inicio', 'destinos', 'novedades', 'guias', 'herramientas', 'calculadora-schengen', 'comparar', 'espera-visa-americana', 'varios-paises', 'web-oficial', 'widget', 'metodo', 'legal', 'afiliados', 'esim'];
     for (const o of V.ORIG) out.push('destinos-' + o.toLowerCase());
     for (const g of V.GUIDES) out.push('guia-' + g.id);
     out.push('working-holiday'); out.push(...V.WH); out.push('visados'); for (const c of V.LV_C) out.push('visados-' + c.toLowerCase());
@@ -165,6 +165,17 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
       if (r.h === 'inicio') fs.writeFileSync(path.join(ROOT, '404.html'), page(tplOut, { ...r, url, noindex: true }).replace('<head>', '<head>\n<script>if(location.pathname.indexOf("/victyc/")===0)location.replace(location.pathname.slice(7)+location.search+location.hash)</script>'));
       if (noindex) hidden++; else (urls.push(url), info[r.h] = { url, t: r.title.replace(/ \| Victyc$/, ''), d: r.desc }, r.date && (modOf[url] = r.date));
     }
+  }
+  // Widget para otras webs (/widget/): página ligera e independiente que se puede incrustar con un iframe.
+  {
+    const w = await p.evaluate(() => window.__V.widget());
+    w.u = ORIGIN;
+    const dir = path.join(ROOT, 'widget');
+    fs.mkdirSync(dir, { recursive: true });
+    const js = `window.VICTYC_W=${JSON.stringify(w)};\n`;
+    fs.writeFileSync(path.join(dir, 'data.js'), js);
+    const v = crypto.createHash('sha1').update(js).digest('hex').slice(0, 8);
+    fs.writeFileSync(path.join(dir, 'index.html'), fs.readFileSync(path.join(__dirname, 'widget.html'), 'utf8').replaceAll('{{ORIGIN}}', ORIGIN).replace('{{VER}}', v));
   }
   await browser.close();
   // hreflang por país (es-MX, es-AR…): las páginas que existen una vez por nacionalidad se enlazan entre sí,

@@ -233,6 +233,11 @@ module.exports = function buildIntl({ ROOT, ORIGIN, BASE }) {
     const label = st => st.s === 'd' ? fill(t.days, { n: st.n }) : ({ f: t.fm, F: t.free, a: t.eta, e: t.evisa, o: t.voa, v: t.visa, n: t.noadm })[st.s];
     const others = ORIGINS.filter(c => !mine.includes(c)).sort((a, b) => coll.compare(name(a), name(b)));
     const passportList = [...mine, ...others];
+    // Otras páginas del mismo idioma: las 8 siguientes, en círculo, para que ninguna quede enlazada solo desde la portada del idioma.
+    const sib = o => {
+      const own = passportList.filter(c => pageLang(l, c) === l), i = own.indexOf(o), l8 = i < 0 ? [] : [...own.slice(i + 1), ...own.slice(0, i)].slice(0, 8);
+      return l8.length ? `<section class="band ix-tight"><div class="wrap"><h2 class="reveal">${esc(t.all_pp)}</h2><div class="ix-grid stag">${l8.map(c => `<a href="${U(pageLang(l, c), c)}"><i>${c}</i>${esc(name(c))}</a>`).join('')}</div></div></section>` : '';
+    };
 
     const head = ({ title, desc, url, alts, noindex, img }) => `<!DOCTYPE html>
 <html lang="${hl}">
@@ -367,6 +372,7 @@ ${esim}`;
   <p class="ix-small">${esc(fill(t.data_n, { d: REVISION }))}</p>
 </div></section>
 ${know(o)}
+${sib(o)}
 ${esim}
 <template id="esimT"><p class="ix-esr"><span>eSIM · ${esc(t.rec)}</span>${AFF.map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener">${n} →</a>`).join('')}</p>${tqTpl(l, t)}${fbTpl(l)}<p class="ix-esr"><small>${esc(t.aff_n)}</small></p></template>`;
       const dir = path.join(ROOT, l, o.toLowerCase());

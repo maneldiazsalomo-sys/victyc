@@ -209,6 +209,9 @@ function route(o,d){
  const steps=(pair&&pair.steps)||(ver===SCHV?STEPS.sv:0)||STEPS[s[1]]||[];const schIn=SCH.has(d)&&!EU.has(o);const rev=(ver&&ver.rev)||REV;
  const others=ORIG.filter(x=>x!==o&&x!==d);
  const more=Object.keys(IMG).filter(x=>x!==o&&x!==d).slice(0,10);
+ /* Destinos verificados siguientes en el orden alfabético: así cada ficha indexable recibe enlaces de otras del mismo pasaporte. */
+ const verD=DESTS.filter(x=>x!==o&&REQ[o][x]&&(x===d||isVer(o,x))),vi=verD.indexOf(d);
+ const next=verD.length>1?[...verD.slice(vi+1),...verD.slice(0,vi)].slice(0,12):[];
  const rel=GUIDES.filter(g=>g.r.includes(k)||(ver&&ver.guide===g.id)||(etias&&g.id==='etias'));
  const im=img(d);
  return `<section class="phead${im?'':' plain'}">${im?`<img class="par" data-k=".2" src="${im}" alt="${esc(nm(d))}">`:''}<div class="wrap">
@@ -252,6 +255,7 @@ function route(o,d){
   <section class="band" style="padding-top:0"><div class="wrap">
    <div class="sh"><div><p class="eyebrow">Sigue explorando</p><h2>Más destinos desde ${esc(nm(o))}.</h2></div><a class="arrow" href="#destinos-${o.toLowerCase()}">Ver los ${DESTS.length-1} ${arrow}</a></div>
    <div class="rail">${more.map(x=>`<a class="ph" href="${pairLink(o,x)}"><img src="${img(x)}" sizes="340px" alt="" loading="lazy"><h3>${esc(nm(x))}</h3>${label(o,x)}</a>`).join('')}</div>
+   <div class="links" style="margin-top:28px">${next.map(x=>{const t=st(REQ[o][x]);return `<a href="${pairLink(o,x)}"><i class="sq s-${t[1]}"></i>${esc(nm(x))}<em>${t[2]?t[2]+' días':short[t[1]]}</em></a>`}).join('')}</div>
    <div class="sh" style="margin-top:56px"><h3 style="font-size:28px;margin:0">Viajar a ${esc(nm(d))} desde otros países</h3>${HUB.includes(d)?`<a class="arrow" href="#viajar-a-${d.toLowerCase()}">¿Necesitas visa para ${esc(nm(d))}? Tabla completa ${arrow}</a>`:''}</div>
    <div class="links">${others.map(x=>{const t=st(REQ[x][d]);return `<a href="${pairLink(x,d)}"><i class="sq s-${t[1]}"></i>${esc(nm(x))}<em>${t[2]?t[2]+' días':short[t[1]]}</em></a>`}).join('')}</div>
   </div></section>`}

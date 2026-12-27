@@ -155,3 +155,9 @@
 .ix-form{margin-left:auto;margin-right:auto}
 .ix-form{text-align:left;box-shadow:0 0 0 2px var(--red)}
 @media(min-width:901px){.ix header .menu.ix-lm,.ix header .menu:has(.ix-lm){left:auto!important;right:0!important}}
+
+/* eSIM destacada */
+.ix-aff a.top{background:#d6382b;color:#fff;padding:28px 24px}
+.ix-aff a.top strong{font-size:30px}
+.ix-aff a.top:hover{background:#1d1d1f}
+.ix-esr a.top{background:#d6382b;color:#fff;padding:4px 12px}

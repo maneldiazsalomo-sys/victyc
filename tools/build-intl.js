@@ -94,6 +94,9 @@ function status(o, d, raw) {
 const GROUP = { f: 'free', F: 'free', d: 'free', a: 'auth', e: 'auth', o: 'voa', v: 'visa', n: 'visa' };
 const CLS = { f: 'f', F: 'f', d: 'f', a: 'a', e: 'e', o: 'o', v: 'v', n: 'n' };
 
+// Holafly (Impact, EUR) va primera y destacada; su web solo existe en estos idiomas, el resto va a la inglesa.
+const HF_L = new Set(['de', 'it', 'fr', 'pt', 'pl', 'nl', 'sv', 'no', 'da']);
+const holafly = (l) => 'https://holafly.sjv.io/c/8494140/2006335/24764?u=' + encodeURIComponent(`https://esim.holafly.com/${HF_L.has(l === 'nb' ? 'no' : l) ? (l === 'nb' ? 'no' : l) + '/' : ''}`);
 const AFF = [
   ['Airalo', 'https://airalo.tpx.lu/V6V9t72v'],
   ['Saily', 'https://saily.tpx.lu/HxCxPGOo'],
@@ -301,7 +304,7 @@ ${alts.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${ORIGIN}${u
 </form>${datalist}`;
     const esim = `<section class="band ix-esim" id="esim"><div class="wrap">
   <div class="ix-esim-in reveal"><div><div class="eyebrow">eSIM</div><h2>${esc(t.esim_h)}</h2><p class="lead">${esc(t.esim_p)}</p></div>
-  <div><p class="ix-rec">${esc(t.rec)}</p><div class="ix-aff">${AFF.map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener"><strong>${n}</strong><span>${esc(t.esim_b)} →</span></a>`).join('')}</div></div></div>
+  <div><p class="ix-rec">${esc(t.rec)}</p><div class="ix-aff"><a class="top" href="${holafly(l)}" target="_blank" rel="sponsored noopener"><strong>Holafly</strong><span>${esc(t.esim_b)} →</span></a>${AFF.map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener"><strong>${n}</strong><span>${esc(t.esim_b)} →</span></a>`).join('')}</div></div></div>
   <p class="ix-small">${esc(t.aff_n)}</p>
 </div></section>`;
 
@@ -374,7 +377,7 @@ ${esim}`;
 ${know(o)}
 ${sib(o)}
 ${esim}
-<template id="esimT"><p class="ix-esr"><span>eSIM · ${esc(t.rec)}</span>${AFF.map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener">${n} →</a>`).join('')}</p>${tqTpl(l, t)}${fbTpl(l)}<p class="ix-esr"><small>${esc(t.aff_n)}</small></p></template>`;
+<template id="esimT"><p class="ix-esr"><span>eSIM · ${esc(t.rec)}</span><a class="top" href="${holafly(l)}" target="_blank" rel="sponsored noopener">Holafly →</a>${AFF.map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener">${n} →</a>`).join('')}</p>${tqTpl(l, t)}${fbTpl(l)}<p class="ix-esr"><small>${esc(t.aff_n)}</small></p></template>`;
       const dir = path.join(ROOT, l, o.toLowerCase());
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, 'index.html'), head({ title: fill(t.ti_or, { c: nm }), desc: fill(t.d_or, { c: nm }), url, alts, noindex, img: im }) + header(o) + `\n<main id="app">${main}</main>\n` + footer(o) + scripts);

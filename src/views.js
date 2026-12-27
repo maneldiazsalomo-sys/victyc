@@ -199,6 +199,14 @@ const aduana=d=>`<details class="acc docs"><summary>Qué puedes llevar en la mal
 /* Respuesta directa a la pregunta que se busca en Google; solo en fichas verificadas */
 const QA_ANS={f:'No.',a:'No hace falta visado, pero sí una autorización electrónica antes de viajar.',e:'Sí.',o:'Sí.',v:'Sí.'};
 const qaLine=(o,d,s,ver,title)=>{if(!ver||!QA_ANS[s[1]])return '';const W=VW(o);const ans=ver===CAX?'Depende de cómo llegues y de tus visados anteriores.':QA_ANS[s[1]].replace('visado,',W+',');return `<p class="qa"><strong>¿Se necesita ${W} para viajar a ${esc(nm(d))} desde ${esc(nm(o))}?</strong> ${ans} ${esc(title)}.</p>`};
+const fxPlane='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 15.5v-2l-8-5V3.3a1.5 1.5 0 0 0-3 0v5.2l-8 5v2l8-2.5v5.3l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5v-5.3z"/></svg>';
+/* Pasaje de embarque en la cabecera de cada ficha. Va en el HTML, no se añade después, para que la página no salte al cargar. */
+function bpass(o,d,s){
+ const tag={f:'Sin visado',a:'Autorización online',e:'e-Visa',o:'Visado a la llegada',v:'Visado',n:'No admitida',x:'—'}[s[1]]||'';const tg=d==='CA'&&s[1]==='v'&&CAX_SET.has(o)?'Visado o eTA':tag;
+ return `<div class="bpass" aria-hidden="true"><div class="bp-c"><small>Desde</small><b>${esc(o)}</b><span>${esc(nm(o))}</span></div>
+ <div class="bp-line"><i class="bp-plane">${fxPlane}</i></div>
+ <div class="bp-c"><small>Hacia</small><b>${esc(d)}</b><span>${esc(nm(d))}</span></div>
+ <div class="bp-stub"><small>Requisito</small><b>${esc(tg)}</b></div></div>`}
 function route(o,d){
  const code=REQ[o]&&REQ[o][d];const s=st(code);const k=o+'-'+d;
  const pair=PAIR[k];const prog=getProg(o,d,s,code);
@@ -220,6 +228,7 @@ function route(o,d){
    <div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#destinos-${o.toLowerCase()}">Desde ${esc(nm(o))}</a>/<span>${esc(nm(d))}</span></div>
    <p class="eyebrow" style="color:#ffb3a8">De ${esc(nm(o))} a</p><h1>${esc(nm(d))}</h1>
    <div class="verdict"><i class="sq s-${s[1]}"></i>${esc(title)}</div>
+   ${bpass(o,d,s)}
   </div></section>
   <section class="band" style="padding-top:56px"><div class="wrap rgrid">
    <div>
@@ -752,16 +761,19 @@ function meta(h){let m;const T=' | Victyc';const bm=becasMeta(h);if(bm)return bm
  const F={novedades:['Cambios en visados y tasas 2026 y 2027: qué es nuevo y desde cuándo','Los últimos cambios en visados, ESTA, ETA y requisitos de entrada, con fecha, nacionalidades afectadas y fuente oficial.'],esim:['eSIM para viajar: cuándo compensa y cómo elegirla','Qué es una eSIM, cuándo te ahorra dinero frente al roaming, cómo comprobar si tu móvil es compatible y comparativa de Airalo, Holafly y Saily.'],blog:['Blog de viajes y visados','Consejos, documentos, datos y novedades para viajeros hispanohablantes, siempre con su fuente oficial.'],destinos:['Directorio de destinos por pasaporte','Requisitos de entrada en cada país del mundo para viajeros hispanohablantes.'],guias:['Guías de visados y autorizaciones de viaje','Novedades sobre ESTA, ETA, eTA, ETIAS y visados, con fuentes oficiales.'],herramientas:['Herramientas gratuitas para viajeros','Calculadora Schengen 90/180, comparador de pasaportes y directorio de destinos.'],'calculadora-schengen':['Calculadora Schengen 90/180 días','Calcula cuántos días te quedan en el espacio Schengen según la regla de 90 días en 180.'],widget:['Widget gratis «¿Necesito visado?» para tu web o blog','Añade a tu blog o web de viajes un buscador de requisitos de entrada y visados para viajeros hispanohablantes. Gratis, sin registro y sin cookies.'],'web-oficial':['¿Es oficial esta web? Comprueba dónde pedir la ESTA, la ETA o el visado','Pega la dirección y mira si es la web del gobierno o un intermediario que cobra de más. Lista de webs oficiales de ESTA, ETA, eTA, K-ETA, ETIAS y visados.'],'varios-paises':['Viaje por varios países: qué visado necesitas en cada destino','Añade todos los países de tu viaje y mira qué te pide cada uno según tu pasaporte: sin visado, permiso online o visado. Con aviso de los días Schengen.'],'espera-visa-americana':['Cita para la visa americana: meses de espera por consulado','Cuánto tarda la cita de la visa americana en cada consulado de México, Colombia, Perú, Centroamérica, Sudamérica y España. Datos oficiales del Departamento de Estado.'],comparar:['Comparar pasaportes','Compara dos nacionalidades hispanohablantes y mira adónde entra cada una sin visado.'],metodo:['Cómo trabajamos','Fuentes oficiales, datos verificados y datos orientativos en Victyc.'],legal:['Aviso legal y privacidad','Aviso legal y política de privacidad de Victyc.'],afiliados:['Publicidad y afiliados','Cómo se financia Victyc y cómo marcamos los enlaces de afiliado.']};
  if(F[h])return [F[h][0]+T,F[h][1]];
  return ['Victyc · Requisitos de entrada y visados para viajeros hispanohablantes','Qué visado o autorización necesitas para viajar desde cualquier país hispanohablante: precios oficiales verificados, pasos y enlace a la web del gobierno.']}
+/* Huella del contenido: el build la escribe en <main data-pre>. Si coincide con lo que se iba a pintar, la página ya está hecha y no se repinta. */
+const huella=t=>{let a=5381;for(let i=0;i<t.length;i++)a=(a*33^t.charCodeAt(i))>>>0;return a.toString(36)};
 function render(){
  if(BASE&&location.hash.length>1&&/^#[a-z0-9-]+$/.test(location.hash)&&P2H(location.pathname)==='inicio'){location.replace(H2P(location.hash.slice(1)));return}
  const h=BASE?P2H(location.pathname):(location.hash.slice(1)||'inicio');
  const {html,view,after}=viewFor(h);const [t]=meta(h);document.title=t;
- const app=$('#app');app.className='view';app.innerHTML=fix(html);
+ const app=$('#app'),out=fix(html),hecha=app.dataset.pre===huella(out);delete app.dataset.pre;
+ if(!hecha){app.className='view';app.innerHTML=out}
  document.querySelectorAll('nav.main a[data-v]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===view));
  hdr.classList.remove('open');$('#burger').setAttribute('aria-expanded','false');closeMenus();
  bindPass();if(after)after();
  pars=[...document.querySelectorAll('.par')];
- window.scrollTo({top:0,behavior:'instant'});onScroll();
+ if(!hecha)window.scrollTo({top:0,behavior:'instant'});onScroll();
 }
 function closeMenus(except){document.querySelectorAll('.dd').forEach(d=>{if(d!==except){d.classList.remove('on');const b=d.querySelector('.ddt');if(b)b.setAttribute('aria-expanded','false')}})}
 
@@ -1033,5 +1045,5 @@ addEventListener('afterprint',()=>document.querySelectorAll('#app details[data-p
 if(BASE)document.querySelectorAll('header a[href^="#"],footer a[href^="#"]').forEach(a=>a.setAttribute('href',H2P(a.getAttribute('href').slice(1))));
 if(BASE)document.querySelectorAll('header img,footer img').forEach(i=>{const s=i.getAttribute('src');if(s&&s.startsWith('img/'))i.setAttribute('src',BASE+s)});
 if(!BASE)addEventListener('hashchange',render);
-window.__V={widget:()=>{const r={};for(const o of ORIG){r[o]={};for(const d of DESTS)if(d!==o&&REQ[o][d])r[o][d]=REQ[o][d]}const n={};for(const c of new Set([...ORIG,...DESTS]))n[c]=nm(c);return {o:[...ORIG].sort((a,b)=>coll.compare(nm(a),nm(b))),d:DESTS,n,r}},viewFor:h=>fix(viewFor(h).html),meta,H2P,ORIG,DESTS,GUIDES,HUB,dateOf:h=>{const g=h.startsWith('guia-')&&G[h.slice(5)];if(g)return (g.rev||REV).split('/').reverse().join('-');const b=h.startsWith('blog-')&&BP[h.slice(5)];return b?b.u||b.f:null},pubOf:h=>{const b=h.startsWith('blog-')&&BP[h.slice(5)];return b?b.f:null},LV_C,WH:WH_D.flatMap(c=>WH_O.filter(o=>lvEl(c,o)).map(o=>`wh-${o.toLowerCase()}-${c.toLowerCase()}`)),POSTS:POSTS.map(p=>({id:p.id,t:p.t,d:p.d,f:p.f,u:p.u,img:p.img})),BCATS,BECAS:BC_HASH()};
+window.__V={huella,widget:()=>{const r={};for(const o of ORIG){r[o]={};for(const d of DESTS)if(d!==o&&REQ[o][d])r[o][d]=REQ[o][d]}const n={};for(const c of new Set([...ORIG,...DESTS]))n[c]=nm(c);return {o:[...ORIG].sort((a,b)=>coll.compare(nm(a),nm(b))),d:DESTS,n,r}},viewFor:h=>fix(viewFor(h).html),meta,H2P,ORIG,DESTS,GUIDES,HUB,dateOf:h=>{const g=h.startsWith('guia-')&&G[h.slice(5)];if(g)return (g.rev||REV).split('/').reverse().join('-');const b=h.startsWith('blog-')&&BP[h.slice(5)];return b?b.u||b.f:null},pubOf:h=>{const b=h.startsWith('blog-')&&BP[h.slice(5)];return b?b.f:null},LV_C,WH:WH_D.flatMap(c=>WH_O.filter(o=>lvEl(c,o)).map(o=>`wh-${o.toLowerCase()}-${c.toLowerCase()}`)),POSTS:POSTS.map(p=>({id:p.id,t:p.t,d:p.d,f:p.f,u:p.u,img:p.img})),BCATS,BECAS:BC_HASH()};
 if(!window.VICTYC_BUILD)render();

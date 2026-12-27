@@ -1,22 +1,9 @@
-/* Victyc · capa interactiva: pasaje animado y lista de viaje en las fichas,
+/* Victyc · capa interactiva: lista de viaje en las fichas,
    calculadora de datos en la página de eSIM, cinta de rutas en el inicio
    y pequeños detalles de movimiento. Todo se añade después de pintar la vista. */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hl=h=>BASE?H2P(h):'#'+h;
 const curHash=()=>BASE?P2H(location.pathname):(location.hash.slice(1)||'inicio');
-const fxPlane='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 15.5v-2l-8-5V3.3a1.5 1.5 0 0 0-3 0v5.2l-8 5v2l8-2.5v5.3l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5v-5.3z"/></svg>';
-
-/* Pasaje de embarque en la cabecera de cada ficha */
-function boardingPass(o,d,s){
- const ph=document.querySelector('#app .phead .wrap');if(!ph||ph.querySelector('.bpass'))return;
- const tag={f:'Sin visado',a:'Autorización online',e:'e-Visa',o:'Visado a la llegada',v:'Visado',n:'No admitida',x:'—'}[s[1]]||'';const tg=d==='CA'&&s[1]==='v'&&CAX_SET.has(o)?'Visado o eTA':tag;
- const el=document.createElement('div');el.className='bpass';el.setAttribute('aria-hidden','true');
- el.innerHTML=`<div class="bp-c"><small>Desde</small><b>${esc(o)}</b><span>${esc(nm(o))}</span></div>
- <div class="bp-line"><i class="bp-plane">${fxPlane}</i></div>
- <div class="bp-c"><small>Hacia</small><b>${esc(d)}</b><span>${esc(nm(d))}</span></div>
- <div class="bp-stub"><small>Requisito</small><b>${esc(tg)}</b></div>`;
- ph.appendChild(el);
-}
 
 /* Lista de viaje que se guarda en el navegador */
 function tripList(o,d,s,prog){
@@ -152,7 +139,7 @@ if(!window.VICTYC_BUILD)document.addEventListener('input',e=>{
 
 function enhance(){
  const h=curHash();let m;
- if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c);const susp=PAIR[o+'-'+d]&&PAIR[o+'-'+d].steps;boardingPass(o,d,s);if(!susp)tripList(o,d,s,getProg(o,d,s,c));if(!susp&&s[1]!=='n'&&s[1]!=='x')kitPill(o,d)}}
+ if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c);const susp=PAIR[o+'-'+d]&&PAIR[o+'-'+d].steps;if(!susp)tripList(o,d,s,getProg(o,d,s,c));if(!susp&&s[1]!=='n'&&s[1]!=='x')kitPill(o,d)}}
  if(h==='esim')esimCalc();
  kitInPost(h);const kp=document.querySelector('.kpill');if(kp&&!/^ruta-/.test(h))kp.remove();
  if(h==='inicio')routeTicker();

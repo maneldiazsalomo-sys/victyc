@@ -1505,16 +1505,17 @@ function bcYear(o){
  const m=+bcNow().slice(5,7);
  return `<div class="byr">${BC_MES.map((n,i)=>{const l=BC.filter(b=>b.cm===i+1&&bcOk(b,o));return `<div class="bym${i+1===m?' now':''}"><span>${n.slice(0,3)}</span><div>${l.map((b,j)=>`<a href="#beca-${b.id}" class="${b.d.some(d=>BC_EUR.has(d))?'eu':'mu'}" style="--j:${i+j}" data-t="${esc(b.n)}" aria-label="${esc(b.n)}"></a>`).join('')}</div><b class="num">${l.length||''}</b></div>`}).join('')}</div>`}
 
-/* Simulador Erasmus+: ayudas SEPIE 2026/27 por grupo de país */
-const ERA={350:'DE AT BE DK FI FR IE IS IT LI LU NO NL GB SE CH'.split(' '),300:'CZ CY SK SI EE GR LV MT PT'.split(' '),250:'BG HR HU LT PL MK RO RS TR'.split(' ')};
+/* Simulador Erasmus+: SEPIE fija un mínimo y un máximo por grupo de país; cada universidad elige la cifra */
+const ERA={350:'DE AT BE DK FI FR IE IS IT LI LU NO NL GB SE CH AD MC SM VA FO'.split(' '),300:'CZ CY SK SI EE GR LV MT PT'.split(' '),250:'BG HR HU LT PL MK RO RS TR'.split(' ')};
+const ERA_MAX={350:674,300:606,250:550};
 const eraOf=c=>+Object.keys(ERA).find(k=>ERA[k].includes(c));
 const eraSim=()=>`<div class="era" id="era"><div class="eraL">
  <label for="eraC">Me voy a<select id="eraC">${Object.values(ERA).flat().sort((a,b)=>coll.compare(nm(a),nm(b))).map(c=>`<option value="${c}"${c==='IT'?' selected':''}>${esc(nm(c))}</option>`).join('')}</select></label>
  <label for="eraM">Durante <b><span id="eraMo">9</span> meses</b><input type="range" id="eraM" min="2" max="12" value="9"></label>
  <label class="sw" for="eraX"><input type="checkbox" id="eraX"><i></i><span>Tuve beca del Ministerio o tengo menos oportunidades<small>+250 € al mes</small></span></label></div>
- <div class="eraR" aria-live="polite"><p>Tu ayuda Erasmus+</p><div class="eraT num"><b id="eraT">3.150</b> €</div><p id="eraP">350 € al mes</p><div class="eraB" id="eraB" aria-hidden="true">${Array(12).fill('<i></i>').join('')}</div></div></div>`;
+ <div class="eraR" aria-live="polite"><p>Tu ayuda Erasmus+, como mínimo</p><div class="eraT num"><b id="eraT">3.150</b> €</div><p id="eraP">Entre 350 y 674 € al mes. La cifra la fija tu universidad.</p><div class="eraB" id="eraB" aria-hidden="true">${Array(12).fill('<i></i>').join('')}</div></div></div>`;
 function eraCalc(){const c=$('#eraC');if(!c)return;const m=+$('#eraM').value,p=eraOf(c.value),x=$('#eraX').checked?250:0;
- $('#eraMo').textContent=m;$('#eraP').textContent=`${p+x} € al mes${x?` (${p} + 250)`:''}`;
+ $('#eraMo').textContent=m;$('#eraP').textContent=`Entre ${p+x} y ${ERA_MAX[p]+x} € al mes${x?', con los 250 € extra':''}. La cifra la fija tu universidad.`;
  const el=$('#eraT'),to=(p+x)*m,from=+el.dataset.v||0;el.dataset.v=to;const f=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.');
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)el.textContent=f(to);else{const t0=performance.now();const st=t=>{if(+el.dataset.v!==to)return;const k=Math.min(1,Math.max(0,(t-t0)/420));el.textContent=f(from+(to-from)*(1-(1-k)**3));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
  $('#eraB').querySelectorAll('i').forEach((b,i)=>{b.className=i<m?(x?'on x':'on'):'';b.style.height=i<m?`${(p+x)/6}%`:'8%'})}
@@ -1543,7 +1544,7 @@ function becasHub(){
  <section class="band" id="bcMatch"><div class="wrap bmt"><div><p class="eyebrow">Beca a beca</p><h2>Desliza y quédate con la tuya.</h2><p class="lead">A la derecha la guardas. A la izquierda, la siguiente.</p>
    <div class="bsaved" id="bcSaved"></div></div><div class="bdk" id="bcDeck" aria-label="Becas para deslizar"></div></div></section>
  <section class="band eub"><div class="wrap"><div class="sh rv"><div><p class="eyebrow">Unión Europea</p><h2>¿Cuánto te dan de Erasmus?</h2></div><p class="lead" style="max-width:34ch">Mueve los meses y mira la cifra.</p></div>${eraSim()}
-  <p class="src">Ayuda general para estudios, curso 2026/27, para universidades españolas. Tu comunidad o tu universidad pueden sumar más. Fuente: <a href="${BCM['erasmus-plus-estudios'].src2[1]}" rel="noopener">importes SEPIE publicados por la Universidad de Cádiz</a>.</p>
+  <p class="src">Ayuda para estudios de la convocatoria 2026, para universidades españolas. Desde Canarias son 786 € al mes. Tu comunidad o tu universidad pueden sumar más. Fuente: <a href="${BCM['erasmus-plus-estudios'].src2[1]}" rel="noopener">SEPIE, importes de la convocatoria 2026</a>.</p>
   <div class="eul">${['erasmus-mundus-joint-masters','erasmus-plus-estudios','erasmus-plus-icm','msca-doctoral-networks','becas-santander-erasmus','erasmus-plus-practicas'].map(i=>BCM[i]).map(b=>`<a class="rv" href="#beca-${b.id}"><b class="num">${esc(b.big[0])}</b><span>${esc(b.n.replace(/ – .*| \(EMJM\)/,''))}<small>${esc(b.o==='all'?'Cualquier nacionalidad':b.o.length===1?'Desde universidades españolas':'Desde Latinoamérica')}</small></span>${arrow}</a>`).join('')}</div></div></section>
  <section class="band" id="bcRes"><div class="wrap"><div class="sh"><div><p class="eyebrow">Todas las becas</p><h2 id="bcH">${bcTit(l)}</h2></div></div>
   <div class="bfl" role="group" aria-label="Destino">${BC_D.map(([k,t])=>`<button type="button" data-bz="${k}" aria-pressed="${k===bcF.z}">${t}</button>`).join('')}</div>

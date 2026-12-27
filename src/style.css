@@ -1050,3 +1050,12 @@ nav.main>a,nav.main .dd>a{font-size:17px;color:#1d1d1f}
 .espx b{font-size:clamp(30px,3.4vw,42px);font-weight:700;font-stretch:78%;line-height:1.05}
 .espx .when{font-size:14px;font-weight:600;margin-top:6px}
 .dt.esp tbody tr{cursor:default}.dt.esp .sq{margin-right:8px}
+/* Viaje por varios países */
+.rvt{grid-template-columns:minmax(0,260px) minmax(0,320px)}
+.rvchips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.rvc{cursor:pointer;gap:10px}.rvc span{font-size:20px;line-height:1;color:var(--mute)}.rvc:hover span{color:var(--red)}
+.rvclr{cursor:pointer;flex-direction:row;align-items:center}
+.rvsum{margin-top:30px}.rvsum .espx .col{border-top-width:4px}.rvsum .note{margin:8px 0 24px}
+.espx .col.l-a,.espx .col.l-e{border-top-color:var(--st-a)}.espx .col.l-v{border-top-color:var(--st-v)}
+.dt.rvtb tbody tr{cursor:default}.dt.rvtb .sq{margin-right:6px}
+.rvver{display:inline-block;margin-left:8px;padding:2px 7px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--st-f);border:1px solid currentColor;vertical-align:2px}

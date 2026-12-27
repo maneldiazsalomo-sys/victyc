@@ -1,0 +1,42 @@
+name: Espera de la cita de la visa americana
+on:
+  schedule:
+    - cron: '41 7 * * 1'   # cada lunes, 08:41 en Madrid (el Departamento de Estado actualiza una vez al mes)
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-y1wt2c]
+    paths: [.github/espera/**, .github/workflows/espera.yml]
+permissions:
+  contents: write
+concurrency: espera
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: run
+        run: node .github/espera/update.mjs
+      - name: Comprobar si cambia algo
+        id: diff
+        run: git diff --quiet src/espera.json && echo "dirty=0" >> $GITHUB_OUTPUT || echo "dirty=1" >> $GITHUB_OUTPUT
+      - name: Regenerar la web
+        if: steps.diff.outputs.dirty == '1' && github.ref == 'refs/heads/main'
+        run: |
+          npm i --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+          node tools/build.js
+      - name: Publicar
+        if: steps.diff.outputs.dirty == '1' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "victyc-espera"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Espera de la cita de la visa americana: datos oficiales $(date +%F)"
+          git pull --rebase -X theirs origin main || true
+          git push
+      - name: Ver resultado (rama de prueba)
+        if: github.ref != 'refs/heads/main'
+        run: git diff src/espera.json | head -80

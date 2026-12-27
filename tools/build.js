@@ -23,15 +23,15 @@ function writeAssets() {
   fs.writeFileSync(path.join(dir, 'consent.js'), read('consent.js'));
   const data = k => `window.VICTYC_${k[0]}=${read(k[1]).trim()};\n`;
   const code = `{\n${read('logic.js')}\n${read('blog.js')}\n${read('becas.js')}\n${read('cambios.js')}\n${read('views.js')}\n${read('fun.js')}\n}\n`;
-  const D = ['DATA', 'data.json'], V = ['VIAJE', 'viaje.json'], L = ['LARGAS', 'largas.json'], B = ['BECAS', 'becas.json'], E = ['ESTUDIAR', 'estudiar.json'];
-  const app = [D, V, L, B, E].map(data).join('') + code;
+  const D = ['DATA', 'data.json'], V = ['VIAJE', 'viaje.json'], L = ['LARGAS', 'largas.json'], B = ['BECAS', 'becas.json'], E = ['ESTUDIAR', 'estudiar.json'], W = ['ESPERA', 'espera.json'];
+  const app = [D, V, L, B, E, W].map(data).join('') + code;
   fs.writeFileSync(path.join(dir, 'app.js'), app);
   // Paquetes ligeros: el mismo código sin los datos que la página no usa (becas y estudios; visados de larga estancia).
   // El build decide qué paquete lleva cada página comparando lo que pinta cada uno con el completo.
   // Sin largas.json, el menú y el pie siguen necesitando la lista de países de «Vivir fuera».
   const menuLv = `window.VICTYC_LARGAS_C=${JSON.stringify(Object.keys(JSON.parse(read('largas.json'))))};\n`;
-  fs.writeFileSync(path.join(dir, 'app-b.js'), [D, V, L].map(data).join('') + code);
-  fs.writeFileSync(path.join(dir, 'app-c.js'), [D, V].map(data).join('') + menuLv + code);
+  fs.writeFileSync(path.join(dir, 'app-b.js'), [D, V, L, W].map(data).join('') + code);
+  fs.writeFileSync(path.join(dir, 'app-c.js'), [D, V, W].map(data).join('') + menuLv + code);
   return path.join(dir, 'app.js');
 }
 
@@ -98,7 +98,7 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub }) {
   await p.waitForFunction(() => window.__V);
 
   const hashes = await p.evaluate(() => {
-    const V = window.__V, out = ['inicio', 'destinos', 'novedades', 'guias', 'herramientas', 'calculadora-schengen', 'comparar', 'metodo', 'legal', 'afiliados', 'esim'];
+    const V = window.__V, out = ['inicio', 'destinos', 'novedades', 'guias', 'herramientas', 'calculadora-schengen', 'comparar', 'espera-visa-americana', 'metodo', 'legal', 'afiliados', 'esim'];
     for (const o of V.ORIG) out.push('destinos-' + o.toLowerCase());
     for (const g of V.GUIDES) out.push('guia-' + g.id);
     out.push('working-holiday'); out.push(...V.WH); out.push('visados'); for (const c of V.LV_C) out.push('visados-' + c.toLowerCase());

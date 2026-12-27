@@ -468,6 +468,39 @@ window.VICTYC_ESTUDIAR={
   "p": "Puedes pedir otro permiso temporal desde Chile en los 90 días antes de que caduque el tuyo, si cumples sus requisitos"
  }
 };
+window.VICTYC_ESPERA={"rev":"2026-12-18","read":"2026-12-27","rows":[
+["Ciudad Juarez","MX","Ciudad Juárez","NA","<0.5","<0.5"],
+["Guadalajara","MX","Guadalajara","7","3","<0.5"],
+["Hermosillo","MX","Hermosillo","NA","3","<0.5"],
+["Matamoros","MX","Matamoros","NA","2","<0.5"],
+["Merida","MX","Mérida","NA","2.5","1"],
+["Mexico City","MX","Ciudad de México","3","3.5","<0.5"],
+["Monterrey","MX","Monterrey","NA","3","<0.5"],
+["Nogales","MX","Nogales","NA","<0.5","<0.5"],
+["Nuevo Laredo","MX","Nuevo Laredo","NA","2","<0.5"],
+["Tijuana","MX","Tijuana","NA","<0.5","<0.5"],
+["Guatemala City","GT","Ciudad de Guatemala","1","1","<0.5"],
+["Managua","NI","Managua","NA","<0.5","<0.5"],
+["Panama City","PA","Ciudad de Panamá","NA","2","2"],
+["San Jose","CR","San José","7","7","<0.5"],
+["San Salvador","SV","San Salvador","NA","<0.5","<0.5"],
+["Tegucigalpa","HN","Tegucigalpa","1.5","<0.5","<0.5"],
+["Havana","CU","La Habana","NA","NA","NA"],
+["Santo Domingo","DO","Santo Domingo","3","2","<0.5"],
+["Asuncion","PY","Asunción","NA","<0.5","<0.5"],
+["Bogota","CO","Bogotá","7.5","5.5","<0.5"],
+["Buenos Aires","AR","Buenos Aires","NA","<0.5","<0.5"],
+["Caracas","VE","Caracas","NA","NA","NA"],
+["Guayaquil","EC","Guayaquil","NA","<0.5","<0.5"],
+["La Paz","BO","La Paz","NA","<0.5","<0.5"],
+["Lima","PE","Lima","7.5","8.5","<0.5"],
+["Montevideo","UY","Montevideo","NA","<0.5","<0.5"],
+["Quito","EC","Quito","NA","<0.5","<0.5"],
+["Santiago","CL","Santiago","NA","<0.5","<0.5"],
+["Madrid","ES","Madrid","NA","1","1"],
+["Barcelona","ES","Barcelona","NA","NA","NA"],
+["Malabo","GQ","Malabo","NA","<0.5","<0.5"]
+]};
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2107,7 +2140,7 @@ const H2P=h=>{let m;if(h==='inicio'||!h)return BASE;
  if(h==='estudiar')return `${BASE}estudiar/`;if(m=h.match(/^estudiar-([a-z]{2})$/))return `${BASE}estudiar/${m[1]}/`;
  if(h==='guias')return `${BASE}guias/`;if(m=h.match(/^guia-(.+)$/))return `${BASE}guias/${m[1]}/`;
  if(h==='blog')return `${BASE}blog/`;if(m=h.match(/^blog-tema-(.+)$/))return `${BASE}blog/tema/${m[1]}/`;if(m=h.match(/^blog-(.+)$/))return `${BASE}blog/${m[1]}/`;
- if(h==='herramientas')return `${BASE}herramientas/`;if(h==='calculadora-schengen'||h==='comparar')return `${BASE}herramientas/${h}/`;
+ if(h==='herramientas')return `${BASE}herramientas/`;if(h==='calculadora-schengen'||h==='comparar'||h==='espera-visa-americana')return `${BASE}herramientas/${h}/`;
  return `${BASE}${h}/`};
 const P2H=p=>{let r=p.startsWith(BASE)?p.slice(BASE.length):p.replace(/^\//,'');r=r.replace(/index\.html$/,'').replace(/\/$/,'');let m;if(!r)return 'inicio';
  if(m=r.match(/^ruta\/([a-z]{2})-([a-z]{2})$/))return `ruta-${m[1]}-${m[2]}`;
@@ -2788,6 +2821,7 @@ function viewFor(h){
  else if(h==='herramientas'){html=toolsView();view='herramientas'}
  else if(h==='calculadora-schengen'){html=calcView();view='herramientas';after=()=>{addStay(-40,-30);addStay(-10,-3);calc()}}
  else if(h==='comparar'){html=cmpView();view='herramientas';after=()=>drawCmp()}
+ else if(h==='espera-visa-americana'){html=esperaView();view='herramientas';after=()=>bindEsp()}
  if(!html){html=home();view='inicio';after=()=>paintHome(origin)}
  return {html,view,after};
 }
@@ -2805,7 +2839,7 @@ function meta(h){let m;const T=' | Victyc';const bm=becasMeta(h);if(bm)return bm
  if(h==='working-holiday')return [`Working Holiday para hispanohablantes: qué países tienen acuerdo con el tuyo${T}`,`Programas de vacaciones y trabajo en ${WH_D.length} países para pasaportes de ${WH_O.map(nm).join(', ')}: edad, cupo y tasa oficial.`];
  if(m=h.match(/^wh-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),c=m[2].toUpperCase();if(LV[c]&&lvEl(c,o)){const p=(WH_P[c]||{})[o]||[];return [`Working Holiday en ${nm(c)} con pasaporte de ${nm(o)}: requisitos y cupo${T}`,`Visado de vacaciones y trabajo en ${nm(c)} para ${nm(o)}${p[0]?': '+p[0]:''}${p[1]?', cupo '+p[1]:''}. Requisitos, tasa oficial, calculadora y enlace a la web oficial.`]}}
  if(h==='visados')return [`Visados para estudiar, trabajar o vivir en el extranjero${T}`,`Visados de estudios, trabajo, nómada digital, Working Holiday y residencia en ${LV_C.length} países, con fuentes oficiales.`];
- const F={novedades:['Cambios en visados y tasas 2026 y 2027: qué es nuevo y desde cuándo','Los últimos cambios en visados, ESTA, ETA y requisitos de entrada, con fecha, nacionalidades afectadas y fuente oficial.'],esim:['eSIM para viajar: cuándo compensa y cómo elegirla','Qué es una eSIM, cuándo te ahorra dinero frente al roaming, cómo comprobar si tu móvil es compatible y comparativa de Airalo, Holafly y Saily.'],blog:['Blog de viajes y visados','Consejos, documentos, datos y novedades para viajeros hispanohablantes, siempre con su fuente oficial.'],destinos:['Directorio de destinos por pasaporte','Requisitos de entrada en cada país del mundo para viajeros hispanohablantes.'],guias:['Guías de visados y autorizaciones de viaje','Novedades sobre ESTA, ETA, eTA, ETIAS y visados, con fuentes oficiales.'],herramientas:['Herramientas gratuitas para viajeros','Calculadora Schengen 90/180, comparador de pasaportes y directorio de destinos.'],'calculadora-schengen':['Calculadora Schengen 90/180 días','Calcula cuántos días te quedan en el espacio Schengen según la regla de 90 días en 180.'],comparar:['Comparar pasaportes','Compara dos nacionalidades hispanohablantes y mira adónde entra cada una sin visado.'],metodo:['Cómo trabajamos','Fuentes oficiales, datos verificados y datos orientativos en Victyc.'],legal:['Aviso legal y privacidad','Aviso legal y política de privacidad de Victyc.'],afiliados:['Publicidad y afiliados','Cómo se financia Victyc y cómo marcamos los enlaces de afiliado.']};
+ const F={novedades:['Cambios en visados y tasas 2026 y 2027: qué es nuevo y desde cuándo','Los últimos cambios en visados, ESTA, ETA y requisitos de entrada, con fecha, nacionalidades afectadas y fuente oficial.'],esim:['eSIM para viajar: cuándo compensa y cómo elegirla','Qué es una eSIM, cuándo te ahorra dinero frente al roaming, cómo comprobar si tu móvil es compatible y comparativa de Airalo, Holafly y Saily.'],blog:['Blog de viajes y visados','Consejos, documentos, datos y novedades para viajeros hispanohablantes, siempre con su fuente oficial.'],destinos:['Directorio de destinos por pasaporte','Requisitos de entrada en cada país del mundo para viajeros hispanohablantes.'],guias:['Guías de visados y autorizaciones de viaje','Novedades sobre ESTA, ETA, eTA, ETIAS y visados, con fuentes oficiales.'],herramientas:['Herramientas gratuitas para viajeros','Calculadora Schengen 90/180, comparador de pasaportes y directorio de destinos.'],'calculadora-schengen':['Calculadora Schengen 90/180 días','Calcula cuántos días te quedan en el espacio Schengen según la regla de 90 días en 180.'],'espera-visa-americana':['Cita para la visa americana: meses de espera por consulado','Cuánto tarda la cita de la visa americana en cada consulado de México, Colombia, Perú, Centroamérica, Sudamérica y España. Datos oficiales del Departamento de Estado, actualizados cada mes.'],comparar:['Comparar pasaportes','Compara dos nacionalidades hispanohablantes y mira adónde entra cada una sin visado.'],metodo:['Cómo trabajamos','Fuentes oficiales, datos verificados y datos orientativos en Victyc.'],legal:['Aviso legal y privacidad','Aviso legal y política de privacidad de Victyc.'],afiliados:['Publicidad y afiliados','Cómo se financia Victyc y cómo marcamos los enlaces de afiliado.']};
  if(F[h])return [F[h][0]+T,F[h][1]];
  return ['Victyc · Requisitos de entrada y visados para viajeros hispanohablantes','Qué visado o autorización necesitas para viajar desde cualquier país hispanohablante: precios oficiales verificados, pasos y enlace a la web del gobierno.']}
 function render(){
@@ -2862,6 +2896,7 @@ const acc=(t,b)=>`<details class="acc"><summary>${t}<i aria-hidden="true"></i></
 const toolCards=()=>`<div class="tools2">
  <a class="tool rv" href="#calculadora-schengen"><div><i class="tico">${ico('calc')}</i><p class="eyebrow">Europa</p><h3>Calculadora Schengen 90/180</h3><p>Cuántos días te quedan en Europa y hasta qué fecha puedes quedarte.</p></div><span class="arrow">Calcular ${arrow}</span></a>
  <a class="tool rv" href="#comparar"><div><i class="tico">${ico('cmp')}</i><p class="eyebrow">Pasaportes</p><h3>Comparar pasaportes</h3><p>Adónde entra cada uno sin visado y en qué destinos se diferencian.</p></div><span class="arrow">Comparar ${arrow}</span></a>
+ <a class="tool rv" href="#espera-visa-americana"><div><i class="tico">${ico('cal')}</i><p class="eyebrow">Estados Unidos</p><h3>Espera de la cita para la visa</h3><p>Meses hasta la primera entrevista en cada consulado, con datos oficiales.</p></div><span class="arrow">Ver esperas ${arrow}</span></a>
  <a class="tool rv" href="#esim"><div><i class="tico">${ico('sim')}</i><p class="eyebrow">Conectividad</p><h3>eSIM para viajar</h3><p>Internet desde que aterrizas, sin cambiar de tarjeta.</p></div><span class="arrow">Ver guía ${arrow}</span></a>
  <a class="tool rv" href="#destinos"><div><i class="tico">${ico('list')}</i><p class="eyebrow">Directorio</p><h3>${DESTS.length} destinos por pasaporte</h3><p>Qué te piden en cada país: nada, un permiso online o un visado.</p></div><span class="arrow">Ver destinos ${arrow}</span></a>
 </div>`;
@@ -2945,6 +2980,37 @@ function drawCmp(){
  const cell=(o,d)=>{const s=st(REQ[o][d]);return `<td><a href="${pairLink(o,d)}" class="req" style="font-weight:500"><i class="sq s-${s[1]}"></i>${esc(short[s[1]]==='Sin visado'&&s[2]?s[2]+' días sin visado':ST[s[1]]?ST[s[1]][0]:s[0])}</a></td>`};
  $('#cmpRows').innerHTML=fix(diff.map(d=>`<tr><td><strong>${esc(nm(d))}</strong></td>${cell(a,d)}${cell(b,d)}</tr>`).join(''));
 }
+
+/* Espera de la cita para la visa americana: datos oficiales del Departamento de Estado (se actualizan solos cada semana, .github/espera/update.mjs) */
+const ESP=window.VICTYC_ESPERA||{rows:[]};
+const ESP_URL='https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html';
+const ESP_C=[...new Set(ESP.rows.map(r=>r[1]))].sort((a,b)=>coll.compare(nm(a),nm(b)));
+const espD=s=>{const [y,m,d]=String(s||'').split('-').map(Number);return y?new Date(y,m-1,d):null};
+const espF=s=>{const d=espD(s);return d?d.toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'}):''};
+const espM=v=>v==='NA'||v==null||v===''?null:v.startsWith('<')?0.4:parseFloat(v);
+const espT=v=>{const n=espM(v);if(n===null)return 'Sin dato';if(n<0.5)return 'Menos de 2 semanas';return `${String(n).replace('.',',')} ${n===1?'mes':'meses'}`};
+const espCuando=v=>{const n=espM(v),d=espD(ESP.rev);if(n===null||!d)return '';if(n<0.5)return 'Hay citas casi enseguida';const x=new Date(d.getTime()+n*30.44*864e5);return `Primera cita hacia ${x.toLocaleDateString('es',{month:'long',year:'numeric'})}`};
+const espLvl=v=>{const n=espM(v);return n===null?'n':n<1?'f':n<4?'o':'e'};
+const espDef=()=>ESP_C.includes(origin)&&origin!=='ES'?origin:'MX';
+function esperaView(){const c=espDef();return `<section class="phead"><img src="img/us.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#herramientas">Herramientas</a>/<span>Espera de la cita para la visa americana</span></div><p class="eyebrow" style="color:#ffb3a8">Herramienta gratuita</p><h1>¿Cuánto tarda la cita para la visa americana?</h1><p class="lead" style="color:#ffffffd0">Meses de espera en cada consulado de Estados Unidos de México, Centroamérica, Sudamérica, el Caribe y España, con los datos oficiales del Departamento de Estado.</p></div></section>
+ <section class="wrap band" style="padding-top:56px">
+  <div class="tools"><label for="espC">Dónde pides la cita<select id="espC">${opt(ESP_C,c)}</select></label></div>
+  <div class="espx" id="espTop">${espCards(c)}</div>
+  <p class="src">Datos del Departamento de Estado actualizados el ${esc(espF(ESP.rev))} (comprobados por Victyc el ${esc(espF(ESP.read))}). Son estimaciones: se abren citas nuevas a menudo y puede salirte antes.</p>
+  <h2 style="font-size:clamp(26px,3vw,38px);margin-top:56px">Todos los consulados</h2>
+  <table class="dt esp"><thead><tr><th>Consulado</th><th>Turismo y negocios (B1/B2)</th><th class="hide">Media del último mes</th><th class="hide">Estudiantes (F, M, J)</th></tr></thead><tbody>${espRows()}</tbody></table>
+  <p class="src" style="margin-top:24px">Fuente: <a href="${ESP_URL}" rel="noopener">Departamento de Estado de EE. UU., Global Visa Wait Times</a>. «Sin dato»: el consulado no publica la cifra (en La Habana, Caracas y Barcelona no se hacen entrevistas de visa de turista con normalidad).</p>
+ </section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sh"><h2>Cómo leer estos datos.</h2></div><div>
+  ${acc('Qué es «próxima cita»','Es el tiempo que, según el Departamento de Estado, tendrías que esperar hoy para la primera entrevista disponible en ese consulado. Se cuenta desde que pagas la tasa y entras en el sistema de citas.')}
+  ${acc('Qué es la «media del último mes»','Es cuánto esperó de media la gente que tuvo su entrevista el mes anterior, desde el pago de la tasa hasta la entrevista. El Departamento de Estado solo la publica cuando la próxima cita está a más de tres meses.')}
+  ${acc('¿Puedo pedir la cita en otra ciudad?','Sí: puedes elegir cualquier consulado de tu país que tenga citas. En México hay mucha diferencia entre ciudades. Ten en cuenta el viaje y que te pueden pedir volver para recoger el pasaporte.')}
+  ${acc('Necesito viajar antes','Existe la cita de emergencia por motivos graves (salud, entierro, estudios que empiezan) y, en algunos países, una cita prioritaria de pago. Lo tienes en la <a href="#guia-cita-visa-americana">guía de la cita para la visa americana</a>.')}
+  ${acc('¿Cuánto cuesta la visa?','La tasa general es de 185 dólares. Mira el precio en tu moneda y los pagos extra en <a href="#guia-cuanto-cuesta-visa-americana">cuánto cuesta la visa americana</a>.')}
+ </div></div></section>`}
+function espCards(c){return ESP.rows.filter(r=>r[1]===c).map(r=>`<div class="col l-${espLvl(r[4])}"><span class="meta">${esc(r[2])}</span><b class="num">${esc(espT(r[4]))}</b><span class="src">próxima cita de turismo (B1/B2)</span><span class="when">${esc(espCuando(r[4]))}</span></div>`).join('')}
+function espRows(){return ESP_C.map(c=>`<tr class="L"><td colspan="4">${esc(nm(c))}</td></tr>`+ESP.rows.filter(r=>r[1]===c).map(r=>`<tr data-c="${c}"><td><strong>${esc(r[2])}</strong></td><td><i class="sq s-${espLvl(r[4])}"></i>${esc(espT(r[4]))}</td><td class="hide">${r[3]==='NA'?'—':esc(espT(r[3]))}</td><td class="hide">${esc(espT(r[5]))}</td></tr>`).join('')).join('')}
+function bindEsp(){const s=$('#espC');if(!s)return;s.addEventListener('change',()=>{$('#espTop').innerHTML=espCards(s.value);if(REQ[s.value])setOrigin(s.value)})}
 
 if(BASE)document.querySelectorAll('header a[href^="#"],footer a[href^="#"]').forEach(a=>a.setAttribute('href',H2P(a.getAttribute('href').slice(1))));
 if(BASE)document.querySelectorAll('header img,footer img').forEach(i=>{const s=i.getAttribute('src');if(s&&s.startsWith('img/'))i.setAttribute('src',BASE+s)});

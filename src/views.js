@@ -43,7 +43,7 @@ const VW=o=>o==='ES'||o==='GQ'?'visado':'visa';
 const IMG={US:'us',FR:'fr',GB:'gb',JP:'jp',IT:'it',ES:'es',MX:'mx',PE:'pe',BR:'br',AU:'au',TH:'th',CA:'ca',PT:'pt',DE:'de',CN:'cn',AR:'ar',CO:'co'};
 for(const c of 'tr ma eg id vn in lk jo ae kr cu do ke tz tn nz mv sg my ph kh np sn za qa cv pa cl ec cr uy py bo gt gr nl ch at be bg hr cy cz dk ee fi hu ie is lv lt lu mt no pl ro sk si se ad al me rs ba ge am om mc hn sv ni uz tw mu sc et bb bn bw by bz gh il jm kg kz la lb md mg mn na rw ug zw ag az bd bs bt dz fj gm kw lc mz tt ve vu'.split(' '))IMG[c.toUpperCase()]=c;
 const img=c=>IMG[c]?`img/${IMG[c]}.jpg`:null;
-const GIMG={'visa-integrity-fee':'us-skyline','cuanto-cuesta-visa-americana':'us','visa-americana-peru':'us','visa-americana-ecuador':'us','cita-visa-americana':'us','eta-canada-mexico':'ca','visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion','visado-schengen':'es'};
+const GIMG={'visa-americana-negada':'us','visa-integrity-fee':'us-skyline','cuanto-cuesta-visa-americana':'us','visa-americana-peru':'us','visa-americana-ecuador':'us','cita-visa-americana':'us','eta-canada-mexico':'ca','visa-americana-mexico':'mx','visa-americana-colombia':'co','ds-160':'us','esta-precio':'us-skyline','etias':'fr','china-sin-visado':'cn','reino-unido-eta':'gb','canada-eta':'ca','webs-oficiales':'avion','visado-schengen':'es'};
 const counts=o=>{const c={};let t=0;for(const d of DESTS){if(d===o)continue;const k=st(REQ[o][d])[1];c[k]=(c[k]||0)+1;t++}return [c,t]};
 const label=(o,d)=>{const s=st(REQ[o][d]);return `<span class="tag"><i class="sq s-${s[1]}"></i>${esc(s[0])}</span>`};
 
@@ -614,7 +614,7 @@ function guidesView(){return `<section class="phead"><img src="img/avion.jpg" al
 /* Herramientas relacionadas: enlace en el lateral de guías, artículos, fichas y páginas por destino */
 const TOOLS={'espera-visa-americana':'Meses de espera para la cita de la visa','varios-paises':'¿Vas a varios países? Mira qué te pide cada uno','web-oficial':'¿Es oficial esta web? Compruébalo','calculadora-schengen':'Calcula tus días en Schengen'};
 const TOOL_P={
- 'cita-visa-americana':['espera-visa-americana','web-oficial'],'cuanto-cuesta-visa-americana':['espera-visa-americana','web-oficial'],'visa-integrity-fee':['espera-visa-americana','web-oficial'],'ds-160':['espera-visa-americana','web-oficial'],
+ 'cita-visa-americana':['espera-visa-americana','web-oficial'],'cuanto-cuesta-visa-americana':['espera-visa-americana','web-oficial'],'visa-integrity-fee':['espera-visa-americana','web-oficial'],'visa-americana-negada':['espera-visa-americana','web-oficial'],'ds-160':['espera-visa-americana','web-oficial'],
  'visa-americana-mexico':['espera-visa-americana','web-oficial'],'visa-americana-colombia':['espera-visa-americana','web-oficial'],'visa-americana-peru':['espera-visa-americana','web-oficial'],'visa-americana-ecuador':['espera-visa-americana','web-oficial'],
  'foto-visa-americana':['espera-visa-americana'],'esta-precio':['web-oficial','varios-paises'],'reino-unido-eta':['web-oficial','varios-paises'],'canada-eta':['web-oficial','varios-paises'],'eta-canada-mexico':['web-oficial','espera-visa-americana'],
  'etias':['calculadora-schengen','web-oficial'],'webs-oficiales':['web-oficial'],'china-sin-visado':['varios-paises'],'visado-schengen':['calculadora-schengen','varios-paises'],

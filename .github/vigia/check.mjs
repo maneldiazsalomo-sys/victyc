@@ -20,7 +20,9 @@ const pre = (u, h) => /federalregister\.gov/.test(u) ? only(h, 'id="fulltext_con
 const sig = x => crypto.createHash('sha256').update(x).digest('hex').slice(0, 6);
 const parts = t => t.split(/(?<=[.!?:;]) +/).filter(x => x.length > 3);
 const post = (u, t) => /exteriores\.gob\.es/.test(u) ? t.replace(/Recomendaciones vigentes a \d{1,2} de [a-záéíóú]+ de \d{4}/gi, ' ')
-  : /tatnews\.org/.test(u) ? t.replace(/[\d,.]+K? Show More Copy Link[\s\S]*$/i, ' ') : t; // contador de compartidos y pie
+  : /tatnews\.org/.test(u) ? t.replace(/[\d,.]+K? Show More Copy Link[\s\S]*$/i, ' ') // contador de compartidos y pie
+  : /boca\.gov\.tw/.test(u) ? t.replace(/Counter：\d+/g, ' ')          // contador de visitas
+  : /thaiembassy\.org/.test(u) ? t.replace(/[\d.,]+ views?\b/gi, ' ') : t;
 
 const text = html => html
   .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>/gi, ' ')

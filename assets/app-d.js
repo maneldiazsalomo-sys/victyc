@@ -1271,6 +1271,7 @@ function cbList(o){
 function cambiosView(){return `<section class="phead"><img src="img/avion.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Qué ha cambiado</span></div><p class="eyebrow" style="color:#ffb3a8">Visados y tasas</p><h1>Qué ha cambiado.</h1><p class="lead" style="color:#ffffffd0">Cada cambio, con su fecha y su fuente oficial.</p></div></section>
  <section class="wrap band" style="padding-top:48px"><label class="inline-sel" for="cbO">Ver los que me afectan<select id="cbO"><option value="">Todos los pasaportes</option>${opt(origSorted,'')}</select></label>
  <div id="cbL">${cbList('')}</div>
+ ${shortVid('novedades')}
  <p class="src" style="margin-top:32px">Recogemos los cambios que hemos comprobado en una fuente oficial. Confírmalos siempre antes de viajar.</p></section>`}
 /* Los tres más cercanos a hoy, para la portada */
 const cambiosHome=()=>{const t=cbToday(),L=[...CAMBIOS.filter(c=>c[0]>=t).slice(-2).reverse(),...CAMBIOS.filter(c=>c[0]<t)].slice(0,3);
@@ -1949,7 +1950,7 @@ const WP_ES='https://tpx.lu/xhotVhPL';
 const FLIBCO='https://www.awin1.com/cread.php?awinmid=53945&awinaffid=3195661&ued='+encodeURIComponent('https://www.flibco.com/es');
 const FLIBCO_C=new Set(['GB','IT','BE','NL','LU','FR','DE']);
 // Shorts de YouTube (@victyc) por ruta: clave ORIGEN-DESTINO → [id, título]
-const SHORTS={'ES-GB':['UVB2WRNwDkM','¿Puedo ir a Reino Unido con el DNI?']};
+const SHORTS={'ES-GB':['UVB2WRNwDkM','¿Puedo ir a Reino Unido con el DNI?'],'ES-KR':['mMnGtVsopGM','¿Visado para Corea del Sur, Malasia o China? Depende de tu pasaporte'],'PE-MY':['mMnGtVsopGM','¿Visado para Corea del Sur, Malasia o China? Depende de tu pasaporte'],'AR-CN':['mMnGtVsopGM','¿Visado para Corea del Sur, Malasia o China? Depende de tu pasaporte'],novedades:['yxcEfR4WOiM','¿Qué cambió en los visados en 2026?']};
 const shortVid=k=>SHORTS[k]?`<h2 class="h2s">En 20 segundos</h2><div class="ytsh"><iframe src="https://www.youtube-nocookie.com/embed/${SHORTS[k][0]}?rel=0" title="${esc(SHORTS[k][1])}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`:'';
 const tiq=d=>`<div class="tq rv"><div><p class="eyebrow">Al llegar</p><h3>Qué hacer en ${esc(nm(d))}</h3><p>Entradas, actividades y traslados con reserva en línea.</p></div><div><span class="afl">Te recomendamos</span><a class="kbtn" href="${TQ_ES+encodeURIComponent('https://www.tiqets.com/es/search?q='+nm(d))}" rel="sponsored noopener" target="_blank"><b>Tiqets</b><small>Ver actividades</small>${arrow}</a><a class="kbtn" href="${WP_ES}" rel="sponsored noopener" target="_blank"><b>Welcome Pickups</b><small>Traslado del aeropuerto, según ciudad</small>${arrow}</a>${FLIBCO_C.has(d)?`<a class="kbtn" href="${FLIBCO}" rel="sponsored noopener" target="_blank"><b>Flibco</b><small>Autobús al aeropuerto</small>${arrow}</a>`:''}<p class="kn">Podemos recibir una comisión si contratas, sin coste para ti.</p></div></div>`;
 // IATI Seguros (Tradedoubler 403039, sitio 3516061, EUR). Coberturas leídas en iatiseguros.com el 28/12/2026

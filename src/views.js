@@ -26,8 +26,8 @@ const HD=new Set('hero us jp fr pe gb it mx cn br ca au es co gente avion es-bar
 /* Fotos de país: hasta 2400 px (bastan para su tamaño en pantalla y pesan la mitad) */
 const HD2=new Set('ad ae ag al am ar at az ba bb bd be bg bn bo bs bt bw by bz ch cl cr cu cv cy cz de dk do dz ec ee eg et fi fj ge gh gm gr gt hn hr hu id ie il in is jm jo ke kg kh kr kw kz lb lc lk lt lu lv ma mc md me mg mn mt mu mv my mz na ni nl no np nz om pa ph pl pt py ro rs rw sc se sg si sk sn sv th tn tr tt tw tz ug uy uz ve vn vu za zw'.split(' '));
 const hdImg=html=>html.replace(/<img ([^>]*?)src="img\/([a-z-]+)\.jpg"([^>]*)>/g,(x,a,n,b)=>{const ws=HD.has(n)?HDW:HD2.has(n)?HDW.slice(0,4):null;if(!ws||/srcset=/.test(a+b))return x;const big=/class="[^"]*\b(bg|par)\b/.test(a+b);const sz=/sizes=/.test(a+b)?'':` sizes="${big?'100vw':'(max-width:700px) 100vw, 50vw'}"`;return `<img ${a}src="img/${n}.jpg" srcset="${ws.map(w=>`img/hd/${n}-${w}.webp ${w}w`).join(', ')}"${sz} decoding="async"${b}>`});
-/* Fichas sin verificar (noindex): enlace con nofollow para que Google gaste el rastreo en las verificadas */
-const nofo=h=>{const m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/);if(!m)return false;const o=m[1].toUpperCase(),d=m[2].toUpperCase();return !!(REQ[o]&&REQ[o][d]&&!isVer(o,d))};
+/* Fichas fuera de Google (noindex): enlace con nofollow para que gaste el rastreo en las demás */
+const nofo=h=>{const m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/);if(!m)return false;const o=m[1].toUpperCase(),d=m[2].toUpperCase();return !!(REQ[o]&&REQ[o][d]&&!isIdx(o,d))};
 const fix=html=>(html=hdImg(html),BASE?html.replace(/(href|data-h)="#([a-z0-9-]+)"/g,(x,a,h)=>`${a}="${H2P(h)}"${a==='href'&&nofo(h)?' rel="nofollow"':''}`).replace(/(src|srcset)="img\//g,`$1="${BASE}img/`).replace(/, img\/hd\//g,`, ${BASE}img/hd/`):html);
 const go=h=>{if(BASE&&h.startsWith('/')){location.href=h;return}h=h.replace(/^#/,'');if(BASE)location.href=H2P(h);else location.hash=h};
 const opt=(list,sel)=>list.map(c=>`<option value="${c}"${c===sel?' selected':''}>${esc(nm(c))}</option>`).join('');
@@ -220,8 +220,8 @@ function route(o,d){
  const others=ORIG.filter(x=>x!==o&&x!==d);
  const more=Object.keys(IMG).filter(x=>x!==o&&x!==d).slice(0,10);
  /* Destinos verificados siguientes en el orden alfabético: así cada ficha indexable recibe enlaces de otras del mismo pasaporte. */
- const verD=DESTS.filter(x=>x!==o&&REQ[o][x]&&(x===d||isVer(o,x))),vi=verD.indexOf(d);
- const next=verD.length>1?[...verD.slice(vi+1),...verD.slice(0,vi)].slice(0,12):[];
+ const verD=DESTS.filter(x=>x!==o&&REQ[o][x]&&(x===d||isIdx(o,x))),vi=verD.indexOf(d);
+ const next=[...verD.slice(vi+1),...verD.slice(0,vi)].slice(0,12);if(next.length<12)next.push(...DESTS.filter(x=>x!==o&&REQ[o][x]&&isVer(o,x)&&!verD.includes(x)).slice(0,12-next.length));
  const rel=GUIDES.filter(g=>g.r.includes(k)||(ver&&ver.guide===g.id)||(etias&&g.id==='etias'));
  const im=img(d);
  return `<section class="phead${im?'':' plain'}">${im?`<img class="par" data-k=".2" src="${im}" alt="${esc(nm(d))}">`:''}<div class="wrap">
@@ -1055,5 +1055,5 @@ addEventListener('afterprint',()=>document.querySelectorAll('#app details[data-p
 if(BASE)document.querySelectorAll('header a[href^="#"],footer a[href^="#"]').forEach(a=>a.setAttribute('href',H2P(a.getAttribute('href').slice(1))));
 if(BASE)document.querySelectorAll('header img,footer img').forEach(i=>{const s=i.getAttribute('src');if(s&&s.startsWith('img/'))i.setAttribute('src',BASE+s)});
 if(!BASE)addEventListener('hashchange',render);
-window.__V={huella,widget:()=>{const r={};for(const o of ORIG){r[o]={};for(const d of DESTS)if(d!==o&&REQ[o][d])r[o][d]=REQ[o][d]}const n={};for(const c of new Set([...ORIG,...DESTS]))n[c]=nm(c);return {o:[...ORIG].sort((a,b)=>coll.compare(nm(a),nm(b))),d:DESTS,n,r}},viewFor:h=>fix(viewFor(h).html),meta,H2P,ORIG,DESTS,GUIDES,HUB,dateOf:h=>{const g=h.startsWith('guia-')&&G[h.slice(5)];if(g)return (g.rev||REV).split('/').reverse().join('-');const b=h.startsWith('blog-')&&BP[h.slice(5)];return b?b.u||b.f:null},pubOf:h=>{const b=h.startsWith('blog-')&&BP[h.slice(5)];return b?b.f:null},LV_C,WH:WH_D.flatMap(c=>WH_O.filter(o=>lvEl(c,o)).map(o=>`wh-${o.toLowerCase()}-${c.toLowerCase()}`)),POSTS:POSTS.map(p=>({id:p.id,t:p.t,d:p.d,f:p.f,u:p.u,img:p.img})),BCATS,BECAS:BC_HASH()};
+window.__V={huella,nofo,widget:()=>{const r={};for(const o of ORIG){r[o]={};for(const d of DESTS)if(d!==o&&REQ[o][d])r[o][d]=REQ[o][d]}const n={};for(const c of new Set([...ORIG,...DESTS]))n[c]=nm(c);return {o:[...ORIG].sort((a,b)=>coll.compare(nm(a),nm(b))),d:DESTS,n,r}},viewFor:h=>fix(viewFor(h).html),meta,H2P,ORIG,DESTS,GUIDES,HUB,dateOf:h=>{const g=h.startsWith('guia-')&&G[h.slice(5)];if(g)return (g.rev||REV).split('/').reverse().join('-');const b=h.startsWith('blog-')&&BP[h.slice(5)];return b?b.u||b.f:null},pubOf:h=>{const b=h.startsWith('blog-')&&BP[h.slice(5)];return b?b.f:null},LV_C,WH:WH_D.flatMap(c=>WH_O.filter(o=>lvEl(c,o)).map(o=>`wh-${o.toLowerCase()}-${c.toLowerCase()}`)),POSTS:POSTS.map(p=>({id:p.id,t:p.t,d:p.d,f:p.f,u:p.u,img:p.img})),BCATS,BECAS:BC_HASH()};
 if(!window.VICTYC_BUILD)render();

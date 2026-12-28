@@ -102,8 +102,8 @@ function jsonld(h, title, url, main, date, pub, desc) {
   return out.map(ld).join('\n');
 }
 
-// Fichas sin verificar: visibles para el usuario, pero fuera del índice de Google y del sitemap hasta verificarlas.
-const indexable = (h, main) => !/^(ruta|viajar-a)-/.test(h) || main.includes('class="badge ok"');
+// Fichas sin verificar o fuera de la lista IDX (src/logic.js): visibles para el usuario, pero fuera del índice de Google y del sitemap.
+const indexable = (h, main, out) => !/^(ruta|viajar-a)-/.test(h) || (!out && main.includes('class="badge ok"'));
 
 // Fecha del último cambio real del texto de cada página, para el lastmod del sitemap. Se guarda una huella del contenido
 // principal, sin la barra lateral ni los enlaces a otras páginas; si la huella no cambia, la fecha tampoco.
@@ -204,14 +204,14 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub, pre }) {
     const batch = await p.evaluate(hs => hs.map(h => {
       const [title, desc] = window.__V.meta(h);
       const main = window.__V.viewFor(h);
-      return { h, path: window.__V.H2P(h), title, desc, main, pre: window.__V.huella(main), date: window.__V.dateOf(h), pub: window.__V.pubOf(h) };
+      return { h, path: window.__V.H2P(h), title, desc, main, pre: window.__V.huella(main), out: window.__V.nofo(h), date: window.__V.dateOf(h), pub: window.__V.pubOf(h) };
     }), hashes.slice(i, i + 200));
     for (const r of batch) {
       const rel = r.path.slice(BASE.length);
       const dir = path.join(ROOT, rel);
       fs.mkdirSync(dir, { recursive: true });
       const url = ORIGIN + r.path;
-      const noindex = !indexable(r.h, r.main);
+      const noindex = !indexable(r.h, r.main, r.out);
       const html = page(tplOut, { ...r, url, noindex });
       fs.writeFileSync(path.join(dir, 'index.html'), pack[r.h] ? html.replace(/assets\/app\.js\?v=[0-9a-f]+/, `assets/${pack[r.h]}?v=${ver(pack[r.h])}`) : html);
       if (r.h === 'inicio') fs.writeFileSync(path.join(ROOT, '404.html'), page(tplOut, { ...r, url, noindex: true }).replace('<head>', '<head>\n<script>if(location.pathname.indexOf("/victyc/")===0)location.replace(location.pathname.slice(7)+location.search+location.hash)</script>'));

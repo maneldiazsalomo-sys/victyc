@@ -2008,7 +2008,7 @@ function route(o,d){
     <details class="acc"><summary>Fuentes y fecha de revisión<i aria-hidden="true"></i></summary><div class="body">${srcList(srcs)}<p class="src">${ver?'':`Requisito general: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. `}Ficha revisada el ${rev}.</p></div></details>
     </div>
     <p class="src" style="margin-top:22px">Información orientativa. Confírmala en la web oficial antes de viajar.</p>
-    ${s[1]!=='n'&&s[1]!=='x'&&!(pair&&pair.steps)?segBox(ver===SCHV)+kit(o,d)+tiq(d):''}
+    ${s[1]!=='n'&&s[1]!=='x'&&!(pair&&pair.steps)?segBox(ver===SCHV,o)+kit(o,d)+tiq(d):''}
    </div>
    <aside class="side">
     ${ver?`<a class="official dsk" href="${esc(ver.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(ver.urlName)}</small></span>${arrow}</a>`:`<div class="box"><h3>Dónde confirmarlo</h3><p style="font-size:15px;margin:0;color:var(--mute)">En la embajada o el consulado de ${esc(nm(d))} en ${esc(nm(o))}, y en las recomendaciones de viaje del Ministerio de Exteriores de ${esc(nm(o))}.</p></div>`}
@@ -2408,7 +2408,7 @@ const ESIM_P=[
  {id:'airalo',n:'Airalo',url:'https://www.airalo.com/es',aff:'https://airalo.tpx.lu/V6V9t72v',src:'https://www.airalo.com/es',k:'Paquetes por país, región o todo el mundo',pts:['Más de 200 destinos','Paquetes locales, regionales y globales, también ilimitados','App para iOS y Android para comprar y recargar']},
  {id:'saily',n:'Saily',url:'https://saily.com/',aff:'https://saily.tpx.lu/HxCxPGOo',src:'https://saily.com/',k:'De 1 GB a ilimitado, de Nord Security',pts:['Más de 200 destinos','Planes de 1 GB a ilimitado','Bloqueo de webs maliciosas y anuncios; número de EE. UU. opcional']},
  {id:'jambosim',n:'JamboSim',url:'https://jambosim.com/',aff:'https://connect.jambosim.com/c/?si=21847&li=1920005&wi=463714&ws=&dl=',src:'https://jambosim.com/',k:'Paquetes de datos por región',pts:['Paquetes para Europa, Norteamérica y todo el mundo','Global+ incluye llamadas y SMS','Web en español; empresa de Países Bajos']},
- // eSIM FOX: solo en español hasta confirmar en Awin que la comisión es en EUR
+ // eSIM FOX (Awin, EUR, 25 % desde el 24/12/2026)
  {id:'esimfox',n:'eSIM FOX',url:'https://esimfox.com/es',aff:'https://www.awin1.com/cread.php?awinmid=66920&awinaffid=3195661&ued=https%3A%2F%2Fesimfox.com%2Fes',src:'https://esimfox.com/es',k:'Planes por país, región o todo el mundo',pts:['Más de 190 destinos','Planes regionales y mundiales, también ilimitados (velocidad reducida tras el límite diario)','Web en español, con planes desde 1,99 €']}];
 const esimA=(p,cls='btn')=>`<a class="${cls}" href="${esc(p.aff||p.url)}" rel="${p.aff?'sponsored ':''}noopener" target="_blank">${esc(p.n)}</a>`;
 const AFL=()=>ESIM_P.some(p=>p.aff)?'Empresas que recomendamos':'Servicios no oficiales';
@@ -2427,7 +2427,9 @@ const tiq=d=>`<div class="tq rv"><div><p class="eyebrow">Al llegar</p><h3>Qué h
 // IATI Seguros (Tradedoubler 403039, sitio 3516061, EUR). Coberturas leídas en iatiseguros.com el 28/12/2026
 const iati=u=>'https://clk.tradedoubler.com/click?p=403039&a=3516061&url='+encodeURIComponent('https://www.iatiseguros.com/'+u);
 const IATI_SCH=iati('seguros-viaje/26756/seguro-viaje-barato-europa-schengen/');
-const segBox=sch=>`<div class="tq rv"><div><p class="eyebrow">Antes de salir</p><h3>${sch?'El seguro que pide el visado':'Seguro de viaje'}</h3><p>${sch?'El visado Schengen exige 30.000 € de cobertura médica. IATI Básico llega a 150.000 €.':'Médico y hospital cubiertos lejos de casa.'} Contrátalo antes de viajar.</p></div><div><span class="afl">Te recomendamos</span><a class="kbtn" href="${esc(sch?IATI_SCH:iati('seguros-viaje/'))}" rel="sponsored noopener" target="_blank"><b>IATI Seguros</b><small>${sch?'Ver IATI Básico':'Ver seguros'}</small>${arrow}</a><p class="kn">Podemos recibir una comisión si contratas, sin coste para ti.</p></div></div>`;
+// Fit 2 Trip (Tradedoubler 362997, EUR, 15 %): solo para quien reside en España, así que solo sale en las fichas desde España
+const F2T='https://clk.tradedoubler.com/click?p=362997&a=3516061&url='+encodeURIComponent('https://www.fit2trip.es/');
+const segBox=(sch,o)=>`<div class="tq rv"><div><p class="eyebrow">Antes de salir</p><h3>${sch?'El seguro que pide el visado':'Seguro de viaje'}</h3><p>${sch?'El visado Schengen exige 30.000 € de cobertura médica. IATI Básico llega a 150.000 €.':'Médico y hospital cubiertos lejos de casa.'} Contrátalo antes de viajar.</p></div><div><span class="afl">Te recomendamos</span><a class="kbtn" href="${esc(sch?IATI_SCH:iati('seguros-viaje/'))}" rel="sponsored noopener" target="_blank"><b>IATI Seguros</b><small>${sch?'Ver IATI Básico':'Ver seguros'}</small>${arrow}</a>${o==='ES'?`<a class="kbtn" href="${esc(F2T)}" rel="sponsored noopener" target="_blank"><b>Fit 2 Trip</b><small>También con enfermedades previas</small>${arrow}</a>`:''}<p class="kn">Podemos recibir una comisión si contratas, sin coste para ti.</p></div></div>`;
 function kit(o,d,cls=''){
  if(o==='ES'&&d&&RLAH.has(d))return `<div class="kit soft ${cls} rv">${bars}<div class="kt"><p class="eyebrow">Para tu viaje</p><h3>En ${esc(nm(d))} navegas como en casa</h3><p>Con línea española no pagas roaming. ¿Sales de la UE después?</p><a class="arrow" href="#esim">Ver eSIM para otros destinos ${arrow}</a></div></div>`;
  const pick=ESIM_P.filter(p=>p.aff);

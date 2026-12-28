@@ -97,6 +97,9 @@ const CLS = { f: 'f', F: 'f', d: 'f', a: 'a', e: 'e', o: 'o', v: 'v', n: 'n' };
 // Holafly (Impact, EUR) va primera y destacada; su web solo existe en estos idiomas, el resto va a la inglesa.
 const HF_L = new Set(['de', 'it', 'fr', 'pt', 'pl', 'nl', 'sv', 'no', 'da']);
 const holafly = (l) => 'https://holafly.sjv.io/c/8494140/2006335/24764?u=' + encodeURIComponent(`https://esim.holafly.com/${HF_L.has(l === 'nb' ? 'no' : l) ? (l === 'nb' ? 'no' : l) + '/' : ''}`);
+// eSIM FOX (Awin 66920, EUR): su web existe en estos idiomas; el resto va a la inglesa
+const FOX_L = new Set(['cs', 'de', 'en', 'fr', 'it', 'nl', 'pl', 'pt', 'ru', 'tr', 'uk']);
+const fox = (l) => 'https://www.awin1.com/cread.php?awinmid=66920&awinaffid=3195661&ued=' + encodeURIComponent('https://esimfox.com/' + (FOX_L.has(l) ? l : 'en'));
 const AFF = [
   ['Airalo', 'https://airalo.tpx.lu/V6V9t72v'],
   ['Saily', 'https://saily.tpx.lu/HxCxPGOo'],
@@ -141,8 +144,8 @@ const TQ = {
 };
 const tqTpl = (l, t) => { const q = TQ[l]; if (!q) return ''; const base = `https://www.awin1.com/cread.php?awinmid=${q.mid}&awinaffid=3195661&ued=`; return `<p class="ix-esr ix-tq"><span>${esc(q.lbl)}</span><a data-tq="${esc(base)}"${q.site !== l ? ' data-tqen="1"' : ''} data-tqs="https://www.tiqets.com/${q.site}/search?q=" href="${esc(base + encodeURIComponent('https://www.tiqets.com/' + q.site + '/'))}" target="_blank" rel="sponsored noopener">Tiqets →</a></p>`; };
 
-// HanseMerkur (Awin 11705, programa DE, EUR): solo páginas en alemán; no se muestra a pasaportes de AT, CH y LI
-const hmTpl = (l, o) => l === 'de' && !['AT', 'CH', 'LI'].includes(o) ? `<p class="ix-esr ix-tq"><span>Reiseversicherung</span><a href="${esc('https://www.awin1.com/cread.php?awinmid=11705&awinaffid=3195661&ued=' + encodeURIComponent('https://www.hansemerkur.de/reiseversicherungen'))}" target="_blank" rel="sponsored noopener">HanseMerkur →</a></p>` : '';
+// HanseMerkur (Awin, EUR), solo páginas en alemán: programa AT (32861) para Austria y DE (11705) para el resto; no se muestra a CH y LI
+const hmTpl = (l, o) => { if (l !== 'de' || ['CH', 'LI'].includes(o)) return ''; const [m, u] = o === 'AT' ? [32861, 'https://www.hansemerkur.at/'] : [11705, 'https://www.hansemerkur.de/reiseversicherungen']; return `<p class="ix-esr ix-tq"><span>Reiseversicherung</span><a href="${esc(`https://www.awin1.com/cread.php?awinmid=${m}&awinaffid=3195661&ued=` + encodeURIComponent(u))}" target="_blank" rel="sponsored noopener">HanseMerkur →</a></p>`; };
 
 // Flibco (Awin 53945, EUR): solo se muestra en los destinos donde opera (intl.js lo quita en el resto)
 const FB_C = 'GB IT BE NL LU FR DE';
@@ -306,7 +309,7 @@ ${alts.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${ORIGIN}${u
 </form>${datalist}`;
     const esim = `<section class="band ix-esim" id="esim"><div class="wrap">
   <div class="ix-esim-in reveal"><div><div class="eyebrow">eSIM</div><h2>${esc(t.esim_h)}</h2><p class="lead">${esc(t.esim_p)}</p></div>
-  <div><p class="ix-rec">${esc(t.rec)}</p><div class="ix-aff"><a class="top" href="${holafly(l)}" target="_blank" rel="sponsored noopener"><strong>Holafly −5 %</strong><span>${esc(t.esim_b)} →</span></a>${AFF.map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener"><strong>${n}</strong><span>${esc(t.esim_b)} →</span></a>`).join('')}</div></div></div>
+  <div><p class="ix-rec">${esc(t.rec)}</p><div class="ix-aff"><a class="top" href="${holafly(l)}" target="_blank" rel="sponsored noopener"><strong>Holafly −5 %</strong><span>${esc(t.esim_b)} →</span></a>${[...AFF, ['eSIM FOX', fox(l)]].map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener"><strong>${n}</strong><span>${esc(t.esim_b)} →</span></a>`).join('')}</div></div></div>
   <p class="ix-small">${esc(t.aff_n)}</p>
 </div></section>`;
 
@@ -379,7 +382,7 @@ ${esim}`;
 ${know(o)}
 ${sib(o)}
 ${esim}
-<template id="esimT"><p class="ix-esr"><span>eSIM · ${esc(t.rec)}</span><a class="top" href="${holafly(l)}" target="_blank" rel="sponsored noopener">Holafly −5 % →</a>${AFF.map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener">${n} →</a>`).join('')}</p>${hmTpl(l, o)}${tqTpl(l, t)}${fbTpl(l)}<p class="ix-esr"><small>${esc(t.aff_n)}</small></p></template>`;
+<template id="esimT"><p class="ix-esr"><span>eSIM · ${esc(t.rec)}</span><a class="top" href="${holafly(l)}" target="_blank" rel="sponsored noopener">Holafly −5 % →</a>${[...AFF, ['eSIM FOX', fox(l)]].map(([n, u]) => `<a href="${u}" target="_blank" rel="sponsored noopener">${n} →</a>`).join('')}</p>${hmTpl(l, o)}${tqTpl(l, t)}${fbTpl(l)}<p class="ix-esr"><small>${esc(t.aff_n)}</small></p></template>`;
       const dir = path.join(ROOT, l, o.toLowerCase());
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, 'index.html'), head({ title: fill(t.ti_or, { c: nm }), desc: fill(t.d_or, { c: nm }), url, alts, noindex, img: im }) + header(o) + `\n<main id="app">${main}</main>\n` + footer(o) + scripts);

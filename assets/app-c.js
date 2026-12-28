@@ -2008,7 +2008,7 @@ function route(o,d){
     <details class="acc"><summary>Fuentes y fecha de revisión<i aria-hidden="true"></i></summary><div class="body">${srcList(srcs)}<p class="src">${ver?'':`Requisito general: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. `}Ficha revisada el ${rev}.</p></div></details>
     </div>
     <p class="src" style="margin-top:22px">Información orientativa. Confírmala en la web oficial antes de viajar.</p>
-    ${s[1]!=='n'&&s[1]!=='x'&&!(pair&&pair.steps)?kit(o,d)+tiq(d):''}
+    ${s[1]!=='n'&&s[1]!=='x'&&!(pair&&pair.steps)?segBox(ver===SCHV)+kit(o,d)+tiq(d):''}
    </div>
    <aside class="side">
     ${ver?`<a class="official dsk" href="${esc(ver.url)}" rel="noopener"><span>Ir a la web oficial<small>${esc(ver.urlName)}</small></span>${arrow}</a>`:`<div class="box"><h3>Dónde confirmarlo</h3><p style="font-size:15px;margin:0;color:var(--mute)">En la embajada o el consulado de ${esc(nm(d))} en ${esc(nm(o))}, y en las recomendaciones de viaje del Ministerio de Exteriores de ${esc(nm(o))}.</p></div>`}
@@ -2401,9 +2401,10 @@ function textView(kind){
 const RLAH=new Set([...EU,'IS','LI','NO','UA','MD']);
 const RLAH_URL='https://digital-strategy.ec.europa.eu/en/faqs/roaming-questions-answers';
 // aff: enlace de afiliado cuando el programa esté aprobado; mientras sea null se enlaza la web normal, sin comisión.
+// El enlace aplica solo el código VICTYC (5 % de descuento, comprobado el 28/12/2026).
 // Holafly (Impact, EUR, 10 %, 30 días) va primera y destacada (top): es la más buscada en España y México y la que mejor rinde. Revisar con datos propios.
 const ESIM_P=[
- {id:'holafly',n:'Holafly',url:'https://esim.holafly.com/es/',aff:'https://holafly.sjv.io/c/8494140/2006335/24764?u=https%3A%2F%2Fesim.holafly.com%2Fes%2F',top:1,src:'https://esim.holafly.com/es/',k:'Datos ilimitados por días',pts:['Más de 200 destinos','Plan ilimitado con opción de compartir internet (límite según días)','Soporte por chat las 24 horas']},
+ {id:'holafly',n:'Holafly',url:'https://esim.holafly.com/es/',aff:'https://holafly.sjv.io/c/8494140/2006335/24764?u=https%3A%2F%2Fesim.holafly.com%2Fes%2F',top:1,src:'https://esim.holafly.com/es/',k:'Datos ilimitados por días',pts:['Más de 200 destinos','Plan ilimitado con opción de compartir internet (límite según días)','Soporte por chat las 24 horas','5 % de descuento con el código VICTYC: se aplica solo al entrar desde aquí']},
  {id:'airalo',n:'Airalo',url:'https://www.airalo.com/es',aff:'https://airalo.tpx.lu/V6V9t72v',src:'https://www.airalo.com/es',k:'Paquetes por país, región o todo el mundo',pts:['Más de 200 destinos','Paquetes locales, regionales y globales, también ilimitados','App para iOS y Android para comprar y recargar']},
  {id:'saily',n:'Saily',url:'https://saily.com/',aff:'https://saily.tpx.lu/HxCxPGOo',src:'https://saily.com/',k:'De 1 GB a ilimitado, de Nord Security',pts:['Más de 200 destinos','Planes de 1 GB a ilimitado','Bloqueo de webs maliciosas y anuncios; número de EE. UU. opcional']},
  {id:'jambosim',n:'JamboSim',url:'https://jambosim.com/',aff:'https://connect.jambosim.com/c/?si=21847&li=1920005&wi=463714&ws=&dl=',src:'https://jambosim.com/',k:'Paquetes de datos por región',pts:['Paquetes para Europa, Norteamérica y todo el mundo','Global+ incluye llamadas y SMS','Web en español; empresa de Países Bajos']},
@@ -2411,7 +2412,7 @@ const ESIM_P=[
  {id:'esimfox',n:'eSIM FOX',url:'https://esimfox.com/es',aff:'https://www.awin1.com/cread.php?awinmid=66920&awinaffid=3195661&ued=https%3A%2F%2Fesimfox.com%2Fes',src:'https://esimfox.com/es',k:'Planes por país, región o todo el mundo',pts:['Más de 190 destinos','Planes regionales y mundiales, también ilimitados (velocidad reducida tras el límite diario)','Web en español, con planes desde 1,99 €']}];
 const esimA=(p,cls='btn')=>`<a class="${cls}" href="${esc(p.aff||p.url)}" rel="${p.aff?'sponsored ':''}noopener" target="_blank">${esc(p.n)}</a>`;
 const AFL=()=>ESIM_P.some(p=>p.aff)?'Empresas que recomendamos':'Servicios no oficiales';
-const kitBtn=p=>`<a class="kbtn${p.top?' top':''}" href="${esc(p.aff||p.url)}" rel="${p.aff?'sponsored ':''}noopener" target="_blank"><b>${esc(p.n)}</b><small>${p.top?'Destacada · datos ilimitados':p.aff?'Ver planes':'web del proveedor'}</small>${arrow}</a>`;
+const kitBtn=p=>`<a class="kbtn${p.top?' top':''}" href="${esc(p.aff||p.url)}" rel="${p.aff?'sponsored ':''}noopener" target="_blank"><b>${esc(p.n)}</b><small>${p.top?'Destacada · 5 % de descuento':p.aff?'Ver planes':'web del proveedor'}</small>${arrow}</a>`;
 const bars='<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
 const TQ_ES='https://www.awin1.com/cread.php?awinmid=12426&awinaffid=3195661&ued=';
 // Welcome Pickups (Travelpayouts, proyecto Victyc 622915, subID ruta)
@@ -2423,6 +2424,10 @@ const FLIBCO_C=new Set(['GB','IT','BE','NL','LU','FR','DE']);
 const SHORTS={'ES-GB':['UVB2WRNwDkM','¿Puedo ir a Reino Unido con el DNI?']};
 const shortVid=k=>SHORTS[k]?`<h2 class="h2s">En 20 segundos</h2><div class="ytsh"><iframe src="https://www.youtube-nocookie.com/embed/${SHORTS[k][0]}?rel=0" title="${esc(SHORTS[k][1])}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`:'';
 const tiq=d=>`<div class="tq rv"><div><p class="eyebrow">Al llegar</p><h3>Qué hacer en ${esc(nm(d))}</h3><p>Entradas, actividades y traslados con reserva en línea.</p></div><div><span class="afl">Te recomendamos</span><a class="kbtn" href="${TQ_ES+encodeURIComponent('https://www.tiqets.com/es/search?q='+nm(d))}" rel="sponsored noopener" target="_blank"><b>Tiqets</b><small>Ver actividades</small>${arrow}</a><a class="kbtn" href="${WP_ES}" rel="sponsored noopener" target="_blank"><b>Welcome Pickups</b><small>Traslado del aeropuerto, según ciudad</small>${arrow}</a>${FLIBCO_C.has(d)?`<a class="kbtn" href="${FLIBCO}" rel="sponsored noopener" target="_blank"><b>Flibco</b><small>Autobús al aeropuerto</small>${arrow}</a>`:''}<p class="kn">Podemos recibir una comisión si contratas, sin coste para ti.</p></div></div>`;
+// IATI Seguros (Tradedoubler 403039, sitio 3516061, EUR). Coberturas leídas en iatiseguros.com el 28/12/2026
+const iati=u=>'https://clk.tradedoubler.com/click?p=403039&a=3516061&url='+encodeURIComponent('https://www.iatiseguros.com/'+u);
+const IATI_SCH=iati('seguros-viaje/26756/seguro-viaje-barato-europa-schengen/');
+const segBox=sch=>`<div class="tq rv"><div><p class="eyebrow">Antes de salir</p><h3>${sch?'El seguro que pide el visado':'Seguro de viaje'}</h3><p>${sch?'El visado Schengen exige 30.000 € de cobertura médica. IATI Básico llega a 150.000 €.':'Médico y hospital cubiertos lejos de casa.'} Contrátalo antes de viajar.</p></div><div><span class="afl">Te recomendamos</span><a class="kbtn" href="${esc(sch?IATI_SCH:iati('seguros-viaje/'))}" rel="sponsored noopener" target="_blank"><b>IATI Seguros</b><small>${sch?'Ver IATI Básico':'Ver seguros'}</small>${arrow}</a><p class="kn">Podemos recibir una comisión si contratas, sin coste para ti.</p></div></div>`;
 function kit(o,d,cls=''){
  if(o==='ES'&&d&&RLAH.has(d))return `<div class="kit soft ${cls} rv">${bars}<div class="kt"><p class="eyebrow">Para tu viaje</p><h3>En ${esc(nm(d))} navegas como en casa</h3><p>Con línea española no pagas roaming. ¿Sales de la UE después?</p><a class="arrow" href="#esim">Ver eSIM para otros destinos ${arrow}</a></div></div>`;
  const pick=ESIM_P.filter(p=>p.aff);
@@ -2915,6 +2920,7 @@ function heroPlane(){
 function kitInPost(h){
  if(h==='esim'||!/^(blog-|guia-)/.test(h))return;const post=document.querySelector('#app article.post');if(!post||post.querySelector('.kit'))return;
  const hs=post.querySelectorAll('h2');const at=hs[2]||hs[1];if(!at)return;
+ if(h==='blog-seguro-viaje-schengen'||h==='guia-visado-schengen'){const g=document.createElement('div');g.innerHTML=fix(segBox(true));post.appendChild(g.firstElementChild)}
  const w=document.createElement('div');w.innerHTML=fix(kit(null,null,'inpost'));at.before(w.firstElementChild);
 }
 /* Aviso discreto en las fichas, al bajar */

@@ -111,6 +111,7 @@ function heroPlane(){
 function kitInPost(h){
  if(h==='esim'||!/^(blog-|guia-)/.test(h))return;const post=document.querySelector('#app article.post');if(!post||post.querySelector('.kit'))return;
  const hs=post.querySelectorAll('h2');const at=hs[2]||hs[1];if(!at)return;
+ if(h==='blog-seguro-viaje-schengen'||h==='guia-visado-schengen'){const g=document.createElement('div');g.innerHTML=fix(segBox(true));post.appendChild(g.firstElementChild)}
  const w=document.createElement('div');w.innerHTML=fix(kit(null,null,'inpost'));at.before(w.firstElementChild);
 }
 /* Aviso discreto en las fichas, al bajar */

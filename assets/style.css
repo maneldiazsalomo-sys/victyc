@@ -1105,3 +1105,4 @@ body{font-optical-sizing:auto;text-rendering:optimizeLegibility}
 button,input,select,textarea{font-family:inherit}
 h1,h2{letter-spacing:-.025em}
 .logo{font-family:Archivo,var(--font);font-weight:800;font-stretch:90%}
+.post .tq p.kn{font-size:12px;line-height:1.45}

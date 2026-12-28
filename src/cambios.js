@@ -38,6 +38,7 @@ function cbList(o){
 function cambiosView(){return `<section class="phead"><img src="img/avion.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<span>Qué ha cambiado</span></div><p class="eyebrow" style="color:#ffb3a8">Visados y tasas</p><h1>Qué ha cambiado.</h1><p class="lead" style="color:#ffffffd0">Cada cambio, con su fecha y su fuente oficial.</p></div></section>
  <section class="wrap band" style="padding-top:48px"><label class="inline-sel" for="cbO">Ver los que me afectan<select id="cbO"><option value="">Todos los pasaportes</option>${opt(origSorted,'')}</select></label>
  <div id="cbL">${cbList('')}</div>
+ ${shortVid('novedades')}
  <p class="src" style="margin-top:32px">Recogemos los cambios que hemos comprobado en una fuente oficial. Confírmalos siempre antes de viajar.</p></section>`}
 /* Los tres más cercanos a hoy, para la portada */
 const cambiosHome=()=>{const t=cbToday(),L=[...CAMBIOS.filter(c=>c[0]>=t).slice(-2).reverse(),...CAMBIOS.filter(c=>c[0]<t)].slice(0,3);

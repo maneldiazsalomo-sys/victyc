@@ -319,6 +319,7 @@ function hubView(d){
     <table class="dt"><thead><tr><th>Nacionalidad</th><th>Requisito</th><th class="hide">Estancia sin visa</th><th class="hide">Ficha</th></tr></thead><tbody>${rows}</tbody></table>
     ${SCH.has(d)?dineroBox(d):''}
     ${SCH.has(d)?`<div class="note" style="margin-top:28px"><b>Cuenta tus días</b>Si entras sin visa, el límite es de 90 días en 180 en todo Schengen. <a href="#calculadora-schengen">Usa la calculadora Schengen</a> antes de comprar los billetes.</div>`:''}
+    ${SCH.has(d)?`<p style="margin-top:18px">Si tu pasaporte no es de la UE, debe valer <strong>3 meses más</strong> que tu fecha de salida y tener <strong>menos de 10 años</strong>: <a href="#blog-pasaporte-validez-europa">comprueba la validez de tu pasaporte</a>.</p>`:''}
     <p class="src" style="margin-top:22px">${nv<os.length?`Fichas sin verificar: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>. `:''}«Verificado» indica que el requisito se ha comprobado en una fuente oficial, enlazada en cada ficha. Información orientativa: confírmala antes de viajar.</p>
    </div>
    <aside class="side">
@@ -764,7 +765,7 @@ function meta(h){let m;const T=' | Victyc';const bm=becasMeta(h);if(bm)return bm
   const t0=`Requisitos y ${W} para viajar a ${nm(d)} desde ${nm(o)}`,t1=`${t0}: ${v?v.name:s[0]}`;
   return [(t1.length<=62?t1:t0)+T,`¿Necesitas ${W} para viajar de ${nm(o)} a ${nm(d)}? ${v?v.full:s[0]}.${(()=>{const f=v&&v.facts.find(x=>/tasa|precio|coste|gratu/i.test(x[1]));return f?' Precio oficial: '+f[0]+'.':''})()} Pasos, documentos y enlace a la web oficial.`]}}
  if(m=h.match(/^viajar-a-([a-z]{2})$/)){const d=m[1].toUpperCase();if(HUB.includes(d)){const os=ORIG.filter(o=>o!==d),f=os.filter(o=>st(REQ[o][d])[1]==='f').length;return [`Requisitos para viajar a ${nm(d)}: ¿necesitas visa? Por país${T}`,`Requisitos y visa para viajar a ${nm(d)} según tu nacionalidad: ${f} de ${os.length} países hispanohablantes entran sin visa. Tabla con estancia, requisito y ficha de cada pasaporte.`]}}
- if(m=h.match(/^destinos-([a-z]{2})$/)){const o=m[1].toUpperCase();if(REQ[o]){const c=counts(o)[0];return [`Países sin ${VW(o)} con pasaporte de ${nm(o)}: ${c.f||0} destinos y lista completa${T}`,`${GENT[o]?`Países sin ${VW(o)} para ${GENT[o][1]}: ${c.f||0} destinos con ${pasDe(o)}`:`Con pasaporte de ${nm(o)} entras sin ${VW(o)} en ${c.f||0} países`}. Lista completa de ${DESTS.length-1} destinos: sin ${VW(o)}, autorización electrónica, e-Visa o visado obligatorio.`]}}
+ if(m=h.match(/^destinos-([a-z]{2})$/)){const o=m[1].toUpperCase();if(REQ[o]){const c=counts(o)[0];return [`Países sin ${VW(o)} con pasaporte de ${nm(o)}: ${c.f||0} destinos${T}`,`${GENT[o]?`Países sin ${VW(o)} para ${GENT[o][1]}: ${c.f||0} destinos con ${pasDe(o)}`:`Con pasaporte de ${nm(o)} entras sin ${VW(o)} en ${c.f||0} países`}. Lista de ${DESTS.length-1} destinos: sin ${VW(o)}, con e-Visa o con visado.`]}}
  if(m=h.match(/^guia-(.+)$/)){const g=G[m[1]];if(g)return [g.t+T,g.d]}
  if(m=h.match(/^blog-tema-(.+)$/)){if(BCATS[m[1]])return [`${BCATS[m[1]]}: artículos del blog${T}`,`Artículos de Victyc sobre ${BCATS[m[1]].toLowerCase()}: consejos y datos para viajeros hispanohablantes, con fuentes oficiales.`]}
  if(m=h.match(/^blog-(.+)$/)){const p=BP[m[1]];if(p)return [p.t+T,p.d]}

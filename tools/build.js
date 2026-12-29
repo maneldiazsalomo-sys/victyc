@@ -95,6 +95,9 @@ function jsonld(h, title, url, main, date, pub, desc) {
     if (items.length && items[items.length - 1].item !== url && h1) items.push({ name: strip(h1[1]), item: url });
     if (items.length > 1) out.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: x.item })) });
   }
+  // Portadas de sección sin migas visibles: se declaran igualmente en los datos estructurados.
+  const SEC = { becas: 'Becas', estudiar: 'Visado de estudiante', visados: 'Vivir fuera', 'working-holiday': 'Working Holiday' };
+  if (!cr && SEC[h]) out.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: ORIGIN + BASE }, { '@type': 'ListItem', position: 2, name: SEC[h], item: url }] });
   if (h.startsWith('guia-') || (h.startsWith('blog-') && !h.startsWith('blog-tema-'))) {
     const im = main.match(/<section class="phead"><img src="([^"]+)"/);
     out.push({ '@context': 'https://schema.org', '@type': 'Article', headline: title.replace(/ \| Victyc$/, ''), ...(desc ? { description: strip(desc) } : {}), inLanguage: 'es', mainEntityOfPage: url, ...(im ? { image: ORIGIN + im[1] } : {}), ...((date || REV_ISO) ? { datePublished: h.startsWith('blog-') ? (pub || date || REV_ISO) : REV_ISO, dateModified: date || REV_ISO } : {}), author: org, publisher: org });
@@ -246,7 +249,7 @@ function page(tpl, { h, title, desc, url, main, noindex, date, pub, pre }) {
     for (const g of Object.values(groups)) {
       if (g.m.length < 2) continue;
       const xd = have.has(g.xd) && !g.xd.endsWith('/destinos/') && !g.xd.endsWith('/becas/') && !g.xd.endsWith('/working-holiday/') ? g.xd : null;
-      const alts = [...g.m.map(([cc, u]) => `<link rel="alternate" hreflang="es-${cc.toUpperCase()}" href="${u}">`), ...(xd ? [`<link rel="alternate" hreflang="x-default" href="${xd}">`] : [])].join('\n');
+      const alts = [...g.m.map(([cc, u]) => `<link rel="alternate" hreflang="es-${cc.toUpperCase()}" href="${u}">`), ...(xd ? [`<link rel="alternate" hreflang="es" href="${xd}">`, `<link rel="alternate" hreflang="x-default" href="${xd}">`] : [])].join('\n');
       for (const u of [...g.m.map(x => x[1]), ...(xd ? [xd] : [])]) {
         const f = path.join(ROOT, u.slice(ORIGIN.length + BASE.length), 'index.html');
         fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/(<link rel="canonical"[^>]*>)/, `$1\n${alts}`)); n++;

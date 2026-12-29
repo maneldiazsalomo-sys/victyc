@@ -131,12 +131,11 @@ const POSTS=[
   r:['MX-ES','AR-IT','CO-FR','PE-ES'],
   b:()=>`<p>Al entrar en Europa como turista pueden pedirte que demuestres que tienes dinero para el viaje, <strong>también si no necesitas visado</strong>. Cada país fija su cantidad.</p>
 <div class="note"><b>En resumen</b>Para entrar por <strong>España</strong> cuenta la fecha en la que llegas. <strong>Hasta el 31/12/2026: 122,10 € por persona y día</strong>, con un mínimo de <strong>1.098,90 €</strong>. <strong>Desde el 1/1/2027: 128,60 € por día</strong>, con un mínimo de <strong>1.157,40 €</strong>. El mínimo se aplica a cada persona, aunque se quede pocos días.</div>
-<p>España calcula estas cifras sobre el salario mínimo (SMI): el 10 % por día y, como mínimo, el 90 %. El SMI de 2027 es de 1.286 € al mes.</p>
 <h2>Cuánto pide cada país</h2><div class="tblw"><table class="tbl"><thead><tr><th>País</th><th>Por persona y día</th><th>A tener en cuenta</th></tr></thead><tbody>
 ${DINERO_UE.slice()
  .sort((a,b)=>coll.compare(nm(a[0]),nm(b[0]))).map(([c,a,n])=>`<tr><td><strong>${esc(nm(c))}</strong></td><td>${a}</td><td>${n||'—'}</td></tr>`).join('')}
 </tbody></table></div><p class="src">Austria no publica una cifra: decide caso por caso. Lista de la Comisión Europea del 08/06/2026.</p>
-<h2>Ejemplo con España</h2><div class="tblw"><table class="tbl"><thead><tr><th>Viaje</th><th>Llegada hasta el 31/12/2026</th><th>Llegada desde el 1/1/2027</th></tr></thead><tbody><tr><td><strong>5 días, una persona</strong> (cuenta el mínimo)</td><td>1.098,90 €</td><td>1.157,40 €</td></tr><tr><td><strong>15 días, una persona</strong></td><td>1.831,50 €</td><td>1.929 €</td></tr><tr><td><strong>15 días, dos personas</strong></td><td>3.663 €</td><td>3.858 €</td></tr></tbody></table></div>
+<h2>Ejemplo con España</h2><ul><li><strong>5 días, una persona:</strong> cuenta el mínimo: <strong>1.098,90 €</strong> (desde 2027, <strong>1.157,40 €</strong>).</li><li><strong>15 días, una persona:</strong> <strong>1.831,50 €</strong> (desde 2027, <strong>1.929 €</strong>).</li><li><strong>15 días, dos personas:</strong> <strong>3.663 €</strong> (desde 2027, <strong>3.858 €</strong>).</li></ul>
 <h2>Qué más pueden pedirte</h2><ul><li>Pasaporte que cumpla <a href="#blog-pasaporte-validez-europa">la regla de los 3 meses y los 10 años</a>.</li><li>Billete de vuelta o de salida.</li><li>Reserva de alojamiento o, si te aloja un particular, una <a href="#blog-carta-invitacion-espana">carta de invitación</a>.</li><li>Explicar el motivo del viaje.</li></ul>
 <h2>Dudas rápidas</h2>
 <details class="acc2"><summary>¿Lo piden siempre?</summary><p>No siempre, pero pueden hacerlo. Si no cumples las condiciones, pueden negarte la entrada.</p></details>

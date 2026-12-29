@@ -8,8 +8,8 @@
 
   // Cloudflare Web Analytics (sin cookies), en paralelo a Google Analytics hasta el 31/01/2027 para comparar.
   // Como Google Analytics, solo se carga si el visitante pulsa «Aceptar».
-  // PENDIENTE: pegar aquí el token del sitio victyc.com (es público). Mientras esté vacío no se carga ni se menciona.
-  var CF_TOKEN = '';
+  // Token público del sitio victyc.com (instalación manual). Si se vacía, no se carga ni se menciona.
+  var CF_TOKEN = '1aef8e62ad074600b0c3c8363e36815b';
 
   // [texto, aceptar, rechazar, más información]
   var T = {

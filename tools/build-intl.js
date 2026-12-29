@@ -266,7 +266,6 @@ ${alts.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${ORIGIN}${u
 <link rel="preload" as="image" href="${BASE}img/${img}.jpg">
 <link rel="stylesheet" href="${BASE}assets/style.css?v=${V.base}"><link rel="stylesheet" href="${BASE}assets/intl.css?v=${V.css}">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: title.replace(/ \| Victyc$/, ''), inLanguage: hl, url, publisher: { '@type': 'Organization', name: 'Victyc', url: ORIGIN + BASE } }).replace(/</g, '\\u003c')}</script>
-<script data-cmp-ab="2">(function(){var s=document.createElement("script");s.async=1;s.setAttribute("data-cmp-ab","2");s.src="https://emrldtp.com/NjIxNzY0.js?t=621764";document.head.appendChild(s)})();</script>
 </head>
 <body class="ix">`;
 

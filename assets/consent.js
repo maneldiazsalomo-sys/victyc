@@ -1,10 +1,14 @@
-// Aviso de cookies, Google Analytics (26/12/2026) y script de Travelpayouts (29/12/2026).
-// Ninguno de los dos se carga si el visitante no pulsa «Aceptar». La elección se guarda en el navegador (localStorage).
+// Aviso de cookies, Google Analytics (26/12/2026), script de Travelpayouts y Cloudflare Web Analytics (29/12/2026).
+// Ninguno se carga si el visitante no pulsa «Aceptar». La elección se guarda en el navegador (localStorage).
 // Cualquier enlace o botón con data-cookies vuelve a abrir el aviso.
 (function () {
   var GA_ID = 'G-4CNBJXNQWG'; // ID de medición del flujo «Victyc web» (cuenta 421991031, propiedad 571680383 en Google Analytics)
   var KEY = 'victyc-cookies';
   if (window.VICTYC_BUILD || /^\/p\//.test(location.pathname)) return;
+
+  // Cloudflare Web Analytics (sin cookies), en paralelo a Google Analytics hasta el 31/01/2027 para comparar.
+  // Token público del sitio victyc.com (instalación manual).
+  var CF_TOKEN = '1aef8e62ad074600b0c3c8363e36815b';
 
   // [texto, aceptar, rechazar, más información]
   var T = {
@@ -41,6 +45,8 @@
     ru: ['Если вы согласитесь, мы будем считать посещения через Google Analytics и загрузим код Travelpayouts (партнёрской сети).', 'Принять', 'Отклонить', 'Подробнее'],
     tr: ['Kabul edersen ziyaretleri Google Analytics ile sayar ve Travelpayouts (satış ortaklığı ağı) kodunu yükleriz.', 'Kabul et', 'Reddet', 'Daha fazla bilgi']
   };
+  // Frase añadida al aviso para Cloudflare.
+  var CF_T = {"es": "Al aceptar, también contamos las visitas con Cloudflare Web Analytics, sin cookies.", "en": "If you accept, we also count visits with Cloudflare Web Analytics, without cookies.", "fr": "Si vous acceptez, nous mesurons aussi les visites avec Cloudflare Web Analytics, sans cookies.", "de": "Wenn du zustimmst, zählen wir Besuche auch mit Cloudflare Web Analytics, ohne Cookies.", "it": "Se accetti, contiamo le visite anche con Cloudflare Web Analytics, senza cookie.", "pt": "Se aceitar, também contamos as visitas com o Cloudflare Web Analytics, sem cookies.", "nl": "Als je akkoord gaat, tellen we bezoeken ook met Cloudflare Web Analytics, zonder cookies.", "ca": "Si acceptes, també comptem les visites amb Cloudflare Web Analytics, sense galetes.", "pl": "Po akceptacji liczymy odwiedziny także w Cloudflare Web Analytics, bez plików cookie.", "cs": "Po přijetí počítáme návštěvy také pomocí Cloudflare Web Analytics, bez souborů cookie.", "sk": "Po prijatí počítame návštevy aj cez Cloudflare Web Analytics, bez súborov cookie.", "hu": "Elfogadás után a Cloudflare Web Analytics segítségével is számoljuk a látogatásokat, sütik nélkül.", "ro": "Dacă accepți, numărăm vizitele și cu Cloudflare Web Analytics, fără cookie-uri.", "bg": "Ако приемете, броим посещенията и с Cloudflare Web Analytics, без бисквитки.", "el": "Αν αποδεχτείτε, μετράμε τις επισκέψεις και με το Cloudflare Web Analytics, χωρίς cookies.", "hr": "Ako prihvatiš, posjete brojimo i uz Cloudflare Web Analytics, bez kolačića.", "sl": "Če se strinjaš, obiske štejemo tudi s Cloudflare Web Analytics, brez piškotkov.", "sr": "Ako prihvatiš, posete brojimo i pomoću Cloudflare Web Analytics, bez kolačića.", "bs": "Ako prihvatiš, posjete brojimo i uz Cloudflare Web Analytics, bez kolačića.", "mk": "Ако прифатите, посетите ги броиме и со Cloudflare Web Analytics, без колачиња.", "sq": "Nëse pranon, i numërojmë vizitat edhe me Cloudflare Web Analytics, pa cookies.", "et": "Nõustumisel loendame külastusi ka Cloudflare Web Analyticsiga, ilma küpsisteta.", "lv": "Ja piekrīti, apmeklējumus skaitām arī ar Cloudflare Web Analytics, bez sīkdatnēm.", "lt": "Jei sutinki, apsilankymus skaičiuojame ir su „Cloudflare Web Analytics“, be slapukų.", "fi": "Jos hyväksyt, laskemme käynnit myös Cloudflare Web Analyticsilla, ilman evästeitä.", "sv": "Om du godkänner räknar vi även besök med Cloudflare Web Analytics, utan cookies.", "da": "Hvis du accepterer, tæller vi også besøg med Cloudflare Web Analytics, uden cookies.", "no": "Hvis du godtar, teller vi også besøk med Cloudflare Web Analytics, uten informasjonskapsler.", "is": "Ef þú samþykkir teljum við heimsóknir líka með Cloudflare Web Analytics, án vafrakaka.", "uk": "Якщо ви погодитеся, ми також рахуватимемо відвідування за допомогою Cloudflare Web Analytics, без файлів cookie.", "ru": "Если вы согласитесь, мы также будем считать посещения через Cloudflare Web Analytics, без файлов cookie.", "tr": "Kabul edersen ziyaretleri Cloudflare Web Analytics ile de sayarız, çerez kullanmadan."};
   var lang = (document.documentElement.lang || 'es').toLowerCase().slice(0, 2);
   if (lang === 'nb' || lang === 'nn') lang = 'no';
   var t = T[lang] || T.en;
@@ -58,6 +64,17 @@
     s.async = true;
     s.src = 'https://emrldtp.com/NjIxNzY0.js?t=621764';
     document.head.appendChild(s);
+  }
+
+  // Valor «yes3»: aceptó el aviso que ya nombra a Cloudflare. Con «yes2» o «yes» se vuelve a preguntar.
+  var cfLoaded = false;
+  function loadCloudflare() {
+    if (cfLoaded) return;
+    cfLoaded = true;
+    var cf = document.createElement('script');
+    cf.type = 'module';
+    cf.src = 'https://static.cloudflareinsights.com/beacon.min.js?token=' + CF_TOKEN;
+    document.head.appendChild(cf);
   }
 
   var loaded = false;
@@ -100,8 +117,8 @@
     box.className = 'vck';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'Cookies');
-    box.innerHTML = '<p>' + t[0] + ' <a href="' + base + 'legal/">' + t[3] + '</a></p><div><button type="button" class="n">' + t[2] + '</button><button type="button" class="y">' + t[1] + '</button></div>';
-    box.querySelector('.y').onclick = function () { set('yes2'); box.hidden = true; load(); loadTravelpayouts(); };
+    box.innerHTML = '<p>' + t[0] + ' ' + (CF_T[lang] || CF_T.en) + ' <a href="' + base + 'legal/">' + t[3] + '</a></p><div><button type="button" class="n">' + t[2] + '</button><button type="button" class="y">' + t[1] + '</button></div>';
+    box.querySelector('.y').onclick = function () { set('yes3'); box.hidden = true; load(); loadTravelpayouts(); loadCloudflare(); };
     box.querySelector('.n').onclick = function () { set('no'); box.hidden = true; window['ga-disable-' + GA_ID] = true; wipe(); if (tpLoaded) location.reload(); };
     document.body.appendChild(box);
   }
@@ -112,8 +129,9 @@
   });
 
   var v = get();
-  if (v === 'yes' || v === 'yes2') load();
-  if (v === 'yes2') loadTravelpayouts();
+  if (v === 'yes' || v === 'yes2' || v === 'yes3') load();
+  if (v === 'yes2' || v === 'yes3') loadTravelpayouts();
+  if (v === 'yes3') loadCloudflare();
   else if (v !== 'no') {
     if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
   }

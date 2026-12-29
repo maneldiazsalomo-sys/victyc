@@ -1874,7 +1874,11 @@ function dirView(o){
    <div class="tabs" role="tablist" id="ftabs"><button role="tab" data-k="all" aria-selected="${filt==='all'}">Todos <em>${t}</em></button>${KEYS.filter(k=>c[k]).map(k=>`<button role="tab" data-k="${k}" aria-selected="${filt===k}"><i class="sq s-${k}"></i>${ST[k][0]} <em>${c[k]}</em></button>`).join('')}</div>
    <table class="dt"><thead><tr><th>País</th><th>Requisito</th><th class="hide">Estancia sin visado</th><th class="hide">Ficha</th></tr></thead><tbody id="dir">${dirRows(o)}</tbody></table>
    <p class="src" style="margin-top:28px">«Verificado» indica que el requisito se ha comprobado en una fuente oficial, enlazada en la ficha. «Orientativo»: <a href="${DATASET_URL}" rel="noopener">${esc(DATASET)}</a>, pendiente de comprobar.</p>
+   <h2 style="font-size:clamp(24px,2.4vw,32px);margin-top:64px">Requisitos por destino, para todas las nacionalidades</h2>
+   <div class="links">${HUB_TOP.filter(x=>x!==o).map(x=>`<a href="#viajar-a-${x.toLowerCase()}">¿Visa para ${esc(nm(x))}?</a>`).join('')}</div>
   </section>`}
+/* Destinos de /viajar-a-xx/ en el orden en que más se buscan (Search Console, 29/12/2026) y después el resto */
+const HUB_TOP=[...new Set(['ES','US','PT','FR','IT','DE','CA','GB','JP','AU','CH','NL',...HUB])].filter(d=>HUB.includes(d));
 const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 /* Gentilicio (singular y plural) para escribir la consulta como la busca la gente: «pasaporte chileno», «países sin visa para chilenos» */
 const GENT={ES:['español','españoles'],MX:['mexicano','mexicanos'],AR:['argentino','argentinos'],CO:['colombiano','colombianos'],PE:['peruano','peruanos'],CL:['chileno','chilenos'],EC:['ecuatoriano','ecuatorianos'],VE:['venezolano','venezolanos'],BO:['boliviano','bolivianos'],PY:['paraguayo','paraguayos'],UY:['uruguayo','uruguayos'],CR:['costarricense','costarricenses'],PA:['panameño','panameños'],GT:['guatemalteco','guatemaltecos'],HN:['hondureño','hondureños'],SV:['salvadoreño','salvadoreños'],NI:['nicaragüense','nicaragüenses'],CU:['cubano','cubanos'],DO:['dominicano','dominicanos'],GQ:['ecuatoguineano','ecuatoguineanos']};

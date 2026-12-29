@@ -18,11 +18,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          persist-credentials: false
           ref: main
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
 
@@ -30,7 +31,7 @@ jobs:
       # per al compte de servei panell-lectura. No hi ha cap clau guardada.
       - name: Connecta amb Google
         id: google
-        uses: google-github-actions/auth@v2
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2
         with:
           workload_identity_provider: projects/490897264337/locations/global/workloadIdentityPools/github/providers/victyc
           service_account: panell-lectura@victyc-panell.iam.gserviceaccount.com
@@ -71,6 +72,8 @@ jobs:
           fi
 
       - name: Publica l'arxiu xifrat
+        env:
+          GH_TOKEN: ${{ github.token }}   # el checkout no desa credencials: només aquest pas les rep
         run: |
           git config user.name "victyc-panel"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -78,7 +81,7 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Panel: dades actualitzades"
           for i in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git pull --rebase origin main && git -c credential.helper='!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f' push origin HEAD:main && exit 0
             sleep $((i * 10))
           done
           exit 1

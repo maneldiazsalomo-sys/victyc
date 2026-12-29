@@ -9,7 +9,9 @@
   // Cloudflare Web Analytics (sin cookies), en paralelo a Google Analytics hasta el 31/01/2027 para comparar.
   // PENDIENTE: pegar aquí el token del sitio victyc.com (es público). Mientras esté vacío no se carga nada.
   var CF_TOKEN = '';
-  if (CF_TOKEN) {
+  // Solo en páginas en español y catalán, y nunca si el visitante ha pulsado «Rechazar».
+  var CF_OK = /^(es|ca)/i.test(document.documentElement.lang || '') && get() !== 'no';
+  if (CF_TOKEN && CF_OK) {
     var cf = document.createElement('script');
     cf.type = 'module';
     cf.src = 'https://static.cloudflareinsights.com/beacon.min.js?token=' + CF_TOKEN;

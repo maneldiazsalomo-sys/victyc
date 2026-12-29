@@ -89,9 +89,14 @@
    [
     "Fuente consultada",
     "https://www.make-it-in-germany.com/en/visa-residence/types/studying/print"
+   ],
+   [
+    "Exteriores de Alemania: plazo del visado de estudios",
+    "https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/08a-bearbeitungszeit-studentenvisum/606760"
    ]
   ],
-  "rev": "2026-12-22"
+  "rev": "2026-12-22",
+  "t": "Varias semanas; en algunos casos, meses"
  },
  "FR": {
   "n": "VLS-TS « étudiant » (visado de larga estancia que equivale a permiso de residencia)",
@@ -114,10 +119,15 @@
    [
     "Service-Public: permiso para buscar empleo",
     "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319?lang=en"
+   ],
+   [
+    "Service-Public: visado de larga estancia",
+    "https://www.service-public.gouv.fr/particuliers/vosdroits/F16162?lang=en"
    ]
   ],
   "rev": "2026-12-23",
-  "p": "1 año para buscar empleo o crear una empresa, con licencia profesional o máster"
+  "p": "1 año para buscar empleo o crear una empresa, con licencia profesional o máster",
+  "t": "Pídelo como pronto 3 meses antes del viaje; sin respuesta en 2 meses, se entiende denegado"
  },
  "IT": {
   "n": "Visto per studio + permesso di soggiorno (visado y permiso de residencia por estudios)",
@@ -134,7 +144,8 @@
     "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-italy_en"
    ]
   ],
-  "rev": "2026-12-22"
+  "rev": "2026-12-22",
+  "t": "Hasta 90 días"
  },
  "ES": {
   "n": "Visado de estudios / autorización de estancia por estudios",
@@ -198,11 +209,16 @@
    [
     "Study in Japan: trabajar al terminar",
     "https://www.studyinjapan.go.jp/en/work-in-japan/employment/"
+   ],
+   [
+    "MOFA: plazos de tramitación",
+    "https://www.mofa.go.jp/j_info/visit/visa/procedure/day.html"
    ]
   ],
   "rev": "2026-12-23",
   "fee": "Unos 15.000 yenes una entrada o 30.000 múltiple (desde el 01/07/2026)",
-  "p": "6 meses para buscar empleo, ampliables otros 6"
+  "p": "6 meses para buscar empleo, ampliables otros 6",
+  "t": "5 días laborables si ya tienes el certificado de elegibilidad (COE); sin él, de 1 a 3 meses"
  },
  "IE": {
   "n": "Student permission – Stamp 2 (permiso de estudiante)",
@@ -275,8 +291,14 @@
   "p": "D-10 (búsqueda de empleo) para graduados en Corea",
   "tip": "Sacar el TOPIK 3 (grado) o 4 (posgrado) te deja trabajar desde el principio.",
   "u": "https://www.studyinkorea.go.kr/ko/plan/visaAndStay.do",
-  "s": [],
-  "rev": "2026-12-23"
+  "s": [
+   [
+    "Consulado de Corea en Seattle: visado D-2",
+    "https://overseas.mofa.go.kr/us-seattle-en/brd/m_23042/view.do?seq=45"
+   ]
+  ],
+  "rev": "2026-12-23",
+  "t": "De 3 a 4 semanas (consulado en Seattle); cambia según el consulado"
  },
  "BE": {
   "n": "Visa D + permiso de residencia (tarjeta A)",

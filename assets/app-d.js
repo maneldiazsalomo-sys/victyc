@@ -697,6 +697,13 @@ const BCATS={novedades:'Novedades',consejos:'Antes de viajar',documentos:'Docume
 const UK_ETA=['AR','CL','CR','GT','MX','PA','PY','PE','UY'];
 const latamSet=s=>[...s].filter(c=>c!=='ES').sort((a,b)=>coll.compare(nm(a),nm(b)));
 const chips=l=>`<div class="chipl">${l.map(c=>`<span>${esc(nm(c))}</span>`).join('')}</div>`;
+/* Comparativa de pasaportes: solo destinos con los 18 pasaportes verificados en fuente oficial.
+   cod: l = sin trámite previo, t = trámite en línea, v = visado */
+function compPas(){const pas=LAT.filter(o=>o!=='GQ');
+ const dest=['BS','CN','HK','IE','JM','KE','MV','NZ','PH','RS','SG','TH','TR','TW','ZA'].map(d=>[d,nm(d)]).concat([['SCH','Espacio Schengen'],['GB',nm('GB')],['JP',nm('JP')]]);
+ const cod=(o,d)=>{if(d==='SCH')return EXEMPT_SCH.has(o)?'l':'v';if(d==='GB')return UK_ETA.includes(o)?'t':'v';if(d==='JP')return JPX_SET.has(o)?'l':'v';const c=REQ[o][d];return /^(\d+|f|o)$/.test(c)?'l':/^[ae]$/.test(c)?'t':'v'};
+ const src=d=>d==='SCH'?[REG_SRC[1]]:d==='GB'?['https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list','https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-eta-national-list']:d==='JP'?[JPSRC[0][1]]:[...new Set(pas.flatMap(o=>PAIR[o+'-'+d].src.map(x=>x[1])))];
+ return {pas,dest,cod,src}}
 
 const vjBy=f=>Object.keys(VIAJE).filter(c=>c!=='XK'&&f(VIAJE[c])).sort((a,b)=>coll.compare(nm(a),nm(b)));
 const vjLinks=l=>`<div class="chipl">${l.map(c=>`<a href="${pairLink('ES',c)}">${esc(nm(c))}</a>`).join('')}</div>`;
@@ -931,17 +938,35 @@ ${DINERO_UE.slice()
   b:'',
   s:[PROG.US.src[0],PROG.CA.src[0],['GOV.UK, Electronic travel authorisation (ETA)','https://www.gov.uk/eta'],ETIAS_SRC,ETIAS_PREV]},
 
- {id:'pasaportes-hispanohablantes',cat:'datos',img:'ar',f:'2026-12-21',t:'Qué pasaporte hispanohablante abre más puertas',
-  d:'Comparamos los 20 pasaportes de habla hispana: a cuántos destinos entra cada uno sin visado previo.',
+ {id:'pasaportes-hispanohablantes',cat:'datos',img:'ar',f:'2026-12-21',u:'2026-12-29',t:'Qué pasaporte latinoamericano abre más puertas',
+  d:'Comparamos 18 pasaportes de habla hispana en 18 destinos, uno a uno en fuentes oficiales. Clasificación, método, fuentes y datos descargables.',
   r:['ES-JP','CL-US','MX-ES'],dyn:true,
-  b:()=>{const rows=origSorted.map(o=>{const [c]=counts(o);return [o,(c.f||0)+(c.o||0),c.a||0,(c.e||0),c.v||0]}).sort((a,b)=>b[1]-a[1]||coll.compare(nm(a[0]),nm(b[0])));const mx=rows[0][1];
-   return `<p>¿Con qué pasaporte de habla hispana se viaja más fácil? Hemos contado, para cada uno, a cuántos destinos se puede entrar <strong>sin tramitar nada antes</strong>: sin visado o con visado a la llegada.</p>
-<div class="note"><b>Datos orientativos</b>El cálculo parte de ${esc(DATASET)}, que <strong>no es una fuente oficial</strong>, corregido con las rutas que ya hemos comprobado en webs oficiales. Antes de viajar, mira la ficha de tu ruta: ahí indicamos si está verificada.</div>
-<h2>La clasificación</h2><div class="rank">${rows.map(([o,n,a,e,v],i)=>`<a class="rk" href="#destinos-${o.toLowerCase()}"><span class="pos">${i+1}</span><span class="nm">${esc(nm(o))}</span><span class="barw"><i style="--w:${(n/mx*100).toFixed(1)}%"></i></span><b>${n}</b></a>`).join('')}</div>
-<p class="src">Número de destinos sin visado previo (incluye visado a la llegada). Toca un país para ver su lista completa.</p>
-<h2>Lo que muestran los datos</h2><p>Los pasaportes de <strong>${esc(nm(rows[0][0]))}</strong>, <strong>${esc(nm(rows[1][0]))}</strong> y <strong>${esc(nm(rows[2][0]))}</strong> encabezan la lista. En el otro extremo, <strong>${esc(nm(rows[rows.length-1][0]))}</strong> es el que menos destinos tiene sin trámite previo.</p>
-<p>La diferencia se nota sobre todo en Europa, Estados Unidos y Japón. Puedes ponerlos frente a frente con nuestro <a href="#comparar">comparador de pasaportes</a>.</p>`},
-  s:[[DATASET,DATASET_URL]]},
+  b:()=>{const {pas,dest,cod,src}=compPas();const K={l:0,t:1,v:2};
+   const rows=pas.map(o=>{const n=[0,0,0];for(const d of dest)n[K[cod(o,d[0])]]++;return [o,...n]}).sort((a,b)=>b[1]-a[1]||a[3]-b[3]||coll.compare(nm(a[0]),nm(b[0])));
+   const mx=rows[0][1],mn=rows[rows.length-1][1],lista=l=>{const n=l.map(x=>nm(x));return n.length>1?n.slice(0,-1).join(', ')+' y '+n[n.length-1]:n[0]||''};
+   const por=dest.map(([d,n])=>{const g=[[],[],[]];for(const o of pas)g[K[cod(o,d)]].push(o);return [d,n,...g]}).sort((a,b)=>b[2].length-a[2].length||b[3].length-a[3].length||coll.compare(a[1],b[1]));
+   const celda=l=>!l.length?'Ninguno':l.length===pas.length?`<strong>Los ${pas.length}</strong>`:`<strong>${l.length}:</strong> ${l.map(o=>esc(nm(o))).join(', ')}`;
+   const todos=por.filter(x=>x[2].length===pas.length).map(x=>x[1]),linea=todos.length?`<li><strong>${esc(todos.join(' y '))}</strong> no piden ningún trámite previo a ninguno de los ${pas.length} pasaportes.</li>`:'';
+   const lista2=n=>n.length>1?n.slice(0,-1).join(', ')+' y '+n[n.length-1]:n[0]||'';
+   const csv=['Pasaporte;'+dest.map(d=>d[1]).join(';'),...rows.map(([o])=>nm(o)+';'+dest.map(d=>({l:'sin tramite previo',t:'tramite en linea',v:'visado'})[cod(o,d[0])]).join(';'))].join('\n');
+   return `<p>¿Con qué pasaporte de América Latina se viaja con menos papeleo? Hemos revisado <strong>${pas.length} pasaportes de habla hispana en ${dest.length} destinos</strong> fuera de Hispanoamérica, uno por uno, en la web oficial de cada gobierno. Son ${pas.length*dest.length} combinaciones, contadas a 29/12/2026.</p>
+<div class="note"><b>En resumen</b>${esc(lista(rows.filter(r=>r[1]===mx).map(r=>r[0])))}: entran sin trámite previo en <strong>${mx} de ${dest.length}</strong> destinos. ${esc(lista(rows.filter(r=>r[1]===mn).map(r=>r[0])))}: solo en <strong>${mn}</strong>.</div>
+<h2>La clasificación</h2><div class="rank">${rows.map(([o,l],i)=>`<a class="rk" href="#destinos-${o.toLowerCase()}"><span class="pos">${1+rows.findIndex(r=>r[1]===l)}</span><span class="nm">${esc(nm(o))}</span><span class="barw"><i style="--w:${(l/mx*100).toFixed(1)}%"></i></span><b>${l}</b></a>`).join('')}</div>
+<p class="src">Destinos, de ${dest.length}, a los que se llega sin hacer ningún trámite antes (sin visado o con visado a la llegada). Los empates comparten puesto.</p>
+<h2>Destino por destino</h2><ul>${linea}<li>En <strong>${esc(lista2(por.filter(x=>!x[2].length).map(x=>x[1])))}</strong> ningún pasaporte de la lista entra sin trámite previo.</li></ul>
+<div class="tblw"><table class="tbl"><thead><tr><th>Destino y fuente</th><th>Sin trámite previo</th><th>Trámite en línea</th></tr></thead><tbody>${por.map(([d,n,l,t])=>`<tr><td><strong>${esc(n)}</strong><br>${src(d).length>2?`<a href="${src(d)[0]}" rel="noopener">fuente</a> (una página por país)`:src(d).map((u,i)=>`<a href="${u}" rel="noopener">fuente${i?' '+(i+1):''}</a>`).join(' · ')}</td><td>${celda(l)}</td><td>${celda(t)}</td></tr>`).join('')}</tbody></table></div>
+<p class="src">Quien no aparece en ninguna de las dos columnas necesita visado.</p>
+<h2>Cómo lo hemos contado</h2><ul>
+<li><strong>Qué viaje:</strong> turismo de corta estancia con pasaporte ordinario, sin otros visados ni residencias.</li>
+<li><strong>Sin trámite previo:</strong> entrada sin visado o visado que se obtiene al llegar. No contamos como trámite los formularios de llegada o las declaraciones de aduana.</li>
+<li><strong>Trámite en línea:</strong> autorización electrónica de viaje o visado electrónico que hay que pedir antes de salir.</li>
+<li><strong>Visado:</strong> también cuando hay una excepción para quien ya tiene visado de otro país (por ejemplo, de Estados Unidos o Schengen).</li>
+<li><strong>Qué destinos:</strong> solo aquellos en los que hemos verificado los ${pas.length} pasaportes. No es una clasificación mundial: Estados Unidos, Canadá o Australia, entre otros, no están. El espacio Schengen cuenta como un solo destino.</li>
+<li><strong>Condiciones:</strong> los días permitidos cambian según el país. Japón pide pasaporte electrónico a Panamá, Paraguay y Perú, y tiene una condición especial para algunos pasaportes de Uruguay.</li>
+<li><strong>Fecha:</strong> fuentes consultadas entre el 20 y el 27/12/2026. Las normas cambian: confirma la tuya antes de viajar.</li></ul>
+<p>Puedes citar estos datos indicando «Fuente: Victyc» y enlazando a esta página.</p>
+<p><a class="arrow" download="victyc-pasaportes-2026.csv" href="data:text/csv;charset=utf-8,%EF%BB%BF${encodeURIComponent(csv)}">Descargar la tabla completa (CSV) ${arrow}</a></p>`},
+  s:[REG_SRC,['GOV.UK, lista de nacionalidades que necesitan visado (actualizada el 10/12/2026)','https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list'],JPSRC[0]]},
 
  {id:'latinoamericanos-europa-uk-japon',cat:'datos',img:'jp',f:'2026-12-21',t:'Europa, Reino Unido y Japón sin visado: qué pasaportes latinoamericanos pueden',
   d:'Tres destinos muy buscados y tres listas comprobadas en las webs oficiales de cada gobierno.',

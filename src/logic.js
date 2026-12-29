@@ -552,7 +552,7 @@ const GUIDES=[
 <details class="acc2" open><summary>Cita prioritaria de pago: 750 dólares</summary><p>Es opcional y solo existe en ciertos países: adelanta la entrevista de una visa B a los siguientes 10 días laborables. Es un programa temporal, aprobado <strong>hasta el 31/12/2026</strong>: antes de contar con ella en 2027, mira si sigue en el sistema de citas. No garantiza la visa. Está explicada en la <a href="#guia-cita-visa-americana">guía de la cita</a>.</p></details>
 <details class="acc2"><summary>Arancel de reciprocidad</summary><p>Según tu nacionalidad y el tipo de visa, puede cobrarse un arancel adicional al emitir la visa. Se consulta por país en la <a href="https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country.html" rel="noopener">tabla de reciprocidad</a> del Departamento de Estado.</p></details>
 <details class="acc2"><summary>Arancel SEVIS, solo estudiantes e intercambio</summary><p>Quien pide una visa F, M o J paga además el arancel SEVIS, por separado, y debe presentar el comprobante antes de que le emitan la visa.</p></details>
-<details class="acc2"><summary>«Visa integrity fee»: 250 dólares</summary><p>Una ley de EE. UU. de 2025 prevé esta tasa adicional. A 27/12/2026 la página oficial de tasas del Departamento de Estado no la incluye y no hay fecha oficial de inicio. Antes de la entrevista, mira la web de tu embajada por si la pide. <a href="#guia-visa-integrity-fee">Qué es, quién la pagaría y si ya se cobra</a>.</p></details>
+<details class="acc2"><summary>«Visa integrity fee»: 250 dólares</summary><p>Una ley de EE. UU. de 2025 prevé esta tasa adicional. A 29/12/2026 la página oficial de tasas del Departamento de Estado no la incluye y no hay fecha oficial de inicio. Antes de la entrevista, mira la web de tu embajada por si la pide. <a href="#guia-visa-integrity-fee">Qué es, quién la pagaría y si ya se cobra</a>.</p></details>
 <h2>Si tienes pasaporte de España o de Chile</h2><p>No necesitas visa para turismo o negocios, sino la autorización ESTA, que es más barata: mira <a href="#guia-esta-precio">cuánto cuesta el ESTA</a>.</p>
 <h2>¿Y el formulario DS-160?</h2><p>Llenar el <a href="#guia-ds-160">DS-160</a> es gratis. Se paga solo la tasa de solicitud.</p>
 <h2>Por país</h2><p>Cómo y dónde se paga cambia según el país: <a href="#guia-visa-americana-mexico">México</a>, <a href="#guia-visa-americana-colombia">Colombia</a>, <a href="#guia-visa-americana-peru">Perú</a> y <a href="#guia-visa-americana-ecuador">Ecuador</a>.</p>
@@ -561,20 +561,26 @@ const GUIDES=[
 <details class="acc2"><summary>¿Los niños pagan lo mismo?</summary><p>Sí, salvo los mexicanos menores de 15 años que cumplan las condiciones de la tasa reducida de 15 dólares.</p></details>
 <details class="acc2"><summary>Me negaron la visa. ¿Me devuelven el dinero?</summary><p>No. La tasa se paga por tramitar la solicitud, se emita o no la visa. <a href="#guia-visa-americana-negada">Qué hacer si te la negaron</a>.</p></details>`,
   s:[["Departamento de Estado de EE. UU., aranceles de visa (sistema oficial de citas, México)","https://ais.usvisa-info.com/es-mx/niv/information/fee"],["Anuncios del sistema oficial de citas, vencimiento del pago","https://ais.usvisa-info.com/es-mx/niv/information/announcements"],["Aranceles de visa en Perú","https://ais.usvisa-info.com/es-pe/niv/information/fee"],["Departamento de Estado de EE. UU., tasas de visado","https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"]]},
- {id:"visa-integrity-fee",rev:"27/12/2026",t:"Visa integrity fee: qué es la tasa de 250 dólares y si ya se cobra",d:"Una ley de EE. UU. añade al menos 250 dólares a cada visa aprobada. No hay fecha oficial de inicio. Quién la pagaría, quién no y cuánto costaría la visa en 2027.",r:["MX-US","CO-US","PE-US","EC-US","AR-US"],
+ {id:"visa-integrity-fee",rev:"29/12/2026",t:"Visa integrity fee: qué es la tasa de 250 dólares y si ya se cobra",d:"Una ley de EE. UU. añade al menos 250 dólares a cada visa aprobada. No hay fecha oficial de inicio. Quién la pagaría, quién no y cuánto costaría la visa en 2027.",r:["MX-US","CO-US","PE-US","EC-US","AR-US"],
   b:`<p>La «visa integrity fee» es una tasa extra de <strong>al menos 250 dólares</strong> para quien reciba una visa de no inmigrante de Estados Unidos, incluida la de turismo. Está en una ley de julio de 2025, pero <strong>el Gobierno no ha publicado una fecha de inicio</strong>.</p>
-<div class="note"><b>A 27/12/2026</b>La página oficial de tasas del Departamento de Estado <strong>no la incluye</strong>: la visa B1/B2 sigue en <strong>185 dólares</strong>.</div>
+<div class="note"><b>A 29/12/2026</b>La página oficial de tasas del Departamento de Estado <strong>no la incluye</strong>: la visa B1/B2 sigue en <strong>185 dólares</strong>.</div>
 <h2>¿Ya se cobra?</h2><p>No hay una confirmación oficial. Esto es lo que dice cada fuente:</p>
 <table class="tbl"><thead><tr><th>Fuente</th><th>Qué dice</th></tr></thead><tbody>
 <tr><td>Ley de EE. UU. (8 U.S.C. 1806)</td><td>La tasa existe y se paga al emitir la visa</td></tr>
 <tr><td>Departamento de Estado, página de tasas</td><td>No aparece</td></tr>
 <tr><td>Servicio de Investigación del Congreso, 09/10/2026</td><td>No pudo verificar que se esté aplicando</td></tr></tbody></table>
 <p>Mira la web de tu embajada antes de la entrevista y no pagues esta tasa a intermediarios.</p>
-<h2>Cuánto costaría la visa americana en 2027</h2>
+<h2>Costo de la visa americana en 2027</h2><p>Hoy pagas <strong>185 dólares</strong>. Si empieza a cobrarse la tasa nueva, serían <strong>435 o más</strong> por persona.</p>
 <table class="tbl"><thead><tr><th>Concepto</th><th>Importe</th><th>Cuándo se paga</th></tr></thead><tbody>
 <tr><td>Tasa de solicitud B1/B2</td><td><strong>185 $</strong></td><td>Antes de la cita. No se devuelve</td></tr>
 <tr><td>Visa integrity fee, si te la cobran</td><td><strong>250 $ o más</strong></td><td>Cuando te aprueban la visa</td></tr>
 <tr><td><strong>Total con las dos</strong></td><td><strong>435 $ o más</strong></td><td></td></tr></tbody></table>
+<p>Según el tipo de visa y para una familia:</p>
+<table class="tbl"><thead><tr><th>Tipo de visa</th><th>Hoy</th><th>Con la tasa nueva</th></tr></thead><tbody>
+<tr><td>Turismo, estudios, intercambio, tránsito</td><td>185&nbsp;$</td><td>435&nbsp;$ o más</td></tr>
+<tr><td>Trabajo temporal (H, L, O, P)</td><td>205&nbsp;$</td><td>455&nbsp;$ o más</td></tr>
+<tr><td>Una pareja con 2 hijos, de turismo</td><td>740&nbsp;$</td><td>1.740&nbsp;$ o más</td></tr></tbody></table>
+<p>Todos los precios de hoy, en <a href="#guia-cuanto-cuesta-visa-americana">cuánto cuesta la visa americana</a>.</p>
 <p>Los 250 dólares eran el mínimo para el año fiscal 2025. La ley manda subirlos cada año con la inflación, así que la cifra final puede ser algo más alta.</p>
 <h2>Quién la pagaría y quién no</h2><ul><li><strong>Sí:</strong> quien reciba una visa de no inmigrante: turismo, estudios, intercambio o trabajo temporal. La ley no permite rebajas ni exenciones, tampoco para niños.</li><li><strong>No, si te <a href="#guia-visa-americana-negada">niegan la visa</a>:</strong> se cobra al emitirla. Lo que pierdes es la tasa de 185 dólares.</li><li><strong>No, si viajas con <a href="#guia-esta-precio">ESTA</a>:</strong> pasaportes de España y Chile, porque no se emite una visa.</li><li><strong>No, si ya tienes visa vigente:</strong> la tasa va ligada a la emisión de una nueva.</li></ul>
 <h2>¿Se puede recuperar?</h2><p>La ley dice que el Gobierno <strong>puede</strong> devolverla, no que esté obligado. Solo cuando la visa haya caducado, si cumpliste todas sus condiciones, no trabajaste sin permiso y saliste del país como tarde <strong>5 días</strong> después del último día de validez, sin pedir una prórroga. También si dentro del plazo te concedieron una prórroga o la residencia. Todavía no hay un trámite publicado para pedirla.</p>
@@ -769,7 +775,9 @@ const GUIDES=[
 <h2>Qué se sabe y qué no</h2><div class="tblw"><table class="tbl"><thead><tr><th>Pregunta</th><th>Respuesta oficial</th></tr></thead><tbody>
 <tr><td>¿Se puede pedir ya?</td><td><strong>No.</strong> No se recogen solicitudes</td></tr>
 <tr><td>¿Cuándo empieza?</td><td><strong>Previsto para el segundo trimestre de 2027</strong> (de abril a junio). Es una previsión: el día exacto no está confirmado y la Unión Europea lo anunciará varios meses antes</td></tr>
-<tr><td>¿Cuánto costará?</td><td><strong>20 euros</strong>, en lugar de los 7 previstos al principio</td></tr>
+<tr><td>¿Cuánto costará?</td><td><strong>20 euros</strong>, en lugar de los 7 previstos al principio. <strong>Gratis</strong> para menores de 18 años y mayores de 70</td></tr>
+<tr><td>¿Cuánto durará?</td><td><strong>3 años</strong>, o hasta que caduque el pasaporte. Podrás entrar y salir las veces que quieras</td></tr>
+<tr><td>¿Cuánto tardará?</td><td>Casi siempre minutos, y como tarde <strong>96 horas</strong>. Si piden documentos o una entrevista, hasta 30 días más</td></tr>
 <tr><td>¿Dónde se pedirá?</td><td>En una web y una aplicación oficiales</td></tr>
 <tr><td>¿Para qué estancias?</td><td>Cortas: hasta 90 días en cualquier periodo de 180</td></tr>
 </tbody></table></div>
@@ -778,16 +786,20 @@ const GUIDES=[
 <tr><td><strong>Seguirá con visado Schengen</strong></td><td><a href="#ruta-ec-es">Ecuador</a>, <a href="#ruta-bo-es">Bolivia</a>, <a href="#ruta-cu-es">Cuba</a>, <a href="#ruta-do-es">República Dominicana</a> y <a href="#ruta-gq-es">Guinea Ecuatorial</a></td></tr>
 <tr><td><strong>Nada</strong></td><td>España y el resto de la Unión Europea</td></tr>
 </tbody></table></div><p>Son las normas de visado de hoy. Tampoco lo pedirá quien ya tenga un permiso de residencia o un visado de larga duración de un país Schengen.</p>
-<h2>Qué te preguntarán</h2><p>El reglamento europeo prevé un formulario con tus datos personales, el pasaporte, la residencia, el contacto, los estudios y la profesión, además de unas preguntas sobre tu situación. La mayoría de las respuestas deberían llegar en minutos.</p>
+<h2>Qué te preguntarán</h2><ul><li>Tus datos personales, la dirección, el correo y el teléfono.</li><li>El nombre de tus padres.</li><li>Los datos del pasaporte.</li><li>Tu nivel de estudios y tu trabajo.</li><li>El primer país al que vas y la dirección donde te alojas.</li><li>Si tienes condenas penales, has estado en zonas de guerra o te han ordenado salir de un país hace poco.</li></ul><p>El formulario estará en los 24 idiomas oficiales de la UE, también en español. El pasaporte tendrá que ser válido <strong>más de 3 meses</strong> después de la fecha en que piensas salir y no tener más de 10 años.</p>
 <h2>Qué necesitas hoy para entrar</h2><ul><li>Un pasaporte válido y los documentos que justifican tu viaje. Los tienes en la ficha de tu ruta.</li><li>No pasar de 90 días en 180. Cuéntalos con la <a href="#calculadora-schengen">calculadora Schengen</a>.</li></ul>
 <h2>Preguntas frecuentes</h2>
 <details class="acc2"><summary>Viajo antes de abril de 2027. ¿Tengo que hacer algo?</summary><p>Con el ETIAS, no. Lo que sí funciona ya es el <a href="#blog-ees-sistema-entradas-salidas">control de huellas y foto en la frontera (EES)</a>, que no se pide antes ni se paga.</p></details>
-<details class="acc2"><summary>Soy familiar de un ciudadano de la UE. ¿Pagaré?</summary><p>El reglamento prevé que la autorización sea gratuita para los familiares de ciudadanos de la UE que entran sin visado.</p></details>
+<details class="acc2"><summary>Soy familiar de un ciudadano de la UE. ¿Pagaré?</summary><p>No, si cumples las condiciones para que te reconozcan como familiar.</p></details>
+<details class="acc2"><summary>¿Puedo pedir uno para toda la familia?</summary><p>No. Cada persona necesita el suyo, también los niños. Los menores de 18 no pagan.</p></details>
+<details class="acc2"><summary>Solo hago escala en un aeropuerto europeo. ¿Lo necesitaré?</summary><p>No, si te quedas en la zona de tránsito internacional. Si sales de ella, sí.</p></details>
+<details class="acc2"><summary>¿Puede pedirlo una agencia por mí?</summary><p>Sí, pero la solicitud directa cuesta 20 euros. Todo lo que te cobren de más se lo queda la agencia.</p></details>
+<details class="acc2"><summary>Si cambio de pasaporte, ¿me sirve?</summary><p>No. Va unido al pasaporte, así que tendrás que pedir otro.</p></details>
 <details class="acc2"><summary>¿Y si me lo deniegan?</summary><p>Podrás recurrir en el país que tomó la decisión, según sus leyes.</p></details>
 <details class="acc2"><summary>He pagado un ETIAS en una web. ¿Me sirve?</summary><p>No. El sistema no acepta solicitudes, así que nadie puede tramitarlo todavía. <a href="#guia-webs-oficiales">Cómo distinguir la web oficial</a>.</p></details>
 <details class="acc2"><summary>¿El ETIAS será un visado?</summary><p>No. Es una autorización para quienes ya pueden entrar sin visado. No cambia el máximo de 90 días.</p></details>
 <details class="acc2"><summary>Tengo pasaporte español y también de otro país. ¿Lo necesitaré?</summary><p>Los ciudadanos de la UE no lo necesitan. Viaja con tu pasaporte español.</p></details>`,
-  s:[ETIAS_SRC,ETIAS_PREV,['Reglamento (UE) 2018/1240, que crea el ETIAS','https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32018R1240']]},
+  s:[ETIAS_SRC,ETIAS_PREV,['Unión Europea, web oficial del ETIAS: preguntas frecuentes (en inglés)','https://travel-europe.europa.eu/etias/faq'],['Reglamento (UE) 2018/1240, que crea el ETIAS','https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32018R1240']]},
  {id:'china-sin-visado',rev:'28/12/2026',t:'Visado para China: los españoles entran sin visado hasta 2028',d:'Hasta 30 días sin visado para turismo, negocios y visitas. Qué pasaporte vale, cómo se cuentan los días, lista de países y qué pueden hacer los mexicanos.',r:['ES-CN','AR-CN','CL-CN','PE-CN','UY-CN'],
   b:`<p>China ha prorrogado hasta el <strong>31 de diciembre de 2028</strong> la exención unilateral de visado para los ciudadanos españoles. Lo anunció el 1 de diciembre de 2026 y lo recoge el Consulado General de España en Pekín.</p>
 <div class="note"><b>En resumen</b>Con pasaporte ordinario de <strong>España, Argentina, Chile, Perú o Uruguay</strong> puedes estar hasta <strong>30 días</strong> sin pedir visado.</div>

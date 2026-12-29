@@ -6,6 +6,16 @@
   var KEY = 'victyc-cookies';
   if (window.VICTYC_BUILD || /^\/p\//.test(location.pathname)) return;
 
+  // Cloudflare Web Analytics (sin cookies), en paralelo a Google Analytics hasta el 31/01/2027 para comparar.
+  // PENDIENTE: pegar aquí el token del sitio victyc.com (es público). Mientras esté vacío no se carga nada.
+  var CF_TOKEN = '';
+  if (CF_TOKEN) {
+    var cf = document.createElement('script');
+    cf.type = 'module';
+    cf.src = 'https://static.cloudflareinsights.com/beacon.min.js?token=' + CF_TOKEN;
+    document.head.appendChild(cf);
+  }
+
   // [texto, aceptar, rechazar, más información]
   var T = {
     es: ['Usamos cookies de Google Analytics para saber cuántas personas visitan Victyc y mejorar la web. Solo si aceptas.', 'Aceptar', 'Rechazar', 'Más información'],

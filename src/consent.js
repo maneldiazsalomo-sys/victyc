@@ -1,5 +1,5 @@
-// Aviso de cookies y Google Analytics (26/12/2026).
-// Analytics solo se carga si el visitante pulsa «Aceptar». La elección se guarda en el navegador (localStorage).
+// Aviso de cookies, Google Analytics (26/12/2026) y script de Travelpayouts (29/12/2026).
+// Ninguno de los dos se carga si el visitante no pulsa «Aceptar». La elección se guarda en el navegador (localStorage).
 // Cualquier enlace o botón con data-cookies vuelve a abrir el aviso.
 (function () {
   var GA_ID = 'G-4CNBJXNQWG'; // ID de medición del flujo «Victyc web» (cuenta 421991031, propiedad 571680383 en Google Analytics)
@@ -8,38 +8,38 @@
 
   // [texto, aceptar, rechazar, más información]
   var T = {
-    es: ['Usamos cookies de Google Analytics para saber cuántas personas visitan Victyc y mejorar la web. Solo si aceptas.', 'Aceptar', 'Rechazar', 'Más información'],
-    en: ['We use Google Analytics cookies to count visits and improve Victyc. Only if you accept.', 'Accept', 'Reject', 'More information'],
-    fr: ['Nous utilisons les cookies de Google Analytics pour mesurer les visites et améliorer Victyc. Seulement si vous acceptez.', 'Accepter', 'Refuser', 'En savoir plus'],
-    de: ['Wir nutzen Cookies von Google Analytics, um Besuche zu zählen und Victyc zu verbessern. Nur wenn du zustimmst.', 'Akzeptieren', 'Ablehnen', 'Mehr erfahren'],
-    it: ['Usiamo i cookie di Google Analytics per contare le visite e migliorare Victyc. Solo se accetti.', 'Accetta', 'Rifiuta', 'Maggiori informazioni'],
-    pt: ['Usamos cookies do Google Analytics para contar as visitas e melhorar o Victyc. Só se aceitar.', 'Aceitar', 'Recusar', 'Mais informações'],
-    nl: ['We gebruiken cookies van Google Analytics om bezoeken te tellen en Victyc te verbeteren. Alleen als je akkoord gaat.', 'Accepteren', 'Weigeren', 'Meer informatie'],
-    ca: ['Fem servir galetes de Google Analytics per saber quantes persones visiten Victyc i millorar la web. Només si acceptes.', 'Acceptar', 'Rebutjar', 'Més informació'],
-    pl: ['Używamy plików cookie Google Analytics, aby liczyć odwiedziny i ulepszać Victyc. Tylko jeśli się zgodzisz.', 'Akceptuję', 'Odrzucam', 'Więcej informacji'],
-    cs: ['Používáme soubory cookie Google Analytics k počítání návštěv a zlepšování Victyc. Pouze pokud souhlasíte.', 'Přijmout', 'Odmítnout', 'Více informací'],
-    sk: ['Používame súbory cookie Google Analytics na počítanie návštev a zlepšovanie Victyc. Iba ak súhlasíte.', 'Prijať', 'Odmietnuť', 'Viac informácií'],
-    hu: ['A Google Analytics sütijeit használjuk a látogatások méréséhez és a Victyc fejlesztéséhez. Csak ha elfogadod.', 'Elfogadom', 'Elutasítom', 'További információ'],
-    ro: ['Folosim cookie-uri Google Analytics pentru a număra vizitele și a îmbunătăți Victyc. Doar dacă accepți.', 'Accept', 'Refuz', 'Mai multe informații'],
-    bg: ['Използваме бисквитки на Google Analytics, за да броим посещенията и да подобряваме Victyc. Само ако приемете.', 'Приемам', 'Отказвам', 'Повече информация'],
-    el: ['Χρησιμοποιούμε cookies του Google Analytics για να μετράμε τις επισκέψεις και να βελτιώνουμε το Victyc. Μόνο αν συμφωνείτε.', 'Αποδοχή', 'Απόρριψη', 'Περισσότερα'],
-    hr: ['Koristimo kolačiće Google Analyticsa za brojanje posjeta i poboljšanje Victyca. Samo ako prihvatiš.', 'Prihvati', 'Odbij', 'Više informacija'],
-    sl: ['Uporabljamo piškotke Google Analytics za štetje obiskov in izboljšanje Victyca. Samo če se strinjaš.', 'Sprejmi', 'Zavrni', 'Več informacij'],
-    sr: ['Koristimo kolačiće Google Analytics za brojanje poseta i poboljšanje Victyca. Samo ako prihvatiš.', 'Prihvati', 'Odbij', 'Više informacija'],
-    bs: ['Koristimo kolačiće Google Analyticsa za brojanje posjeta i poboljšanje Victyca. Samo ako prihvatiš.', 'Prihvati', 'Odbij', 'Više informacija'],
-    mk: ['Користиме колачиња на Google Analytics за да ги броиме посетите и да го подобриме Victyc. Само ако прифатите.', 'Прифати', 'Одбиј', 'Повеќе информации'],
-    sq: ['Përdorim cookies të Google Analytics për të numëruar vizitat dhe për të përmirësuar Victyc. Vetëm nëse pranon.', 'Pranoj', 'Refuzoj', 'Më shumë informacion'],
-    et: ['Kasutame Google Analyticsi küpsiseid, et loendada külastusi ja parandada Victyci. Ainult siis, kui nõustud.', 'Nõustun', 'Keeldun', 'Lisateave'],
-    lv: ['Mēs izmantojam Google Analytics sīkdatnes, lai skaitītu apmeklējumus un uzlabotu Victyc. Tikai, ja piekrīti.', 'Piekrītu', 'Noraidu', 'Vairāk informācijas'],
-    lt: ['Naudojame „Google Analytics“ slapukus apsilankymams skaičiuoti ir Victyc tobulinti. Tik jei sutinki.', 'Sutinku', 'Atsisakau', 'Daugiau informacijos'],
-    fi: ['Käytämme Google Analyticsin evästeitä käyntien laskemiseen ja Victycin parantamiseen. Vain jos hyväksyt.', 'Hyväksy', 'Hylkää', 'Lisätietoja'],
-    sv: ['Vi använder cookies från Google Analytics för att räkna besök och förbättra Victyc. Bara om du godkänner.', 'Godkänn', 'Avvisa', 'Mer information'],
-    da: ['Vi bruger cookies fra Google Analytics til at tælle besøg og forbedre Victyc. Kun hvis du accepterer.', 'Accepter', 'Afvis', 'Mere information'],
-    no: ['Vi bruker informasjonskapsler fra Google Analytics til å telle besøk og forbedre Victyc. Bare hvis du godtar.', 'Godta', 'Avvis', 'Mer informasjon'],
-    is: ['Við notum vafrakökur frá Google Analytics til að telja heimsóknir og bæta Victyc. Aðeins ef þú samþykkir.', 'Samþykkja', 'Hafna', 'Nánari upplýsingar'],
-    uk: ['Ми використовуємо файли cookie Google Analytics, щоб рахувати відвідування й покращувати Victyc. Лише якщо ви погодитеся.', 'Прийняти', 'Відхилити', 'Докладніше'],
-    ru: ['Мы используем файлы cookie Google Analytics, чтобы считать посещения и улучшать Victyc. Только если вы согласитесь.', 'Принять', 'Отклонить', 'Подробнее'],
-    tr: ['Ziyaretleri saymak ve Victyc’i geliştirmek için Google Analytics çerezlerini kullanıyoruz. Yalnızca kabul edersen.', 'Kabul et', 'Reddet', 'Daha fazla bilgi']
+    es: ['Si aceptas, usamos Google Analytics para contar las visitas y cargamos el código de Travelpayouts (red de afiliación).', 'Aceptar', 'Rechazar', 'Más información'],
+    en: ['If you accept, we use Google Analytics to count visits and load code from Travelpayouts (an affiliate network).', 'Accept', 'Reject', 'More information'],
+    fr: ['Si vous acceptez, nous utilisons Google Analytics pour mesurer les visites et chargeons le code de Travelpayouts (réseau d’affiliation).', 'Accepter', 'Refuser', 'En savoir plus'],
+    de: ['Wenn du zustimmst, zählen wir Besuche mit Google Analytics und laden den Code von Travelpayouts (Affiliate-Netzwerk).', 'Akzeptieren', 'Ablehnen', 'Mehr erfahren'],
+    it: ['Se accetti, usiamo Google Analytics per contare le visite e carichiamo il codice di Travelpayouts (rete di affiliazione).', 'Accetta', 'Rifiuta', 'Maggiori informazioni'],
+    pt: ['Se aceitar, usamos o Google Analytics para contar as visitas e carregamos o código da Travelpayouts (rede de afiliação).', 'Aceitar', 'Recusar', 'Mais informações'],
+    nl: ['Als je akkoord gaat, tellen we bezoeken met Google Analytics en laden we de code van Travelpayouts (affiliatenetwerk).', 'Accepteren', 'Weigeren', 'Meer informatie'],
+    ca: ['Si acceptes, fem servir Google Analytics per comptar les visites i carreguem el codi de Travelpayouts (xarxa d’afiliació).', 'Acceptar', 'Rebutjar', 'Més informació'],
+    pl: ['Jeśli się zgodzisz, liczymy odwiedziny w Google Analytics i ładujemy kod Travelpayouts (sieci afiliacyjnej).', 'Akceptuję', 'Odrzucam', 'Więcej informacji'],
+    cs: ['Pokud souhlasíte, počítáme návštěvy pomocí Google Analytics a načteme kód Travelpayouts (affiliate síť).', 'Přijmout', 'Odmítnout', 'Více informací'],
+    sk: ['Ak súhlasíte, počítame návštevy pomocou Google Analytics a načítame kód Travelpayouts (affiliate sieť).', 'Prijať', 'Odmietnuť', 'Viac informácií'],
+    hu: ['Ha elfogadod, a Google Analytics segítségével mérjük a látogatásokat, és betöltjük a Travelpayouts (partnerhálózat) kódját.', 'Elfogadom', 'Elutasítom', 'További információ'],
+    ro: ['Dacă accepți, numărăm vizitele cu Google Analytics și încărcăm codul Travelpayouts (rețea de afiliere).', 'Accept', 'Refuz', 'Mai multe informații'],
+    bg: ['Ако приемете, броим посещенията с Google Analytics и зареждаме кода на Travelpayouts (партньорска мрежа).', 'Приемам', 'Отказвам', 'Повече информация'],
+    el: ['Αν συμφωνείτε, μετράμε τις επισκέψεις με το Google Analytics και φορτώνουμε τον κώδικα της Travelpayouts (δίκτυο συνεργατών).', 'Αποδοχή', 'Απόρριψη', 'Περισσότερα'],
+    hr: ['Ako prihvatiš, brojimo posjete uz Google Analytics i učitavamo kod mreže Travelpayouts (partnerska mreža).', 'Prihvati', 'Odbij', 'Više informacija'],
+    sl: ['Če se strinjaš, štejemo obiske z Google Analytics in naložimo kodo omrežja Travelpayouts (partnersko omrežje).', 'Sprejmi', 'Zavrni', 'Več informacij'],
+    sr: ['Ako prihvatiš, brojimo posete uz Google Analytics i učitavamo kod mreže Travelpayouts (partnerska mreža).', 'Prihvati', 'Odbij', 'Više informacija'],
+    bs: ['Ako prihvatiš, brojimo posjete uz Google Analytics i učitavamo kod mreže Travelpayouts (partnerska mreža).', 'Prihvati', 'Odbij', 'Više informacija'],
+    mk: ['Ако прифатите, ги броиме посетите со Google Analytics и го вчитуваме кодот на Travelpayouts (партнерска мрежа).', 'Прифати', 'Одбиј', 'Повеќе информации'],
+    sq: ['Nëse pranon, i numërojmë vizitat me Google Analytics dhe ngarkojmë kodin e Travelpayouts (rrjet partnerësh).', 'Pranoj', 'Refuzoj', 'Më shumë informacion'],
+    et: ['Kui nõustud, loendame külastusi Google Analyticsiga ja laadime Travelpayoutsi (partnervõrgustik) koodi.', 'Nõustun', 'Keeldun', 'Lisateave'],
+    lv: ['Ja piekrīti, mēs skaitām apmeklējumus ar Google Analytics un ielādējam Travelpayouts (partneru tīkls) kodu.', 'Piekrītu', 'Noraidu', 'Vairāk informācijas'],
+    lt: ['Jei sutinki, apsilankymus skaičiuojame su „Google Analytics“ ir įkeliame „Travelpayouts“ (partnerių tinklo) kodą.', 'Sutinku', 'Atsisakau', 'Daugiau informacijos'],
+    fi: ['Jos hyväksyt, laskemme käynnit Google Analyticsilla ja lataamme Travelpayoutsin (kumppaniverkosto) koodin.', 'Hyväksy', 'Hylkää', 'Lisätietoja'],
+    sv: ['Om du godkänner räknar vi besök med Google Analytics och läser in kod från Travelpayouts (affiliatenätverk).', 'Godkänn', 'Avvisa', 'Mer information'],
+    da: ['Hvis du accepterer, tæller vi besøg med Google Analytics og indlæser kode fra Travelpayouts (affiliatenetværk).', 'Accepter', 'Afvis', 'Mere information'],
+    no: ['Hvis du godtar, teller vi besøk med Google Analytics og laster inn kode fra Travelpayouts (affiliatenettverk).', 'Godta', 'Avvis', 'Mer informasjon'],
+    is: ['Ef þú samþykkir teljum við heimsóknir með Google Analytics og hlöðum kóða frá Travelpayouts (samstarfsneti).', 'Samþykkja', 'Hafna', 'Nánari upplýsingar'],
+    uk: ['Якщо ви погодитеся, ми рахуватимемо відвідування через Google Analytics і завантажимо код Travelpayouts (партнерської мережі).', 'Прийняти', 'Відхилити', 'Докладніше'],
+    ru: ['Если вы согласитесь, мы будем считать посещения через Google Analytics и загрузим код Travelpayouts (партнёрской сети).', 'Принять', 'Отклонить', 'Подробнее'],
+    tr: ['Kabul edersen ziyaretleri Google Analytics ile sayar ve Travelpayouts (satış ortaklığı ağı) kodunu yükleriz.', 'Kabul et', 'Reddet', 'Daha fazla bilgi']
   };
   var lang = (document.documentElement.lang || 'es').toLowerCase().slice(0, 2);
   if (lang === 'nb' || lang === 'nn') lang = 'no';
@@ -49,8 +49,20 @@
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
 
+  // Valor «yes2»: aceptó el aviso que ya nombra a Travelpayouts. El «yes» antiguo solo cubría Analytics.
+  var tpLoaded = false;
+  function loadTravelpayouts() {
+    if (tpLoaded) return;
+    tpLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://emrldtp.com/NjIxNzY0.js?t=621764';
+    document.head.appendChild(s);
+  }
+
   var loaded = false;
   function load() {
+    window['ga-disable-' + GA_ID] = false;
     if (loaded) return;
     loaded = true;
     window.dataLayer = window.dataLayer || [];
@@ -89,8 +101,8 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'Cookies');
     box.innerHTML = '<p>' + t[0] + ' <a href="' + base + 'legal/">' + t[3] + '</a></p><div><button type="button" class="n">' + t[2] + '</button><button type="button" class="y">' + t[1] + '</button></div>';
-    box.querySelector('.y').onclick = function () { set('yes'); box.hidden = true; load(); };
-    box.querySelector('.n').onclick = function () { set('no'); box.hidden = true; window['ga-disable-' + GA_ID] = true; wipe(); };
+    box.querySelector('.y').onclick = function () { set('yes2'); box.hidden = true; load(); loadTravelpayouts(); };
+    box.querySelector('.n').onclick = function () { set('no'); box.hidden = true; window['ga-disable-' + GA_ID] = true; wipe(); if (tpLoaded) location.reload(); };
     document.body.appendChild(box);
   }
 
@@ -100,7 +112,8 @@
   });
 
   var v = get();
-  if (v === 'yes') load();
+  if (v === 'yes' || v === 'yes2') load();
+  if (v === 'yes2') loadTravelpayouts();
   else if (v !== 'no') {
     if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
   }

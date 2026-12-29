@@ -141,19 +141,23 @@ async function igTotals(token, since, until) {
   return out;
 }
 
+let igInsightWarned = 0;
 async function mediaInsights(token, id) {
   const out = {};
   try {
     const j = await getJSON(`${IG}/${id}/insights?metric=${MEDIA_METRICS.join(',')}&access_token=${token}`);
     for (const d of j.data || []) out[d.name] = d.values?.[0]?.value ?? d.total_value?.value ?? null;
-  } catch {
+  } catch (e0) {
+    if (igInsightWarned++ < 2) console.warn('Instagram insights (tot junt):', e0.message.slice(0, 220));
     await Promise.all(MEDIA_METRICS.map(async m => {
       try {
         const j = await getJSON(`${IG}/${id}/insights?metric=${m}&access_token=${token}`);
-        out[m] = j.data?.[0]?.values?.[0]?.value ?? null;
-      } catch { out[m] = null; }
+        out[m] = j.data?.[0]?.values?.[0]?.value ?? j.data?.[0]?.total_value?.value ?? null;
+      } catch (e) { if (igInsightWarned++ < 12) console.warn(`Instagram insights ${m}:`, e.message.slice(0, 160)); }
     }));
   }
+  // Només es tornen les xifres que s'han pogut llegir, perquè no tapin m'agrada i comentaris.
+  for (const k of Object.keys(out)) if (out[k] == null) delete out[k];
   return out;
 }
 

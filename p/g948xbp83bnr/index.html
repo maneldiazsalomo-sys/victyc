@@ -682,7 +682,7 @@ async function tryStored() {
 }
 $('#lockform').addEventListener('submit', async e => {
   e.preventDefault();
-  const pw = $('#pw').value; if (!pw) return;
+  const pw = $('#pw').value.trim(); if (!pw) return;
   $('#go').disabled = true; $('#err').textContent = '';
   try {
     const file = await fetchFile();
@@ -704,7 +704,7 @@ $('#lockbtn').addEventListener('click', async () => {
   $('#pw').focus();
 });
 // Versió de la pàgina: cal canviar-la cada cop que es toca aquest fitxer, perquè l'app oberta es recarregui sola.
-const BUILD = '2026-12-29.1';
+const BUILD = '2026-12-30.1';
 async function newerPage() {
   try { const t = await (await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' })).text(); const m = /const BUILD = '2026-12-29.1']+)'/.exec(t); return !!m && m[1] !== BUILD; } catch { return false; }
 }

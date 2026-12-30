@@ -397,7 +397,7 @@ ${DINERO_UE.slice()
   s:[['Tu Europa, documentos de viaje para ciudadanos de fuera de la UE','https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_es.htm']]},
 
  {id:'seguro-viaje-schengen',cat:'documentos',img:'it',f:'2026-12-21',t:'Seguro médico para el visado Schengen: cobertura mínima de 30.000 euros',
-  d:'Si necesitas visado para Europa, el seguro de viaje es obligatorio. Esto es lo que tiene que incluir.',
+  d:'Seguro para el visado Schengen: mínimo 30.000 € de cobertura médica, con repatriación, válido en todo Schengen. Quién lo necesita y qué revisar.',
   r:['BO-ES','EC-ES','DO-ES','CU-ES'],
   b:`<p>Para pedir un <strong>visado Schengen</strong> de corta duración tienes que presentar un seguro médico de viaje. Es un requisito común a todos los países de Schengen.</p>
 <div class="note"><b>En resumen</b>La cobertura médica mínima exigida es de <strong>30.000 euros</strong>, válida en todo Schengen y durante toda la estancia. Es la misma para cualquier nacionalidad y país de residencia.</div>

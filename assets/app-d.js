@@ -1217,7 +1217,7 @@ const becasHome=()=>`<section class="band eub"><div class="wrap"><div class="sh 
 function becasMeta(h){const T=' | Victyc',y=+bcNow().slice(0,4)+(+bcNow().slice(5,7)>8?1:0);let m;
  if(h==='becas')return [`Becas para estudiar en el extranjero ${y}: plazos y cuánto pagan${T}`,`${BC.length} becas de la Unión Europea, España, América y Asia para hispanohablantes: Erasmus, Fundación Carolina, Fulbright, Santander y más, con importe, plazo y web oficial.`];
  if(h==='estudiar')return [`Visado de estudiante: requisitos, dinero y horas de trabajo en ${EST_C.length} países${T}`,'Compara el visado de estudiante de España, Estados Unidos, Canadá, Alemania y más: tasa oficial, fondos que te piden y cuántas horas puedes trabajar.'];
- if((m=h.match(/^beca-(.+)$/))&&BCM[m[1]]){const b=BCM[m[1]];return [`${b.n}${/20\d\d/.test(b.n)?'':' '+y}: cuánto paga y plazo${T}`,`${b.h||b.n}. Importe, requisitos, plazo y enlace a la web oficial de ${b.org}.`]}
+ if((m=h.match(/^beca-(.+)$/))&&BCM[m[1]]){const b=BCM[m[1]];return [(b.seoT||`${b.n}${/20\d\d/.test(b.n)?'':' '+y}: cuánto paga y plazo`)+T,b.seoD||`${b.h||b.n}. Importe, requisitos, plazo y enlace a la web oficial de ${b.org}.`]}
  if((m=h.match(/^becas-([a-z]{2})$/))&&ORIG.includes(m[1].toUpperCase())){const o=m[1].toUpperCase();return [`Becas para estudiar en el extranjero desde ${nm(o)} ${y}${T}`,`${BC.filter(b=>bcOk(b,o)).length} becas a las que puedes optar con nacionalidad de ${nm(o)}: importe, plazo, requisitos y web oficial de cada una.`]}
  if((m=h.match(/^estudiar-([a-z]{2})$/))&&EST[m[1].toUpperCase()]){const c=m[1].toUpperCase(),e=EST[c];return [`Estudiar en ${nm(c)}: visado de estudiante, requisitos y becas${T}`,`Visado de estudiante de ${nm(c)}${e.fee?`: tasa ${e.fee}`:''}${e.f?`, fondos ${e.f}`:''}. Horas de trabajo permitidas, becas y web oficial.`]}
  return null}
@@ -1521,7 +1521,7 @@ function route(o,d){
  const etias=(SCH.has(d)||d==='CY')&&!EU.has(o)&&s[1]==='f';
  const euMove=EU.has(o)&&(EU.has(d)||SCH.has(d));
  const title=ver?ver.full:s[0];
- const notes=[...(prog&&prog.extra?[prog.extra]:[]),...(pair&&pair.notes?pair.notes:[])];
+ const notes=[...((SEO_R[o+'-'+d]||{}).n||[]),...(prog&&prog.extra?[prog.extra]:[]),...(pair&&pair.notes?pair.notes:[])];
  const srcs=[...(ver?ver.src:[]),...(pair&&pair.src&&pair!==ver?pair.src:[])];
  const steps=(pair&&pair.steps)||(ver===SCHV?STEPS.sv:0)||STEPS[s[1]]||[];const schIn=SCH.has(d)&&!EU.has(o);const rev=(ver&&ver.rev)||REV;
  const others=ORIG.filter(x=>x!==o&&x!==d);
@@ -2066,8 +2066,10 @@ function viewFor(h){
  if(!html){html=home();view='inicio';after=()=>paintHome(origin)}
  return {html,view,after};
 }
+/* Reforços SEO per fitxa: títol i descripció propis i notes verificades (fonts: home-affairs.ec.europa.eu, 03/01/2025; commission.europa.eu, 10/04/2026) */
+const SEO_R={'MX-RO':{t:'¿Rumanía pide visa a mexicanos? No, hasta 90 días',d:'Los mexicanos viajan a Rumanía sin visa hasta 90 días en 180. Rumanía es parte plena de Schengen desde 2025: pasaporte, dinero, EES y ETIAS.',n:['Rumanía es parte plena del espacio Schengen desde el 1 de enero de 2025: los 90 días se cuentan junto con los que pases en los demás países Schengen.','Al entrar se aplica el Sistema de Entradas y Salidas (EES), en marcha desde el 10 de abril de 2026: registra el pasaporte, los datos biométricos y las entradas y salidas. No se pide antes del viaje.']}};
 function meta(h){let m;const T=' | Victyc';const bm=becasMeta(h);if(bm)return bm;
- if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c),p=getProg(o,d,s,c),pr=PAIR[o+'-'+d],v=pr&&pr.facts?pr:p;
+ if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(SEO_R[o+'-'+d]){const x=SEO_R[o+'-'+d];return [x.t+T,x.d]}if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c),p=getProg(o,d,s,c),pr=PAIR[o+'-'+d],v=pr&&pr.facts?pr:p;
   const W=VW(o),Wc=W[0].toUpperCase()+W.slice(1);
   const t0=`Requisitos y ${W} para viajar a ${nm(d)} desde ${nm(o)}`,t1=`${t0}: ${v?v.name:s[0]}`;
   return [(t1.length<=62?t1:t0)+T,`¿Necesitas ${W} para viajar de ${nm(o)} a ${nm(d)}? ${v?v.full:s[0]}.${(()=>{const f=v&&v.facts.find(x=>/tasa|precio|coste|gratu/i.test(x[1]));return f?' Precio oficial: '+f[0]+'.':''})()} Pasos, documentos y enlace a la web oficial.`]}}

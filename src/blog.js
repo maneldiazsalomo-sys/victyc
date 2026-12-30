@@ -337,8 +337,8 @@ ${DINERO_UE.slice()
 <h2>Lo demás no cambia</h2><p>Sigues necesitando tu <a href="#guia-visa-americana-mexico">visa americana</a> o tu <a href="#guia-esta-precio">ESTA</a>, como siempre.</p>`,
   s:[['CDC, orden de declaración para todos los viajeros aéreos a EE. UU.','https://www.cdc.gov/port-health/legal-authorities/attestation-order.html'],['CDC, situación del brote de ébola','https://www.cdc.gov/ebola/situation-summary/']]},
 
- {id:'regla-90-180',cat:'europa',img:'fr',f:'2026-12-21',t:'La regla de los 90 días en 180, explicada con ejemplos',
-  d:'Cómo se cuentan de verdad los días en el espacio Schengen, por qué no se «reinicia» al salir y cómo evitar pasarte.',
+ {id:'regla-90-180',cat:'europa',img:'fr',f:'2026-12-21',t:'Regla 90/180 Schengen: cómo contar los días, con ejemplos',
+  d:'Hasta 90 días dentro de cada periodo de 180 en Schengen: cómo se cuentan, por qué no se «reinicia» al salir y ejemplos para no pasarte.',
   r:['MX-ES','AR-FR','CO-IT'],
   b:`<p>Si viajas a Europa sin visado desde México, Argentina, Colombia, Chile, Perú o la mayoría de países de América Latina, puedes quedarte en el espacio Schengen <strong>hasta 90 días dentro de cualquier periodo de 180 días</strong>. Parece sencillo, pero es la regla que más confusión provoca.</p>
 <h2>La regla, en 20 segundos</h2><div class="ytsh"><iframe src="https://www.youtube-nocookie.com/embed/vE-jM5cuob8?rel=0" title="¿Cuántos días puedes estar en Europa? La regla 90/180" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>

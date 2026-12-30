@@ -18,7 +18,9 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 
-const PASSWORD = process.env.DASH_PASSWORD;
+// El quadre de secrets de GitHub pot desar un salt de línia o un espai al final; el camp del panell no.
+const PASSWORD = (process.env.DASH_PASSWORD || '').trim();
+if (PASSWORD !== (process.env.DASH_PASSWORD || '')) console.warn('DASH_PASSWORD tenia espais o salts de línia als extrems: s\'ignoren.');
 const OUT = process.env.OUT || 'p/g948xbp83bnr/data.enc.json';
 const GSC_SITE = process.env.GSC_SITE || 'https://victyc.com/';
 // Instagram accepta dos tipus de token: «IG…» (Instagram Login, graph.instagram.com)

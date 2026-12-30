@@ -219,13 +219,13 @@ ${DINERO_UE.slice()
 <details class="acc2"><summary>Tengo el visado. ¿Entro seguro?</summary><p>No del todo. En la frontera pueden pedirte otra vez el alojamiento, el dinero y la vuelta. Lleva copias.</p></details>`,
   s:[['Código de Visados, Reglamento (CE) 810/2009 consolidado','https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:02009R0810-20240628'],['Consulado de España en Quito, visado Schengen y recursos','https://www.exteriores.gob.es/Consulados/quito/es/ServiciosConsulares/Paginas/index.aspx?scca=Visados&scco=Ecuador&scd=234&scs=Visado+de+estancia+%28visado+Schengen%29'],['Comisión Europea, preguntas frecuentes sobre el visado Schengen','https://home-affairs.ec.europa.eu/document/download/dae5e071-1564-4a5d-9714-2147f7641781_en']]},
 
- {id:'formato-sam-mexico-menores',cat:'familia',img:'mx',f:'2026-12-24',t:'Formato SAM: el permiso para que un menor salga de México sin sus padres',
-  d:'Cuesta 294 pesos, vale para un solo viaje y hay que sellarlo en una oficina del INM. Quién lo necesita y qué copias llevar.',
+ {id:'formato-sam-mexico-menores',cat:'familia',img:'mx',f:'2026-12-24',u:'2026-12-30',t:'Formato SAM: el permiso para que un menor salga de México sin sus padres',
+  d:'Cuota de 2026: 294 pesos (en 2027 se actualiza). Vale para un solo viaje y hay que sellarlo en una oficina del INM. Quién lo necesita y qué copias llevar.',
   r:['MX-US','MX-ES','MX-CA'],
   b:`<p>Si un menor sale de México <strong>solo o con un adulto que no es su padre, madre o tutor</strong>, necesita un permiso. El más usado es el <strong>Formato SAM</strong> del Instituto Nacional de Migración (INM).</p>
 <div class="note"><b>No hace falta</b> si viaja con <strong>uno de sus padres</strong>, con los dos o con su tutor.</div>
 <h2>Lo básico</h2><div class="tblw"><table class="tbl"><tbody>
-<tr><td>Precio</td><td><strong>294 pesos</strong>, en línea y con tarjeta Visa o Mastercard</td></tr>
+<tr><td>Precio</td><td><strong>294 pesos</strong> en 2026, en línea y con tarjeta Visa o Mastercard. La cuota se actualiza para 2027: confirma el importe al pagar</td></tr>
 <tr><td>Validez</td><td><strong>6 meses</strong> y un solo viaje</td></tr>
 <tr><td>Cuántos</td><td>Uno por cada menor y por cada viaje</td></tr>
 <tr><td>Dónde se valida</td><td>En una oficina del INM. Sin el sello no sirve</td></tr></tbody></table></div>
@@ -236,7 +236,7 @@ ${DINERO_UE.slice()
 <details class="acc2"><summary>¿Puede hacerlo el tío o la abuela que viaja con él?</summary><p>Sí, si lleva una autorización de uno de los padres ante notario para hacer el trámite.</p></details>
 <details class="acc2"><summary>¿Hay otra opción?</summary><p>Sí: un permiso ante notario o de un juez. También se presenta en original y tres copias.</p></details>
 <h2>No olvides el país de destino</h2><p>El SAM solo permite salir de México. El menor necesita su pasaporte y, según el país, <a href="#guia-visa-americana-mexico">visa</a> o <a href="#guia-eta-canada-mexico">autorización</a>. Si el menor es español, mira <a href="#blog-menores-viajar-solos-espana">el permiso de la Policía en España</a>. Aquí tienes los permisos de <a href="#blog-permiso-salida-menores-colombia">Colombia</a>, <a href="#blog-autorizacion-viaje-menores-peru">Perú</a> y <a href="#blog-autorizacion-viaje-menores-argentina">Argentina</a>.</p>`,
-  s:[['Instituto Nacional de Migración, Formato SAM (30/07/2026)','https://www.gob.mx/inm/acciones-y-programas/formato-de-autorizacion-de-salida-del-pais-de-ninas-ninos-adolescentes-y-personas-bajo-tutela-juridica']]},
+  s:[['Instituto Nacional de Migración, Formato SAM (30/07/2026)','https://www.gob.mx/inm/acciones-y-programas/formato-de-autorizacion-de-salida-del-pais-de-ninas-ninos-adolescentes-y-personas-bajo-tutela-juridica'],['Ley Federal de Derechos, artículo 13, fracción VII (Cámara de Diputados)','https://www.diputados.gob.mx/LeyesBiblio/pdf/LFD.pdf']]},
 
  {id:'vuelo-retrasado-cancelado-indemnizacion',cat:'imprevistos',img:'avion',f:'2026-12-23',t:'Vuelo retrasado o cancelado: cuánto te deben y qué cambia en octubre de 2027',
   d:'De 250 a 600 euros según la distancia. Cuándo te corresponde, qué debe darte la aerolínea mientras esperas y las nuevas normas europeas.',

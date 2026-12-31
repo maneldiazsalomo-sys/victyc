@@ -276,6 +276,9 @@ footer .legal{border-top:1px solid #ffffff1f;padding-block:20px;font-size:13px;c
 .stay input,.field input,.field select{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 12px;border-radius:0;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .stay button{height:48px;border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:0;cursor:pointer;font-size:20px}
 .stay button:hover{color:var(--red);border-color:var(--red)}
+.stay .serr{grid-column:1/-1;margin:0;font-size:14px;font-weight:600;color:var(--red)}
+.stay .serr[hidden]{display:none}
+.stay input[aria-invalid=true]{border-color:var(--red)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:0;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
 .btn.pri{background:var(--red);border-color:var(--red);color:#fff}
 .field{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:14px}

@@ -154,7 +154,7 @@ td .barc i{position:absolute;inset:0 auto 0 0;background:var(--lime)}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @media (max-width:1080px){.cards.six{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:900px){.card svg.spark{display:none}.cards{grid-template-columns:repeat(2,1fr)}.grid2,.hero{grid-template-columns:1fr}.bar{flex-wrap:wrap;padding:10px 16px}nav.tabs{order:3;margin:0;width:100%}main{padding:20px 16px 60px}.hero .big{font-size:48px}.meta .hide{display:none}}
+@media (max-width:900px){.card svg.spark{display:none}.cards,.cards.six{grid-template-columns:repeat(2,1fr)}.grid2,.hero{grid-template-columns:1fr}.bar{flex-wrap:wrap;padding:10px 16px}nav.tabs{order:3;margin:0;width:100%;min-width:0;overflow-x:auto;scrollbar-width:none}nav.tabs button{flex:none}main{padding:20px 16px 60px}.hero .big{font-size:48px}.meta .hide{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1}}
 </style>
 </head>
@@ -704,7 +704,7 @@ $('#lockbtn').addEventListener('click', async () => {
   $('#pw').focus();
 });
 // Versió de la pàgina: cal canviar-la cada cop que es toca aquest fitxer, perquè l'app oberta es recarregui sola.
-const BUILD = '2026-12-30.2';
+const BUILD = '2026-12-31.1';
 async function newerPage() {
   try { const t = await (await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' })).text(); const m = /const BUILD = '([^']+)'/.exec(t); return !!m && m[1] !== BUILD; } catch { return false; }
 }

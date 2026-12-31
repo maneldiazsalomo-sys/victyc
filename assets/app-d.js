@@ -1503,6 +1503,9 @@ const REP_ES={EC:[['LT FI NL','España lo tramita en sus centros BLS de Quito y 
  DO:[['CZ GR LT MT PT SE','España lo tramita en el centro BLS de Santo Domingo.',[['Consulado de España en Santo Domingo',MIS_EST('Consulados/santodomingo','República Dominicana',262)],['do.blsspainvisa.com','https://do.blsspainvisa.com']]]],
  GQ:[['BE CZ DE GR IT LU NL AT PT SI SE','España lo tramita en el centro BLS de Malabo o de Bata.',[['Embajada de España en Malabo',MIS_EST('Embajadas/malabo','Guinea Ecuatorial',184)],['gq.blsspainvisa.com','https://gq.blsspainvisa.com/spanish/index.php']]]]};
 const repES=(o,d)=>{const r=(REP_ES[o]||[]).find(x=>x[0].split(' ').includes(d));return r?[r[1],r[2]]:null};
+/* Declaración de entrada en Portugal (AIMA, comprobado el 31/12/2026) */
+const PT_DECL='Si llegas a Portugal desde otro país Schengen (por ejemplo, con escala en Madrid) y no te alojas en un hotel o similar, tienes 3 días hábiles para presentar la declaración de entrada ante la PSP o la GNR.';
+const PT_SRC=['AIMA: declaración de entrada (en portugués)','https://aima.gov.pt/media/pages/documents/cb10fe945f-1742142374/assuntos-gerais-_pt.pdf'];
 const svBox=(o,d)=>{const v=(SV_D[d]||{})[o]||repES(o,d);return v?`<div class="note"><b>Dónde se presenta en ${esc(nm(o))}</b>${esc(v[0])} ${v[1].map(([a,u])=>`<a href="${esc(u)}" rel="noopener">${esc(a)}</a>`).join(' · ')}</div>`:''};
 /* Franquicias de aduana al entrar en la UE desde fuera (Tu Europa, comprobado el 21/09/2026) */
 const ADU_SRC=[['Tu Europa, alcohol, tabaco e impuestos especiales','https://europa.eu/youreurope/citizens/travel/carry/alcohol-tobacco-cash/index_es.htm'],['Tu Europa, viajar con dinero en efectivo','https://europa.eu/youreurope/citizens/travel/carry/carrying-cash/index_es.htm']];
@@ -1525,8 +1528,8 @@ function route(o,d){
  const etias=(SCH.has(d)||d==='CY')&&!EU.has(o)&&s[1]==='f';
  const euMove=EU.has(o)&&(EU.has(d)||SCH.has(d));
  const title=ver?ver.full:s[0];
- const notes=[...((SEO_R[o+'-'+d]||{}).n||[]),...(prog&&prog.extra?[prog.extra]:[]),...(pair&&pair.notes?pair.notes:[])];
- const srcs=[...(ver?ver.src:[]),...(pair&&pair.src&&pair!==ver?pair.src:[])];
+ const notes=[...((SEO_R[o+'-'+d]||{}).n||[]),...(prog&&prog.extra?[prog.extra]:[]),...(pair&&pair.notes?pair.notes:[]),...(d==='PT'&&!EU.has(o)&&ver?[PT_DECL]:[])];
+ const srcs=[...(ver?ver.src:[]),...(pair&&pair.src&&pair!==ver?pair.src:[]),...(d==='PT'&&!EU.has(o)&&ver?[PT_SRC]:[])];
  const steps=(pair&&pair.steps)||(ver===SCHV?STEPS.sv:0)||STEPS[s[1]]||[];const schIn=SCH.has(d)&&!EU.has(o);const rev=(ver&&ver.rev)||REV;
  const others=ORIG.filter(x=>x!==o&&x!==d);
  const more=Object.keys(IMG).filter(x=>x!==o&&x!==d).slice(0,10);
@@ -1807,13 +1810,21 @@ const WH_P={
  DE:{AR:['18 a 30 años',null],CL:['18 a 30 años',null],UY:['18 a 30 años',null]},
  GB:{UY:['18 a 30 años',null]},
  PT:{AR:['18 a 30 años','100 al año'],CL:['18 a 30 años',null],PE:['18 a 31 años',null],UY:['18 a 35 años','200 al año']}};
+/* Datos propios de una pareja, cuando su embajada los publica (sustituyen a los generales del programa) */
+const WH_X={'MX-FR':{checked:'2026-12-31',fee:'',
+ money:'El equivalente en pesos de 2.500 EUR para gastos diarios, más el billete de ida y vuelta o 1.500 EUR más, en tu último estado de cuenta bancario.',
+ requirements:['Pasaporte mexicano y menos de 31 años al solicitarla','2.500 EUR en el banco, más el billete de ida y vuelta o 1.500 EUR','Certificado de antecedentes penales federal','Certificado médico','Seguro para toda la estancia (el seguro Schengen no sirve)','Carta de motivación y diplomas'],
+ how:'La campaña 2027 empieza el 11 de enero de 2027 y el calendario de citas se abrió el 21 de diciembre de 2026. Hay 300 visas al año y solo se puede usar una vez. Se rellena la solicitud en France-Visas (motivo «otro», «VVT») y se pide cita, que es gratuita, en el Consulado General de Francia en México.',
+ sources:[['Embajada de Francia en México: visa vacaciones-trabajo 2027','https://mx.diplomatie.gouv.fr/es/visa-vacaciones-trabajo-2027-para-francia']],
+ seo:['Working Holiday en Francia 2027 para mexicanos: requisitos','Visa vacaciones-trabajo de Francia 2027 para mexicanos: 300 cupos, hasta 30 años, 2.500 EUR de fondos y campaña desde el 11 de enero.']}};
+const whT=(o,c)=>({...lvWH(c),...(WH_X[o+'-'+c]||{})});
 const WH_D=LV_C.filter(c=>{const t=lvWH(c);return t&&t.eligible&&t.eligible.length});
 const WH_O=origSorted.filter(o=>WH_D.some(c=>lvEl(c,o)));
 const whLink=(o,c)=>`#wh-${o.toLowerCase()}-${c.toLowerCase()}`;
-const whMoney=(o,c)=>{const t=lvWH(c);return c==='DE'&&o!=='AR'?null:t.money};
+const whMoney=(o,c)=>{const t=whT(o,c);return c==='DE'&&o!=='AR'?null:t.money};
 const plane='<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate(90 12 12)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="currentColor"/></svg>';
 function pass(o,c,big){
- const t=lvWH(c);const p=(WH_P[c]||{})[o]||[t.ages,t.quota];const f=lvShort(t.fee),d=lvShort(t.duration)&&lvShort(t.duration).split(',')[0];
+ const t=whT(o,c);const p=(WH_P[c]||{})[o]||[t.ages,t.quota];const f=lvShort(t.fee),d=lvShort(t.duration)&&lvShort(t.duration).split(',')[0];
  return `<a class="pass${big?' big':''}" href="${whLink(o,c)}">
   <div class="pl"><div class="ptop"><span>victyc · working holiday</span><span>Tarjeta de embarque</span></div>
    <div class="route"><div><small>Desde</small><b>${o}</b><em>${esc(nm(o))}</em></div><span class="pln">${plane}</span><div><small>Hacia</small><b>${c}</b><em>${esc(nm(c))}</em></div></div>
@@ -1839,7 +1850,7 @@ function whHub(){
    <div class="hstats"><div><b class="num">${WH_D.length}</b>países con programa</div><div><b class="num">${WH_O.length}</b>nacionalidades con acuerdo</div><div><b class="num">${LV_WHN}</b>combinaciones</div></div></div></section>
  <section class="band"><div class="wrap">${whx(origin)}${whMatrix(origin)}</div></section>`}
 function whPage(o,c){
- const t=lvWH(c);const p=(WH_P[c]||{})[o]||[t.ages,t.quota];const im=img(c);const m=whMoney(o,c);
+ const t=whT(o,c);const p=(WH_P[c]||{})[o]||[t.ages,t.quota];const im=img(c);const m=whMoney(o,c);
  const reqs=(t.requirements||[]).filter(r=>{const m=r.match(/^([^:]{3,40}):/);const cs=m?(t.eligible||[]).filter(x=>m[1].includes(nm(x))):[];return !cs.length||cs.includes(o)});const others=WH_D.filter(x=>x!==c&&lvEl(x,o));const mates=(t.eligible||[]).filter(x=>x!==o);
  const key=`wh-${o}-${c}`;
  return `<section class="phead${im?'':' plain'}">${im?`<img class="par" data-k=".2" src="${im}" alt="${esc(nm(c))}">`:''}<div class="wrap">
@@ -1848,7 +1859,7 @@ function whPage(o,c){
   <div class="verdict"><span class="lsq" style="background:#d98a1c"></span>Tu nacionalidad tiene acuerdo</div></div></section>
  <section class="band" style="padding-top:56px"><div class="wrap rgrid"><div>
   ${pass(o,c,true)}
-  <p class="badge ok" style="margin-top:26px">${check}Revisado en fuentes oficiales el ${isoDate(LV[c].checked)}</p>
+  <p class="badge ok" style="margin-top:26px">${check}Revisado en fuentes oficiales el ${isoDate(t.checked||LV[c].checked)}</p>
   <p class="lead">${esc(t.what||'')}</p>
   ${m?`<div class="note"><b>Fondos</b>${esc(m)}</div>`:''}
   <h2 class="h2s">Tu lista antes de irte</h2>
@@ -2077,7 +2088,7 @@ function viewFor(h){
  return {html,view,after};
 }
 /* Reforços SEO per fitxa: títol i descripció propis i notes verificades (fonts: home-affairs.ec.europa.eu, 03/01/2025; commission.europa.eu, 10/04/2026; exteriores.gob.es Paraguay, 07/05/2026) */
-const SEO_R={'ES-PY':{t:'Requisitos para viajar a Paraguay desde España: sin visado',d:'Los españoles viajan a Paraguay sin visado hasta 90 días, con una sola prórroga. Pasaporte con 3 meses de validez y cuándo exigen la fiebre amarilla.',n:['La prórroga se pide una sola vez, en la Dirección General de Migraciones de Paraguay, antes de que venzan los 90 días.','Exteriores indica que si llegas desde Brasil, Bolivia, Perú o Venezuela debes estar vacunado contra la fiebre amarilla y llevar el certificado internacional de vacunación.']},'MX-RO':{t:'¿Rumanía pide visa a mexicanos? No, hasta 90 días',d:'Los mexicanos viajan a Rumanía sin visa hasta 90 días en 180. Rumanía es parte plena de Schengen desde 2025: pasaporte, dinero, EES y ETIAS.',n:['Rumanía es parte plena del espacio Schengen desde el 1 de enero de 2025: los 90 días se cuentan junto con los que pases en los demás países Schengen.','Al entrar se aplica el Sistema de Entradas y Salidas (EES), en marcha desde el 10 de abril de 2026: registra el pasaporte, los datos biométricos y las entradas y salidas. No se pide antes del viaje.']}};
+const SEO_R={'VE-PT':{t:'Requisitos para viajar a Portugal desde Venezuela: sin visa',d:'Los venezolanos viajan a Portugal sin visa hasta 90 días en 180. Pasaporte, dinero que pueden pedir (40 € al día y 75 € por entrada) y declaración de entrada.'},'SV-PT':{t:'Requisitos para viajar a Portugal desde El Salvador: sin visa',d:'Los salvadoreños viajan a Portugal sin visa hasta 90 días en 180. Pasaporte, dinero que pueden pedir (40 € al día y 75 € por entrada) y declaración de entrada.'},'ES-PY':{t:'Requisitos para viajar a Paraguay desde España: sin visado',d:'Los españoles viajan a Paraguay sin visado hasta 90 días, con una sola prórroga. Pasaporte con 3 meses de validez y cuándo exigen la fiebre amarilla.',n:['La prórroga se pide una sola vez, en la Dirección General de Migraciones de Paraguay, antes de que venzan los 90 días.','Exteriores indica que si llegas desde Brasil, Bolivia, Perú o Venezuela debes estar vacunado contra la fiebre amarilla y llevar el certificado internacional de vacunación.']},'MX-RO':{t:'¿Rumanía pide visa a mexicanos? No, hasta 90 días',d:'Los mexicanos viajan a Rumanía sin visa hasta 90 días en 180. Rumanía es parte plena de Schengen desde 2025: pasaporte, dinero, EES y ETIAS.',n:['Rumanía es parte plena del espacio Schengen desde el 1 de enero de 2025: los 90 días se cuentan junto con los que pases en los demás países Schengen.','Al entrar se aplica el Sistema de Entradas y Salidas (EES), en marcha desde el 10 de abril de 2026: registra el pasaporte, los datos biométricos y las entradas y salidas. No se pide antes del viaje.']}};
 function meta(h){let m;const T=' | Victyc';const bm=becasMeta(h);if(bm)return bm;
  if(m=h.match(/^ruta-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),d=m[2].toUpperCase();if(SEO_R[o+'-'+d]){const x=SEO_R[o+'-'+d];return [x.t+T,x.d]}if(REQ[o]&&REQ[o][d]){const c=REQ[o][d],s=st(c),p=getProg(o,d,s,c),pr=PAIR[o+'-'+d],v=pr&&pr.facts?pr:p;
   const W=VW(o),Wc=W[0].toUpperCase()+W.slice(1);
@@ -2090,7 +2101,7 @@ function meta(h){let m;const T=' | Victyc';const bm=becasMeta(h);if(bm)return bm
  if(m=h.match(/^blog-(.+)$/)){const p=BP[m[1]];if(p)return [p.t+T,p.d]}
  if(m=h.match(/^visados-([a-z]{2})$/)){const c=m[1].toUpperCase();if(LV[c])return [`Visados para estudiar, trabajar o vivir en ${nm(c)}${T}`,`${LV[c].types.map(t=>LV_T[t.id]).join(', ')}: requisitos, tasas oficiales y web de cada visado de larga estancia en ${nm(c)}.`]}
  if(h==='working-holiday')return [`Working Holiday para hispanohablantes: qué países tienen acuerdo con el tuyo${T}`,`Programas de vacaciones y trabajo en ${WH_D.length} países para pasaportes de ${WH_O.map(nm).join(', ')}: edad, cupo y tasa oficial.`];
- if(m=h.match(/^wh-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),c=m[2].toUpperCase();if(LV[c]&&lvEl(c,o)){const p=(WH_P[c]||{})[o]||[];return [`Working Holiday en ${nm(c)} con pasaporte de ${nm(o)}: requisitos y cupo${T}`,`Visado de vacaciones y trabajo en ${nm(c)} para ${nm(o)}${p[0]?': '+p[0]:''}${p[1]?', cupo '+p[1]:''}. Requisitos, tasa oficial, calculadora y enlace a la web oficial.`]}}
+ if(m=h.match(/^wh-([a-z]{2})-([a-z]{2})$/)){const o=m[1].toUpperCase(),c=m[2].toUpperCase();if(LV[c]&&lvEl(c,o)){const p=(WH_P[c]||{})[o]||[];const x=WH_X[o+'-'+c];if(x&&x.seo)return [x.seo[0]+T,x.seo[1]];return [`Working Holiday en ${nm(c)} con pasaporte de ${nm(o)}: requisitos y cupo${T}`,`Visado de vacaciones y trabajo en ${nm(c)} para ${nm(o)}${p[0]?': '+p[0]:''}${p[1]?', cupo '+p[1]:''}. Requisitos, tasa oficial, calculadora y enlace a la web oficial.`]}}
  if(h==='visados')return [`Visados para estudiar, trabajar o vivir en el extranjero${T}`,`Visados de estudios, trabajo, nómada digital, Working Holiday y residencia en ${LV_C.length} países, con fuentes oficiales.`];
  const F={novedades:['Cambios en visados y tasas 2026 y 2027: qué es nuevo y desde cuándo','Los últimos cambios en visados, ESTA, ETA y requisitos de entrada, con fecha, nacionalidades afectadas y fuente oficial.'],esim:['eSIM para viajar: cuándo compensa y cómo elegirla','Qué es una eSIM, cuándo te ahorra dinero frente al roaming, cómo comprobar si tu móvil es compatible y comparativa de Airalo, Holafly y Saily.'],blog:['Blog de viajes y visados','Consejos, documentos, datos y novedades para viajeros hispanohablantes, siempre con su fuente oficial.'],destinos:['Directorio de destinos por pasaporte','Requisitos de entrada en cada país del mundo para viajeros hispanohablantes.'],guias:['Guías de visados y autorizaciones de viaje','Novedades sobre ESTA, ETA, eTA, ETIAS y visados, con fuentes oficiales.'],herramientas:['Herramientas gratuitas para viajeros','Calculadora Schengen 90/180, comparador de pasaportes y directorio de destinos.'],'calculadora-schengen':['Calculadora Schengen 90/180 días','Calcula cuántos días te quedan en el espacio Schengen según la regla de 90 días en 180.'],widget:['Widget gratis «¿Necesito visado?» para tu web o blog','Añade a tu blog o web de viajes un buscador de requisitos de entrada y visados para viajeros hispanohablantes. Gratis, sin registro y sin cookies.'],'web-oficial':['¿Es oficial esta web? Comprueba dónde pedir la ESTA, la ETA o el visado','Pega la dirección y mira si es la web del gobierno o un intermediario que cobra de más. Lista de webs oficiales de ESTA, ETA, eTA, K-ETA, ETIAS y visados.'],'varios-paises':['Viaje por varios países: qué visado necesitas en cada destino','Añade todos los países de tu viaje y mira qué te pide cada uno según tu pasaporte: sin visado, permiso online o visado. Con aviso de los días Schengen.'],'espera-visa-americana':['Cita para la visa americana: meses de espera por consulado','Cuánto tarda la cita de la visa americana en cada consulado de México, Colombia, Perú, Centroamérica, Sudamérica y España. Datos oficiales del Departamento de Estado.'],comparar:['Comparar pasaportes','Compara dos nacionalidades hispanohablantes y mira adónde entra cada una sin visado.'],metodo:['Cómo trabajamos','Fuentes oficiales, datos verificados y datos orientativos en Victyc.'],legal:['Aviso legal y privacidad','Aviso legal y política de privacidad de Victyc.'],afiliados:['Publicidad y afiliados','Cómo se financia Victyc y cómo marcamos los enlaces de afiliado.']};
  if(F[h])return [F[h][0]+T,F[h][1]];

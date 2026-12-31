@@ -2186,7 +2186,7 @@ const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const fmt=d=>d.toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});
 let sid=0;
 function addStay(a,b){const L=$('#stays');if(!L)return;const t=new Date();const i=sid++;
- L.insertAdjacentHTML('beforeend',`<div class="stay"><label for="sa${i}">Entrada<input type="date" id="sa${i}" value="${a!=null?ymd(addD(t,a)):''}"></label><label for="sb${i}">Salida<input type="date" id="sb${i}" value="${b!=null?ymd(addD(t,b)):''}"></label><button type="button" aria-label="Quitar estancia">×</button></div>`)}
+ L.insertAdjacentHTML('beforeend',`<div class="stay"><label for="sa${i}">Entrada<input type="date" id="sa${i}" value="${a!=null?ymd(addD(t,a)):''}"></label><label for="sb${i}">Salida<input type="date" id="sb${i}" value="${b!=null?ymd(addD(t,b)):''}"></label><button type="button" aria-label="Quitar estancia">×</button><p class="serr" role="alert" hidden>La salida es anterior a la entrada: corrige las fechas. Esta estancia no se cuenta.</p></div>`)}
 function calcView(){return `<section class="phead"><img src="img/fr.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#herramientas">Herramientas</a>/<span>Calculadora Schengen</span></div><p class="eyebrow" style="color:#ffb3a8">Herramienta gratuita</p><h1>Calculadora Schengen 90/180.</h1><p class="lead" style="color:#ffffffd0">Si entras en Europa sin visado, puedes quedarte un máximo de 90 días en cualquier periodo de 180. Calcula cuántos te quedan.</p></div></section>
  <section class="wrap band" style="padding-top:56px"><div class="calc">
   <form id="calcF">
@@ -2214,7 +2214,8 @@ function calcView(){return `<section class="phead"><img src="img/fr.jpg" alt="">
   </div></div></section>`}
 function calc(){
  const c=pd($('#ctrl')&&$('#ctrl').value);if(!c)return;const start=addD(c,-179);const used=new Set();
- document.querySelectorAll('.stay').forEach(r=>{const [a,b]=[...r.querySelectorAll('input')].map(i=>pd(i.value));if(!a||!b||b<a)return;for(let d=new Date(a);d<=b;d=addD(d,1)){if(d>=start&&d<=c)used.add(ymd(d))}});
+ let bad=0;
+ document.querySelectorAll('.stay').forEach(r=>{const I=r.querySelectorAll('input'),[a,b]=[...I].map(i=>pd(i.value)),x=!!(a&&b&&b<a);r.querySelector('.serr').hidden=!x;I[1].setAttribute('aria-invalid',x);if(x)bad++;if(!a||!b||x)return;for(let d=new Date(a);d<=b;d=addD(d,1)){if(d>=start&&d<=c)used.add(ymd(d))}});
  const u=used.size,left=Math.max(0,90-u);
  $('#rLeft').textContent=left;$('#rUsed').textContent=`Has usado ${u} de 90 días entre el ${fmt(start)} y el ${fmt(c)}.`;
  let h='';for(let i=0;i<180;i++){const d=addD(start,i);h+=`<i class="${used.has(ymd(d))?'u':''}${i===179?' t':''}"></i>`}$('#rDays').innerHTML=h;
@@ -2224,6 +2225,7 @@ function calc(){
  if(u<=90){const all=new Set();document.querySelectorAll('.stay').forEach(r=>{const [a,b]=[...r.querySelectorAll('input')].map(i=>pd(i.value));if(!a||!b||b<a)return;for(let d=new Date(a);d<=b&&d<c;d=addD(d,1))all.add(ymd(d))});
   let last=null;for(let d=c,k=0;k<90;d=addD(d,1),k++){all.add(ymd(d));let n=0;for(let i=0;i<180;i++)if(all.has(ymd(addD(d,-i))))n++;if(n>90)break;last=d}
   if(last)$('#rMsg').textContent=`Si estás en Schengen desde ese día sin salir, puedes quedarte hasta el ${fmt(last)}.`}
+ if(bad){$('#rMsg').textContent=`Ojo: ${bad===1?'hay una estancia con la salida anterior a la entrada y no está contada':`hay ${bad} estancias con la salida anterior a la entrada y no están contadas`}. Corrige las fechas.`;$('#rMsg').style.color='#ff8f80'}
 }
 
 function cmpView(){const b=origin==='MX'?'ES':'MX';return `<section class="phead"><img src="img/us-skyline.jpg" alt=""><div class="wrap"><div class="crumbs"><a href="#inicio">Inicio</a>/<a href="#herramientas">Herramientas</a>/<span>Comparar pasaportes</span></div><p class="eyebrow" style="color:#ffb3a8">Herramienta gratuita</p><h1>Comparar pasaportes.</h1><p class="lead" style="color:#ffffffd0">Elige dos nacionalidades y mira adónde puede viajar cada una sin visado previo.</p></div></section>

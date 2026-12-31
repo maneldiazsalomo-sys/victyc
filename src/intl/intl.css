@@ -107,6 +107,7 @@
 .ix-lm{width:min(560px,92vw)!important}
 .ix-lm a[aria-current],.ix-fl a[aria-current]{color:var(--red)}
 .ix-fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.ix-fl a{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 .ix footer .top{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.4fr)}
 .ix-ml a.arrow{margin-top:10px;border-bottom:0}
 
@@ -125,11 +126,12 @@
   .ix-list{grid-template-columns:minmax(0,1fr)}
   .ix-esim-in{grid-template-columns:minmax(0,1fr)}
   .ix footer .top{grid-template-columns:minmax(0,1fr)}
+  .ix footer .top>div:last-child{columns:auto}
   .ix-lm .list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ix-tools{top:72px}
   #flt{min-width:0;width:100%}
 }
-.ix footer .legal a{display:inline;padding:0;color:#bdbab3}
+.ix footer .legal a{display:inline;padding:0;color:var(--mute)}
 .ix-stats span::first-letter{text-transform:uppercase}
 .ix-key .ix-eu{margin:0;font-size:16px;font-weight:600}
 .ix-tq{margin-top:8px}

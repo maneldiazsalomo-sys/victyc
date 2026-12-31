@@ -260,8 +260,6 @@ ${alts.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${ORIGIN}${u
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}"><meta property="og:image" content="${ORIGIN}${BASE}img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..600&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@90,800&text=victyc&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="${BASE}img/favicon.svg"><link rel="apple-touch-icon" href="${BASE}img/apple-touch-icon.png">
 <link rel="preload" as="image" href="${BASE}img/${img}.jpg">
 <link rel="stylesheet" href="${BASE}assets/style.css?v=${V.base}"><link rel="stylesheet" href="${BASE}assets/intl.css?v=${V.css}">
@@ -291,7 +289,7 @@ ${alts.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${ORIGIN}${u
     const social = fs.readFileSync(path.join(ROOT, 'src/page.html'), 'utf8').match(/<div class="fsoc">.*?<\/div>/s)[0];
     const footer = cc => `<footer>
   <div class="wrap top">
-    <div><div class="logo" style="margin-bottom:16px">${logo}</div><p style="color:#bdbab3;font-size:15px;max-width:40ch">${esc(t.disc)}</p>${social}</div>
+    <div><div class="logo" style="margin-bottom:16px">${logo}</div><p style="font-size:15px;max-width:40ch">${esc(t.disc)}</p>${social}</div>
     <div id="lang"><h4>${esc(t.langs)}</h4><div class="ix-fl">${langMenu(cc)}</div></div>
     <div><h4>${esc(t.all_pp)}</h4><div class="ix-fl">${passportList.slice(0, 47).map(c => `<a href="${U(pageLang(l, c), c)}">${esc(name(c))}</a>`).join('')}</div></div>
   </div>

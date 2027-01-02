@@ -176,10 +176,14 @@
  "PT": {
   "n": "Visto de residência para estudo + autorização de residência temporária",
   "fee": "110 €",
-  "f": "920 € al mes (2026)",
+  "f": "970 € al mes (2027)",
   "tip": "Si te admite un centro superior reconocido, no tienes que demostrar medios económicos.",
   "u": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency",
   "s": [
+   [
+    "Gobierno de Portugal: salario mínimo 2027",
+    "https://portugal.gov.pt/pt/gc25/governo/comunicados-do-conselho-de-ministros/comunicado-do-conselho-de-ministros-de-16-de-dezembro-de-2026"
+   ],
    [
     "Fuente consultada",
     "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-portugal_en"
